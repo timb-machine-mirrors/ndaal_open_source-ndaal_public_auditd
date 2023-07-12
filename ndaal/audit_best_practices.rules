@@ -537,15 +537,15 @@
 
 ## Library search paths
 
-#-w /etc/ld.so.conf -p wa -k libpath
-#-w /etc/ld.so.conf.d -p wa -k libpath
+# -w /etc/ld.so.conf -p wa -k libpath
+# -w /etc/ld.so.conf.d -p wa -k libpath
 
 -w /etc/ld.so.conf -p wa -k libpath -k T1055_Process_Injection
 -w /etc/ld.so.conf.d -p wa -k libpath -k T1055_Process_Injection
 
 ## Systemwide library preloads (LD_PRELOAD)
 
-#-w /etc/ld.so.preload -p wa -k systemwide_preloads
+# -w /etc/ld.so.preload -p wa -k systemwide_preloads
 -w /etc/ld.so.preload -k T1574_Hijack_Execution_Flow
 
 ## Pam configuration
@@ -674,7 +674,7 @@
 -a always,exit -F path=/usr/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/ccreds_validate -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/userhelper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
-##-a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+## -a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/Xorg -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/rlogin -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/sudoedit -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
@@ -794,12 +794,12 @@
 
 ## Reconnaissance
 
-#-w /usr/bin/whoami -p x -k recon
-#-w /usr/bin/id -p x -k recon
-#-w /bin/hostname -p x -k recon
-#-w /bin/uname -p x -k recon
-#-w /etc/issue -p r -k recon
-#-w /etc/hostname -p r -k recon
+# -w /usr/bin/whoami -p x -k recon
+# -w /usr/bin/id -p x -k recon
+# -w /bin/hostname -p x -k recon
+# -w /bin/uname -p x -k recon
+# -w /etc/issue -p r -k recon
+# -w /etc/hostname -p r -k recon
 
 -w /usr/bin/getent -p x -k T1087_Account_Discovery
 -w /usr/bin/who -p x -k T1087_Account_Discovery
@@ -837,8 +837,8 @@
 -w /usr/bin/ss -p x -k T1219_Remote_Access_Tools
 
 # Double placeholder
-#-w /usr/bin/ssh -p x -k T1219_Remote_Access_Tools
-#-w /usr/local/bin/ssh -p x -k T1219_Remote_Access_Tools
+# -w /usr/bin/ssh -p x -k T1219_Remote_Access_Tools
+# -w /usr/local/bin/ssh -p x -k T1219_Remote_Access_Tools
 
 -w /usr/bin/scp -p x -k T1219_Remote_Access_Tools
 
@@ -848,15 +848,15 @@
 -w /usr/bin/ftp -p x -k T1219_Remote_Access_Tools
 -w /usr/bin/socat -p x -k T1219_Remote_Access_Tools
 # Double
-#-w /usr/bin/wireshark -p x -k T1049_System_Network_Connections_discovery
+# -w /usr/bin/wireshark -p x -k T1049_System_Network_Connections_discovery
 -w /usr/bin/tshark -p x -k T1049_System_Network_Connections_discovery
 -w /usr/bin/rawshark -p x -k T1049_System_Network_Connections_discovery
-#-w /usr/bin/rdesktop -p x -k T1219_Remote_Access_Tools
-#-w /usr/local/bin/rdesktop -p x -k T1219_Remote_Access_Tools
+# -w /usr/bin/rdesktop -p x -k T1219_Remote_Access_Tools
+# -w /usr/local/bin/rdesktop -p x -k T1219_Remote_Access_Tools
 -w /usr/bin/wlfreerdp -p x -k T1219_Remote_Access_Tools
 
-#-w /usr/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
-#-w /usr/local/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
+# -w /usr/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
+# -w /usr/local/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
 
 
 -w /usr/bin/nmap -p x -k T1049_System_Network_Connections_discovery-w /usr/bin/sftp -p x -k T1219_Remote_Access_Tools
@@ -1571,12 +1571,12 @@
 -a always,exit -F arch=b32 -S memfd_create -F key=anon_file_create   
 -a always,exit -F arch=b64 -S memfd_create -F key=anon_file_create
 
-##C2 Releated Events
-#Log 64 bit processes (a2!=6e filters local unix socket calls)
+## C2 Releated Events
+# Log 64 bit processes (a2!=6e filters local unix socket calls)
 
 -a exit,always -F arch=b64 -S connect -F a2!=110 -k T1043_Commonly_Used_Port
 
-#Log 32 bit processes (a0=3 means only outbound sys_connect calls)
+# Log 32 bit processes (a0=3 means only outbound sys_connect calls)
 
 -a exit,always -F arch=b32 -S socketcall -F a0=3 -k T1043_Commonly_Used_Port
 
@@ -1598,9 +1598,9 @@
 ## socketcall system calls. For these platforms, comment the rule and add the 
 ## plain system call rules with a filter on PF_INET6.
 
-#-a entry,always -S socketcall -F a0=1 -F a1=10 -k T1043_Commonly_Used_Port
+# -a entry,always -S socketcall -F a0=1 -F a1=10 -k T1043_Commonly_Used_Port
 ## Use this line on x86_64, ia64 instead
-#-a entry,always -S socket -F a0=10 -k T1043_Commonly_Used_Port
+# -a entry,always -S socket -F a0=10 -k T1043_Commonly_Used_Port
 
 ## Audit the socketcall system call. The filter flag is set to filter for 
 ## a0=5 as the first argument to socketcall, which translates to the accept 
@@ -1609,9 +1609,9 @@
 ## For these platforms, comment the rule and add the plain system call rule 
 ## without argument filtering.
 
-#-a entry,always -S socketcall -F a0=5 -k T1043_Commonly_Used_Port
+# -a entry,always -S socketcall -F a0=5 -k T1043_Commonly_Used_Port
 ## Use this line on x86_64, ia64 instead
-#-a entry, always -S accept -k T1043_Commonly_Used_Port
+# -a entry, always -S accept -k T1043_Commonly_Used_Port
 
 # ipc system call
 # /usr/include/linux/ipc.h
@@ -1629,9 +1629,9 @@
 ## without argument filtering.
 
 ## msgctl
-#-a entry,always -S ipc -F a0=14 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=14 -k T1559_Inter-Process_Communication
 ## msgget
-#-a entry,always -S ipc -F a0=13 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=13 -k T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
 -a entry,always -S msgctl -k T1559_Inter-Process_Communication
 -a entry,always -S msgget -k T1559_Inter-Process_Communication
@@ -1644,13 +1644,13 @@
 ## add the plain system call rules without argument filtering.
 
 ## semctl
-#-a entry,always -S ipc -F a0=3 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=3 -k T1559_Inter-Process_Communication
 ## semget
-#-a entry,always -S ipc -F a0=2 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=2 -k T1559_Inter-Process_Communication
 ## semop
-#-a entry,always -S ipc -F a0=1 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=1 -k T1559_Inter-Process_Communication
 ## semtimedop
-#-a entry,always -S ipc -F a0=4 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=4 -k T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
 -a entry,always -S semctl -k T1559_Inter-Process_Communication
 -a entry,always -S semget -k T1559_Inter-Process_Communication
@@ -1665,9 +1665,9 @@
 
 
 ## shmctl
-#-a entry,always -S ipc -F a0=24 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=24 -k T1559_Inter-Process_Communication
 ## shmget
-#-a entry,always -S ipc -F a0=23 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=23 -k T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
 -a entry,always -S shmctl -k T1559_Inter-Process_Communication
 -a entry,always -S shmget -k T1559_Inter-Process_Communication
@@ -1679,10 +1679,10 @@
 -a exit,always -F arch=b32 -S splice -F a0=0x3 -F a2=0x5 -F a3=0x0 -F -k dirtypipe_CVE-2022-084
 -a exit,always -F arch=b64 -S splice -F a0=0x3 -F a2=0x5 -F a3=0x0 -F -k dirtypipe_CVE-2022-084
 
-#Log all commands (Noisy)
+# Log all commands (Noisy)
 
-#-a exit,always -F arch=b32 -S execve -k T1059_CommandLine_Interface
-#-a exit,always -F arch=b64 -S execve -k T1059_CommandLine_Interface
+# -a exit,always -F arch=b32 -S execve -k T1059_CommandLine_Interface
+# -a exit,always -F arch=b64 -S execve -k T1059_CommandLine_Interface
 
 # Kill Process
 ## Note: bash (and many other shells) has a built-in “kill” command which doesn’t 
