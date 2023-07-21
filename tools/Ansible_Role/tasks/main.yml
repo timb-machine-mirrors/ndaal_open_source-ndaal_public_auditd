@@ -1,0 +1,3 @@
+---
+- name: auditd tasks
+  ansible.builtin.include_tasks: auditd.yml
