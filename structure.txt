@@ -1,0 +1,30 @@
+.
+├── README.md
+├── content_long_list.txt
+├── content_summary.txt
+├── dataset
+│   ├── audit_best_practices.rules
+│   └── placeholder.txt
+├── dep
+│   └── placeholder.txt
+├── documentation
+│   ├── placeholder.txt
+│   └── scorecard
+│       └── placeholder.txt
+├── example
+│   └── placeholder.txt
+├── ndaal
+│   └── audit_best_practices.rules
+├── res
+│   └── placeholder.txt
+├── robots.txt
+├── security.txt
+├── src
+│   └── placeholder.txt
+├── structure.txt
+├── test
+│   └── placeholder.txt
+└── tools
+    └── placeholder.txt
+
+11 directories, 17 files
