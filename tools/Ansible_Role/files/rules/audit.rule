@@ -20,7 +20,7 @@
 # Best Practice Auditd Configuration by Neo23x0
 #     https://github.com/Neo23x0/auditd
 # Best Practice Auditd Configuration by ndaal
-#     https://gitlab.com/ndaal_open_source/ndaal_auditd_public/-/tree/main/ndaal
+#     https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/tree/main/ndaal
 
 # Audit does not provide additional security to your system; rather, it can
 # be used to discover violations of security policies used on your system.
