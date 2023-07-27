@@ -1,4 +1,3 @@
-...
 auditd_mode: 1
 auditd_apply_audit_rules: 'yes'
 
@@ -43,4 +42,3 @@ grub_audit_backlog_cmdline: audit_backlog_limit=8192
 grub_audit_cmdline: audit=1
 
 auditd_default_arch: b64
-...
