@@ -261,6 +261,8 @@
 -w /usr/bin/qemu -p x -k qemu
 -w /usr/bin/qemu-system-x86_64 -p x -k qemu-system-x86_64
 
+-a always,exit -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k qemu-bridge-helper
+
 #### qemu on macOS
 
 -w /usr/local/bin/qemu-edid -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
@@ -793,17 +795,21 @@
 -a always,exit -F path=/bin/chsh -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/chsh -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
-### dbus-1
--a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=1000 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=1000 -F auid!=4294967295 -k T1078_Valid_Accounts
+### dbus
+-a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
 ### vte-2.91
--a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=1000 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=1000 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
 ### kde4
--a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F perm=x -F auid>=1000 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/kde4/kdesud -F perm=x -F auid>=1000 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/kde4/kdesud -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+
+### setfiles
+-a always,exit -F path=/usr/bin/setfiles -F perm=x -F auid>=500 -F auid!=4294967295 -k -F T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/setfiles -F perm=x -F auid>=500 -F auid!=4294967295 -k -F T1078_Valid_Accounts
 
 ### spice-gtk
 -a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F perm=x -F auid>=1000 -F auid!=4294967295 -k T1078_Valid_Accounts
@@ -899,26 +905,44 @@
 -a always,exit -F arch=b32 -S fchownat -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S fchownat -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
 
--a always,exit -F arch=b32 -S fremovexattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S fremovexattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
-
--a always,exit -F arch=b32 -S fsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S fsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
-
 -a always,exit -F arch=b32 -S lchown -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S lchown -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
 
--a always,exit -F arch=b32 -S lremovexattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S lremovexattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+### removexattr
+-a always,exit -F arch=b32 -S removexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S removexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S removexattr -F auid=0 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S removexattr -F auid=0 -k T1166_Seuid_and_Setgid
 
+### lremovexattr
+-a always,exit -F arch=b32 -S lremovexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S lremovexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S lremovexattr -F auid=0 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S lremovexattr -F auid=0 -k T1166_Seuid_and_Setgid
+
+### fremovexattr
+-a always,exit -F arch=b32 -S fremovexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S fremovexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S fremovexattr -F auid=0 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S fremovexattr -F auid=0 -k T1166_Seuid_and_Setgid
+
+### lsetxattr
 -a always,exit -F arch=b32 -S lsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S lsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S lsetxattr -F auid=0 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S lsetxattr -F auid=0 -k T1166_Seuid_and_Setgid
 
--a always,exit -F arch=b32 -S removexattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S removexattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
-
+### setxattr
 -a always,exit -F arch=b32 -S setxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S setxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S setxattr -F auid=0 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S setxattr -F auid=0 -k T1166_Seuid_and_Setgid
+
+### fsetxattr
+-a always,exit -F arch=b32 -S fsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S fsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S fsetxattr -F auid=0 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S fsetxattr -F auid=0 -k T1166_Seuid_and_Setgid
 
 -a always,exit -F arch=b32 -C auid!=uid -S execve -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -C auid!=uid -S execve -k T1166_Seuid_and_Setgid
