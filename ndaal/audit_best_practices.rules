@@ -336,13 +336,6 @@
 -a never,user -F subj_type=crond_t
 -a never,exit -F subj_type=crond_t
 
-## This prevents chrony from overwhelming the logs
-## -a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
-## This rule suppresses the time-change event when chrony does time updates
-
--a never,exit -F arch=b32 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
--a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
-
 ## This is not very interesting and wastes a lot of space if the server is public facing
 
 -a always,exclude -F msgtype=CRYPTO_KEY_USER
@@ -424,24 +417,40 @@
 -a always,exit -F arch=b32 -S swapon -S swapoff -F auid!=-1 -k swap
 -a always,exit -F arch=b64 -S swapon -S swapoff -F auid!=-1 -k swap
 
-## Time
+## Time Related Events
 
 -a always,exit -F arch=b32 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -k time
 -a always,exit -F arch=b64 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -k time
 
-## T1099 Timestomp
+-a exit,always -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -k time
+-a exit,always -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -k time
 
--a exit,always -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k T1099_Timestomp
--a exit,always -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k T1099_Timestomp
+-a exit,always -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k time
+-a exit,always -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k time
 
--a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k T1099_Timestomp    
--a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k T1099_Timestomp
+-a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k time    
+-a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k time
 
--w /etc/localtime -p wa -k T1099_Timestomp
+-a always,exit -F arch=b32 -S clock_settime -k T1070.006_3
+-a always,exit -F arch=b64 -S clock_settime -k T1070.006_4
+
+### utimes
+-a always,exit -F arch=b32 -S utimes -k time
+-a always,exit -F arch=b64 -S utimes -k time
+
+### utimensat
+-a always,exit -F arch=b32 -S utimensat -k time
+-a always,exit -F arch=b64 -S utimensat -k time
 
 ### Local time zone
-
 -w /etc/localtime -p wa -k localtime
+
+### This prevents chrony from overwhelming the logs
+### -a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
+### This rule suppresses the time-change event when chrony does time updates
+
+-a never,exit -F arch=b32 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
+-a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
 
 ## Stunnel
 
