@@ -212,31 +212,67 @@
 ## Keep an eye on Docker
 
 -w /usr/bin/docker -p docker
--w /usr/local/bin/docker -p docker
-
+-w /usr/sbin/docker -p docker
 ### macOS
-
 -w /usr/local/bin/docker -k docker
+
+-w /usr/bin/docker-init -p docker
+-w /usr/sbin/docker-init -p docker
+
+-w /usr/sbin/docker-proxy -p docker
+
+-w /usr/sbin/dockerd -p docker
+
+-w /usr/sbin/ovrouter -p docker
+
 
 -w /var/lib/docker -p docker
 -w /etc/docker -p docker
+
 -w /lib/systemd/system/docker.service -p docker
+-w /usr/lib/systemd/system/docker.service -p docker
+
 -w /lib/systemd/system/docker.socket -p docker
+-w /usr/lib/systemd/system/docker.socket -p docker
+
 -w /etc/default/docker -p docker
 -w /etc/docker/daemon.json -p docker
+-w /etc/init.d/docker -p docker
+
 -w /usr/bin/docker-containerd -p docker
+-w /usr/sbin/docker-containerd -p docker
+
 -w /usr/bin/docker-runc -p docker
+-w /usr/sbin/docker-runc -p docker
+
+### docker-compose
+-w /usr/bin/docker-compose -p docker-compose
+
+### docker-registry
+-w /etc/docker/registry/config.yml -p docker
+
+-w /lib/systemd/system/docker-registry.service -p docker-registry
+-w /usr/lib/systemd/system/docker-registry.service -p docker-registry
+
+-w /etc/init.d/docker-registry -p docker-registry
+
+-w /usr/bin/docker-registry -p docker-registry
+-w /usr/sbin/docker-registry -p docker-registry
 
 ## Keep an eye on podman
-
+## https://github.com/containers/podman
 -w /usr/bin/podman -k podman
+-w /usr/sbin/podman -k podman
+
 -w /etc/containers/registries.conf -k podman
 -w /etc/containers/storage.conf -k podman
--w /usr/share/containers/mounts.conf -k podman
 -w /etc/containers/mounts.conf -k podman
 
-### macOS
+-w /usr/lib/tmpfiles.d/podman-docker.conf -k podman
 
+-w /usr/share/containers/mounts.conf -k podman
+
+### macOS
 -w /usr/local/bin/podman -k podman
 -w /usr/lib/systemd/system/podman-auto-update.service -k podman
 -w /usr/lib/systemd/system/podman-auto-update.timer -k podman
@@ -245,13 +281,13 @@
 -w /usr/lib/systemd/system/podman.socket -k podman
 -w /usr/lib/systemd/user/podman.service -k podman
 -w /usr/lib/systemd/user/podman.socket -k podman
+-w /usr/share/containers/mounts.conf -k podman
+
 -w /etc/containers/registries.conf -k podman
 -w /etc/containers/storage.conf -k podman
--w /usr/share/containers/mounts.conf -k podman
 -w /etc/containers/mounts.conf -k podman
 
 ### podman on Suse SLES
-
 -w /usr/bin/podman -k podman
 -w /usr/lib/systemd/system/podman-auto-update.service -k podman
 -w /usr/lib/systemd/system/podman-auto-update.timer -k podman
@@ -260,9 +296,10 @@
 -w /usr/lib/systemd/system/podman.socket -k podman
 -w /usr/lib/systemd/user/podman.service -k podman
 -w /usr/lib/systemd/user/podman.socket -k podman
+-w /usr/share/containers/mounts.conf -k podman
+
 -w /etc/containers/registries.conf -k podman
 -w /etc/containers/storage.conf -k podman
--w /usr/share/containers/mounts.conf -k podman
 -w /etc/containers/mounts.conf -k podman
 
 ### podman on Red Hat RHEL
@@ -272,10 +309,18 @@
 -w /usr/lib/systemd/system/io.podman.socket -k podman
 -w /usr/lib/systemd/user/io.podman.service -k podman
 -w /usr/lib/systemd/user/io.podman.socket -k podman
+-w /usr/share/containers/mounts.conf -k podman
+
 -w /etc/containers/registries.conf -k podman
 -w /etc/containers/storage.conf -k podman
--w /usr/share/containers/mounts.conf -k podman
 -w /etc/containers/mounts.conf -k podman
+
+### CRI-O
+### https://github.com/cri-o
+# -w /etc/containers/registries.conf -p CRI-O
+# -w /etc/crio/crio.conf.d -p CRI-O
+# -w /etc/crio/crio.conf.d/01-log-level.conf -p CRI-O
+# -w /usr/local/bin/crio -k CRI-O
 
 ## Virtualization stuff
 
@@ -298,14 +343,61 @@
 -w /usr/local/bin/qemu-system-x86_64 -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/qemu-system-arm -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
+### aqemu
+### https://github.com/tobimensch/aqemu
+# -w /usr/bin/aqemu -p x -k aqemu
+# -w /usr/sbin/aqemu -p x -k aqemu
+
 ### VirtualBox
+/etc/default/virtualbox
+/etc/init.d/virtualbox
 
 -w /usr/bin/virtualbox -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/bin/virt-manager -p x -k virt-manager
--w /usr/bin/VBoxManage -p x -k VBoxManage
+-w /usr/sbin/virtualbox -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/virt-manager -p x -k  -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/virt-manager -p x -k  -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /lib/udev/VBoxCreateUSBNode.sh -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/lib/udev/VBoxCreateUSBNode.sh -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /lib/udev/rules.d/60-virtualbox.rules -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/lib/udev/rules.d/60-virtualbox.rules -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/VBoxBalloonCtrl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/VBoxBalloonCtrl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/VBoxHeadless -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/VBoxHeadless -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/VBoxManage -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/VBoxManage -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/VBoxSDL -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/VBoxSDL -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/vbox-img -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/vbox-img -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/vboxballoonctrl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/vboxballoonctrl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/vboxheadless -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/vboxheadless -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/vboximg-mount -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/vboximg-mount -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/vboxmanage -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/vboxmanage -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/vboxsdl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/vboxsdl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/bin/vboxwebsrv -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/vboxwebsrv -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 #### VirtualBox on macOS
-
 -w /usr/local/bin/VirtualBox -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/VirtualBoxVM -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/VBoxManage -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
@@ -325,7 +417,6 @@
 -w /Library/Application Support/VirtualBox/VBoxNetAdp.kext/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 ### Parallels Desktop on macOS
-
 -w /usr/local/bin/prl_convert -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/prl_disk_tool -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/prl_perf_ctl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
