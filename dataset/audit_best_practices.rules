@@ -125,7 +125,7 @@
 
 ## This determine how long to wait in burst of events
 ## https://man7.org/linux/man-pages/man3/audit_set_backlog_wait_time.3.html
-# --backlog_wait_time 60000
+--backlog_wait_time 60000
 
 # Failure Mode
 ## Possible values: 0 (silent), 1 (printk, print a failure message), 2 (panic, halt the system)
@@ -133,7 +133,32 @@
 
 # Ignore errors
 ## e.g. caused by users or files not found in the local environment
+##
+## This rule will cause auditctl to continue loading rules when it runs
+## across an unsupported field or a rule with a syntax error but exit with
+## success reason code. The normal action is to report the line and issue with
+## the rule and exit immediately with an error to get the admin's attention to
+## fix the rules.
 -i
+
+## This is for don't audit rules. We put these early because audit
+### is a first match wins system. Uncomment the rules you want.
+
+## Cron jobs fill the logs with stuff we normally don't want
+#-a never,user -F subj_type=crond_t
+
+## This prevents chrony from overwhelming the logs
+#-a never,exit -F arch=x86_64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
+
+### This is not very interesting and wastes a lot of space if
+### the server is public facing
+#-a always,exclude -F msgtype=CRYPTO_KEY_USER
+
+## If you are on a 64 bit platform, everything _should_ be running
+## in 64 bit mode. This rule will detect any use of the 32 bit syscalls
+## because this might be a sign of someone exploiting a hole in the 32
+## bit API.
+-a always,exit -F arch=b32 -S all -F key=32bit-abi
 
 ## Make the loginuid immutable. This prevents tampering with the auid.
 --loginuid-immutable
@@ -336,10 +361,6 @@
 -a never,user -F subj_type=crond_t
 -a never,exit -F subj_type=crond_t
 
-## This is not very interesting and wastes a lot of space if the server is public facing
-
--a always,exclude -F msgtype=CRYPTO_KEY_USER
-
 ## VMware tools
 
 -a exit,never -F arch=b32 -S fork -F success=0 -F path=/usr/lib/vmware-tools -F subj_type=initrc_t -F exit=-2
@@ -476,23 +497,34 @@
 ## User, group, password databases
 
 -w /etc/group -p wa -k T1087_Account_Discovery
--w /etc/passwd -p wa -k T1087_Account_Discovery
--w /etc/gshadow -k T1087_Account_Discovery
--w /etc/shadow -k T1087_Account_Discovery
--w /etc/security/opasswd -k T1087_Account_Discovery
--w /usr/sbin/nologin -k T1087_Account_Discovery
--w /sbin/nologin -k T1087_Account_Discovery
 
-## Sudoers file changes
+### /etc/passwd
+-a always,exit -F arch=b32 -F path=/etc/passwd -S open -S openat -F auid>=1000 -F auid!=4294967295 -k T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/passwd -S open -S openat -F auid>=1000 -F auid!=4294967295 -k T1087_Account_Discovery
+
+### /etc/shadow
+-a always,exit -F arch=b32 -F path=/etc/shadow -S open -S openat -F auid>=1000 -F auid!=4294967295 -k T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/shadow -S open -S openat -F auid>=1000 -F auid!=4294967295 -k T1087_Account_Discovery
+
+### /etc/gshadow
+-w /etc/gshadow -p r -k T1087_Account_Discovery
+
+-w /etc/security/opasswd -k T1087_Account_Discovery
+
+### nologin
+-w /sbin/nologin -k T1087_Account_Discovery
+-w /usr/sbin/nologin -k T1087_Account_Discovery
+
+# Sudoers file changes
 ## -w /etc/sudoers -p wa -k actions
 ## -w /etc/sudoers.d/ -p wa -k actions
 
-# T1548 Abuse Elevation Control Mechanism
+## T1548 Abuse Elevation Control Mechanism
 
--a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1169_Sudo
--a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1169_Sudo
+-a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1548_Abuse_Elevation_Control_Mechanism
+-a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1548_Abuse_Elevation_Control_Mechanism
 
-# T1169 Sudo
+## T1169 Sudo
 
 -w /etc/sudoers -p wa -k T1169_Sudo
 -w /etc/sudoers.d -p wa -k T1169_Sudo
@@ -548,6 +580,7 @@
 ### Detect Remote Shell Use
 -a always,exit -F arch=b32 -F exe=/bin/bash -F success=1 -S connect -k "remote_shell"
 -a always,exit -F arch=b64 -F exe=/bin/bash -F success=1 -S connect -k "remote_shell"
+
 -a always,exit -F arch=b32 -F exe=/usr/bin/bash -F success=1 -S connect -k "remote_shell"
 -a always,exit -F arch=b64 -F exe=/usr/bin/bash -F success=1 -S connect -k "remote_shell"
 
@@ -613,17 +646,19 @@
 ## Pam configuration
 ## T1556 Modify Authentication Process
 
--w /etc/pam.d -p wa -k T1071_Standard_Application_Layer_Protocol
--w /etc/security/limits.conf -p wa  -k T1071_Standard_Application_Layer_Protocol
--w /etc/security/limits.d -p wa  -k T1071_Standard_Application_Layer_Protocol
--w /etc/security/pam_env.conf -p wa -k T1071_Standard_Application_Layer_Protocol
--w /etc/security/namespace.conf -p wa -k T1071_Standard_Application_Layer_Protocol
--w /etc/security/namespace.d -p wa -k T1071_Standard_Application_Layer_Protocol
--w /etc/security/namespace.init -p wa -k T1071_Standard_Application_Layer_Protocol
+-w /etc/security/limits.conf -p wa  -k T1556_Modify_Authentication_Process
+-w /etc/security/limits.d -p wa  -k T1556_Modify_Authentication_Process
+-w /etc/security/pam_env.conf -p wa -k T1556_Modify_Authentication_Process
+-w /etc/security/namespace.conf -p wa -k T1556_Modify_Authentication_Process
+-w /etc/security/namespace.d -p wa -k T1556_Modify_Authentication_Process
+-w /etc/security/namespace.init -p wa -k T1556_Modify_Authentication_Process
 
+### pam_unix.so
 -w /usr/lib64/security/pam_unix.so -p wa -k T1556_Modify_Authentication_Process
 
+### pam.d
 -w /etc/pam.d/common-password -p wa -k T1201_Password_Policy_Discovery
+-w /etc/pam.d -p wa -k T1556_Modify_Authentication_Process
 
 -w /etc/security/sepermit.conf -p wa -k T1071_Standard_Application_Layer_Protocol
 -w /etc/security/time.conf -p wa -k T1071_Standard_Application_Layer_Protocol
@@ -1012,8 +1047,20 @@
 ## -w /usr/bin/nmap -p x -k susp_activity
 
 -w /usr/bin/wget -p x -k T1219_Remote_Access_Tools
+-w /usr/sbin/wget -p x -k T1219_Remote_Access_Tools
+### macOS
+-w /usr/local/bin/wget -p x -k T1219_Remote_Access_Tools
+
 -w /usr/bin/curl -p x -k T1219_Remote_Access_Tools
--w /usr/bin/base64 -p x -k T1219_Remote_Access_Tools
+-w /usr/sbin/curl -p x -k T1219_Remote_Access_Tools
+### macOS
+-w /usr/bin/curl -p x -k T1219_Remote_Access_Tools
+
+-w /usr/bin/base64 -p x -k T1140_Deobfuscate
+-w /usr/sbin/base64 -p x -k T1140_Deobfuscate
+### macOS
+-w /usr/bin/base64 -p x -k T1140_Deobfuscate
+
 -w /bin/nc -p x -k T1219_Remote_Access_Tools
 -w /bin/netcat -p x -k T1219_Remote_Access_Tools
 -w /usr/bin/ncat -p x -k T1219_Remote_Access_Tools
@@ -1030,20 +1077,47 @@
 
 -w /usr/bin/ftp -p x -k T1219_Remote_Access_Tools
 -w /usr/bin/socat -p x -k T1219_Remote_Access_Tools
-# Double
+## Double
+
 # -w /usr/bin/wireshark -p x -k T1049_System_Network_Connections_discovery
+
+## tshark
+
 -w /usr/bin/tshark -p x -k T1049_System_Network_Connections_discovery
+-w /usr/sbin/tshark -p x -k T1049_System_Network_Connections_discovery
+### macOS
+-w /usr/local/bin/tshark -p x -k T1049_System_Network_Connections_discovery
+
+## rawshark
 -w /usr/bin/rawshark -p x -k T1049_System_Network_Connections_discovery
+-w /usr/bin/rawshark -p x -k T1049_System_Network_Connections_discovery
+### macOS
+-w /usr/local/bin/rawshark -p x -k T1049_System_Network_Connections_discovery
+
 # -w /usr/bin/rdesktop -p x -k T1219_Remote_Access_Tools
 # -w /usr/local/bin/rdesktop -p x -k T1219_Remote_Access_Tools
+
+## wlfreerdp
 -w /usr/bin/wlfreerdp -p x -k T1219_Remote_Access_Tools
+-w /usr/sbin/wlfreerdp -p x -k T1219_Remote_Access_Tools
 
-# -w /usr/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
-# -w /usr/local/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
+## xfreerdp
+-w /usr/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
+-w /usr/sbin/xfreerdp -p x -k T1219_Remote_Access_Tools
+### macOS
+-w /usr/local/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
 
+## freerdp-shadow-cli
+-w /usr/bin/freerdp-shadow-cli -p x -k T1219_Remote_Access_Tools
+-w /usr/sbin/freerdp-shadow-cli -p x -k T1219_Remote_Access_Tools
 
--w /usr/bin/nmap -p x -k T1049_System_Network_Connections_discovery-w /usr/bin/sftp -p x -k T1219_Remote_Access_Tools
+## nmap
+-w /usr/bin/nmap -p x -k T1049_System_Network_Connections_discovery
+-w /usr/sbin/nmap -p x -k T1049_System_Network_Connections_discovery
+### macOS
 -w /usr/local/bin/nmap -p x -k T1049_System_Network_Connections_discovery
+
+-w /usr/bin/sftp -p x -k T1219_Remote_Access_Tools
 
 ## T1005 Data from Local System
 
@@ -1112,6 +1186,7 @@
 -w /bin/zsh -p x -k susp_shell
 -w /bin/xonsh -p x -k susp_shell
 ### macOS
+/usr/local/bin/bash -p x -k susp_shell
 -w /usr/local/bin/xonsh -p x -k susp_shell
 -w /bin/open -p x -k susp_shell
 -w /bin/sh -p x -k susp_shell
@@ -1358,6 +1433,14 @@
 
 -w /etc/otter -p wa -k T1017_Application_Deployment_Software
 
+## Use these rules if you want to log container events
+## watch for container creation
+-a always,exit -F arch=b32 -S clone -F a0&0x7C020000 -F key=container-create
+-a always,exit -F arch=b64 -S clone -F a0&0x7C020000 -F key=container-create
+
+## watch for containers that may change their configuration
+-a always,exit -F arch=b32 -S unshare,setns -F key=container-config
+-a always,exit -F arch=b64 -S unshare,setns -F key=container-config
 
 ## Docker
 
@@ -1383,6 +1466,16 @@
 
 ## Kubelet
 -w /usr/bin/kubelet -k kubelet
+
+# update-ca
+-w /usr/bin/update-ca-trust -p x -k update-ca-trust
+-w /usr/sbin/update-ca-certificates -p x -k update-ca-certificates
+
+# openssl
+-w /usr/bin/openssl -p x -k T1140_Deobfuscate
+
+# certutil
+-w /usr/bin/certutil -p x -k T1140_Deobfuscate
 
 # High Volume Events
 
@@ -1485,6 +1578,7 @@
 -w /usr/bin/lsof -p x -k T1057_Process_Discovery
 
 -w /usr/bin/pgrep -p x -k T1057_Process_Discovery
+-w /usr/local/bin/pgrep -p x -k T1057_Process_Discovery
 
 -w /usr/sbin/pidof -p x -k T1057_Process_Discovery
 -w /usr/local/bin/pidof -p x -k T1057_Process_Discovery
@@ -1655,33 +1749,145 @@
 
 ## T1040 Network Sniffing
 
+### bettercap
 -w /usr/bin/bettercap -p x -k T1040_Network_Sniffing
+-w /usr/sbin/bettercap -p x -k T1040_Network_Sniffing
+
+### dsniff
 -w /usr/bin/dsniff -p x -k T1040_Network_Sniffing
+-w /usr/sbin/dsniff -p x -k T1040_Network_Sniffing
+
+### eigrp-tools
 -w /usr/bin/eigrp-tools -p x -k T1040_Network_Sniffing
+-w /usr/sbin/eigrp-tools -p x -k T1040_Network_Sniffing
+
+### ettercap
 -w /usr/bin/ettercap -p x -k T1040_Network_Sniffing
+-w /usr/sbin/ettercap -p x -k T1040_Network_Sniffing
+
+### httpsniff
 -w /usr/bin/httpsniff -p x -k T1040_Network_Sniffing
+-w /usr/sbin/httpsniff -p x -k T1040_Network_Sniffing
+
+### netsniff-ng
 -w /usr/bin/netsniff-ng -p x -k T1040_Network_Sniffing
+-w /usr/sbin/netsniff-ng -p x -k T1040_Network_Sniffing
+
+### sslsniff
 -w /usr/bin/sslsniff -p x -k T1040_Network_Sniffing
+-w /usr/sbin/sslsniff -p x -k T1040_Network_Sniffing
+
+### ssldump
 -w /usr/bin/ssldump -p x -k T1040_Network_Sniffing
+-w /usr/sbin/ssldump -p x -k T1040_Network_Sniffing
+
+### tcpick
 -w /usr/bin/tcpick -p x -k T1040_Network_Sniffing
+-w /usr/sbin/tcpick -p x -k T1040_Network_Sniffing
 
+### wireshark
 -w /usr/bin/wireshark-cli -p x -k T1040_Network_Sniffing
+-w /usr/sbin/wireshark-cli -p x -k T1040_Network_Sniffing
 -w /usr/bin/wireshark-qt -p x -k T1040_Network_Sniffing
+-w /usr/sbin/wireshark-qt -p x -k T1040_Network_Sniffing
 
+### wifi-monitor
 -w /usr/bin/wifi-monitor -p x -k T1040_Network_Sniffing
+-w /usr/sbin/wifi-monitor -p x -k T1040_Network_Sniffing
+
+### tcpdump
 -w /usr/bin/tcpdump -p x -k T1040_Network_Sniffing
-
-## T1105 remote file copy
-
--w /usr/bin/ftp -p x -k T1105_remote_file_copy
--w /usr/bin/sftp -p x -k T1105_remote_file_copy
--w /usr/bin/scp -p x -k T1105_remote_file_copy
--w /usr/bin/rsync -p x -k T1105_remote_file_copy
+-w /usr/sbin/tcpdump -p x -k T1040_Network_Sniffing
 
 ## T1005 Data from Local System
 
 -w /usr/bin/cp -p x -k T1005_Data_from_Local_System
 -w /usr/bin/dd -p x -k T1005_Data_from_Local_System
+
+## T1105 remote file copy
+
+-w /usr/bin/ftp -p x -k T1105_remote_file_copy
+-w /usr/sbin/ftp -p x -k T1105_remote_file_copy
+
+-w /usr/bin/sftp -p x -k T1105_remote_file_copy
+-w /usr/sbin/sftp -p x -k T1105_remote_file_copy
+
+-w /usr/bin/scp -p x -k T1105_remote_file_copy
+
+## rsync
+-w /usr/bin/rsync -p x -k T1105_remote_file_copy
+-w /usr/bin/rsync -p x -k T1105_remote_file_copy
+
+## T1133_External_Remote_Services
+-w /usr/sbin/sshd -p x -k T1133_External_Remote_Services
+-w /usr/sbin/vsftpd -p x -k T1133_External_Remote_Services
+
+-w /usr/sbin/ftpd -p x -k T1133_External_Remote_Services
+
+### proftpd
+### T1133_External_Remote_Services
+-w /usr/sbin/proftpd -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1133_External_Remote_Services
+
+### atftpd
+### https://sourceforge.net/projects/atftp/
+### https://github.com/madmartin/atftp
+### atftp is a client/server implementation of the TFTP protocol that implements RFCs 1350, 2090, 2347, 2348, 2349 and 7440. 
+### The server is multi-threaded and the client presents a friendly interface using libreadline.
+### T1133_External_Remote_Services
+-w /usr/bin/atftpd -p x -k T1133_External_Remote_Services
+-w /usr/sbin/atftpd -p x -k T1133_External_Remote_Services
+
+-w /usr/bin/in.tftpd -p x -k T1133_External_Remote_Services
+-w /usr/sbin/in.tftpd -p x -k T1133_External_Remote_Services
+
+-w /lib/systemd/system/atftpd.service -k T1133_External_Remote_Services
+-w /usr/lib/systemd/system/atftpd.service -k T1133_External_Remote_Services
+
+-w /lib/systemd/system/atftpd.socket -k T1133_External_Remote_Services
+-w /usr/lib/systemd/system/atftpd.socket -k T1133_External_Remote_Services
+
+### uftp
+### https://sourceforge.net/projects/uftp-multicast/
+### UFTP is an encrypted multicast file transfer program, designed to securely, reliably, 
+### and efficiently transfer files to multiple receivers simultaneously.
+### FTP also has the capability to communicate over disjoint networks separated by one or 
+### more firewalls (NAT traversal) and without full end-to-end multicast capability 
+### (multicast tunneling) through the use of a UFTP proxy server.
+### T1133_External_Remote_Services
+-w /usr/bin/uftp -p x -k T1133_External_Remote_Services
+-w /usr/sbin/uftp -p x -k T1133_External_Remote_Services
+
+-w /lib/systemd/system/uftp.service -k T1133_External_Remote_Services
+-w /usr/lib/systemd/system/uftp.service -k T1133_External_Remote_Services
+
+### ncftp
+### https://www.ncftp.com
+### T1133_External_Remote_Services
+-w /usr/bin/ncftp3 -p x -k T1133_External_Remote_Services
+-w /usr/sbin/ncftp3 -p x -k T1133_External_Remote_Services
+
+-w /usr/bin/ncftpbatch -p x -k T1133_External_Remote_Services
+-w /usr/sbin/ncftpbatch -p x -k T1133_External_Remote_Services
+
+-w /usr/bin/ncftpbookmarks -p x -k T1133_External_Remote_Services
+-w /usr/sbin/ncftpbookmarks -p x -k T1133_External_Remote_Services
+
+-w /usr/bin/ncftpbatch -p x -k T1133_External_Remote_Services
+-w /usr/sbin/ncftpbatch -p x -k T1133_External_Remote_Services
+
+-w /usr/bin/ncftpget -p x -k T1133_External_Remote_Services
+-w /usr/sbin/ncftpget -p x -k T1133_External_Remote_Services
+
+-w /usr/bin/ncftpls -p x -k T1133_External_Remote_Services
+-w /usr/sbin/ncftpls -p x -k T1133_External_Remote_Services
+
+-w /usr/bin/ncftpput -p x -k T1133_External_Remote_Services
+-w /usr/sbin/ncftpput -p x -k T1133_External_Remote_Services
+
+-w /usr/bin/ncftpspooler -p x -k T1133_External_Remote_Services
+-w /usr/sbin/ncftpspooler -p x -k T1133_External_Remote_Services
 
 ## T1219 Remote Access Tools
 
@@ -1690,23 +1896,37 @@
 -w /usr/bin/ncat -p x -k T1219_Remote_Access_Tools
 
 -w /usr/bin/ssh -p x -k T1219_Remote_Access_Tools
+### macOS
 -w /usr/local/bin/ssh -p x -k T1219_Remote_Access_Tools
 
 -w /usr/bin/socat -p x -k T1219_Remote_Access_Tools
 
 -w /usr/bin/rdesktop -p x -k T1219_Remote_Access_Tools
+-w /usr/sbin/rdesktop -p x -k T1219_Remote_Access_Tools
+### macOS
 -w /usr/local/bin/rdesktop -p x -k T1219_Remote_Access_Tools
 
 -w /usr/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
+-w /usr/sbin/xfreerdp -p x -k T1219_Remote_Access_Tools
+### macOS
 -w /usr/local/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
 
+### teamviewer
 -w /usr/bin/teamviewer -p x -k T1219_Remote_Access_Tools
--w /usr/bin/LogMein -p x -k T1219_Remote_Access_Tools
+-w /usr/sbin/teamviewer -p x -k T1219_Remote_Access_Tools
 
+-w /usr/bin/LogMein -p x -k T1219_Remote_Access_Tools
+-w /usr/sbin/LogMein -p x -k T1219_Remote_Access_Tools
+
+-w /usr/bin/vncviewer -p x -k T1219_Remote_Access_Tools
+-w /usr/sbin/vncviewer -p x -k T1219_Remote_Access_Tools
 ### macOS
 -w /usr/local/bin/vncviewer -p x -k T1219_Remote_Access_Tools
 
+
 ## T1002 Data Compressed
+
+-w /usr/bin/unzip -p x -k T1140_Deobfuscate
 
 -w /usr/bin/zip -p x -k T1002_Data_Compressed
 -w /usr/bin/gzip -p x -k T1002_Data_Compressed
