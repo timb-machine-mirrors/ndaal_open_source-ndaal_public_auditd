@@ -1,3 +1,6 @@
+---
+# Default settings for auditd
+
 auditd_mode: 1
 auditd_apply_audit_rules: 'yes'
 
