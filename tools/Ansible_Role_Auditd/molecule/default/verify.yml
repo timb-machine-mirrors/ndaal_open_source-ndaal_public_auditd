@@ -5,6 +5,6 @@
   hosts: all
   gather_facts: false
   tasks:
-    - name: Ansible_Role
+    - name: Ansible_Role_Auditd
       ansible.builtin.assert:
         that: true
