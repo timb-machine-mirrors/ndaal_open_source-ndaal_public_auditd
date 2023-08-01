@@ -1,6 +1,12 @@
 ---
+# Auditd installation tasks for RedHat family
 
-- name: Set auditd grub cmdline
+- name: Install grubby package
+  ansible.builtin.package:
+    name: grubby
+    state: present
+
+- name: Redhat Family | Set auditd grub cmdline
   ansible.builtin.command: 'grubby --update-kernel=ALL --args="{{ grub_audit_cmdline }} {{ grub_audit_backlog_cmdline }}"'
   register: grubby_update_kernel
   changed_when: grubby_update_kernel.rc != 0
@@ -12,9 +18,8 @@
     - CCE-80825-3
     - CCE-80943-4
 
-- name: Install auditd
+- name: Redhat Family | Install auditd
   ansible.builtin.yum:
     name: audit
     state: present
   become: true
-  

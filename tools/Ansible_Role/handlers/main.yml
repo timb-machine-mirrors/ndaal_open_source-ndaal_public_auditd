@@ -1,12 +1,4 @@
 ---
-- name: Restart auditd
-  ansible.builtin.systemd:
-    name: auditd
-    state: restarted   
-  become: true
-  tags:
-    - CCE-80872-5
-
 - name: Generate auditd
   ansible.builtin.command: augenrules
   become: true
