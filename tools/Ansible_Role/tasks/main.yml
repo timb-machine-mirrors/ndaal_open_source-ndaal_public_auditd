@@ -8,15 +8,20 @@
 - name: Ensure Auditd is enabled
   ansible.builtin.systemd:
     name: auditd
-    #enabled: true
+    enabled: true
+    masked: false
   become: true
+  tags:
+    - molecule-idempotence-notest
 
-- name: Ensure Auditd is stopped
-  ansible.builtin.systemd:
+- name: Ensure Auditd is stopped before making config changes
+  ansible.builtin.service:
     name: auditd
     state: stopped
-    #enabled: false 
+    masked: true
   become: true
+  tags:
+    - molecule-idempotence-notest
 
 - name: Copy latest auditd rules
   ansible.builtin.copy:
@@ -66,20 +71,13 @@
     group: root
     mode: 0644
   become: true
-  # notify:
-  # - Restart auditd
 
-#- name: Ensure Auditd is started and enabled
-#  ansible.builtin.systemd:
-#    name: auditd
-#   enabled: true
-# become: true
-
-- name: Restart auditd
+- name: Restart auditd and ensure it is enabled
   ansible.builtin.systemd:
     name: auditd
     state: restarted
     enabled: true
+    masked: false
   become: true
   tags:
     - CCE-80872-5
