@@ -37,6 +37,6 @@ Molecule testing is also provided for privileged debian containers.
 
 Any contribution to improve the role is welcome.
 
-[Raphael Habereder](Raphael.Habereder@bamf.bund.de)
-[Pierre Gronau](pierre.gronau@ndaal.eu) / ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG in Cologne
-[Ayesha Shafqat](ayesha.shafqat@ndaal.eu) / ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG in Cologne
+[Raphael Habereder](Raphael.Habereder@bamf.bund.de). 
+[Pierre Gronau](pierre.gronau@ndaal.eu) / ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG in Cologne. 
+[Ayesha Shafqat](ayesha.shafqat@ndaal.eu) / ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG in Cologne. 
