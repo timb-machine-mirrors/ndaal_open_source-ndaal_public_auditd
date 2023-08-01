@@ -1181,7 +1181,7 @@
 
 ## rawshark
 -w /usr/bin/rawshark -p x -k T1049_System_Network_Connections_discovery
--w /usr/bin/rawshark -p x -k T1049_System_Network_Connections_discovery
+-w /usr/sbin/rawshark -p x -k T1049_System_Network_Connections_discovery
 ### macOS
 -w /usr/local/bin/rawshark -p x -k T1049_System_Network_Connections_discovery
 
@@ -1236,7 +1236,10 @@
 ### may indicate privilege escalation CVE-2021-3560
 
 -w /usr/bin/dbus-send -p x -k dbus_send
+-w /usr/sbin/dbus-send -p x -k dbus_send
+
 -w /usr/bin/gdbus -p x -k gdubs_call
+-w /usr/sbin/gdbus -p x -k gdubs_call
 
 ## pkexec invocation
 ### may indicate privilege escalation CVE-2021-4034
@@ -1278,6 +1281,7 @@
 -w /bin/xonsh -p x -k susp_shell
 ### macOS
 /usr/local/bin/bash -p x -k susp_shell
+
 -w /usr/local/bin/xonsh -p x -k susp_shell
 -w /bin/open -p x -k susp_shell
 -w /bin/sh -p x -k susp_shell
@@ -1290,6 +1294,9 @@
 ### https://clustershell.readthedocs.io/
 
 -w /bin/clush -p x -k susp_shell
+-w /sbin/clush -p x -k susp_shell
+-w /etc/clustershell/clush.conf -p x -k susp_shell
+
 ### macOS
 -w /usr/local/bin/clush -p x -k susp_shell
 -w /etc/clustershell/clush.conf -p x -k susp_shell
@@ -1297,6 +1304,8 @@
 ### https://github.com/xxh/xxh
 
 -w /bin/xxh -p x -k susp_shell
+-w /sbin/xxh -p x -k susp_shell
+
 #### macOS
 -w /usr/local/bin/xxh -p x -k susp_shell
 -w /usr/local/bin/xxh.bash -p x -k susp_shell
@@ -1306,6 +1315,8 @@
 ### https://github.com/tmux/tmux
 
 -w /bin/tmux -p x -k susp_shell
+-w /sbin/tmux -p x -k susp_shell
+
 #### macOS
 -w /usr/local/bin/tmux -p x -k susp_shell
 
@@ -1458,18 +1469,21 @@
 ## https://www.cpan.org
 
 -w /usr/bin/cpan -p x -k T1072_Third_Party_Software
+-w /usr/sbin/cpan -p x -k T1072_Third_Party_Software
 
 # Ruby (RubyGems installs)
 ## T1072 third party software
 ## https://rubygems.org
 
 -w /usr/bin/gem -p x -k T1072_Third_Party_Software
+-w /usr/sbin/gem -p x -k T1072_Third_Party_Software
 
 # LuaRocks (Lua installs)
 ## T1072 third party software
 ## https://luarocks.org
 
 -w /usr/bin/luarocks -p x -k T1072_Third_Party_Software
+-w /usr/sbin/luarocks -p x -k T1072_Third_Party_Software
 
 # X Binary Package System  (XBPS installs)
 ## T1072 third party software
@@ -1479,7 +1493,9 @@
 ## <sharedir>/xbps.d - The system directory (set to /usr/share/xbps.d)
 
 -w /usr/bin/xbps -p x -k T1072_Third_Party_Software
--w /etc//etc/xbps.d -p x -k T1072_Third_Party_Software
+-w /usr/sbin/xbps -p x -k T1072_Third_Party_Software
+
+-w /etc/etc/xbps.d -p x -k T1072_Third_Party_Software
 -w /usr/share/xbps.d -p x -k T1072_Third_Party_Software
 
 # brew on maxOS (brew installs)
@@ -1563,10 +1579,24 @@
 -w /usr/sbin/update-ca-certificates -p x -k update-ca-certificates
 
 # openssl
+# https://www.openssl.org
 -w /usr/bin/openssl -p x -k T1140_Deobfuscate
+-w /usr/local/openssl/bin/openssl -p x -k T1140_Deobfuscate
+
+## macOS
+-w /usr/local/bin/openssl -p x -k T1140_Deobfuscate
+
+# wolfssl
+# https://github.com/wolfSSL
+
+## macOS
+-w /usr/local/bin/wolfssl -p x -k T1140_Deobfuscate
 
 # certutil
 -w /usr/bin/certutil -p x -k T1140_Deobfuscate
+
+## macOS
+-w /usr/local/bin/certutil -p x -k T1140_Deobfuscate
 
 # High Volume Events
 
@@ -2192,4 +2222,3 @@
 
 # Make the configuration immutable - reboot is required to change audit rules
 ## -e 2
-
