@@ -1,0 +1,8 @@
+---
+- name: Converge
+  hosts: all
+  tasks:
+    # replace these tasks with whatever you find suitable to test
+    - name: "Include Ansible_Role_Auditd"
+      ansible.builtin.include_role:
+        name: "Ansible_Role_Auditd"

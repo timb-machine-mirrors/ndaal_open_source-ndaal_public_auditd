@@ -1,0 +1,12 @@
+---
+- name: Generate auditd
+  ansible.builtin.command: augenrules
+  become: true
+
+- name: Update grub
+  ansible.builtin.command: update-grub
+  become: true
+
+- name: Update grub2
+  ansible.builtin.command: grub2-mkconfig
+  become: true
