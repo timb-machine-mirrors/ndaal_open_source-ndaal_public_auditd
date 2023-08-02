@@ -191,8 +191,12 @@
 
 ## Monitor for use of audit management tools
 -w /sbin/auditctl -p x -k T1005_Data_From_Local_System_audit_log
+-w /usr/sbin/auditctl -p x -k T1005_Data_From_Local_System_audit_log
+
 -w /sbin/auditd -p x -k T1005_Data_From_Local_System_audit_log
 -w /usr/sbin/auditd -p x -k T1005_Data_From_Local_System_audit_log
+
+-w /sbin/augenrules -p x -k T1005_Data_From_Local_System_audit_log
 -w /usr/sbin/augenrules -p x -k T1005_Data_From_Local_System_audit_log
 
 -a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_audit_log
@@ -201,12 +205,24 @@
 -a always,exit -F arch=b32 -F exe=/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F arch=b64 -F exe=/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
 
+-a always,exit -F arch=b32 -F exe=/usr/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
+-a always,exit -F arch=b64 -F exe=/usr/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
+
 ## Access to all audit trails
 
+-a always,exit -F path=/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_audit_log
+
+-a always,exit -F path=/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_audit_log
+
+-a always,exit -F path=/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_audit_log
+
+-a always,exit -F path=/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_audit_log
+
+-a always,exit -F path=/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_audit_log
 
 ## Keep an eye on Docker
@@ -334,7 +350,6 @@
 -a always,exit -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k qemu-bridge-helper
 
 #### qemu on macOS
-
 -w /usr/local/bin/qemu-edid -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/qemu-img -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/qemu-io -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
@@ -456,6 +471,7 @@
 
 -a exit,never -F arch=b32 -S fork -F success=0 -F path=/usr/lib/vmware-tools -F subj_type=initrc_t -F exit=-2
 -a exit,never -F arch=b64 -S fork -F success=0 -F path=/usr/lib/vmware-tools -F subj_type=initrc_t -F exit=-2
+
 -a exit,never -F arch=b32 -S all -F exe=/usr/bin/vmtoolsd
 -a exit,never -F arch=b64 -S all -F exe=/usr/bin/vmtoolsd
 
@@ -467,13 +483,26 @@
 
 -a never,exit -F arch=b32 -F dir=/dev/shm -k sharedmemaccess
 -a never,exit -F arch=b64 -F dir=/dev/shm -k sharedmemaccess
+
 -a never,exit -F arch=b32 -F dir=/var/lock/lvm -k locklvm
 -a never,exit -F arch=b64 -F dir=/var/lock/lvm -k locklvm
 
 ## FileBeat 
+## https://www.elastic.co/guide/en/beats/filebeat/current/directory-layout.html
 
 -a never,exit -F arch=b32 -F path=/opt/filebeat -k filebeat
 -a never,exit -F arch=b64 -F path=/opt/filebeat -k filebeat
+
+-w /etc/filebeat -p wa -k filebeat
+
+-w /usr/share/filebeat -p x -k filebeat
+-w /usr/share/filebeat/bin -p x -k filebeat
+
+### macOS
+### https://www.elastic.co/guide/en/beats/filebeat/7.17/directory-layout.html
+-w /usr/local/var/homebrew/linked/filebeat-full -p x -k filebeat
+-w /usr/local/var/homebrew/linked/filebeat-full/bin -p x -k filebeat
+-w /usr/local/etc/filebeat -p x -k filebeat
 
 ## More information on how to filter events
 ### https://access.redhat.com/solutions/2482221
@@ -566,8 +595,8 @@
 
 ## Stunnel
 
--w /usr/sbin/stunnel -p x -k T1079_Multilayer_Encryption
 -w /usr/bin/stunnel -p x -k T1079_Multilayer_Encryption
+-w /usr/sbin/stunnel -p x -k T1079_Multilayer_Encryption
 
 ## Cron configuration & scheduled jobs
 
@@ -590,12 +619,12 @@
 -w /etc/group -p wa -k T1087_Account_Discovery
 
 ### /etc/passwd
--a always,exit -F arch=b32 -F path=/etc/passwd -S open -S openat -F auid>=1000 -F auid!=4294967295 -k T1087_Account_Discovery
--a always,exit -F arch=b64 -F path=/etc/passwd -S open -S openat -F auid>=1000 -F auid!=4294967295 -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1087_Account_Discovery
 
 ### /etc/shadow
--a always,exit -F arch=b32 -F path=/etc/shadow -S open -S openat -F auid>=1000 -F auid!=4294967295 -k T1087_Account_Discovery
--a always,exit -F arch=b64 -F path=/etc/shadow -S open -S openat -F auid>=1000 -F auid!=4294967295 -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1087_Account_Discovery
 
 ### /etc/gshadow
 -w /etc/gshadow -p r -k T1087_Account_Discovery
@@ -1057,24 +1086,28 @@
 ### removexattr
 -a always,exit -F arch=b32 -S removexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S removexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
+
 -a always,exit -F arch=b32 -S removexattr -F auid=0 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S removexattr -F auid=0 -k T1166_Seuid_and_Setgid
 
 ### lremovexattr
 -a always,exit -F arch=b32 -S lremovexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S lremovexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
+
 -a always,exit -F arch=b32 -S lremovexattr -F auid=0 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S lremovexattr -F auid=0 -k T1166_Seuid_and_Setgid
 
 ### fremovexattr
 -a always,exit -F arch=b32 -S fremovexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S fremovexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
+
 -a always,exit -F arch=b32 -S fremovexattr -F auid=0 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S fremovexattr -F auid=0 -k T1166_Seuid_and_Setgid
 
 ### lsetxattr
 -a always,exit -F arch=b32 -S lsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S lsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+
 -a always,exit -F arch=b32 -S lsetxattr -F auid=0 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S lsetxattr -F auid=0 -k T1166_Seuid_and_Setgid
 
@@ -1296,7 +1329,6 @@
 -w /bin/clush -p x -k susp_shell
 -w /sbin/clush -p x -k susp_shell
 -w /etc/clustershell/clush.conf -p x -k susp_shell
-
 ### macOS
 -w /usr/local/bin/clush -p x -k susp_shell
 -w /etc/clustershell/clush.conf -p x -k susp_shell
@@ -1305,7 +1337,6 @@
 
 -w /bin/xxh -p x -k susp_shell
 -w /sbin/xxh -p x -k susp_shell
-
 #### macOS
 -w /usr/local/bin/xxh -p x -k susp_shell
 -w /usr/local/bin/xxh.bash -p x -k susp_shell
@@ -1316,7 +1347,6 @@
 
 -w /bin/tmux -p x -k susp_shell
 -w /sbin/tmux -p x -k susp_shell
-
 #### macOS
 -w /usr/local/bin/tmux -p x -k susp_shell
 
@@ -1397,14 +1427,24 @@
 ## -w /usr/bin/yum -p x -k software_mgmt
 
 -w /usr/bin/rpm -p x -k T1072_Third_Party_Software
+-w /usr/sbin/rpm -p x -k T1072_Third_Party_Software
+
 -w /usr/bin/yum -p x -k T1072_Third_Party_Software
+-w /usr/sbin/yum -p x -k T1072_Third_Party_Software
 
 # DNF (Fedora/RedHat 8/CentOS 8)
+## https://github.com/rpm-software-management/dnf
+## https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/managing_software_with_the_dnf_tool/assembly_configuring-yum_managing-software-with-the-dnf-tool
 ## T1072 third party software
 ## -w /usr/bin/dnf -p x -k software_mgmt
 
+-w /etc/dnf/dnf.conf -p x -k T1072_Third_Party_Software
+
 -w /usr/bin/dnf -p x -k T1072_Third_Party_Software
+-w /usr/sbin/dnf -p x -k T1072_Third_Party_Software
+
 -w /usr/bin/dnf-3 -p x -k T1072_Third_Party_Software
+-w /usr/sbin/dnf-3 -p x -k T1072_Third_Party_Software
 
 # YAST/Zypper/RPM (SuSE)
 ## T1072 third party software
@@ -1456,6 +1496,10 @@
 
 -w /usr/bin/pipx -p x -k T1072_third_party_software
 -w /usr/local/bin/pipx -p x -k T1072_third_party_software
+
+# Python
+-w /usr/bin/python -p x -k T1072_third_party_software
+-w /opt/rh/rh-python36/root/usr/bin/python -p x -k T1072_third_party_software
 
 # npm
 ## T1072 third party software
@@ -1529,7 +1573,7 @@
 -w /etc/puppetlab -p wa -k T1017_Application_Deployment_Software
 
 ## Salt
-## https://saltproject.io/
+## https://saltproject.io
 ## https://docs.saltproject.io/en/latest/ref/configuration/master.html
 
 -w /etc/salt -p wa -k T1017_Application_Deployment_Software
@@ -1568,7 +1612,11 @@
 -w /etc/docker -k docker
 -w /etc/sysconfig/docker -k docker
 -w /etc/sysconfig/docker-storage -k docker
+
+-w /lib/systemd/system/docker.service -k docker
 -w /usr/lib/systemd/system/docker.service -k docker
+
+-w /lib/systemd/system/docker.socket -k docker
 -w /usr/lib/systemd/system/docker.socket -k docker
 
 ## Kubelet
@@ -1594,7 +1642,7 @@
 
 # certutil
 -w /usr/bin/certutil -p x -k T1140_Deobfuscate
-
+-w /usr/sbin/certutil -p x -k T1140_Deobfuscate
 ## macOS
 -w /usr/local/bin/certutil -p x -k T1140_Deobfuscate
 
@@ -1684,20 +1732,25 @@
 -w /usr/bin/top -p x -k T1057_Process_Discovery
 
 ### https://www.atoptool.nl
+### https://github.com/Atoptool/atop
 
 -w /usr/bin/atop -p x -k T1057_Process_Discovery
-
+-w /usr/sbin/atop -p x -k T1057_Process_Discovery
 
 ### https://htop.dev
+### https://github.com/htop-dev/htop/
 
 -w /usr/bin/htop -p x -k T1057_Process_Discovery
 -w /usr/local/bin/htop -p x -k T1057_Process_Discovery
 
+### https://github.com/soarpenguin/iftop
 -w /usr/sbin/iftop -p x -k T1057_Process_Discovery
 
--w /usr/sbin/lsof -p x -k T1057_Process_Discovery
+### https://github.com/lsof-org/lsof
 -w /usr/bin/lsof -p x -k T1057_Process_Discovery
+-w /usr/sbin/lsof -p x -k T1057_Process_Discovery
 
+### 
 -w /usr/bin/pgrep -p x -k T1057_Process_Discovery
 -w /usr/local/bin/pgrep -p x -k T1057_Process_Discovery
 
@@ -1725,6 +1778,8 @@
 -w /usr/bin/nslookup -p x -k T1018_Remote_system_Discovery
 -w /usr/sbin/nslookup -p x -k T1018_Remote_system_Discovery
 
+## dig
+## https://github.com/polarityio/dig
 -w /usr/bin/dig -p x -k T1018_Remote_system_Discovery
 -w /usr/sbin/dig -p x -k T1018_Remote_system_Discovery
 
@@ -1737,17 +1792,29 @@
 ## T1081 Credentials In Files
 
 -w /usr/bin/grep -p x -k T1081_Credentials_In_Files
--w /usr/bin/egrep -p x -k T1081_Credentials_In_Files
--w /usr/bin/ugrep -p x -k T1081_Credentials_In_Files
-
+-w /usr/sbin/grep -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/grep -p x -k T1081_Credentials_In_Files
+
+## egrep
+## 
+-w /usr/bin/egrep -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/egrep -p x -k T1081_Credentials_In_Files
+### macOS
 -w /usr/local/bin/egrep -p x -k T1081_Credentials_In_Files
+
+## ugrep
+## https://github.com/Genivia/ugrep
+-w /usr/bin/ugrep -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/ugrep -p x -k T1081_Credentials_In_Files
+### macOS
 -w /usr/local/bin/ugrep -p x -k T1081_Credentials_In_Files
 
-### https://github.com/tmbinc/bgrep
+## bgrep
+## https://github.com/tmbinc/bgrep
 
 -w /usr/bin/bgrep -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/bgrep -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/bgrep -p x -k T1081_Credentials_In_Files
 
@@ -1760,16 +1827,19 @@
 ### https://github.com/awgn/cgrep
 
 -w /usr/bin/cgrep -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/cgrep -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/cgrep -p x -k T1081_Credentials_In_Files
 
 ### https://github.com/jpr5/ngrep
 -w /usr/bin/ngrep -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/ngrep -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/ngrep -p x -k T1081_Credentials_In_Files
 
 ### https://github.com/vrothberg/vgrep
 -w /usr/bin/vgrep -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/vgrep -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/vgrep -p x -k T1081_Credentials_In_Files
 
@@ -1782,12 +1852,13 @@
 ### https://github.com/monochromegane/the_platinum_searcher
 
 -w /usr/bin/pt -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/pt -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/pt -p x -k T1081_Credentials_In_Files
 
 ### https://github.com/ggreer/the_silver_searcher
-
 -w /usr/bin/ag -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/ag -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/ag -p x -k T1081_Credentials_In_Files
 
@@ -1797,7 +1868,10 @@
 -w /usr/bin/ack -p x -k T1081_Credentials_In_Files
 -w /usr/local/bin/ack -p x -k T1081_Credentials_In_Files
 
+## semgrep
+## https://github.com/returntocorp/semgrep
 -w /usr/bin/semgrep -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/semgrep -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/semgrep -p x -k T1081_Credentials_In_Files
 
@@ -1833,6 +1907,7 @@
 -w /usr/sbin/facter -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 -w /usr/bin/lshw -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/lshw -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 -w /usr/bin/dmesg -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/sbin/dmesg -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
@@ -1927,17 +2002,21 @@
 
 ## T1105 remote file copy
 
+### ftp
 -w /usr/bin/ftp -p x -k T1105_remote_file_copy
 -w /usr/sbin/ftp -p x -k T1105_remote_file_copy
 
+### sftp
 -w /usr/bin/sftp -p x -k T1105_remote_file_copy
 -w /usr/sbin/sftp -p x -k T1105_remote_file_copy
 
+### scp
 -w /usr/bin/scp -p x -k T1105_remote_file_copy
+-w /usr/sbin/scp -p x -k T1105_remote_file_copy
 
 ## rsync
 -w /usr/bin/rsync -p x -k T1105_remote_file_copy
--w /usr/bin/rsync -p x -k T1105_remote_file_copy
+-w /usr/sbin/rsync -p x -k T1105_remote_file_copy
 
 ## T1133_External_Remote_Services
 -w /usr/sbin/sshd -p x -k T1133_External_Remote_Services
@@ -1948,6 +2027,7 @@
 ### proftpd
 ### T1133_External_Remote_Services
 -w /usr/sbin/proftpd -p x -k T1133_External_Remote_Services
+
 -a always,exit -F arch=b32 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1133_External_Remote_Services
 -a always,exit -F arch=b64 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1133_External_Remote_Services
 
@@ -2016,29 +2096,34 @@
 -w /bin/netcat -p x -k T1219_Remote_Access_Tools
 -w /usr/bin/ncat -p x -k T1219_Remote_Access_Tools
 
+## ssh
 -w /usr/bin/ssh -p x -k T1219_Remote_Access_Tools
 ### macOS
 -w /usr/local/bin/ssh -p x -k T1219_Remote_Access_Tools
 
 -w /usr/bin/socat -p x -k T1219_Remote_Access_Tools
 
+## rdesktop
 -w /usr/bin/rdesktop -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/rdesktop -p x -k T1219_Remote_Access_Tools
 ### macOS
 -w /usr/local/bin/rdesktop -p x -k T1219_Remote_Access_Tools
 
+## xfreerdp
 -w /usr/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/xfreerdp -p x -k T1219_Remote_Access_Tools
 ### macOS
 -w /usr/local/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
 
-### teamviewer
+## teamviewer
 -w /usr/bin/teamviewer -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/teamviewer -p x -k T1219_Remote_Access_Tools
 
+## LogMein
 -w /usr/bin/LogMein -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/LogMein -p x -k T1219_Remote_Access_Tools
 
+## vncviewer
 -w /usr/bin/vncviewer -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/vncviewer -p x -k T1219_Remote_Access_Tools
 ### macOS
