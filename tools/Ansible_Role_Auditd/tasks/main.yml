@@ -24,8 +24,8 @@
     - molecule-idempotence-notest
 
 - name: Copy latest auditd rules
-  ansible.builtin.copy:
-    src: rules/audit.rule
+  ansible.builtin.get_url:
+    url: "{{ auditd_rules }}"
     dest: /etc/audit/rules.d/audit.rules
     mode: 0755
     owner: root
