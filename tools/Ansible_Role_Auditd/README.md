@@ -1,6 +1,6 @@
 # Ansible Role for Auditd
 
-This role will install and configure [Auditd](https://linux.die.net/man/8/auditd) on Debian, SUSE, and RHEL machines. Additionally, it will also configure the latest auditd rules defined [here](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/blob/main/tools/Ansible_Role/files/rules/audit.rule).
+This role will install and configure [Auditd](https://linux.die.net/man/8/auditd) on Debian, SUSE, and RHEL machines. Additionally, it will also configure the latest auditd rules defined [here](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules).
 
 ## Auditd (Audit Daemon)
 
