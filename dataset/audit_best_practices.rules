@@ -116,6 +116,11 @@
 # if [ -e $E ] && [ -e /usr$E ]; then echo "Both $E"; fi; 
 # done
 
+# b32 vs b32, b64
+# At a minimum, the audit system should collect file permission changes for all users and root. 
+# Note that the "-F arch=b32" lines should be present even on a 64 bit system. These commands identify 
+# system calls for auditing. Even if the system is 64 bit it can still execute 32 bit system calls.
+
 # Remove any existing rules
 -D
 
@@ -237,10 +242,10 @@
 
 -w /usr/sbin/docker-proxy -p docker
 
+-w /usr/bin/dockerd -p docker
 -w /usr/sbin/dockerd -p docker
 
 -w /usr/sbin/ovrouter -p docker
-
 
 -w /var/lib/docker -p docker
 -w /etc/docker -p docker
@@ -260,6 +265,30 @@
 
 -w /usr/bin/docker-runc -p docker
 -w /usr/sbin/docker-runc -p docker
+
+# The current rule:
+# -w /var/lib/docker -k docker
+# will create a lot of logs on hosts running docker because 
+# the watched path includes the docker volumes so that actions 
+# inside any container running on the hosts will trigger 
+# the rule.
+# https://github.com/Neo23x0/auditd/pull/95
+-w /var/lib/docker -p wa -k docker
+
+-w /etc/docker -k docker
+-w /etc/sysconfig/docker -k docker
+-w /etc/sysconfig/docker-storage -k docker
+
+-w /lib/systemd/system/docker.service -k docker
+-w /usr/lib/systemd/system/docker.service -k docker
+
+-w /lib/systemd/system/docker.socket -k docker
+-w /usr/lib/systemd/system/docker.socket -k docker
+
+### CoreOS
+### https://support.coreos.com/hc/en-us/articles/115005437348-Enabling-auditd
+-w /run/torcx/bin/docker -p x -k docker
+
 
 ### docker-compose
 -w /usr/bin/docker-compose -p docker-compose
@@ -338,10 +367,17 @@
 # -w /etc/crio/crio.conf.d/01-log-level.conf -p CRI-O
 # -w /usr/local/bin/crio -k CRI-O
 
+### aks-auditd
+### kube-system
+### https://github.com/Azure/aks-auditd
+
+-a exit,always -F arch=b32 -S execve -k procmon
+-a exit,always -F arch=b64 -S execve -k procmon
+
 ## Virtualization stuff
 
 ### qemu
-
+### https://gitlab.com/qemu-project/qemu
 -w /usr/bin/qemu-img -p x -k qemu-img
 -w /usr/bin/qemu-kvm -p x -k qemu-kvm
 -w /usr/bin/qemu -p x -k qemu
@@ -364,6 +400,7 @@
 # -w /usr/sbin/aqemu -p x -k aqemu
 
 ### VirtualBox
+### https://github.com/Virtualbox-OSE/Virtualbox
 /etc/default/virtualbox
 /etc/init.d/virtualbox
 
@@ -670,6 +707,7 @@
 -w /usr/sbin/groupmod -p x -k T1078_Valid_Accounts
 -w /usr/sbin/addgroup -p x -k T1078_Valid_Accounts
 -w /usr/sbin/useradd -p x -k T1136_Create_Account_Domain_Account
+-w /usr/sbin/userdel -p x -k T1078_Valid_Accounts
 -w /usr/sbin/usermod -p x -k T1078_Valid_Accounts
 -w /usr/sbin/adduser -p x -k T1136_Create_Account_Domain_Account
 
@@ -716,8 +754,12 @@
 
 ### Changes to other files
 
+#### Potential Network Modifications
 -w /etc/hosts -p wa -k network_modifications
 
+#### Uncomment for Red Hat derivatives
+#-w /etc/sysconfig/network -p wa -k network_modifications
+#-w /etc/sysconfig/network-scripts -p w -k network_modifications
 -w /etc/network/ -p wa -k network
 -a always,exit -F dir=/etc/NetworkManager/ -F perm=wa -k network_modification
 
@@ -920,10 +962,12 @@
 -a always,exit -F path=/usr/sbin/netreport -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
 ### postdrop
+### V-72175 - All uses of the postdrop command must be audited.
 -a always,exit -F path=/sbin/postdrop -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/postdrop -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
 ### postqueue
+### V-72177 - All uses of the postqueue command must be audited.
 -a always,exit -F path=/sbin/postqueue -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/postqueue -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
@@ -947,6 +991,7 @@
 -a always,exit -F path=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
 ### userhelper
+### V-72157 - All uses of the userhelper command must be audited.
 -a always,exit -F path=/sbin/userhelper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/userhelper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
@@ -955,6 +1000,7 @@
 -a always,exit -F path=/usr/bin/staprun -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
 ### gpasswd
+### V-72153 - All uses of the gpasswd command must be audited.
 -a always,exit -F path=/bin/gpasswd -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/gpasswd -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
@@ -990,23 +1036,30 @@
 -a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
 -a always,exit -F path=/usr/sbin/userdel -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+# V-72159 - All uses of the su command must be audited.
 -a always,exit -F path=/bin/su -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/bin/chgrp -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+# V-72185 - All uses of the pam_timestamp_check command must be audited.
 -a always,exit -F path=/sbin/pam_timestamp_check -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+# V-72151 - All uses of the unix_chkpwd command must be audited.
 -a always,exit -F path=/sbin/unix_chkpwd -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/suexec -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/newusers -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/groupdel -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+# V-72135 - All uses of the semanage command must be audited.
 -a always,exit -F path=/usr/sbin/semanage -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/ccreds_validate -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
-## -a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+# V-72179 - All uses of the ssh-keysign command must be audited.
+-a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/rlogin -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+# V-72169 - All uses of the sudoedit command must be audited.
 -a always,exit -F path=/usr/bin/sudoedit -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/at -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/rsh -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/kgrantpty -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/crontab -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+# V-72161 - All uses of the sudo command must be audited.
 -a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/rcp -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/passwd -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
@@ -1016,6 +1069,8 @@
 -a always,exit -F path=/usr/bin/newgrp -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/newrole -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+# V-72137 - All uses of the setsebool command must be audited.
+-a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=500 -F auid!=4294967295 -k V-72137
 
 ## Media Export Related Events
 
@@ -1134,6 +1189,13 @@
 
 # Special Rules
 
+## AWS specific rules
+-w /usr/bin/aws -p wx -k T1087_Account_Discovery
+-w /usr/sbin/aws -p wx -k T1087_Account_Discovery
+
+-w /opt/aws/bin -p wx -k T1087_Account_Discovery
+-w /opt/aws/sbin -p wx -k T1087_Account_Discovery
+
 ## Reconnaissance
 
 # -w /usr/bin/whoami -p x -k recon
@@ -1248,7 +1310,6 @@
 -w /usr/bin/mv -p x -k T1005_Data_from_Local_System
 
 ## Added to catch netcat on Ubuntu
-
 -w /bin/nc.openbsd -p x -k susp_activity
 -w /bin/nc.traditional -p x -k susp_activity
 
@@ -1298,6 +1359,23 @@
 ### http://packetstormsecurity.com/files/166200/Polkit-pkexec-Privilege-Escalation.html
 
 -w /usr/bin/pkexec -p x -k pkexec
+
+# AF_SECURITY -------------------------------------------------------------------------------
+## Uncomment only if tap interface is configured
+#-a exit,always -F arch=b64 -S socket -F a0=14 -k net
+## AF_KEY
+#-a exit,always -F arch=b64 -S socket -F a0=15 -k net
+## AF_NETLINK
+#-a exit,always -F arch=b64 -S socket -F a0=16 -k net
+## AF_PACKET
+#-a exit,always -F arch=b64 -S socket -F a0=17 -k net
+## AF_LLC
+#-a exit,always -F arch=b64 -S socket -F a0=26 -k net
+## AF_XDP
+#-a exit,always -F arch=b64 -S socket -F a0=44 -k net
+## AF_INET + SOCK_RAW
+#-a exit,always -F arch=b64 -S socket -F a1=3 -k net
+#-a exit,always -F arch=b64 -S listen -k net
 
 ## Suspicious shells
 
@@ -1593,31 +1671,6 @@
 -a always,exit -F arch=b32 -S unshare,setns -F key=container-config
 -a always,exit -F arch=b64 -S unshare,setns -F key=container-config
 
-## Docker
-
--w /usr/bin/dockerd -k docker
--w /usr/bin/docker -k docker
--w /usr/bin/docker-containerd -k docker
--w /usr/bin/docker-runc -k docker
-
-# The current rule:
-# -w /var/lib/docker -k docker
-# will create a lot of logs on hosts running docker because 
-# the watched path includes the docker volumes so that actions 
-# inside any container running on the hosts will trigger 
-# the rule.
-# https://github.com/Neo23x0/auditd/pull/95
--w /var/lib/docker -p wa -k docker
-
--w /etc/docker -k docker
--w /etc/sysconfig/docker -k docker
--w /etc/sysconfig/docker-storage -k docker
-
--w /lib/systemd/system/docker.service -k docker
--w /usr/lib/systemd/system/docker.service -k docker
-
--w /lib/systemd/system/docker.socket -k docker
--w /usr/lib/systemd/system/docker.socket -k docker
 
 ## Kubelet
 -w /usr/bin/kubelet -k kubelet
@@ -2181,6 +2234,65 @@
 -a always,exit -F arch=b32 -S memfd_create -F key=anon_file_create   
 -a always,exit -F arch=b64 -S memfd_create -F key=anon_file_create
 
+# Modify logging configuration
+# https://github.com/quantum-sec/auditd-config/blob/master/config/quantum_auditd.rules
+
+## rsyslog
+-w /etc/rsyslog.conf -p wa -k rsyslog_config_change
+-w /etc/rsyslog.d/ -p wa -k rsyslog_dir_change
+
+## syslog-ng
+-w /etc/syslog-ng/ -p wa -k syslog-ng_dir_change
+-w /etc/syslog-ng.conf -p wa -k syslog-ng_config_change
+
+## syslog
+-w /etc/syslog/ -p wa -k syslog_dir_change
+-w /etc/syslog.conf -p wa -k syslog_config_change
+
+## fluentd
+-w /etc/fluent/ -p wa -k fluentd_dir_change
+-w /etc/fluent/fluent.conf -p wa -k fluentd_config_change
+
+## td-agent
+-w /etc/td-agent/ -p wa -k fluentd_dir_change
+-w /etc/td-agent/td-agent.conf -p wa -k fluentd_dir_change
+
+## fluent-bit
+-w /etc/td-agent-bit/ -p wa -k fluentbit_dir_change
+-w /etc/td-agent-bit/td-agent-bit.conf -p wa -k fluentbit_dir_change
+
+## oms-agent
+-w /etc/opt/microsoft/omsagent/ -p wa -k oms-agent_dir_change
+-w /etc/opt/microsoft/omsagent/bin -p wa -k oms-agent_bin_change
+-w /etc/opt/microsoft/omsagent/
+-w /opt/microsoft/omsagent/bin/omsadmin.sh -p x -k oms_admin_execution
+### Uncomment below after configuring the workspace id for the oms-agent config
+### Uncomment the syslog rule associated with the oms-agent configuration
+-w /etc/opt/microsoft/omsagent/<workspace id>/conf/omsagent.d/security-events.conf -p wa -k oms-agent_config_change
+-w /etc/syslog-ng/security-config-omsagent.conf -p wa -k oms-agent_bin_change
+-w /etc/rsyslog.d/security-config-omsagent.conf -p wa -k oms-agent_bin_change
+
+# Changes to binaries (common locations)
+-w /usr/bin -p wa -k binaries
+-w /bin -p wa -k binaries
+-w /usr/sbin -p wa -k binaries
+-w /sbin -p wa -k binaries
+-w /usr/local/bin -p wa -k binaries
+-w /usr/local/sbin -p wa -k binaries
+
+# Changes to libraries (common locations)
+-w /lib/ -p wa -k binaries
+-w /lib32/ -p wa -k binaries
+-w /lib64/ -p wa -k binaries
+-w /usr/lib/ -p wa -k binaries
+-w /usr/lib32/ -p wa -k binaries
+-w /usr/lib64/ -p wa -k binaries
+-w /usr/local/lib/ -p wa -k binaries
+-w /usr/local/lib32/ -p wa -k binaries
+-w /usr/local/lib64/ -p wa -k binaries
+-w /usr/libexec/ -p wa -k binaries
+-w /usr/local/libexec/ -p wa -k binaries
+
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
 
@@ -2289,10 +2401,37 @@
 -a exit,always -F arch=b32 -S splice -F a0=0x3 -F a2=0x5 -F a3=0x0 -F -k dirtypipe_CVE-2022-084
 -a exit,always -F arch=b64 -S splice -F a0=0x3 -F a2=0x5 -F a3=0x0 -F -k dirtypipe_CVE-2022-084
 
+## System policy rules
+### This is an example set of rules that point to chrome/chromium and firefox's policy files.
+### It logs every instance a process attempts to write to the directories/files, or modify their attributes.
+### To enable them, uncomment the lines of the policy files you have on your system.
+
+#-w /etc/opt/chrome/ -p wa -k chrome-policy
+
+#-w /etc/chromium/ -p wa -k chromium-policy
+
+#-w /etc/chromium-browser/ -p wa -k chromium-policy
+
+#-w /usr/lib64/firefox/distribution/policies.json -p wa -k firefox-policy
+#-w /usr/lib64/firefox/defaults/pref/autoconfig.js -p wa -k firefox-policy
+#-w /usr/lib64/firefox/firefox.cfg -p wa -k firefox-policy
+
+#-w /usr/lib/firefox/distribution/policies.json -p wa -k firefox-policy
+#-w /usr/lib/firefox/defaults/pref/autoconfig.js -p wa -k firefox-policy
+#-w /usr/lib/firefox/firefox.cfg -p wa -k firefox-policy
+
+#-w /usr/lib/firefox-esr/distribution/policies.json -p wa -k firefox-policy
+#-w /usr/lib/firefox-esr/defaults/pref/autoconfig.js -p wa -k firefox-policy
+#-w /usr/lib/firefox-esr/firefox-esr.cfg -p wa -k firefox-policy
+
 # Log all commands (Noisy)
 
 # -a exit,always -F arch=b32 -S execve -k T1059_CommandLine_Interface
 # -a exit,always -F arch=b64 -S execve -k T1059_CommandLine_Interface
+
+## alternative 
+# -a exit,always -F arch=b64 -F euid>=500 -S execve -k user_command
+# -a exit,always -F arch=b32 -F euid>=500 -S execve -k user_command
 
 # Kill Process
 ## Note: bash (and many other shells) has a built-in “kill” command which doesn’t 
@@ -2304,6 +2443,9 @@
 
 -a exit,always -F arch=b32 -S kill -k Kill_Process
 -a exit,always -F arch=b64 -S kill -k Kill_Process
+
+# uncomment to temporarily disable auditd
+#-D
 
 # Make the configuration immutable - reboot is required to change audit rules
 ## -e 2
