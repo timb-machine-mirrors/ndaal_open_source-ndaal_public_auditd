@@ -120,6 +120,9 @@
 # At a minimum, the audit system should collect file permission changes for all users and root. 
 # Note that the "-F arch=b32" lines should be present even on a 64 bit system. These commands identify 
 # system calls for auditing. Even if the system is 64 bit it can still execute 32 bit system calls.
+## "Adding a rule for both 32 bit and 64 bit is likely to add overhead without any benefit 
+## considering performance of the system."
+## https://access.redhat.com/solutions/666333
 
 # Remove any existing rules
 -D
@@ -163,7 +166,7 @@
 ## in 64 bit mode. This rule will detect any use of the 32 bit syscalls
 ## because this might be a sign of someone exploiting a hole in the 32
 ## bit API.
--a always,exit -F arch=b32 -S all -F key=32bit-abi
+-a always,exit -F arch=b32 -S all -F key=32bit-api
 
 ## Make the loginuid immutable. This prevents tampering with the auid.
 --loginuid-immutable
@@ -306,6 +309,7 @@
 
 ## Keep an eye on podman
 ## https://github.com/containers/podman
+## https://podman.io/
 -w /usr/bin/podman -k podman
 -w /usr/sbin/podman -k podman
 
@@ -332,7 +336,8 @@
 -w /etc/containers/storage.conf -k podman
 -w /etc/containers/mounts.conf -k podman
 
-### podman on Suse SLES
+### podman on SUSE SLES
+### https://documentation.suse.com/en-us/sle-containers/all/html/SLE-container-guide/cha-podman-overview.html
 -w /usr/bin/podman -k podman
 -w /usr/lib/systemd/system/podman-auto-update.service -k podman
 -w /usr/lib/systemd/system/podman-auto-update.timer -k podman
@@ -632,19 +637,27 @@
 
 ## Stunnel
 
+-w /etc/stunnel/stunnel.conf -p wa -k T1079_Multilayer_Encryption
+-w /etc/stunnel/stunnel.pem -p wa -k T1079_Multilayer_Encryption
+
 -w /usr/bin/stunnel -p x -k T1079_Multilayer_Encryption
 -w /usr/sbin/stunnel -p x -k T1079_Multilayer_Encryption
 
+
+
 ## Cron configuration & scheduled jobs
 
+-w /var/spool/atspool -p wa -k T1168_Local_Job_Scheduling
 -w /etc/cron.allow -p wa -k T1168_Local_Job_Scheduling
 -w /etc/cron.deny -p wa -k T1168_Local_Job_Scheduling
+
 -w /etc/cron.d/ -p wa -k T1168_Local_Job_Scheduling
 -w /etc/cron.daily/ -p wa -k T1168_Local_Job_Scheduling
 -w /etc/cron.hourly/ -p wa -k T1168_Local_Job_Scheduling
--w /etc/cron.monthly/ -p wa -k T1168_Local_Job_Scheduling
 -w /etc/cron.weekly/ -p wa -k T1168_Local_Job_Scheduling
+-w /etc/cron.monthly/ -p wa -k T1168_Local_Job_Scheduling
 -w /etc/crontab -p wa -k T1168_Local_Job_Scheduling
+-w /var/spool/cron/root -p wa -k T1168_Local_Job_Scheduling
 -w /var/spool/cron/crontabs/ -k T1168_Local_Job_Scheduling
 -w /etc/at.allow -p wa -k T1168_Local_Job_Scheduling
 -w /etc/at.deny -p wa -k T1168_Local_Job_Scheduling
@@ -975,7 +988,14 @@
 -a always,exit -F path=/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
-### sssd
+### System Security Services Daemon (SSSD)
+### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system-level_authentication_guide/configuring_services
+### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/configuring_authentication_and_authorization_in_rhel/index
+
+-w /etc/nsswitch.conf -p x -k T1078_Valid_Accounts
+-w /etc/sssd/sssd.conf -p x -k T1078_Valid_Accounts
+-w /etc/openldap/ldap.conf -p x -k T1078_Valid_Accounts
+
 -a always,exit -F path=/usr/libexec/sssd/p11_child -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/libexec/sssd/krb5_child -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/libexec/sssd/ldap_child -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
@@ -1499,7 +1519,7 @@
 
 # Software Management
    
-# RPM (Redhat/CentOS)
+## RPM (Redhat/CentOS)
 ## T1072 third party software
 ## -w /usr/bin/rpm -p x -k software_mgmt
 ## -w /usr/bin/yum -p x -k software_mgmt
@@ -1510,10 +1530,10 @@
 -w /usr/bin/yum -p x -k T1072_Third_Party_Software
 -w /usr/sbin/yum -p x -k T1072_Third_Party_Software
 
-# DNF (Fedora/RedHat 8/CentOS 8)
+## DNF (Fedora/RedHat 8/CentOS 8)
+## T1072 third party software
 ## https://github.com/rpm-software-management/dnf
 ## https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/managing_software_with_the_dnf_tool/assembly_configuring-yum_managing-software-with-the-dnf-tool
-## T1072 third party software
 ## -w /usr/bin/dnf -p x -k software_mgmt
 
 -w /etc/dnf/dnf.conf -p x -k T1072_Third_Party_Software
@@ -1524,19 +1544,25 @@
 -w /usr/bin/dnf-3 -p x -k T1072_Third_Party_Software
 -w /usr/sbin/dnf-3 -p x -k T1072_Third_Party_Software
 
-# YAST/Zypper/RPM (SuSE)
+## YAST/Zypper/RPM (SuSE)
 ## T1072 third party software
+## https://documentation.suse.com/smart/systems-management/html/concept-zypper/index.html
 ## -w /sbin/yast -p x -k software_mgmt
 ## -w /sbin/yast2 -p x -k software_mgmt
 ## -w /bin/rpm -p x -k software_mgmt
 ## -w /usr/bin/zypper -k software_mgmt
+
+## https://www.suse.com/support/kb/doc/?id=000019262
+-w /etc/zypp/zypp.conf -p x -k T1072_Third_Party_Software
+
+-w /etc/zypp/credentials.d/ -p x -k T1072_Third_Party_Software
 
 -w /sbin/yast -p x -k T1072_Third_Party_Software
 -w /sbin/yast2 -p x -k T1072_Third_Party_Software
 -w /bin/rpm -p x -k T1072_Third_Party_Software
 -w /usr/bin/zypper -k T1072_Third_Party_Software
 
-# DPKG / APT-GET (Debian/Ubuntu)
+## DPKG / APT-GET (Debian/Ubuntu)
 ## T1072 third party software
 ## -w /usr/bin/dpkg -p x -k software_mgmt
 ## -w /usr/bin/apt -p x -k software_mgmt
@@ -1554,14 +1580,14 @@
 -w /usr/bin/wajig -p x -k T1072_Third_Party_Software
 -w /usr/bin/snap -p x -k T1072_Third_Party_Software
 
-# Pacman (Arch Linux)
+## Pacman (Arch Linux)
 ## https://wiki.archlinux.org/title/Pacman
 ## T1072 third party software
 
 -w /etc/pacman.conf -p x -k T1072_Third_Party_Software
 -w /etc/pacman.d -p x -k T1072_Third_Party_Software
 
-# PIP(3) (Python installs)
+## PIP(3) (Python installs)
 ## T1072 third party software
 ## -w /usr/bin/pip -p x -k software_mgmt
 ## -w /usr/bin/pip3 -p x -k software_mgmt
@@ -1575,39 +1601,39 @@
 -w /usr/bin/pipx -p x -k T1072_third_party_software
 -w /usr/local/bin/pipx -p x -k T1072_third_party_software
 
-# Python
+## Python
 -w /usr/bin/python -p x -k T1072_third_party_software
 -w /opt/rh/rh-python36/root/usr/bin/python -p x -k T1072_third_party_software
 
-# npm
+## npm
 ## T1072 third party software
 ## https://www.npmjs.com
 ## https://docs.npmjs.com/cli/v6/commands/npm-audit
 
 -w /usr/bin/npm -p x -k T1072_Third_Party_Software
 
-# Comprehensive Perl Archive Network (CPAN) (CPAN installs)
+## Comprehensive Perl Archive Network (CPAN) (CPAN installs)
 ## T1072 third party software
 ## https://www.cpan.org
 
 -w /usr/bin/cpan -p x -k T1072_Third_Party_Software
 -w /usr/sbin/cpan -p x -k T1072_Third_Party_Software
 
-# Ruby (RubyGems installs)
+## Ruby (RubyGems installs)
 ## T1072 third party software
 ## https://rubygems.org
 
 -w /usr/bin/gem -p x -k T1072_Third_Party_Software
 -w /usr/sbin/gem -p x -k T1072_Third_Party_Software
 
-# LuaRocks (Lua installs)
+## LuaRocks (Lua installs)
 ## T1072 third party software
 ## https://luarocks.org
 
 -w /usr/bin/luarocks -p x -k T1072_Third_Party_Software
 -w /usr/sbin/luarocks -p x -k T1072_Third_Party_Software
 
-# X Binary Package System  (XBPS installs)
+## X Binary Package System  (XBPS installs)
 ## T1072 third party software
 ## https://github.com/void-linux/xbps
 ## Repositories can be declared in a configuration file of the configuration or system configuration directories:
@@ -1620,7 +1646,7 @@
 -w /etc/etc/xbps.d -p x -k T1072_Third_Party_Software
 -w /usr/share/xbps.d -p x -k T1072_Third_Party_Software
 
-# brew on maxOS (brew installs)
+## brew on maxOS (brew installs)
 ## T1072 third party software
 ## https://brew.sh
 
@@ -2067,15 +2093,20 @@
 -w /usr/bin/scp -p x -k T1105_remote_file_copy
 -w /usr/sbin/scp -p x -k T1105_remote_file_copy
 
-## rsync
+### rsync
 -w /usr/bin/rsync -p x -k T1105_remote_file_copy
 -w /usr/sbin/rsync -p x -k T1105_remote_file_copy
 
 ## T1133_External_Remote_Services
 -w /usr/sbin/sshd -p x -k T1133_External_Remote_Services
--w /usr/sbin/vsftpd -p x -k T1133_External_Remote_Services
 
 -w /usr/sbin/ftpd -p x -k T1133_External_Remote_Services
+
+### vsftpd
+-w /etc/vsftpd.ftpusers -p wa -k T1133_External_Remote_Services
+-w /etc/vsftpd.conf -p wa -k T1133_External_Remote_Services
+
+-w /usr/sbin/vsftpd -p x -k T1133_External_Remote_Services
 
 ### proftpd
 ### T1133_External_Remote_Services
