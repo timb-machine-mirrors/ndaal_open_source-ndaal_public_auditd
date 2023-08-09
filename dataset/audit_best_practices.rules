@@ -313,13 +313,13 @@
 -w /usr/bin/podman -k podman
 -w /usr/sbin/podman -k podman
 
--w /etc/containers/registries.conf -k podman
--w /etc/containers/storage.conf -k podman
--w /etc/containers/mounts.conf -k podman
+-w /etc/containers/registries.conf -p wa -k podman
+-w /etc/containers/storage.conf -p wa -k podman
+-w /etc/containers/mounts.conf -p wa -k podman
 
--w /usr/lib/tmpfiles.d/podman-docker.conf -k podman
+-w /usr/lib/tmpfiles.d/podman-docker.conf -p wa -k podman
 
--w /usr/share/containers/mounts.conf -k podman
+-w /usr/share/containers/mounts.conf -p wa -k podman
 
 ### macOS
 -w /usr/local/bin/podman -k podman
@@ -556,7 +556,7 @@
 -w /etc/sysctl.conf -p wa -k sysctl
 -w /etc/sysctl.d -p wa -k sysctl
 
-## Kernel module loading and unloading
+## Ensure auditd Collects Information on Kernel Module Loading and Unloading
 
 -a always,exit -F perm=x -F auid!=-1 -F path=/sbin/insmod -k T1215_Kernel_Modules_and_Extensions
 -a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/insmod -k T1215_Kernel_Modules_and_Extensions
@@ -570,12 +570,10 @@
 -a always,exit -F arch=b32 -S finit_module -S init_module -S delete_module -F auid!=-1 -k T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -S finit_module -S init_module -S delete_module -F auid!=-1 -k T1215_Kernel_Modules_and_Extensions
 
--w /etc/modprobe.conf -p wa -k T1215_Kernel_Modules_and_Extensions
-
 ## Modprobe configuration
 
--w /etc/modprobe.conf -p wa -k modprobe
--w /etc/modprobe.d -p wa -k modprobe
+-w /etc/modprobe.conf -p wa -k T1215_Kernel_Modules_and_Extensions
+-w /etc/modprobe.d -p wa -k T1215_Kernel_Modules_and_Extensions
 
 ## KExec usage (all actions)
 
@@ -695,6 +693,7 @@
 -a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1548_Abuse_Elevation_Control_Mechanism
 
 ## T1169 Sudo
+## Ensure auditd Collects System Administrator Actions
 
 -w /etc/sudoers -p wa -k T1169_Sudo
 -w /etc/sudoers.d -p wa -k T1169_Sudo
@@ -738,6 +737,7 @@
 
 -w /etc/login.defs -p wa -k T1082_System_Information_Discovery
 -w /etc/securetty -p wa -k T1082_System_Information_Discovery
+### Record Attempts to Alter Logon and Logout Events
 -w /var/log/faillog -p wa -k T1082_System_Information_Discovery
 -w /var/log/lastlog -p wa -k T1082_System_Information_Discovery
 -w /var/log/tallylog -p wa -k T1082_System_Information_Discovery
@@ -943,9 +943,11 @@
 -a always,exit -F path=/bin/ping -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/bin/ping6 -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
+### umount
 -a always,exit -F path=/bin/umount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/umount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
+### mount
 -a always,exit -F path=/bin/mount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/mount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
@@ -1093,6 +1095,7 @@
 -a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=500 -F auid!=4294967295 -k V-72137
 
 ## Media Export Related Events
+## Ensure auditd Collects Information on Exporting to Media (successful)
 
 -a always,exit -F arch=b32 -S mount -F auid>=500 -F auid!=4294967295 -k T1052_Exfiltration_Over_Physical_Medium
 -a always,exit -F arch=b64 -S mount -F auid>=500 -F auid!=4294967295 -k T1052_Exfiltration_Over_Physical_Medium
