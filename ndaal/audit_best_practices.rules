@@ -90,36 +90,37 @@
 # http://www.redhat.com/mailman/listinfo/linux-audit
 
 # https://github.com/Neo23x0/auditd/issues/98
-# 
-# sed -i'' 's/\/opt\/filebeat/\/usr\/bin\/filebeat/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/sbin\/auditctl/\ \/usr\/sbin\/auditctl/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\=\/sbin\/insmod/\=\/usr\/sbin\/insmod/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\=\/sbin\/modprobe/\=\/usr\/sbin\/modprobe/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\=\/sbin\/rmmod/\=\/usr\/sbin\/rmmod/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/bin\/su/\ \/usr\/bin\/su/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/sbin\/shutdown/\ \/usr\/sbin\/shutdown/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/sbin\/poweroff/\ \/usr\/sbin\/poweroff/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/sbin\/reboot/\ \/usr\/sbin\/reboot/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/sbin\/halt/\ \/usr\/sbin\/halt/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/bin\/hostname/\ \/usr\/bin\/hostname/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/bin\/uname/\ \/usr\/bin\/uname/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/bin\/nc/\ \/usr\/bin\/nc/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/sbin\/iptables/\ \/usr\/sbin\/iptables/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/sbin\/ip6tables/\ \/usr\/sbin\/ip6tables/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/sbin\/ifconfig/\ \/usr\/sbin\/ifconfig/g' /etc/auditbeat/audit.rules.d/audit.rules
-# sed -i'' 's/\ \/sbin\/xtables-nft-multi/\ \/usr\/sbin\/xtables-nft-multi/g' /etc/auditbeat/audit.rules.d/audit.rules
+## 
+## sed -i'' 's/\/opt\/filebeat/\/usr\/bin\/filebeat/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/sbin\/auditctl/\ \/usr\/sbin\/auditctl/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\=\/sbin\/insmod/\=\/usr\/sbin\/insmod/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\=\/sbin\/modprobe/\=\/usr\/sbin\/modprobe/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\=\/sbin\/rmmod/\=\/usr\/sbin\/rmmod/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/bin\/su/\ \/usr\/bin\/su/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/sbin\/shutdown/\ \/usr\/sbin\/shutdown/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/sbin\/poweroff/\ \/usr\/sbin\/poweroff/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/sbin\/reboot/\ \/usr\/sbin\/reboot/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/sbin\/halt/\ \/usr\/sbin\/halt/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/bin\/hostname/\ \/usr\/bin\/hostname/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/bin\/uname/\ \/usr\/bin\/uname/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/bin\/nc/\ \/usr\/bin\/nc/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/sbin\/iptables/\ \/usr\/sbin\/iptables/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/sbin\/ip6tables/\ \/usr\/sbin\/ip6tables/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/sbin\/ifconfig/\ \/usr\/sbin\/ifconfig/g' /etc/auditbeat/audit.rules.d/audit.rules
+## sed -i'' 's/\ \/sbin\/xtables-nft-multi/\ \/usr\/sbin\/xtables-nft-multi/g' /etc/auditbeat/audit.rules.d/audit.rules
 
-# for E in $(grep '/bin/\|/sbin/' ./audit.rules | grep -o '\/.*/[[:alnum:]]*');  do                                    
-# if [ ! -e $E ] && [ -e /usr$E ]; then echo "Diff $E"; fi
-# if [ -e $E ] && [ ! -e /usr$E ]; then echo "Norm $E"; fi
-# if [ ! -e $E ] && [ ! -e /usr$E ]; then echo "Nope $E"; fi
-# if [ -e $E ] && [ -e /usr$E ]; then echo "Both $E"; fi; 
-# done
+## for E in $(grep '/bin/\|/sbin/' ./audit.rules | grep -o '\/.*/[[:alnum:]]*');  do                                    
+## if [ ! -e $E ] && [ -e /usr$E ]; then echo "Diff $E"; fi
+## if [ -e $E ] && [ ! -e /usr$E ]; then echo "Norm $E"; fi
+## if [ ! -e $E ] && [ ! -e /usr$E ]; then echo "Nope $E"; fi
+## if [ -e $E ] && [ -e /usr$E ]; then echo "Both $E"; fi; 
+## done
 
 # b32 vs b32, b64
 # At a minimum, the audit system should collect file permission changes for all users and root. 
 # Note that the "-F arch=b32" lines should be present even on a 64 bit system. These commands identify 
 # system calls for auditing. Even if the system is 64 bit it can still execute 32 bit system calls.
+#
 ## "Adding a rule for both 32 bit and 64 bit is likely to add overhead without any benefit 
 ## considering performance of the system."
 ## https://access.redhat.com/solutions/666333
@@ -233,11 +234,11 @@
 -a always,exit -F path=/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_audit_log
 
-## Keep an eye on Docker
+# Keep an eye on Docker
 
 -w /usr/bin/docker -p docker
 -w /usr/sbin/docker -p docker
-### macOS
+## macOS
 -w /usr/local/bin/docker -k docker
 
 -w /usr/bin/docker-init -p docker
@@ -269,13 +270,13 @@
 -w /usr/bin/docker-runc -p docker
 -w /usr/sbin/docker-runc -p docker
 
-# The current rule:
-# -w /var/lib/docker -k docker
-# will create a lot of logs on hosts running docker because 
-# the watched path includes the docker volumes so that actions 
-# inside any container running on the hosts will trigger 
-# the rule.
-# https://github.com/Neo23x0/auditd/pull/95
+## The current rule:
+## -w /var/lib/docker -k docker
+## will create a lot of logs on hosts running docker because 
+## the watched path includes the docker volumes so that actions 
+## inside any container running on the hosts will trigger 
+## the rule.
+## https://github.com/Neo23x0/auditd/pull/95
 -w /var/lib/docker -p wa -k docker
 
 -w /etc/docker -k docker
@@ -288,15 +289,15 @@
 -w /lib/systemd/system/docker.socket -k docker
 -w /usr/lib/systemd/system/docker.socket -k docker
 
-### CoreOS
+## CoreOS
 ### https://support.coreos.com/hc/en-us/articles/115005437348-Enabling-auditd
 -w /run/torcx/bin/docker -p x -k docker
 
 
-### docker-compose
+## docker-compose
 -w /usr/bin/docker-compose -p docker-compose
 
-### docker-registry
+## docker-registry
 -w /etc/docker/registry/config.yml -p docker
 
 -w /lib/systemd/system/docker-registry.service -p docker-registry
@@ -308,18 +309,18 @@
 -w /usr/sbin/docker-registry -p docker-registry
 
 ## Keep an eye on podman
-## https://github.com/containers/podman
-## https://podman.io/
+### https://github.com/containers/podman
+### https://podman.io/
 -w /usr/bin/podman -k podman
 -w /usr/sbin/podman -k podman
 
--w /etc/containers/registries.conf -k podman
--w /etc/containers/storage.conf -k podman
--w /etc/containers/mounts.conf -k podman
+-w /etc/containers/registries.conf -p wa -k podman
+-w /etc/containers/storage.conf -p wa -k podman
+-w /etc/containers/mounts.conf -p wa -k podman
 
--w /usr/lib/tmpfiles.d/podman-docker.conf -k podman
+-w /usr/lib/tmpfiles.d/podman-docker.conf -p wa -k podman
 
--w /usr/share/containers/mounts.conf -k podman
+-w /usr/share/containers/mounts.conf -p wa -k podman
 
 ### macOS
 -w /usr/local/bin/podman -k podman
@@ -337,7 +338,7 @@
 -w /etc/containers/mounts.conf -k podman
 
 ### podman on SUSE SLES
-### https://documentation.suse.com/en-us/sle-containers/all/html/SLE-container-guide/cha-podman-overview.html
+#### https://documentation.suse.com/en-us/sle-containers/all/html/SLE-container-guide/cha-podman-overview.html
 -w /usr/bin/podman -k podman
 -w /usr/lib/systemd/system/podman-auto-update.service -k podman
 -w /usr/lib/systemd/system/podman-auto-update.timer -k podman
@@ -353,7 +354,7 @@
 -w /etc/containers/mounts.conf -k podman
 
 ### podman on Red Hat RHEL
-
+#### https://www.redhat.com/en/blog/working-linux-containers-rhel-8-podman-image-builder-and-web-console
 -w /usr/bin/podman -k podman
 -w /usr/lib/systemd/system/io.podman.service -k podman
 -w /usr/lib/systemd/system/io.podman.socket -k podman
@@ -366,15 +367,15 @@
 -w /etc/containers/mounts.conf -k podman
 
 ### CRI-O
-### https://github.com/cri-o
+#### https://github.com/cri-o
 # -w /etc/containers/registries.conf -p CRI-O
 # -w /etc/crio/crio.conf.d -p CRI-O
 # -w /etc/crio/crio.conf.d/01-log-level.conf -p CRI-O
 # -w /usr/local/bin/crio -k CRI-O
 
 ### aks-auditd
-### kube-system
-### https://github.com/Azure/aks-auditd
+#### kube-system
+#### https://github.com/Azure/aks-auditd
 
 -a exit,always -F arch=b32 -S execve -k procmon
 -a exit,always -F arch=b64 -S execve -k procmon
@@ -382,7 +383,7 @@
 ## Virtualization stuff
 
 ### qemu
-### https://gitlab.com/qemu-project/qemu
+#### https://gitlab.com/qemu-project/qemu
 -w /usr/bin/qemu-img -p x -k qemu-img
 -w /usr/bin/qemu-kvm -p x -k qemu-kvm
 -w /usr/bin/qemu -p x -k qemu
@@ -391,6 +392,7 @@
 -a always,exit -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k qemu-bridge-helper
 
 #### qemu on macOS
+##### https://wiki.qemu.org/Hosts/Mac
 -w /usr/local/bin/qemu-edid -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/qemu-img -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/qemu-io -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
@@ -399,13 +401,17 @@
 -w /usr/local/bin/qemu-system-x86_64 -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/qemu-system-arm -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
+### UTM 
+#### https://mac.getutm.app/
+# -w /usr/local/bin/utmctl -p x -k utm
+
 ### aqemu
-### https://github.com/tobimensch/aqemu
+#### https://github.com/tobimensch/aqemu
 # -w /usr/bin/aqemu -p x -k aqemu
 # -w /usr/sbin/aqemu -p x -k aqemu
 
 ### VirtualBox
-### https://github.com/Virtualbox-OSE/Virtualbox
+#### https://github.com/Virtualbox-OSE/Virtualbox
 /etc/default/virtualbox
 /etc/init.d/virtualbox
 
@@ -474,6 +480,7 @@
 -w /Library/Application Support/VirtualBox/VBoxNetAdp.kext/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 ### Parallels Desktop on macOS
+#### https://www.parallels.com/products/desktop/
 -w /usr/local/bin/prl_convert -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/prl_disk_tool -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/prl_perf_ctl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
@@ -483,8 +490,8 @@
 -w /usr/local/bin/prlsrvctl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /Library/Preferences/Parallels -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
-## splunk
-
+## Splunk
+#### https://www.splunk.com/
 -w /usr/bin/splunk -p x -k splunk
 -w /usr/sbin/splunk -p x -k splunk
 
@@ -530,7 +537,7 @@
 -a never,exit -F arch=b64 -F dir=/var/lock/lvm -k locklvm
 
 ## FileBeat 
-## https://www.elastic.co/guide/en/beats/filebeat/current/directory-layout.html
+### https://www.elastic.co/guide/en/beats/filebeat/current/directory-layout.html
 
 -a never,exit -F arch=b32 -F path=/opt/filebeat -k filebeat
 -a never,exit -F arch=b64 -F path=/opt/filebeat -k filebeat
@@ -541,7 +548,7 @@
 -w /usr/share/filebeat/bin -p x -k filebeat
 
 ### macOS
-### https://www.elastic.co/guide/en/beats/filebeat/7.17/directory-layout.html
+#### https://www.elastic.co/guide/en/beats/filebeat/7.17/directory-layout.html
 -w /usr/local/var/homebrew/linked/filebeat-full -p x -k filebeat
 -w /usr/local/var/homebrew/linked/filebeat-full/bin -p x -k filebeat
 -w /usr/local/etc/filebeat -p x -k filebeat
@@ -556,7 +563,7 @@
 -w /etc/sysctl.conf -p wa -k sysctl
 -w /etc/sysctl.d -p wa -k sysctl
 
-## Kernel module loading and unloading
+## Ensure auditd Collects Information on Kernel Module Loading and Unloading
 
 -a always,exit -F perm=x -F auid!=-1 -F path=/sbin/insmod -k T1215_Kernel_Modules_and_Extensions
 -a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/insmod -k T1215_Kernel_Modules_and_Extensions
@@ -570,12 +577,10 @@
 -a always,exit -F arch=b32 -S finit_module -S init_module -S delete_module -F auid!=-1 -k T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -S finit_module -S init_module -S delete_module -F auid!=-1 -k T1215_Kernel_Modules_and_Extensions
 
--w /etc/modprobe.conf -p wa -k T1215_Kernel_Modules_and_Extensions
-
 ## Modprobe configuration
 
--w /etc/modprobe.conf -p wa -k modprobe
--w /etc/modprobe.d -p wa -k modprobe
+-w /etc/modprobe.conf -p wa -k T1215_Kernel_Modules_and_Extensions
+-w /etc/modprobe.d -p wa -k T1215_Kernel_Modules_and_Extensions
 
 ## KExec usage (all actions)
 
@@ -636,14 +641,12 @@
 -a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
 
 ## Stunnel
-
+### https://www.stunnel.org
 -w /etc/stunnel/stunnel.conf -p wa -k T1079_Multilayer_Encryption
 -w /etc/stunnel/stunnel.pem -p wa -k T1079_Multilayer_Encryption
 
 -w /usr/bin/stunnel -p x -k T1079_Multilayer_Encryption
 -w /usr/sbin/stunnel -p x -k T1079_Multilayer_Encryption
-
-
 
 ## Cron configuration & scheduled jobs
 
@@ -695,6 +698,7 @@
 -a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1548_Abuse_Elevation_Control_Mechanism
 
 ## T1169 Sudo
+## Ensure auditd Collects System Administrator Actions
 
 -w /etc/sudoers -p wa -k T1169_Sudo
 -w /etc/sudoers.d -p wa -k T1169_Sudo
@@ -708,13 +712,13 @@
 -w /usr/bin/passwd -p x -k T1078_Valid_Accounts
 
 ## Tools to change group identifiers
-## -w /usr/sbin/groupadd -p x -k group_modification
-## -w /usr/sbin/groupmod -p x -k group_modification
-## -w /usr/sbin/addgroup -p x -k group_modification
-## -w /usr/sbin/useradd -p x -k user_modification
-## -w /usr/sbin/userdel -p x -k user_modification
-## -w /usr/sbin/usermod -p x -k user_modification
-## -w /usr/sbin/adduser -p x -k user_modification
+### -w /usr/sbin/groupadd -p x -k group_modification
+### -w /usr/sbin/groupmod -p x -k group_modification
+### -w /usr/sbin/addgroup -p x -k group_modification
+### -w /usr/sbin/useradd -p x -k user_modification
+### -w /usr/sbin/userdel -p x -k user_modification
+### -w /usr/sbin/usermod -p x -k user_modification
+### -w /usr/sbin/adduser -p x -k user_modification
 
 -w /usr/sbin/groupadd -p x -k T1078_Valid_Accounts
 -w /usr/sbin/groupmod -p x -k T1078_Valid_Accounts
@@ -730,14 +734,15 @@
 -w /usr/sbin/realm -p x -k T1136_Create_Account_Domain_Account
 
 ## Login configuration and information
-## -w /etc/login.defs -p wa -k login
-## -w /etc/securetty -p wa -k login
-## -w /var/log/faillog -p wa -k login
-## -w /var/log/lastlog -p wa -k login
-## -w /var/log/tallylog -p wa -k login
+### -w /etc/login.defs -p wa -k login
+### -w /etc/securetty -p wa -k login
+### -w /var/log/faillog -p wa -k login
+### -w /var/log/lastlog -p wa -k login
+### -w /var/log/tallylog -p wa -k login
 
 -w /etc/login.defs -p wa -k T1082_System_Information_Discovery
 -w /etc/securetty -p wa -k T1082_System_Information_Discovery
+### Record Attempts to Alter Logon and Logout Events
 -w /var/log/faillog -p wa -k T1082_System_Information_Discovery
 -w /var/log/lastlog -p wa -k T1082_System_Information_Discovery
 -w /var/log/tallylog -p wa -k T1082_System_Information_Discovery
@@ -797,9 +802,9 @@
 -w /etc/issue.net -p wa -k etcissue
 
 ## System startup scripts
-## -w /etc/inittab -p wa -k init
-## -w /etc/init.d/ -p wa -k init
-## -w /etc/init/ -p wa -k init
+### -w /etc/inittab -p wa -k init
+### -w /etc/init.d/ -p wa -k init
+### -w /etc/init/ -p wa -k init
 
 -w /etc/inittab -p wa -k T1168_Local_Job_Scheduling
 -w /etc/init.d/ -p wa -k T1168_Local_Job_Scheduling
@@ -819,7 +824,7 @@
 -w /etc/ld.so.preload -k T1574_Hijack_Execution_Flow
 
 ## Pam configuration
-## T1556 Modify Authentication Process
+### T1556 Modify Authentication Process
 
 -w /etc/security/limits.conf -p wa  -k T1556_Modify_Authentication_Process
 -w /etc/security/limits.d -p wa  -k T1556_Modify_Authentication_Process
@@ -845,8 +850,8 @@
 -w /etc/exim4/ -p wa -k mail
 
 ## SSH configuration
-## -w /etc/ssh/sshd_config -k sshd
-## -w /etc/ssh/sshd_config.d -k sshd
+### -w /etc/ssh/sshd_config -k sshd
+### -w /etc/ssh/sshd_config.d -k sshd
 
 -w /etc/ssh/sshd_config -k T1021_Remote_Services
 -w /etc/ssh/sshd_config.d -k T1021_Remote_Services
@@ -906,25 +911,44 @@
 -a always,exit -F arch=b64 -S open -F dir=/srv -F success=0 -k unauthedfileaccess
 
 ## Process ID change (switching accounts) applications
-## -w /bin/su -p x -k priv_esc
-## -w /usr/bin/sudo -p x -k priv_esc
-## -w /etc/sudoers -p rw -k priv_esc
-## -w /etc/sudoers.d -p rw -k priv_esc
+### -w /bin/su -p x -k priv_esc
+### -w /usr/bin/sudo -p x -k priv_esc
+### -w /etc/sudoers -p rw -k priv_esc
+### -w /etc/sudoers.d -p rw -k priv_esc
 
+### su
 -w /bin/su -p x -k T1169_Sudo
+-w /usr/bin/su -p x -k T1169_Sudo
+
+### sudo
+-w /bin/sudo -p x -k T1169_Sudo
 -w /usr/bin/sudo -p x -k T1169_Sudo
--w /etc/sudoers -p rw -k T1169_Sudo
--w /etc/sudoers.d -p rw -k T1169_Sudo
+
+### sudoers
+#### double
+#### -w /etc/sudoers -p rw -k T1169_Sudo
+#### -w /etc/sudoers.d -p rw -k T1169_Sudo
 
 ## Power state
 
+### shutdown
 -w /sbin/shutdown -p x -k power
+-w /usr/sbin/shutdown -p x -k power
+
+### poweroff
 -w /sbin/poweroff -p x -k power
+-w /usr/sbin/poweroff -p x -k power
+
+### reboot
 -w /sbin/reboot -p x -k power
+-w /usr/sbin/reboot -p x -k power
+
+### halt
 -w /sbin/halt -p x -k power
+-w /usr/sbin/halt -p x -k power
 
 ## Pre-OS Boot
-## https://attack.mitre.org/techniques/T1542/003/
+### https://attack.mitre.org/techniques/T1542/003/
 -w /boot/grub2/grub.cfg -p wa -k T1542.003_1
 
 ## Privileged Command Execution Related Events
@@ -943,9 +967,11 @@
 -a always,exit -F path=/bin/ping -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/bin/ping6 -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
+### umount
 -a always,exit -F path=/bin/umount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/umount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
+### mount
 -a always,exit -F path=/bin/mount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/mount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
@@ -975,12 +1001,12 @@
 -a always,exit -F path=/usr/sbin/netreport -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
 ### postdrop
-### V-72175 - All uses of the postdrop command must be audited.
+#### V-72175 - All uses of the postdrop command must be audited.
 -a always,exit -F path=/sbin/postdrop -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/postdrop -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
 ### postqueue
-### V-72177 - All uses of the postqueue command must be audited.
+#### V-72177 - All uses of the postqueue command must be audited.
 -a always,exit -F path=/sbin/postqueue -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/postqueue -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
@@ -989,8 +1015,8 @@
 -a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
 
 ### System Security Services Daemon (SSSD)
-### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system-level_authentication_guide/configuring_services
-### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/configuring_authentication_and_authorization_in_rhel/index
+#### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system-level_authentication_guide/configuring_services
+#### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/configuring_authentication_and_authorization_in_rhel/index
 
 -w /etc/nsswitch.conf -p x -k T1078_Valid_Accounts
 -w /etc/sssd/sssd.conf -p x -k T1078_Valid_Accounts
@@ -1093,6 +1119,7 @@
 -a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=500 -F auid!=4294967295 -k V-72137
 
 ## Media Export Related Events
+## Ensure auditd Collects Information on Exporting to Media (successful)
 
 -a always,exit -F arch=b32 -S mount -F auid>=500 -F auid!=4294967295 -k T1052_Exfiltration_Over_Physical_Medium
 -a always,exit -F arch=b64 -S mount -F auid>=500 -F auid!=4294967295 -k T1052_Exfiltration_Over_Physical_Medium
@@ -1108,32 +1135,32 @@
 -w /var/log/btmp -p wa -k T1108_Redundant_Access
 
 ## Discretionary Access Control (DAC) modifications
-## -a always,exit -F arch=b32 -S chmod -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S chown -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S fchmod -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S fchmodat -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S fchown -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S fchownat -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S fremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S fsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S lchown -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S lremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S lsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S removexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b32 -S setxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S chmod  -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S chown -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S fchmod -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S fchmodat -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S fchown -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S fchownat -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S fremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S fsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S lchown -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S lremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S lsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S removexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-## -a always,exit -F arch=b64 -S setxattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S chmod -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S chown -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S fchmod -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S fchmodat -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S fchown -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S fchownat -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S fremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S fsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S lchown -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S lremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S lsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S removexattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S setxattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S chmod  -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S chown -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S fchmod -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S fchmodat -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S fchown -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S fchownat -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S fremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S fsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S lchown -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S lremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S lsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S removexattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S setxattr -F auid>=1000 -F auid!=-1 -k perm_mod
 
 -a always,exit -F dir=/home -F uid=0 -F auid>=500 -F auid!=4294967295 -C auid!=obj_uid -k T1169_Sudo
 
@@ -1218,12 +1245,12 @@
 
 ## Reconnaissance
 
-# -w /usr/bin/whoami -p x -k recon
-# -w /usr/bin/id -p x -k recon
-# -w /bin/hostname -p x -k recon
-# -w /bin/uname -p x -k recon
-# -w /etc/issue -p r -k recon
-# -w /etc/hostname -p r -k recon
+### -w /usr/bin/whoami -p x -k recon
+### -w /usr/bin/id -p x -k recon
+### -w /bin/hostname -p x -k recon
+### -w /bin/uname -p x -k recon
+### -w /etc/issue -p r -k recon
+### -w /etc/hostname -p r -k recon
 
 -w /usr/bin/getent -p x -k T1087_Account_Discovery
 -w /usr/bin/who -p x -k T1087_Account_Discovery
@@ -1235,22 +1262,22 @@
 
 
 ## Suspicious activity
-## -w /usr/bin/wget -p x -k susp_activity
-## -w /usr/bin/curl -p x -k susp_activity
-## -w /usr/bin/base64 -p x -k susp_activity
-## -w /bin/nc -p x -k susp_activity
-## -w /bin/netcat -p x -k susp_activity
-## -w /usr/bin/ncat -p x -k susp_activity
-## -w /usr/bin/ssh -p x -k susp_activity
-## -w /usr/bin/scp -p x -k susp_activity
-## -w /usr/bin/sftp -p x -k susp_activity
-## -w /usr/bin/ftp -p x -k susp_activity
-## -w /usr/bin/socat -p x -k susp_activity
-## -w /usr/bin/wireshark -p x -k susp_activity
-## -w /usr/bin/tshark -p x -k susp_activity
-## -w /usr/bin/rawshark -p x -k susp_activity
-## -w /usr/bin/rdesktop -p x -k susp_activity
-## -w /usr/bin/nmap -p x -k susp_activity
+### -w /usr/bin/wget -p x -k susp_activity
+### -w /usr/bin/curl -p x -k susp_activity
+### -w /usr/bin/base64 -p x -k susp_activity
+### -w /bin/nc -p x -k susp_activity
+### -w /bin/netcat -p x -k susp_activity
+### -w /usr/bin/ncat -p x -k susp_activity
+### -w /usr/bin/ssh -p x -k susp_activity
+### -w /usr/bin/scp -p x -k susp_activity
+### -w /usr/bin/sftp -p x -k susp_activity
+### -w /usr/bin/ftp -p x -k susp_activity
+### -w /usr/bin/socat -p x -k susp_activity
+### -w /usr/bin/wireshark -p x -k susp_activity
+### -w /usr/bin/tshark -p x -k susp_activity
+### -w /usr/bin/rawshark -p x -k susp_activity
+### -w /usr/bin/rdesktop -p x -k susp_activity
+### -w /usr/bin/nmap -p x -k susp_activity
 
 -w /usr/bin/wget -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/wget -p x -k T1219_Remote_Access_Tools
@@ -1267,9 +1294,20 @@
 ### macOS
 -w /usr/bin/base64 -p x -k T1140_Deobfuscate
 
+### nc
 -w /bin/nc -p x -k T1219_Remote_Access_Tools
+-w /usr/bin/nc -p x -k T1219_Remote_Access_Tools
+
+### netcat
 -w /bin/netcat -p x -k T1219_Remote_Access_Tools
+-w /usr/bin/netcat -p x -k T1219_Remote_Access_Tools
+
+### ncat
+-w /bin/ncat -p x -k T1219_Remote_Access_Tools
 -w /usr/bin/ncat -p x -k T1219_Remote_Access_Tools
+
+### ss
+-w /bin/ss -p x -k T1219_Remote_Access_Tools
 -w /usr/bin/ss -p x -k T1219_Remote_Access_Tools
 
 # Double placeholder
@@ -1335,12 +1373,30 @@
 
 ## Sbin suspicious activity
 
+### iptables
 -w /sbin/iptables -p x -k sbin_susp
+-w /usr/sbin/iptables -p x -k sbin_susp
+
+### ip6tables
 -w /sbin/ip6tables -p x -k sbin_susp
+-w /usr/sbin/ip6tables -p x -k sbin_susp
+
+### ifconfig
 -w /sbin/ifconfig -p x -k sbin_susp
+-w /usr/sbin/ifconfig -p x -k sbin_susp
+
+### arptables
+-w /sbin/arptables -p x -k sbin_susp
 -w /usr/sbin/arptables -p x -k sbin_susp
+
+### ebtables
+-w /sbin/ebtables -p x -k sbin_susp
 -w /usr/sbin/ebtables -p x -k sbin_susp
+
+### xtables-nft-multi
 -w /sbin/xtables-nft-multi -p x -k sbin_susp
+-w /usr/sbin/xtables-nft-multi -p x -k sbin_susp
+
 -w /usr/sbin/nft -p x -k sbin_susp
 -w /usr/sbin/tcpdump -p x -k sbin_susp
 -w /usr/sbin/traceroute -p x -k sbin_susp
