@@ -81,9 +81,9 @@
 
 # DISCUSSION
 # ==========
-# Original lkml thread(s): 
-# - https://marc.info/?t=107815888100001&r=1&w=2
-# - https://marc.info/?t=107901570800002&r=1&w=2
+## Original lkml thread(s): 
+## - https://marc.info/?t=107815888100001&r=1&w=2
+## - https://marc.info/?t=107901570800002&r=1&w=2
 
 # There is a linux audit mail list where any question whether kernel design,
 # setup and configuration, or usage can be discussed:
@@ -170,15 +170,15 @@
 -a always,exit -F arch=b32 -S all -F key=32bit-api
 
 ## Make the loginuid immutable. This prevents tampering with the auid.
---loginuid-immutable
-## NOTE:
-## 1) if this is being used on a 32 bit machine, comment out the b64 lines
-## 2) These rules assume that login under the root account is not allowed.
-## 3) It is also assumed that 500 represents the first usable user account. To
-##    be sure, look at UID_MIN in /etc/login.defs.
-## 4) If these rules generate too much spurious data for your tastes, limit the
-## the syscall file rules with a directory, like -F dir=/etc
-## 5) You can search for the results on the key fields in the rules
+### --loginuid-immutable
+### NOTE:
+### 1) if this is being used on a 32 bit machine, comment out the b64 lines
+### 2) These rules assume that login under the root account is not allowed.
+### 3) It is also assumed that 500 represents the first usable user account. To
+###    be sure, look at UID_MIN in /etc/login.defs.
+### 4) If these rules generate too much spurious data for your tastes, limit the
+### the syscall file rules with a directory, like -F dir=/etc
+### 5) You can search for the results on the key fields in the rules
 
 # Self Auditing
 
@@ -186,7 +186,7 @@
 ### Successful and unsuccessful attempts to read information from the audit records
 
 -w /var/log/audit/ -p wra -k T1005_Data_From_Local_System_audit_log
-### macOS
+#### macOS
 -w /var/audit/ -p wra -k T1005_Data_From_Local_System_audit_log
 
 ## Auditd configuration
@@ -205,12 +205,15 @@
 -w /sbin/auditd -p x -k T1005_Data_From_Local_System_audit_log
 -w /usr/sbin/auditd -p x -k T1005_Data_From_Local_System_audit_log
 
+### augenrules
 -w /sbin/augenrules -p x -k T1005_Data_From_Local_System_audit_log
 -w /usr/sbin/augenrules -p x -k T1005_Data_From_Local_System_audit_log
 
+### lib64/ld-linux-x86-64.so.2
 -a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F arch=b64 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_audit_log
 
+### auditctl
 -a always,exit -F arch=b32 -F exe=/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F arch=b64 -F exe=/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
 
@@ -219,18 +222,23 @@
 
 ## Access to all audit trails
 
+### ausearch
 -a always,exit -F path=/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_audit_log
 
+### aureport
 -a always,exit -F path=/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_audit_log
 
+### aulast
 -a always,exit -F path=/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_audit_log
 
+### aulastlogin
 -a always,exit -F path=/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_audit_log
 
+### auvirt
 -a always,exit -F path=/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_audit_log
 
@@ -634,8 +642,8 @@
 -w /etc/localtime -p wa -k localtime
 
 ### This prevents chrony from overwhelming the logs
-### -a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
-### This rule suppresses the time-change event when chrony does time updates
+#### -a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
+#### This rule suppresses the time-change event when chrony does time updates
 
 -a never,exit -F arch=b32 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
 -a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
@@ -649,6 +657,7 @@
 -w /usr/sbin/stunnel -p x -k T1079_Multilayer_Encryption
 
 ## Cron configuration & scheduled jobs
+### https://www.man7.org/linux/man-pages/man8/cron.8.html
 
 -w /var/spool/atspool -p wa -k T1168_Local_Job_Scheduling
 -w /etc/cron.allow -p wa -k T1168_Local_Job_Scheduling
@@ -743,8 +752,11 @@
 -w /etc/login.defs -p wa -k T1082_System_Information_Discovery
 -w /etc/securetty -p wa -k T1082_System_Information_Discovery
 ### Record Attempts to Alter Logon and Logout Events
+#### https://man7.org/linux/man-pages/man5/faillog.5.html
 -w /var/log/faillog -p wa -k T1082_System_Information_Discovery
+
 -w /var/log/lastlog -p wa -k T1082_System_Information_Discovery
+
 -w /var/log/tallylog -p wa -k T1082_System_Information_Discovery
 
 ## Network Environment
@@ -783,16 +795,27 @@
 
 ## T1016 System Network Configuration Discovery
 
--w /bin/sysctl -p x -k T1016_System_Network_Configuration_Discovery
+### ip
 -w /bin/ip -p x -k T1016_System_Network_Configuration_Discovery
+-w /usr/bin/ip -p x -k T1016_System_Network_Configuration_Discovery
+
+-w /sbin/ip -p x -k T1016_System_Network_Configuration_Discovery
+-w /usr/sbin/ip -p x -k T1016_System_Network_Configuration_Discovery
+
+### traceroute
 -w /bin/traceroute -p x -k T1016_System_Network_Configuration_Discovery
+-w /usr/bin/traceroute -p x -k T1016_System_Network_Configuration_Discovery
+
+### tracepath
 -w /bin/tracepath -p x -k T1016_System_Network_Configuration_Discovery
+-w /usr/bin/tracepath -p x -k T1016_System_Network_Configuration_Discovery
+
+### sysctl
 -w /usr/bin/sysctl -p x -k T1016_System_Network_Configuration_Discovery
 -w /usr/sbin/sysctl -p x -k T1016_System_Network_Configuration_Discovery
--w /usr/bin/ip -p x -k T1016_System_Network_Configuration_Discovery
--w /usr/bin/traceroute -p x -k T1016_System_Network_Configuration_Discovery
--w /usr/bin/tracepath -p x -k T1016_System_Network_Configuration_Discovery
+
 -w /proc/sys/net/ipv4/ip_forward -p wa -k T1016_System_Network_Configuration_Discovery
+
 -w /etc/sysconfig/network -p wa -k T1016_System_Network_Configuration_Discovery
 -w /etc/sysconfig/network-scripts/ifcfg-device -p wa -k T1016_System_Network_Configuration_Discovery
 
@@ -829,6 +852,8 @@
 -w /etc/security/limits.conf -p wa  -k T1556_Modify_Authentication_Process
 -w /etc/security/limits.d -p wa  -k T1556_Modify_Authentication_Process
 -w /etc/security/pam_env.conf -p wa -k T1556_Modify_Authentication_Process
+
+#### namespace
 -w /etc/security/namespace.conf -p wa -k T1556_Modify_Authentication_Process
 -w /etc/security/namespace.d -p wa -k T1556_Modify_Authentication_Process
 -w /etc/security/namespace.init -p wa -k T1556_Modify_Authentication_Process
@@ -1119,16 +1144,16 @@
 -a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=500 -F auid!=4294967295 -k V-72137
 
 ## Media Export Related Events
-## Ensure auditd Collects Information on Exporting to Media (successful)
+### Ensure auditd Collects Information on Exporting to Media (successful)
 
 -a always,exit -F arch=b32 -S mount -F auid>=500 -F auid!=4294967295 -k T1052_Exfiltration_Over_Physical_Medium
 -a always,exit -F arch=b64 -S mount -F auid>=500 -F auid!=4294967295 -k T1052_Exfiltration_Over_Physical_Medium
 
 ## Session initiation information
-## T1108_Redundant_Access
-## -w /var/run/utmp -p wa -k session
-## -w /var/log/btmp -p wa -k session
-## -w /var/log/wtmp -p wa -k session
+### T1108_Redundant_Access
+### -w /var/run/utmp -p wa -k session
+### -w /var/log/btmp -p wa -k session
+### -w /var/log/wtmp -p wa -k session
 
 -w /var/run/utmp -p wa -k T1108_Redundant_Access
 -w /var/log/wtmp -p wa -k T1108_Redundant_Access
@@ -1471,8 +1496,18 @@
 
 -w /usr/local/bin/xonsh -p x -k susp_shell
 -w /bin/open -p x -k susp_shell
+
+### sh
 -w /bin/sh -p x -k susp_shell
+-w /usr/bin/sh -p x -k susp_shell
+#### macOS
+-w /usr/local/bin/bash -p x -k susp_shell
+#### Solaris
+# -w /usr/xpg4/bin/sh -p x -k susp_shell
+
+### rbash
 -w /bin/rbash -p x -k susp_shell
+-w /usr/bin/rbash -p x -k susp_shell
 
 ### https://github.com/liljencrantz/crush/
 
@@ -1506,15 +1541,15 @@
 
 
 ## Shell/profile configurations
-## https://github.com/bfuzzy/auditd-attack/blob/master/auditd-attack.rules
-## -w /etc/profile.d/ -p wa -k shell_profiles
-## -w /etc/profile -p wa -k shell_profiles
-## -w /etc/shells -p wa -k shell_profiles
-## -w /etc/bashrc -p wa -k shell_profiles
-## -w /etc/csh.cshrc -p wa -k shell_profiles
-## -w /etc/csh.login -p wa -k shell_profiles
-## -w /etc/fish/ -p wa -k shell_profiles
-## -w /etc/zsh/ -p wa -k shell_profiles
+### https://github.com/bfuzzy/auditd-attack/blob/master/auditd-attack.rules
+### -w /etc/profile.d/ -p wa -k shell_profiles
+### -w /etc/profile -p wa -k shell_profiles
+### -w /etc/shells -p wa -k shell_profiles
+### -w /etc/bashrc -p wa -k shell_profiles
+### -w /etc/csh.cshrc -p wa -k shell_profiles
+### -w /etc/csh.login -p wa -k shell_profiles
+### -w /etc/fish/ -p wa -k shell_profiles
+### -w /etc/zsh/ -p wa -k shell_profiles
 
 -w /etc/profile.d/ -k T1156_bash_profile_and_bashrc
 -w /etc/profile -k T1156_bash_profile_and_bashrc
@@ -1576,9 +1611,9 @@
 # Software Management
    
 ## RPM (Redhat/CentOS)
-## T1072 third party software
-## -w /usr/bin/rpm -p x -k software_mgmt
-## -w /usr/bin/yum -p x -k software_mgmt
+### T1072 third party software
+### -w /usr/bin/rpm -p x -k software_mgmt
+### -w /usr/bin/yum -p x -k software_mgmt
 
 -w /usr/bin/rpm -p x -k T1072_Third_Party_Software
 -w /usr/sbin/rpm -p x -k T1072_Third_Party_Software
@@ -1587,10 +1622,10 @@
 -w /usr/sbin/yum -p x -k T1072_Third_Party_Software
 
 ## DNF (Fedora/RedHat 8/CentOS 8)
-## T1072 third party software
-## https://github.com/rpm-software-management/dnf
-## https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/managing_software_with_the_dnf_tool/assembly_configuring-yum_managing-software-with-the-dnf-tool
-## -w /usr/bin/dnf -p x -k software_mgmt
+### T1072 third party software
+### https://github.com/rpm-software-management/dnf
+### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/managing_software_with_the_dnf_tool/assembly_configuring-yum_managing-software-with-the-dnf-tool
+### -w /usr/bin/dnf -p x -k software_mgmt
 
 -w /etc/dnf/dnf.conf -p x -k T1072_Third_Party_Software
 
@@ -1601,14 +1636,14 @@
 -w /usr/sbin/dnf-3 -p x -k T1072_Third_Party_Software
 
 ## YAST/Zypper/RPM (SuSE)
-## T1072 third party software
-## https://documentation.suse.com/smart/systems-management/html/concept-zypper/index.html
-## -w /sbin/yast -p x -k software_mgmt
-## -w /sbin/yast2 -p x -k software_mgmt
-## -w /bin/rpm -p x -k software_mgmt
-## -w /usr/bin/zypper -k software_mgmt
+### T1072 third party software
+### https://documentation.suse.com/smart/systems-management/html/concept-zypper/index.html
+### -w /sbin/yast -p x -k software_mgmt
+### -w /sbin/yast2 -p x -k software_mgmt
+### -w /bin/rpm -p x -k software_mgmt
+### -w /usr/bin/zypper -k software_mgmt
 
-## https://www.suse.com/support/kb/doc/?id=000019262
+### https://www.suse.com/support/kb/doc/?id=000019262
 -w /etc/zypp/zypp.conf -p x -k T1072_Third_Party_Software
 
 -w /etc/zypp/credentials.d/ -p x -k T1072_Third_Party_Software
@@ -1619,14 +1654,14 @@
 -w /usr/bin/zypper -k T1072_Third_Party_Software
 
 ## DPKG / APT-GET (Debian/Ubuntu)
-## T1072 third party software
-## -w /usr/bin/dpkg -p x -k software_mgmt
-## -w /usr/bin/apt -p x -k software_mgmt
-## -w /usr/bin/apt-add-repository -p x -k software_mgmt
-## -w /usr/bin/apt-get -p x -k software_mgmt
-## -w /usr/bin/aptitude -p x -k software_mgmt
-## -w /usr/bin/wajig -p x -k software_mgmt
-## -w /usr/bin/snap -p x -k software_mgmt
+### T1072 third party software
+### -w /usr/bin/dpkg -p x -k software_mgmt
+### -w /usr/bin/apt -p x -k software_mgmt
+### -w /usr/bin/apt-add-repository -p x -k software_mgmt
+### -w /usr/bin/apt-get -p x -k software_mgmt
+### -w /usr/bin/aptitude -p x -k software_mgmt
+### -w /usr/bin/wajig -p x -k software_mgmt
+### -w /usr/bin/snap -p x -k software_mgmt
 
 -w /usr/bin/dpkg -p x -k T1072_Third_Party_Software
 -w /usr/bin/apt -p x -k T1072_Third_Party_Software
@@ -1637,16 +1672,16 @@
 -w /usr/bin/snap -p x -k T1072_Third_Party_Software
 
 ## Pacman (Arch Linux)
-## https://wiki.archlinux.org/title/Pacman
-## T1072 third party software
+### https://wiki.archlinux.org/title/Pacman
+### T1072 third party software
 
 -w /etc/pacman.conf -p x -k T1072_Third_Party_Software
 -w /etc/pacman.d -p x -k T1072_Third_Party_Software
 
 ## PIP(3) (Python installs)
-## T1072 third party software
-## -w /usr/bin/pip -p x -k software_mgmt
-## -w /usr/bin/pip3 -p x -k software_mgmt
+### T1072 third party software
+### -w /usr/bin/pip -p x -k software_mgmt
+### -w /usr/bin/pip3 -p x -k software_mgmt
 
 -w /usr/bin/pip -p x -k T1072_Third_Party_Software
 -w /usr/local/bin/pip -p x -k T1072_Third_Party_Software
@@ -1662,39 +1697,39 @@
 -w /opt/rh/rh-python36/root/usr/bin/python -p x -k T1072_third_party_software
 
 ## npm
-## T1072 third party software
-## https://www.npmjs.com
-## https://docs.npmjs.com/cli/v6/commands/npm-audit
+### T1072 third party software
+### https://www.npmjs.com
+### https://docs.npmjs.com/cli/v6/commands/npm-audit
 
 -w /usr/bin/npm -p x -k T1072_Third_Party_Software
 
 ## Comprehensive Perl Archive Network (CPAN) (CPAN installs)
-## T1072 third party software
-## https://www.cpan.org
+### T1072 third party software
+### https://www.cpan.org
 
 -w /usr/bin/cpan -p x -k T1072_Third_Party_Software
 -w /usr/sbin/cpan -p x -k T1072_Third_Party_Software
 
 ## Ruby (RubyGems installs)
-## T1072 third party software
-## https://rubygems.org
+### T1072 third party software
+### https://rubygems.org
 
 -w /usr/bin/gem -p x -k T1072_Third_Party_Software
 -w /usr/sbin/gem -p x -k T1072_Third_Party_Software
 
 ## LuaRocks (Lua installs)
-## T1072 third party software
-## https://luarocks.org
+### T1072 third party software
+### https://luarocks.org
 
 -w /usr/bin/luarocks -p x -k T1072_Third_Party_Software
 -w /usr/sbin/luarocks -p x -k T1072_Third_Party_Software
 
 ## X Binary Package System  (XBPS installs)
-## T1072 third party software
-## https://github.com/void-linux/xbps
-## Repositories can be declared in a configuration file of the configuration or system configuration directories:
-## <sysconfdir>/xbps.d - The configuration directory (set to /etc/xbps.d)
-## <sharedir>/xbps.d - The system directory (set to /usr/share/xbps.d)
+### T1072 third party software
+### https://github.com/void-linux/xbps
+### Repositories can be declared in a configuration file of the configuration or system configuration directories:
+### <sysconfdir>/xbps.d - The configuration directory (set to /etc/xbps.d)
+### <sharedir>/xbps.d - The system directory (set to /usr/share/xbps.d)
 
 -w /usr/bin/xbps -p x -k T1072_Third_Party_Software
 -w /usr/sbin/xbps -p x -k T1072_Third_Party_Software
@@ -1703,8 +1738,8 @@
 -w /usr/share/xbps.d -p x -k T1072_Third_Party_Software
 
 ## brew on maxOS (brew installs)
-## T1072 third party software
-## https://brew.sh
+### T1072 third party software
+### https://brew.sh
 
 -w /usr/local/bin/brew -p x -k T1072_Third_Party_Software
 
@@ -1720,27 +1755,27 @@
 -w /var/opt/BESClient/ -p wa -k soft_besclient
 
 ## CHEF
-## https://www.chef.io/chef/
+### https://www.chef.io/chef/
 
 -w /etc/chef -p wa -k T1017_Application_Deployment_Software
 
 ## Puppet
-## https://puppet.com
-## https://github.com/puppetlabs/docs-archive
-## https://serverfault.com/questions/846267/is-etc-puppetlabs-puppet-puppet-conf-on-puppet4-equivilent-to-etc-puppet-puppe
+### https://puppet.com
+### https://github.com/puppetlabs/docs-archive
+### https://serverfault.com/questions/846267/is-etc-puppetlabs-puppet-puppet-conf-on-puppet4-equivilent-to-etc-puppet-puppe
 
 -w /etc/puppet -p wa -k T1017_Application_Deployment_Software
 -w /etc/puppetlab -p wa -k T1017_Application_Deployment_Software
 
 ## Salt
-## https://saltproject.io
-## https://docs.saltproject.io/en/latest/ref/configuration/master.html
+### https://saltproject.io
+### https://docs.saltproject.io/en/latest/ref/configuration/master.html
 
 -w /etc/salt -p wa -k T1017_Application_Deployment_Software
 -w /usr/local/etc/salt -p wa -k T1017_Application_Deployment_Software
 
 ## Otter
-## https://inedo.com/otter
+### https://inedo.com/otter
 
 -w /etc/otter -p wa -k T1017_Application_Deployment_Software
 
@@ -1762,7 +1797,7 @@
 -w /usr/sbin/update-ca-certificates -p x -k update-ca-certificates
 
 # openssl
-# https://www.openssl.org
+## https://www.openssl.org
 -w /usr/bin/openssl -p x -k T1140_Deobfuscate
 -w /usr/local/openssl/bin/openssl -p x -k T1140_Deobfuscate
 
@@ -1770,7 +1805,7 @@
 -w /usr/local/bin/openssl -p x -k T1140_Deobfuscate
 
 # wolfssl
-# https://github.com/wolfSSL
+## https://github.com/wolfSSL
 
 ## macOS
 -w /usr/local/bin/wolfssl -p x -k T1140_Deobfuscate
@@ -1784,8 +1819,8 @@
 # High Volume Events
 
 ## Remove them if they cause to much volume in your environment
-## Root command executions
-## https://sudoedit.com/log-sudo-with-auditd/
+### Root command executions
+### https://sudoedit.com/log-sudo-with-auditd/
 
 #-a always,exit -F arch=b32 -F euid=0 -S execve -k rootcmd
 #-a always,exit -F arch=b64 -F euid=0 -S execve -k rootcmd
@@ -1794,8 +1829,8 @@
 -a always,exit -F arch=b64 -F euid=0 -F auid>=500 -F auid!=4294967295 -S execve -k T1169_Sudo
 
 ## File Deletion Events by User
-## -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -k delete
-## -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -k delete
+### -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -k delete
+### -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -k delete
 
 -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=4294967295 -k T1107_File_Deletion
 -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=4294967295 -k T1107_File_Deletion
@@ -1850,14 +1885,14 @@
 ## Its never planned to waste time on a syscall with incorrect parameters
 ## This is more of a debugging step than something people should run with
 ## in production.
-## https://github.com/linux-audit/audit-userspace/blob/master/rules/70-einval.rules
+### https://github.com/linux-audit/audit-userspace/blob/master/rules/70-einval.rules
 
 ## -a never,exit -F arch=b64 -S rt_sigreturn
 ## -a always,exit -S all -F exit=-EINVAL -F key=einval-retcode
 
 ## This is to check if the system is making or receiving connections
 ## externally
-## https://github.com/linux-audit/audit-userspace/blob/master/rules/71-networking.rules
+### https://github.com/linux-audit/audit-userspace/blob/master/rules/71-networking.rules
 
 ## -a always,exit -F arch=b64 -S accept,connect -F key=external-access
 
@@ -1866,29 +1901,34 @@
 -w /usr/bin/ps -p x -k T1057_Process_Discovery
 -w /usr/bin/top -p x -k T1057_Process_Discovery
 
-### https://www.atoptool.nl
-### https://github.com/Atoptool/atop
+### atop
+#### https://www.atoptool.nl
+#### https://github.com/Atoptool/atop
 
 -w /usr/bin/atop -p x -k T1057_Process_Discovery
 -w /usr/sbin/atop -p x -k T1057_Process_Discovery
 
-### https://htop.dev
-### https://github.com/htop-dev/htop/
+### htop
+#### https://htop.dev
+#### https://github.com/htop-dev/htop/
 
 -w /usr/bin/htop -p x -k T1057_Process_Discovery
 -w /usr/local/bin/htop -p x -k T1057_Process_Discovery
 
-### https://github.com/soarpenguin/iftop
+### iftop
+#### https://github.com/soarpenguin/iftop
 -w /usr/sbin/iftop -p x -k T1057_Process_Discovery
 
-### https://github.com/lsof-org/lsof
+### lsof
+#### https://github.com/lsof-org/lsof
 -w /usr/bin/lsof -p x -k T1057_Process_Discovery
 -w /usr/sbin/lsof -p x -k T1057_Process_Discovery
 
-### 
+### pgrep
 -w /usr/bin/pgrep -p x -k T1057_Process_Discovery
 -w /usr/local/bin/pgrep -p x -k T1057_Process_Discovery
 
+### pidof
 -w /usr/sbin/pidof -p x -k T1057_Process_Discovery
 -w /usr/local/bin/pidof -p x -k T1057_Process_Discovery
 
@@ -1914,7 +1954,7 @@
 -w /usr/sbin/nslookup -p x -k T1018_Remote_system_Discovery
 
 ## dig
-## https://github.com/polarityio/dig
+### https://github.com/polarityio/dig
 -w /usr/bin/dig -p x -k T1018_Remote_system_Discovery
 -w /usr/sbin/dig -p x -k T1018_Remote_system_Discovery
 
@@ -1932,21 +1972,20 @@
 -w /usr/local/bin/grep -p x -k T1081_Credentials_In_Files
 
 ## egrep
-## 
 -w /usr/bin/egrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/egrep -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/egrep -p x -k T1081_Credentials_In_Files
 
 ## ugrep
-## https://github.com/Genivia/ugrep
+### https://github.com/Genivia/ugrep
 -w /usr/bin/ugrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/ugrep -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/ugrep -p x -k T1081_Credentials_In_Files
 
 ## bgrep
-## https://github.com/tmbinc/bgrep
+### https://github.com/tmbinc/bgrep
 
 -w /usr/bin/bgrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/bgrep -p x -k T1081_Credentials_In_Files
@@ -1959,8 +1998,8 @@
 ### macOS
 -w /usr/local/bin/rg -p x -k T1081_Credentials_In_Files
 
+## cgrep
 ### https://github.com/awgn/cgrep
-
 -w /usr/bin/cgrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/cgrep -p x -k T1081_Credentials_In_Files
 ### macOS
@@ -2165,18 +2204,18 @@
 -w /usr/sbin/vsftpd -p x -k T1133_External_Remote_Services
 
 ### proftpd
-### T1133_External_Remote_Services
+#### T1133_External_Remote_Services
 -w /usr/sbin/proftpd -p x -k T1133_External_Remote_Services
 
 -a always,exit -F arch=b32 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1133_External_Remote_Services
 -a always,exit -F arch=b64 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1133_External_Remote_Services
 
 ### atftpd
-### https://sourceforge.net/projects/atftp/
-### https://github.com/madmartin/atftp
-### atftp is a client/server implementation of the TFTP protocol that implements RFCs 1350, 2090, 2347, 2348, 2349 and 7440. 
-### The server is multi-threaded and the client presents a friendly interface using libreadline.
-### T1133_External_Remote_Services
+#### https://sourceforge.net/projects/atftp/
+#### https://github.com/madmartin/atftp
+#### atftp is a client/server implementation of the TFTP protocol that implements RFCs 1350, 2090, 2347, 2348, 2349 and 7440. 
+#### The server is multi-threaded and the client presents a friendly interface using libreadline.
+#### T1133_External_Remote_Services
 -w /usr/bin/atftpd -p x -k T1133_External_Remote_Services
 -w /usr/sbin/atftpd -p x -k T1133_External_Remote_Services
 
@@ -2190,13 +2229,13 @@
 -w /usr/lib/systemd/system/atftpd.socket -k T1133_External_Remote_Services
 
 ### uftp
-### https://sourceforge.net/projects/uftp-multicast/
-### UFTP is an encrypted multicast file transfer program, designed to securely, reliably, 
-### and efficiently transfer files to multiple receivers simultaneously.
-### FTP also has the capability to communicate over disjoint networks separated by one or 
-### more firewalls (NAT traversal) and without full end-to-end multicast capability 
-### (multicast tunneling) through the use of a UFTP proxy server.
-### T1133_External_Remote_Services
+#### https://sourceforge.net/projects/uftp-multicast/
+#### UFTP is an encrypted multicast file transfer program, designed to securely, reliably, 
+#### and efficiently transfer files to multiple receivers simultaneously.
+#### FTP also has the capability to communicate over disjoint networks separated by one or 
+#### more firewalls (NAT traversal) and without full end-to-end multicast capability 
+#### (multicast tunneling) through the use of a UFTP proxy server.
+#### T1133_External_Remote_Services
 -w /usr/bin/uftp -p x -k T1133_External_Remote_Services
 -w /usr/sbin/uftp -p x -k T1133_External_Remote_Services
 
@@ -2204,8 +2243,8 @@
 -w /usr/lib/systemd/system/uftp.service -k T1133_External_Remote_Services
 
 ### ncftp
-### https://www.ncftp.com
-### T1133_External_Remote_Services
+#### https://www.ncftp.com
+#### T1133_External_Remote_Services
 -w /usr/bin/ncftp3 -p x -k T1133_External_Remote_Services
 -w /usr/sbin/ncftp3 -p x -k T1133_External_Remote_Services
 
@@ -2322,7 +2361,7 @@
 -a always,exit -F arch=b64 -S memfd_create -F key=anon_file_create
 
 # Modify logging configuration
-# https://github.com/quantum-sec/auditd-config/blob/master/config/quantum_auditd.rules
+## https://github.com/quantum-sec/auditd-config/blob/master/config/quantum_auditd.rules
 
 ## rsyslog
 -w /etc/rsyslog.conf -p wa -k rsyslog_config_change
