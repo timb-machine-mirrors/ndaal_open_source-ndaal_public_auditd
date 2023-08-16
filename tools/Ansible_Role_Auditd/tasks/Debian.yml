@@ -11,6 +11,8 @@
     owner: root
     group: root
   become: true
+  notify:
+    - Update grub
   tags:
     - auditd
     - grub
