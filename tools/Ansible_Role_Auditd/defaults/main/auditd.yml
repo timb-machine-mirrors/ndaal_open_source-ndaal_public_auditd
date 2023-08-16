@@ -1,48 +1,45 @@
 ---
-# Default settings for auditd
-
-auditd_mode: 1
-auditd_apply_audit_rules: "yes"
-
-auditd_buffer_size: 32768
-auditd_fail_mode: 1
-auditd_maximum_rate: 60
-auditd_enable_flag: 1
-
+# Default settings for auditd.conf
 auditd_local_events: "yes"
-auditd_write_logs: "yes"
 auditd_log_file: "/var/log/audit/audit.log"
-auditd_log_group: "root"
+auditd_write_logs: "yes"
 auditd_log_format: "RAW"
+auditd_log_group: "root"
+auditd_priority_boost: 4
 auditd_flush: "incremental_async"
 auditd_freq: 50
-auditd_max_log_file: 8
 auditd_num_logs: 5
-auditd_priority_boost: 4
+auditd_name_format: "none"
 auditd_disp_qos: "lossy"
 auditd_dispatcher: "/sbin/audispd"
-auditd_name_format: "none"
+auditd_max_log_file: 8
 auditd_max_log_file_action: "keep_logs"
-auditd_space_left: 75
-auditd_space_left_action: "syslog"
 auditd_verify_email: "no"
 auditd_action_mail_acct: "root"
+auditd_space_left: 75
+auditd_space_left_action: "syslog"
 auditd_admin_space_left: 50
 auditd_admin_space_left_action: "suspend"
 auditd_disk_full_action: "suspend"
 auditd_disk_error_action: "suspend"
-auditd_use_libwrap: "yes"
+# auditd_tcp_listen_port
+# auditd_tcp_client_ports
 auditd_tcp_listen_queue: 5
 auditd_tcp_max_per_addr: 1
+auditd_use_libwrap: "yes"
 auditd_tcp_client_max_idle: 0
+auditd_transport: "TCP"
 auditd_enable_krb5: "no"
 auditd_krb5_principal: "auditd"
+# auditd_krb5_key_file
 auditd_distribute_network: "no"
+auditd_q_depth: 2000
+auditd_overflow_action: "syslog"
+auditd_max_restarts: "10"
+auditd_plugin_dir: "/etc/audit/plugins.d"
+auditd_end_of_event_timeout: "30"
+auditd_default_arch: "b64"
 
-auditd_manage_rules: "yes"
-
+# Grub configuration vars
 grub_audit_backlog_cmdline: "audit_backlog_limit=8192"
 grub_audit_cmdline: "audit=1"
-
-auditd_default_arch: "b64"
----

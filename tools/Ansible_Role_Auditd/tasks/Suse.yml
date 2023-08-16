@@ -9,6 +9,8 @@
     line: '\1 {{ grub_audit_cmdline }} {{ grub_audit_backlog_cmdline }}"'
     state: present
   become: true
+  notify:
+    - Update grub2
   tags:
     - auditd
     - grub

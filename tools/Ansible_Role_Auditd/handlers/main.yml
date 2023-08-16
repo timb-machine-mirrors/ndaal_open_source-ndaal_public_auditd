@@ -8,5 +8,5 @@
   become: true
 
 - name: Update grub2
-  ansible.builtin.command: grub2-mkconfig
+  ansible.builtin.command: grub2-mkconfig -o /boot/grub2/grub.cfg
   become: true
