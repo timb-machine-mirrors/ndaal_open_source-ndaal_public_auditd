@@ -4,4 +4,4 @@
 auditd_rules: "https://gitlab.com/ndaal_open_source/ndaal_public_auditd/\
               -/raw/main/dataset/audit_best_practices.rules"
 
-auditd_conf_backup_extension: ".backup.bak"
+auditd_conf_backup_extension: ".backup"
