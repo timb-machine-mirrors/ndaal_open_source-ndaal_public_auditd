@@ -6,7 +6,7 @@
     path: "/etc/default/grub"
     backrefs: true
     regexp: '^(GRUB_CMDLINE_LINUX_DEFAULT=\"splash=silent\smitigations=auto\squiet)(?!\saudit=1\saudit_backlog_limit=8192)\"$'
-    line: '\1 {{ grub_audit_cmdline }} {{ grub_audit_backlog_cmdline }}"'
+    line: "\1 {{ grub_audit_cmdline }} {{ grub_audit_backlog_cmdline }}"
     state: present
   become: true
   notify:
