@@ -3,7 +3,7 @@
 
 - name: Debian/Ubuntu Family |Set auditd grub cmdline
   ansible.builtin.lineinfile:
-    line: GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX {{ grub_audit_cmdline }} {{ grub_audit_backlog_cmdline }}"
+    line: "GRUB_CMDLINE_LINUX=\"$GRUB_CMDLINE_LINUX {{ grub_audit_cmdline }} {{ grub_audit_backlog_cmdline }}\""
     dest: /etc/default/grub.d/99-hardening-audit.cfg
     state: present
     create: true
