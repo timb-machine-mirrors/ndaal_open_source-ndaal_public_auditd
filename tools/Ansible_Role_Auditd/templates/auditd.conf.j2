@@ -34,6 +34,4 @@ q_depth = {{ auditd_q_depth }}
 overflow_action = {{ auditd_overflow_action }}
 max_restarts = {{ auditd_max_restarts }}
 plugin_dir = {{ auditd_plugin_dir }}
-{% if ansible_os_family != "Debian" %}
-end_of_event_timeout = {{ auditd_end_of_event_timeout }}
-{% endif %}
+
