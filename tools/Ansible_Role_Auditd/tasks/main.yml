@@ -56,7 +56,7 @@
   become: true
 
 - name: Restart auditd
-  ansible.builtin.systemd:
+  ansible.builtin.service:
     name: auditd
     state: restarted
     enabled: true
