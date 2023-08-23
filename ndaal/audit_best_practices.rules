@@ -150,6 +150,15 @@
 ## fix the rules.
 -i
 
+## This set of rules is to suppress the performance effects of the
+## audit system. The result is that you only get hardwired events.
+# -D
+
+## This suppresses syscall auditing for all tasks started
+## with this rule in effect.  Remove it if you need syscall
+## auditing.
+# -a task,never
+
 ## This is for don't audit rules. We put these early because audit
 ### is a first match wins system. Uncomment the rules you want.
 
@@ -694,7 +703,7 @@
 ### This prevents chrony from overwhelming the logs
 #### -a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
 #### This rule suppresses the time-change event when chrony does time updates
-
+#### https://github.com/linux-audit/audit-userspace/blob/master/rules/22-ignore-chrony.rules
 -a never,exit -F arch=b32 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
 -a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
 
@@ -789,6 +798,8 @@
 -w /etc/sudoers -p wa -k T1169_Sudo
 -w /etc/sudoers.d -p wa -k T1169_Sudo
 
+#### The purpose of this rule is to detect when an admin may be abusing power
+#### by looking in user's home dir.
 -a always,exit -F arch=b32 -F dir=/home -F uid=0 -F auid>=500 -F auid!=4294967295 -C auid!=obj_uid -k T1169_Sudo
 -a always,exit -F arch=b64 -F dir=/home -F uid=0 -F auid>=500 -F auid!=4294967295 -C auid!=obj_uid -k T1169_Sudo
 
@@ -2073,6 +2084,7 @@
 ### path records during kernel module load. As an aside, if you do see the
 ### tracefs or debugfs module load and this is a production system, you really
 ### should look into why its getting loaded and prevent it if possible.
+### https://github.com/linux-audit/audit-userspace/blob/master/rules/23-ignore-filesystems.rules
 
 -a never,filesystem -F fstype=tracefs
 -a never,filesystem -F fstype=debugfs
