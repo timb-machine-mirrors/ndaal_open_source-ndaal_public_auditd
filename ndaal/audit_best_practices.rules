@@ -124,6 +124,9 @@
 ## "Adding a rule for both 32 bit and 64 bit is likely to add overhead without any benefit 
 ## considering performance of the system."
 ## https://access.redhat.com/solutions/666333
+## 
+## https://www.stigviewer.com/stig/oracle_linux_6/2021-12-03/finding/V-208899
+## If the system is 64-bit and does not return a rule for both "b32" and "b64" architectures, this is a finding.
 
 # Remove any existing rules
 -D
@@ -166,7 +169,7 @@
 #-a never,user -F subj_type=crond_t
 
 ## This prevents chrony from overwhelming the logs
-#-a never,exit -F arch=x86_64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
+#-a never,exit -F arch=x86_64 -S adjtimex -F auid=-1 -F uid=chrony -F subj_type=chronyd_t
 
 ### This is not very interesting and wastes a lot of space if
 ### the server is public facing
@@ -2032,8 +2035,8 @@
 #-a always,exit -F arch=b32 -F euid=0 -S execve -k rootcmd
 #-a always,exit -F arch=b64 -F euid=0 -S execve -k rootcmd
 
--a always,exit -F arch=b32 -F euid=0 -F auid>=500 -F auid!=4294967295 -S execve -k T1169_Sudo
--a always,exit -F arch=b64 -F euid=0 -F auid>=500 -F auid!=4294967295 -S execve -k T1169_Sudo
+-a always,exit -F arch=b32 -F euid=0 -F auid>=500 -F auid!=-1 -S execve -k T1169_Sudo
+-a always,exit -F arch=b64 -F euid=0 -F auid>=500 -F auid!=-1 -S execve -k T1169_Sudo
 
 ## File Deletion Events by User
 ### -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -k delete
