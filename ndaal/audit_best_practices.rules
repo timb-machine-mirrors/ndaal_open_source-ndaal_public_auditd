@@ -184,6 +184,32 @@
 
 ## Audit the audit logs
 ### Successful and unsuccessful attempts to read information from the audit records
+### PCI-DSS
+### 10.5 Secure audit trails so they cannot be altered
+### The audit system protects audit logs by virtue of being the root user.
+### That means that no normal user can tamper with the audit trail. If for
+### some reason you suspect that admins may be malicious or that their acct
+### could be compromised, then enable the remote logging plugin and get the
+### logs off the system to assure that there is an unaltered copy.
+
+### 10.5.1 Limit viewing of audit trails to those with a job-related need.
+### The audit daemon by default limits viewing of the audit trail to root.
+### If someone that is not an admin has a job related need to see logs, then
+### create a unique group for people with this need and set the log_group 
+### configuration item in auditd.conf
+
+### 10.5.2 Protect audit trail files from unauthorized modifications.
+### See discussion in 10.5 above
+
+### 10.5.3 Promptly back up audit trail files to a centralized log server
+### See discussion in 10.5 above
+
+### 10.5.4 Write logs for external-facing technologies onto a secure,
+### centralized, internal log serve
+### See discussion in 10.5 above
+
+### 10.5.5 Use file-integrity monitoring or change-detection software on logs
+### -a always,exit -F dir=/var/log/audit/ -F perm=wa -F key=10.5.5-modification-audit
 
 -w /var/log/audit/ -p wra -k T1005_Data_From_Local_System_audit_log
 #### macOS
@@ -221,24 +247,45 @@
 -a always,exit -F arch=b64 -F exe=/usr/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
 
 ## Access to all audit trails
+## PCI-DSS
+## 10.2.3 Access to all audit trails.
 
 ### ausearch
+### PCI-DSS
+### 10.2.3 Access to all audit trails.
 -a always,exit -F path=/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_audit_log
 
+### PCI-DSS
+### 10.2.4 Invalid logical access attempts. This is naturally met by pam. You
+### can find these events with: ausearch --start today -m user_login -sv no -i
+
+### PCI-DSS
+### 10.2.5.a Use of I&A mechanisms is logged. Pam naturally handles this.
+### you can find the events with:
+###   ausearch --start today -m user_auth,user_chauthtok -i
+
 ### aureport
+### PCI-DSS
+### 10.2.3 Access to all audit trails.
 -a always,exit -F path=/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_audit_log
 
 ### aulast
+### PCI-DSS
+### 10.2.3 Access to all audit trails.
 -a always,exit -F path=/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_audit_log
 
 ### aulastlogin
+### PCI-DSS
+### 10.2.3 Access to all audit trails.
 -a always,exit -F path=/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_audit_log
 
 ### auvirt
+### PCI-DSS
+### 10.2.3 Access to all audit trails.
 -a always,exit -F path=/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_audit_log
 -a always,exit -F path=/usr/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_audit_log
 
@@ -614,6 +661,9 @@
 -a always,exit -F arch=b64 -S swapon -S swapoff -F auid!=-1 -k swap
 
 ## Time Related Events
+### PCI-DSS
+### 10.4.2b Time data is protected.
+### We will place rules to check time synchronization
 
 -a always,exit -F arch=b32 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -k time
 -a always,exit -F arch=b64 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -k time
@@ -677,6 +727,10 @@
 -w /etc/anacrontab -p wa -k T1168_Local_Job_Scheduling
 
 ## User, group, password databases
+## PCI-DSS
+## 10.2.5.c All changes, additions, or deletions to any account are logged
+## This is implicitly covered by shadow-utils. We will place some rules
+## in case someone tries to hand edit the trusted databases
 
 ### /etc/group
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
@@ -1469,19 +1523,30 @@
 #-w /usr/sbin/traceroute -p x -k sbin_susp
 -w /usr/sbin/ufw -p x -k sbin_susp
 
-## dbus-send invocation
 ### may indicate privilege escalation CVE-2021-3560
 
+#### dbus-send invocation
 -w /usr/bin/dbus-send -p x -k dbus_send
 -w /usr/sbin/dbus-send -p x -k dbus_send
 
-## gdbus
+#### gdbus
 -w /usr/bin/gdbus -p x -k gdubs_call
 -w /usr/sbin/gdbus -p x -k gdubs_call
 
-## busctl
+#### busctl
 -w /usr/bin/busctl -p x -k busctl_call
 -w /usr/sbin/busctl -p x -k busctl_call
+
+## PCI-DSS
+## 10.2.1 Implement audit trails to detect user accesses to cardholder data
+## This would require a watch on the database that excludes the daemon's
+## access. This rule is commented out due to needing a path name
+#-a always,exit -F path=path-to-db -F auid>=1000 -F auid!=unset -F uid!=daemon-acct -F perm=r -F key=10.2.1-cardholder-access
+
+## PCI-DSS
+## 10.2.2 Log administrative action. To meet this, you need to enable tty
+## logging. The pam config below should be placed into su and sudo pam stacks.
+## session   required pam_tty_audit.so disable=* enable=root
 
 ## pkexec invocation
 ### may indicate privilege escalation CVE-2021-4034
@@ -1506,7 +1571,13 @@
 ### https://www.suse.com/support/kb/doc/?id=000020564
 ### http://packetstormsecurity.com/files/166200/Polkit-pkexec-Privilege-Escalation.html
 
--w /usr/bin/pkexec -p x -k pkexec
+#-w /usr/bin/pkexec -p x -k pkexec
+## Special case for pkexec. It is not audit aware, specifically watch it
+-a always,exit -F path=/usr/bin/pkexec -F perm=x -F -k pkexec
+
+## Special case for systemd-run. It is not audit aware, specifically watch it
+-a always,exit -F path=/usr/bin/systemd-run -F perm=x -F auid!=unset -F -k systemd-run
+
 
 # AF_SECURITY -------------------------------------------------------------------------------
 ## Uncomment only if tap interface is configured
@@ -1822,6 +1893,7 @@
 ### https://docs.npmjs.com/cli/v6/commands/npm-audit
 
 -w /usr/bin/npm -p x -k T1072_Third_Party_Software
+-w /usr/sbin/npm -p x -k T1072_Third_Party_Software
 
 ## Comprehensive Perl Archive Network (CPAN) (CPAN installs)
 ### T1072 third party software
