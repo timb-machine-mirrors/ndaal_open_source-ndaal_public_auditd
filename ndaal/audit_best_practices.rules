@@ -456,7 +456,7 @@
 -w /usr/bin/qemu -p x -k qemu
 -w /usr/bin/qemu-system-x86_64 -p x -k qemu-system-x86_64
 
--a always,exit -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k qemu-bridge-helper
+-a always,exit -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=-1 -k qemu-bridge-helper
 
 #### qemu on macOS
 ##### https://wiki.qemu.org/Hosts/Mac
@@ -683,11 +683,11 @@
 -a exit,always -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -k time
 -a exit,always -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -k time
 
--a exit,always -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k time
--a exit,always -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k time
+-a exit,always -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0  -k time
+-a exit,always -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0  -k time
 
--a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k time    
--a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=4294967295 -F exit=0  -k time
+-a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0  -k time    
+-a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0  -k time
 
 -a always,exit -F arch=b32 -S clock_settime -k T1070.006_3
 -a always,exit -F arch=b64 -S clock_settime -k T1070.006_4
@@ -751,8 +751,8 @@
 -w /etc/group -p wa -k T1087_Account_Discovery
 
 ### /etc/passwd
--a always,exit -F arch=b32 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1087_Account_Discovery
--a always,exit -F arch=b64 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=-1 -k T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=-1 -k T1087_Account_Discovery
 
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
@@ -760,8 +760,8 @@
 -w /etc/passwd -p wa -k T1087_Account_Discovery
 
 ### /etc/shadow
--a always,exit -F arch=b32 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1087_Account_Discovery
--a always,exit -F arch=b64 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=-1 -k T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=-1 -k T1087_Account_Discovery
 
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
@@ -789,8 +789,8 @@
 
 ## T1548 Abuse Elevation Control Mechanism
 
--a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1548_Abuse_Elevation_Control_Mechanism
--a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1548_Abuse_Elevation_Control_Mechanism
+-a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -k T1548_Abuse_Elevation_Control_Mechanism
+-a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -k T1548_Abuse_Elevation_Control_Mechanism
 
 ## T1169 Sudo
 
@@ -803,8 +803,8 @@
 
 #### The purpose of this rule is to detect when an admin may be abusing power
 #### by looking in user's home dir.
--a always,exit -F arch=b32 -F dir=/home -F uid=0 -F auid>=500 -F auid!=4294967295 -C auid!=obj_uid -k T1169_Sudo
--a always,exit -F arch=b64 -F dir=/home -F uid=0 -F auid>=500 -F auid!=4294967295 -C auid!=obj_uid -k T1169_Sudo
+-a always,exit -F arch=b32 -F dir=/home -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
+-a always,exit -F arch=b64 -F dir=/home -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
 
 ## Passwd
 ## -w /usr/bin/passwd -p x -k passwd_modification
@@ -1089,55 +1089,55 @@
 -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -k T1166_Seuid_and_Setgid
 
 ### ping
--a always,exit -F path=/bin/ping -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/bin/ping6 -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/ping -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/ping6 -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### umount
--a always,exit -F path=/bin/umount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/umount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/umount -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/umount -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### mount
--a always,exit -F path=/bin/mount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/mount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/mount -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/mount -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### fusermount
--a always,exit -F path=/bin/fusermount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/fusermount -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/fusermount -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/fusermount -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 
 ### NFS mount
--a always,exit -F path=/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### usernetctl
--a always,exit -F path=/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### pwck
--a always,exit -F path=/sbin/pwck -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/pwck -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### wall
--a always,exit -F path=/sbin/pwck -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/wall -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/wall -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### netreport
--a always,exit -F path=/sbin/netreport -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/netreport -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/sbin/netreport -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/netreport -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### postdrop
 #### V-72175 - All uses of the postdrop command must be audited.
--a always,exit -F path=/sbin/postdrop -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/postdrop -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/sbin/postdrop -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/postdrop -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### postqueue
 #### V-72177 - All uses of the postqueue command must be audited.
--a always,exit -F path=/sbin/postqueue -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/postqueue -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/sbin/postqueue -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/postqueue -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### polkit
--a always,exit -F path=/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### System Security Services Daemon (SSSD)
 #### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system-level_authentication_guide/configuring_services
@@ -1147,107 +1147,107 @@
 -w /etc/sssd/sssd.conf -p x -k T1078_Valid_Accounts
 -w /etc/openldap/ldap.conf -p x -k T1078_Valid_Accounts
 
--a always,exit -F path=/usr/libexec/sssd/p11_child -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/sssd/krb5_child -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/sssd/ldap_child -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/sssd/selinux_child -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/sssd/proxy_child -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/sssd/p11_child -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/sssd/krb5_child -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/sssd/ldap_child -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/sssd/selinux_child -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/sssd/proxy_child -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### Xorg
--a always,exit -F path=/bin/Xorg -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/Xorg -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/Xorg -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/Xorg -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### chfn
--a always,exit -F path=/bin/chfn -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### userhelper
 ### V-72157 - All uses of the userhelper command must be audited.
--a always,exit -F path=/sbin/userhelper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/userhelper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/sbin/userhelper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/userhelper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### staprun
--a always,exit -F path=/bin/staprun -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/staprun -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/staprun -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/staprun -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### gpasswd
 ### V-72153 - All uses of the gpasswd command must be audited.
--a always,exit -F path=/bin/gpasswd -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/gpasswd -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/gpasswd -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/gpasswd -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### chage
--a always,exit -F path=/bin/chage -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chage -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/chage -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chage -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### chfn
--a always,exit -F path=/bin/chfn -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### chsh
--a always,exit -F path=/bin/chsh -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chsh -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/chsh -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chsh -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### dbus
--a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### vte-2.91
--a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### kde4
--a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/kde4/kdesud -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/kde4/kdesud -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
 ### setfiles
--a always,exit -F path=/usr/bin/setfiles -F perm=x -F auid>=500 -F auid!=4294967295 -k -F T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/setfiles -F perm=x -F auid>=500 -F auid!=4294967295 -k -F T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/setfiles -F perm=x -F auid>=500 -F auid!=-1 -k -F T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/setfiles -F perm=x -F auid>=500 -F auid!=-1 -k -F T1078_Valid_Accounts
 
 ### spice-gtk
--a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
--a always,exit -F path=/usr/sbin/userdel -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/userdel -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 # V-72159 - All uses of the su command must be audited.
--a always,exit -F path=/bin/su -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/bin/chgrp -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/su -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/bin/chgrp -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 # V-72185 - All uses of the pam_timestamp_check command must be audited.
--a always,exit -F path=/sbin/pam_timestamp_check -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pam_timestamp_check -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 # V-72151 - All uses of the unix_chkpwd command must be audited.
--a always,exit -F path=/sbin/unix_chkpwd -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/suexec -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/newusers -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/groupdel -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/sbin/unix_chkpwd -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/suexec -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/newusers -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/groupdel -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 # V-72135 - All uses of the semanage command must be audited.
--a always,exit -F path=/usr/sbin/semanage -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/ccreds_validate -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/semanage -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/ccreds_validate -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 # V-72179 - All uses of the ssh-keysign command must be audited.
--a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rlogin -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rlogin -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 # V-72169 - All uses of the sudoedit command must be audited.
--a always,exit -F path=/usr/bin/sudoedit -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/at -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rsh -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/kgrantpty -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/crontab -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/sudoedit -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/at -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rsh -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/kgrantpty -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/crontab -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 # V-72161 - All uses of the sudo command must be audited.
--a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rcp -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/passwd -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/newgrp -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/newrole -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=4294967295 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rcp -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/passwd -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/newgrp -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/newrole -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 # V-72137 - All uses of the setsebool command must be audited.
--a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=500 -F auid!=4294967295 -k V-72137
+-a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=500 -F auid!=-1 -k V-72137
 
 ## Media Export Related Events
 ### Ensure auditd Collects Information on Exporting to Media (successful)
 
--a always,exit -F arch=b32 -S mount -F auid>=500 -F auid!=4294967295 -k T1052_Exfiltration_Over_Physical_Medium
--a always,exit -F arch=b64 -S mount -F auid>=500 -F auid!=4294967295 -k T1052_Exfiltration_Over_Physical_Medium
+-a always,exit -F arch=b32 -S mount -F auid>=500 -F auid!=-1 -k T1052_Exfiltration_Over_Physical_Medium
+-a always,exit -F arch=b64 -S mount -F auid>=500 -F auid!=-1 -k T1052_Exfiltration_Over_Physical_Medium
 
 ## Session initiation information
 ### T1108_Redundant_Access
@@ -1290,28 +1290,28 @@
 ### -a always,exit -F arch=b64 -S removexattr -F auid>=1000 -F auid!=-1 -k perm_mod
 ### -a always,exit -F arch=b64 -S setxattr -F auid>=1000 -F auid!=-1 -k perm_mod
 
--a always,exit -F dir=/home -F uid=0 -F auid>=500 -F auid!=4294967295 -C auid!=obj_uid -k T1169_Sudo
+-a always,exit -F dir=/home -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
 
--a always,exit -F arch=b32 -S chmod -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S chmod  -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S chmod -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S chmod  -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 
--a always,exit -F arch=b32 -S chown -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S chown -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S chown -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S chown -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 
--a always,exit -F arch=b32 -S fchmod -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S fchmod -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S fchmod -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S fchmod -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 
--a always,exit -F arch=b32 -S fchmodat -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S fchmodat -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S fchmodat -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S fchmodat -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 
--a always,exit -F arch=b32 -S fchown -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S fchown -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S fchown -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S fchown -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 
--a always,exit -F arch=b32 -S fchownat -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S fchownat -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S fchownat -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S fchownat -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 
--a always,exit -F arch=b32 -S lchown -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S lchown -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S lchown -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S lchown -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 
 ### removexattr
 -a always,exit -F arch=b32 -S removexattr -F auid>=500 -F auid!=unset -k T1166_Seuid_and_Setgid
@@ -1335,21 +1335,21 @@
 -a always,exit -F arch=b64 -S fremovexattr -F auid=0 -k T1166_Seuid_and_Setgid
 
 ### lsetxattr
--a always,exit -F arch=b32 -S lsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S lsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S lsetxattr -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S lsetxattr -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 
 -a always,exit -F arch=b32 -S lsetxattr -F auid=0 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S lsetxattr -F auid=0 -k T1166_Seuid_and_Setgid
 
 ### setxattr
--a always,exit -F arch=b32 -S setxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S setxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S setxattr -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S setxattr -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b32 -S setxattr -F auid=0 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S setxattr -F auid=0 -k T1166_Seuid_and_Setgid
 
 ### fsetxattr
--a always,exit -F arch=b32 -S fsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S fsetxattr -F auid>=500 -F auid!=4294967295 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b32 -S fsetxattr -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S fsetxattr -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b32 -S fsetxattr -F auid=0 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S fsetxattr -F auid=0 -k T1166_Seuid_and_Setgid
 
@@ -2046,8 +2046,8 @@
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_file_deletion_events_unlinkat
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_file_deletion_events_renameat
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_file_deletion_events_unlink
--a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=4294967295 -k T1107_File_Deletion
--a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=4294967295 -k T1107_File_Deletion
+-a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -k T1107_File_Deletion
+-a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -k T1107_File_Deletion
 
 -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid=0 -k T1070_Indicator_Removal_on_Host 
 -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid=0 -k T1070_Indicator_Removal_on_Host 
@@ -2189,11 +2189,11 @@
 -w /usr/bin/dig -p x -k T1018_Remote_system_Discovery
 -w /usr/sbin/dig -p x -k T1018_Remote_system_Discovery
 
--a always,exit -F arch=b32 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1018_Remote_system_Discovery
--a always,exit -F arch=b64 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1018_Remote_system_Discovery
+-a always,exit -F arch=b32 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_system_Discovery
+-a always,exit -F arch=b64 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_system_Discovery
 
--a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1018_Remote_system_Discovery
--a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1018_Remote_system_Discovery
+-a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_system_Discovery
+-a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_system_Discovery
 
 ## T1081 Credentials In Files
 
@@ -2345,8 +2345,8 @@
 
 -w /etc/os-release -p r -k T1082_System_Information_Discovery
 
--a always,exit -F arch=b32 -F path=/etc/hostname -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1082_System_Information_Discovery
--a always,exit -F arch=b64 -F path=/etc/hostname -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/etc/hostname -S open -S openat -F auid>=500 -F auid!=-1 -k T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/etc/hostname -S open -S openat -F auid>=500 -F auid!=-1 -k T1082_System_Information_Discovery
 
 ## T1040 Network Sniffing
 
@@ -2438,8 +2438,8 @@
 #### T1133_External_Remote_Services
 -w /usr/sbin/proftpd -p x -k T1133_External_Remote_Services
 
--a always,exit -F arch=b32 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1133_External_Remote_Services
--a always,exit -F arch=b64 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=4294967295 -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=-1 -k T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=-1 -k T1133_External_Remote_Services
 
 ### atftpd
 #### https://sourceforge.net/projects/atftp/
