@@ -531,20 +531,69 @@
 -w /usr/local/bin/VirtualBox -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/VirtualBoxVM -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/VBoxManage -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/VBoxVRDP -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/VBoxHeadless -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vboxwebsrv -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/local/bin/VBoxAudioTest -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/VBoxAutostart -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/VBoxBugReport -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/VBoxBalloonCtrl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/VBoxAutostart -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/VBoxDTrace -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/VBoxVRDP -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/VBoxHeadless -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/VBoxManage -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/VirtualBoxVM -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /usr/local/bin/vboximg-mount -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vboxwebsrv -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/vbox-img -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
 -w /Library/LaunchDaemons/org.virtualbox.startup.plist -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /Library/Application Support/VirtualBox/LaunchDaemons/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /Library/Application Support/VirtualBox/VBoxDrv.kext/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /Library/Application Support/VirtualBox/VBoxUSB.kext/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /Library/Application Support/VirtualBox/VBoxNetFlt.kext/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /Library/Application Support/VirtualBox/VBoxNetAdp.kext/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+### VMware Fusion on macOS
+
+-w /usr/local/bin/vmware-aewp -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-rawdiskAuthTool -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-vmdkserver -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-authd -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-rawdiskCreator -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-vmx -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-cloneBootCamp -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-remotemks -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-vmx-debug -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-id -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-usbarbitrator -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-vmx-stats -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-ntfs -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmware-vdiskmanager -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-w /Library/Application Support/VMware/VMware Fusion/AdminWritable/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /Library/Application Support/VMware/VMware Fusion/Shared/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+#### Tools images ("/Library/Application Support/VMware Fusion/isoimages/")
+-w /Library/Application Support/VMware Fusion/isoimages/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /Library/Application Support/VMware/VMware Fusion/isoimages/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+#### https://communities.vmware.com/t5/VMware-Fusion-Documents/A-Beginner-s-Guide-to-VMware-Fusion/ta-p/2797381
+#### Fusion UI log ("/Users/yourusername/Library/Logs/VMware Fusion/vmware-vmfusion.log")
+# -w /Users/yourusername/Library/Logs/VMware Fusion  -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+#### Just as the vmware-vmx process creates vmware.log, the Fusion UI  process creates this log. 
+#### Like vmware.log, this is a rotating log.
+#### You shouldn't normally have to deal with these, Fusion should  automatically take care 
+#### of connecting them to the guest when you choose  Virtual Machine > Install VMware Tools.
+#### User-wide configuration, essentially .vmx defaults. Individual .vmx  files override this. 
+#### ("/Users/yourusername/Library/Preferences/VMware  Fusion/config")
+# -w /Users/yourusername/Library/Preferences/VMware  -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+#### User-wide preferences, mostly UI controls. Individual .vmx settings  do not override this because 
+#### these settings do not apply to individual  VMs. ("/Users/yourusername/Library/Preferences/VMware Fusion/preferences")
+# -w /Users/yourusername/Library/Preferences/VMware Fusion/preferences  -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+#### Note the difference between the config and preferences files is  mostly by convention, 
+#### it's possible (but bad practice) to mix entries  between them. This doesn't always work, though.
+
+ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 ### Parallels Desktop on macOS
 #### https://www.parallels.com/products/desktop/
