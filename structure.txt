@@ -1,20 +1,35 @@
 .
+├── LICENSE
 ├── README.md
+├── SECURITY.md
+├── SECURITY.rst
 ├── content_long_list.txt
 ├── content_summary.txt
 ├── dataset
-│   ├── audit_best_practices.rules
-│   └── placeholder.txt
+│   └── audit_best_practices.rules
 ├── dep
 │   └── placeholder.txt
 ├── documentation
-│   ├── placeholder.txt
+│   ├── code_of_conduct.md
 │   └── scorecard
-│       └── placeholder.txt
+│       ├── placeholder.txt
+│       └── scorecard.md
 ├── example
-│   └── placeholder.txt
+│   ├── 10-base-config.rules
+│   ├── 10-no-audit.rules
+│   ├── 11-loginuid.rules
+│   ├── 12-cont-fail.rules
+│   ├── 12-ignore-error.rules
+│   ├── 20-dont-audit.rules
+│   ├── 42-injection.rules
+│   ├── example_Debian_11_audit.rules
+│   ├── example_Debian_12_audit.rules
+│   └── example_SLES_11_SP3_audit.rules
+├── humans.txt
 ├── ndaal
 │   └── audit_best_practices.rules
+├── process_scorecard_results.py
+├── repo_setup.sh
 ├── res
 │   └── placeholder.txt
 ├── robots.txt
@@ -25,6 +40,33 @@
 ├── test
 │   └── placeholder.txt
 └── tools
+    ├── Ansible_Role_Auditd
+    │   ├── README.md
+    │   ├── defaults
+    │   │   └── main
+    │   │       └── auditd.yml
+    │   ├── handlers
+    │   │   └── main.yml
+    │   ├── molecule
+    │   │   └── default
+    │   │       ├── converge.yml
+    │   │       ├── molecule.yml
+    │   │       ├── tests
+    │   │       │   ├── __pycache__
+    │   │       │   │   └── test_default.cpython-39-pytest-7.4.0.pyc
+    │   │       │   └── test_default.py
+    │   │       └── verify.yml
+    │   ├── tasks
+    │   │   ├── Debian.yml
+    │   │   ├── RedHat.yml
+    │   │   ├── Suse.yml
+    │   │   ├── assert.yml
+    │   │   └── main.yml
+    │   ├── templates
+    │   │   ├── auditd.conf.j2
+    │   │   └── syslog.conf.j2
+    │   └── vars
+    │       └── main.yml
     └── placeholder.txt
 
-11 directories, 17 files
+21 directories, 48 files
