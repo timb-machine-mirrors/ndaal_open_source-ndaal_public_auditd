@@ -12,7 +12,6 @@
 ├── documentation
 │   ├── code_of_conduct.md
 │   └── scorecard
-│       ├── placeholder.txt
 │       └── scorecard.md
 ├── example
 │   ├── 10-base-config.rules
@@ -69,4 +68,4 @@
     │       └── main.yml
     └── placeholder.txt
 
-21 directories, 48 files
+21 directories, 47 files
