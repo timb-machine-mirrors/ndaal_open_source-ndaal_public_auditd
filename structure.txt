@@ -27,8 +27,6 @@
 ├── humans.txt
 ├── ndaal
 │   └── audit_best_practices.rules
-├── process_scorecard_results.py
-├── repo_setup.sh
 ├── res
 │   └── placeholder.txt
 ├── robots.txt
@@ -68,4 +66,4 @@
     │       └── main.yml
     └── placeholder.txt
 
-21 directories, 47 files
+22 directories, 45 files
