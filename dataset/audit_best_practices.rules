@@ -303,39 +303,39 @@
 
 # Keep an eye on Docker
 
--w /usr/bin/docker -p docker
--w /usr/sbin/docker -p docker
+-w /usr/bin/docker -k docker
+-w /usr/sbin/docker -k docker
 ## macOS
 -w /usr/local/bin/docker -k docker
 
--w /usr/bin/docker-init -p docker
--w /usr/sbin/docker-init -p docker
+-w /usr/bin/docker-init -k docker
+-w /usr/sbin/docker-init -k docker
 
--w /usr/sbin/docker-proxy -p docker
+-w /usr/sbin/docker-proxy -k docker
 
--w /usr/bin/dockerd -p docker
--w /usr/sbin/dockerd -p docker
+-w /usr/bin/dockerd -k docker
+-w /usr/sbin/dockerd -k docker
 
--w /usr/sbin/ovrouter -p docker
+-w /usr/sbin/ovrouter -k docker
 
--w /var/lib/docker -p docker
--w /etc/docker -p docker
+-w /var/lib/docker -k docker
+-w /etc/docker -k docker
 
--w /lib/systemd/system/docker.service -p docker
--w /usr/lib/systemd/system/docker.service -p docker
+-w /lib/systemd/system/docker.service -k docker
+-w /usr/lib/systemd/system/docker.service -k docker
 
--w /lib/systemd/system/docker.socket -p docker
--w /usr/lib/systemd/system/docker.socket -p docker
+-w /lib/systemd/system/docker.socket -k docker
+-w /usr/lib/systemd/system/docker.socket -k docker
 
--w /etc/default/docker -p docker
--w /etc/docker/daemon.json -p docker
--w /etc/init.d/docker -p docker
+-w /etc/default/docker -k docker
+-w /etc/docker/daemon.json -k docker
+-w /etc/init.d/docker -k docker
 
--w /usr/bin/docker-containerd -p docker
--w /usr/sbin/docker-containerd -p docker
+-w /usr/bin/docker-containerd -k docker
+-w /usr/sbin/docker-containerd -k docker
 
--w /usr/bin/docker-runc -p docker
--w /usr/sbin/docker-runc -p docker
+-w /usr/bin/docker-runc -k docker
+-w /usr/sbin/docker-runc -k docker
 
 ## The current rule:
 ## -w /var/lib/docker -k docker
@@ -362,18 +362,18 @@
 
 
 ## docker-compose
--w /usr/bin/docker-compose -p docker-compose
+-w /usr/bin/docker-compose -k docker-compose
 
 ## docker-registry
--w /etc/docker/registry/config.yml -p docker
+-w /etc/docker/registry/config.yml -k docker
 
--w /lib/systemd/system/docker-registry.service -p docker-registry
--w /usr/lib/systemd/system/docker-registry.service -p docker-registry
+-w /lib/systemd/system/docker-registry.service -k docker-registry
+-w /usr/lib/systemd/system/docker-registry.service -k docker-registry
 
--w /etc/init.d/docker-registry -p docker-registry
+-w /etc/init.d/docker-registry -k docker-registry
 
--w /usr/bin/docker-registry -p docker-registry
--w /usr/sbin/docker-registry -p docker-registry
+-w /usr/bin/docker-registry -k docker-registry
+-w /usr/sbin/docker-registry -k docker-registry
 
 ## Keep an eye on podman
 ### https://github.com/containers/podman
@@ -554,6 +554,7 @@
 -w /Library/Application Support/VirtualBox/VBoxNetAdp.kext/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 ### VMware Fusion on macOS
+#### https://docs.vmware.com/en/VMware-Fusion/index.html
 
 -w /usr/local/bin/vmware-aewp -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/vmware-rawdiskAuthTool -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
@@ -568,6 +569,7 @@
 -w /usr/local/bin/vmware-usbarbitrator -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/vmware-vmx-stats -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/vmware-ntfs -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/local/bin/vmrun -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/local/bin/vmware-vdiskmanager -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 -w /Library/Application Support/VMware/VMware Fusion/AdminWritable/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
@@ -616,6 +618,7 @@
 ### We put these early because audit is a first match wins system.
 
 ## Ignore SELinux AVC records
+## https://github.com/Neo23x0/auditd/issues/10
 
 -a always,exclude -F msgtype=AVC
 
@@ -1548,6 +1551,11 @@
 ## Added to catch netcat on Ubuntu
 -w /bin/nc.openbsd -p x -k susp_activity
 -w /bin/nc.traditional -p x -k susp_activity
+
+## https://www.trendmicro.com/en_us/research/23/i/earth-lusca-employs-new-linux-backdoor.html
+
+-w /dev/ptmx -p x -k susp_activity_Earth_Lusca
+-w /dev/pts -p wa -k  susp_activity_Earth_Lusca
 
 ## Sbin suspicious activity
 
@@ -2698,6 +2706,23 @@
 -w /usr/local/lib64/ -p wa -k binaries
 -w /usr/libexec/ -p wa -k binaries
 -w /usr/local/libexec/ -p wa -k binaries
+
+# cfg2html
+## https://github.com/cfg2html/cfg2html
+
+-w /etc/cfg2html/default.conf -p wa -k cfg2html
+-w /etc/cfg2html/local.conf -p wa -k cfg2html
+-w /etc/cfg2html/files -p wa -k cfg2html
+-w /etc/cfg2html/systeminfo -p wa -k cfg2html
+-w /etc/cfg2html/plugins -p wa -k cfg2html
+
+# inxi
+## https://github.com/smxi/inxi
+## https://smxi.org/docs/inxi-installation.htm
+
+-w /etc/inxi.conf -p wa -k inxi
+-w /usr/bin/inxi -p wa -k inxi
+-w /usr/local/bin/inxi -p wa -k inxi
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
