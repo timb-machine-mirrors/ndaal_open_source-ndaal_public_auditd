@@ -2069,10 +2069,21 @@
 -w /usr/local/openssl/bin/openssl -p x -k T1140_Deobfuscate
 
 ## macOS
+-w /usr/bin/openssl -p x -k T1140_Deobfuscate
+-w /usr/local/bin/openssl -p x -k T1140_Deobfuscate
+
+# LibreSSL
+## https://www.libressl.org/
+
+## macOS
+## https://superuser.com/questions/1784424/is-openssl-is-an-alias-for-libressl-on-macos
+-w /usr/bin/openssl -p x -k T1140_Deobfuscate
 -w /usr/local/bin/openssl -p x -k T1140_Deobfuscate
 
 # wolfssl
 ## https://github.com/wolfSSL
+
+-w /usr/bin/wolfssl -p x -k T1140_Deobfuscate
 
 ## macOS
 -w /usr/local/bin/wolfssl -p x -k T1140_Deobfuscate
