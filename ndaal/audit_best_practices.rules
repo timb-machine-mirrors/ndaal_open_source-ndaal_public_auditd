@@ -1462,17 +1462,18 @@
 
 -w /usr/bin/wget -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/wget -p x -k T1219_Remote_Access_Tools
-### macOS
+#### macOS
 -w /usr/local/bin/wget -p x -k T1219_Remote_Access_Tools
 
 -w /usr/bin/curl -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/curl -p x -k T1219_Remote_Access_Tools
-### macOS
+#### macOS
 -w /usr/bin/curl -p x -k T1219_Remote_Access_Tools
+-w /usr/local/opt/curl/bin/curl -p x -k T1219_Remote_Access_Tools
 
 -w /usr/bin/base64 -p x -k T1140_Deobfuscate
 -w /usr/sbin/base64 -p x -k T1140_Deobfuscate
-### macOS
+#### macOS
 -w /usr/bin/base64 -p x -k T1140_Deobfuscate
 
 ### nc
@@ -1482,6 +1483,8 @@
 ### netcat
 -w /bin/netcat -p x -k T1219_Remote_Access_Tools
 -w /usr/bin/netcat -p x -k T1219_Remote_Access_Tools
+#### macOS
+-w /usr/local/bin/netcat -p x -k T1219_Remote_Access_Tools
 
 ### ncat
 -w /bin/ncat -p x -k T1219_Remote_Access_Tools
@@ -2460,12 +2463,23 @@
 -w /usr/bin/wireshark-qt -p x -k T1040_Network_Sniffing
 -w /usr/sbin/wireshark-qt -p x -k T1040_Network_Sniffing
 
+#### macOS
+-w /usr/local/Cellar/wireshark/ -p wa -k T1040_Network_Sniffing
+-w /usr/local/bin/udpdump -p x -k T1040_Network_Sniffing
+-w /usr/local/bin/sshdump -p x -k T1040_Network_Sniffing
+-w /usr/local/bin/randpktdump -p x -k T1040_Network_Sniffing
+-w /usr/local/bin/ciscodump -p x -k T1040_Network_Sniffing
+-w /usr/local/bin/androiddump -p x -k T1040_Network_Sniffing
+
 ### wifi-monitor
 -w /usr/bin/wifi-monitor -p x -k T1040_Network_Sniffing
 -w /usr/sbin/wifi-monitor -p x -k T1040_Network_Sniffing
 
 ### tcpdump
 -w /usr/bin/tcpdump -p x -k T1040_Network_Sniffing
+-w /usr/sbin/tcpdump -p x -k T1040_Network_Sniffing
+
+#### macOS
 -w /usr/sbin/tcpdump -p x -k T1040_Network_Sniffing
 
 ## T1005 Data from Local System
