@@ -1414,6 +1414,11 @@
 -a always,exit -F arch=b32 -S setuid -S setgid -S setreuid -S setregid -F exit=EPERM -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S setuid -S setgid -S setreuid -S setregid -F exit=EPERM -k T1166_Seuid_and_Setgid
 
+### getdents
+### https://github.com/deep-security/auditd-config/blob/master/audit.rules
+-a always,exit -F arch=b32 -S getdents -S getdents -F auid>=500 -F auid!=4294967295 -F exit=0 -k DIR_LIST
+-a always,exit -F arch=b64 -S getdents -S getdents -F auid>=500 -F auid!=4294967295 -F exit=0 -k DIR_LIST
+
 # Special Rules
 
 ## AWS specific rules
@@ -2350,6 +2355,9 @@
 -w /usr/sbin/semgrep -p x -k T1081_Credentials_In_Files
 ### macOS
 -w /usr/local/bin/semgrep -p x -k T1081_Credentials_In_Files
+
+-w /usr/bin/vi -p x -k T1081_Credentials_In_Files
+-w /usr/bin/vim -p x -k T1081_Credentials_In_Files
 
 ## T1083 File And Directory Discovery
 
