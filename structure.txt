@@ -1,4 +1,8 @@
 .
+├── CODE_OF_CONDUCT.md
+├── CODE_OF_CONDUCT.txt
+├── CODE_OF_CONDUCT_DE.md
+├── CODE_OF_CONDUCT_DE.txt
 ├── LICENSE
 ├── README.md
 ├── SECURITY.md
@@ -10,6 +14,7 @@
 ├── dep
 ├── documentation
 │   ├── code_of_conduct.md
+│   ├── robots.txt
 │   └── scorecard
 │       └── scorecard.md
 ├── example
@@ -61,4 +66,4 @@
         └── vars
             └── main.yml
 
-22 directories, 40 files
+22 directories, 45 files
