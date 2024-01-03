@@ -8,7 +8,6 @@
 ├── dataset
 │   └── audit_best_practices.rules
 ├── dep
-│   └── placeholder.txt
 ├── documentation
 │   ├── code_of_conduct.md
 │   └── scorecard
@@ -28,42 +27,38 @@
 ├── ndaal
 │   └── audit_best_practices.rules
 ├── res
-│   └── placeholder.txt
 ├── robots.txt
 ├── security.txt
 ├── src
-│   └── placeholder.txt
 ├── structure.txt
 ├── test
-│   └── placeholder.txt
 └── tools
-    ├── Ansible_Role_Auditd
-    │   ├── README.md
-    │   ├── defaults
-    │   │   └── main
-    │   │       └── auditd.yml
-    │   ├── handlers
-    │   │   └── main.yml
-    │   ├── molecule
-    │   │   └── default
-    │   │       ├── converge.yml
-    │   │       ├── molecule.yml
-    │   │       ├── tests
-    │   │       │   ├── __pycache__
-    │   │       │   │   └── test_default.cpython-39-pytest-7.4.0.pyc
-    │   │       │   └── test_default.py
-    │   │       └── verify.yml
-    │   ├── tasks
-    │   │   ├── Debian.yml
-    │   │   ├── RedHat.yml
-    │   │   ├── Suse.yml
-    │   │   ├── assert.yml
-    │   │   └── main.yml
-    │   ├── templates
-    │   │   ├── auditd.conf.j2
-    │   │   └── syslog.conf.j2
-    │   └── vars
-    │       └── main.yml
-    └── placeholder.txt
+    └── Ansible_Role_Auditd
+        ├── README.md
+        ├── defaults
+        │   └── main
+        │       └── auditd.yml
+        ├── handlers
+        │   └── main.yml
+        ├── molecule
+        │   └── default
+        │       ├── converge.yml
+        │       ├── molecule.yml
+        │       ├── tests
+        │       │   ├── __pycache__
+        │       │   │   └── test_default.cpython-39-pytest-7.4.0.pyc
+        │       │   └── test_default.py
+        │       └── verify.yml
+        ├── tasks
+        │   ├── Debian.yml
+        │   ├── RedHat.yml
+        │   ├── Suse.yml
+        │   ├── assert.yml
+        │   └── main.yml
+        ├── templates
+        │   ├── auditd.conf.j2
+        │   └── syslog.conf.j2
+        └── vars
+            └── main.yml
 
-22 directories, 45 files
+22 directories, 40 files

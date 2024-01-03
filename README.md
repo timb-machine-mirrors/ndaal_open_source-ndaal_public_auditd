@@ -1,4 +1,6 @@
-# ndaal_public_auditd
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
+
+# ndaal auditd public
 
 
 
@@ -15,14 +17,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://gitlab.com/ndaal_open_source/ndaal_public_auditd.git
+git remote add origin https://gitlab.com/ndaal_open_source/ndaal_auditd_public.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-- [ ] [Set up project integrations](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/settings/integrations)
+- [ ] [Set up project integrations](https://gitlab.com/ndaal_open_source/ndaal_auditd_public/-/settings/integrations)
 
 ## Collaborate with your team
 
@@ -46,9 +48,10 @@ Use the built-in continuous integration in GitLab.
 
 # Editing this README
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
+When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
 
 ## Suggestions for a good README
+
 Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
 ## Name
@@ -70,10 +73,10 @@ Within a particular ecosystem, there may be a common way of installing things, s
 Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
 ## Support
-create an issue here
+Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
 
 ## Roadmap
-create automated audit rule tests
+If you have ideas for releases in the future, it is a good idea to list them in the README.
 
 ## Contributing
 State if you are open to contributions and what your requirements are for accepting them.
@@ -86,27 +89,222 @@ You can also document commands to lint the code or run tests. These steps help t
 Show your appreciation to those who have contributed to the project.
 
 ## License
-Apache 2.0
+For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
 
+# Folder Structure
+The Folder Structure consist at least of the following components in our project:
 
-## Scorecard
+## Basic Folder Structure
+The Basic Folder Structure consist at least of the following folders:
 
-Aggregate score: 7.8 / 10
+### src Folder
+The source code folder! However, in languages that use headers (or if you have a framework for your application) don’t put those files in here.
 
-Check scores:
+### test Folder
+Unit tests, integration tests… go here.
 
+### .config Folder
+It should local configuration related to setup on local machine.
 
-|  SCORE  |        NAME         |             REASON             |                                                 DETAILS                                                 |                                             DOCUMENTATION/REMEDIATION                                              |
-|---------|---------------------|--------------------------------|---------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| 9 / 10 | Binary-Artifacts | binaries present in source code | Warn: binary detected: tools/Ansible_Role_Auditd/molecule/default/tests/__pycache__/test_default.cpython-39-pytest-7.4.0.pyc:1 | https://github.com/ossf/scorecard/blob/7ed886f1bd917d19cb9d6ce6c10e80e81fa31c39/docs/checks.md#binary-artifacts |
-| 1 / 10 | Code-Review | found 7 unreviewed changesets out of 8 -- score normalized to 1 |  | https://github.com/ossf/scorecard/blob/7ed886f1bd917d19cb9d6ce6c10e80e81fa31c39/docs/checks.md#code-review |
-| |   | 1 |   | / |   | 1 | 0 |   | | |   | C | o | d | e | - | R | e | v | i | e | w |   | | |   | f | o | u | n | d |   | 7 |   | u | n | r | e | v | i | e | w | e | d |   | c | h | a | n | g | e | s | e | t | s |   | o | u | t |   | o | f |   | 8 |   | - | - |   | s | c | o | r | e |   | n | o | r | m | a | l | i | z | e | d |   | t | o |   | 1 |   | | |   |   | | |   | h | t | t | p | s | : | / | / | g | i | t | h | u | b | . | c | o | m | / | o | s | s | f | / | s | c | o | r | e | c | a | r | d | / | b | l | o | b | / | 7 | e | d | 8 | 8 | 6 | f | 1 | b | d | 9 | 1 | 7 | d | 1 | 9 | c | b | 9 | d | 6 | c | e | 6 | c | 1 | 0 | e | 8 | 0 | e | 8 | 1 | f | a | 3 | 1 | c | 3 | 9 | / | d | o | c | s | / | c | h | e | c | k | s | . | m | d | # | c | o | d | e | - | r | e | v | i | e | w |   | |
-| |   | | |   |   |   | | |   | 1 |   | | |   |   |   | | |   | / |   | | |   |   |   | | |   | 1 |   | | |   | 0 |   | | |   |   |   | | |   | | |   | | |   |   |   | | |   | C |   | | |   | o |   | | |   | d |   | | |   | e |   | | |   | - |   | | |   | R |   | | |   | e |   | | |   | v |   | | |   | i |   | | |   | e |   | | |   | w |   | | |   |   |   | | |   | | |   | | |   |   |   | | |   | f |   | | |   | o |   | | |   | u |   | | |   | n |   | | |   | d |   | | |   |   |   | | |   | 7 |   | | |   |   |   | | |   | u |   | | |   | n |   | | |   | r |   | | |   | e |   | | |   | v |   | | |   | i |   | | |   | e |   | | |   | w |   | | |   | e |   | | |   | d |   | | |   |   |   | | |   | c |   | | |   | h |   | | |   | a |   | | |   | n |   | | |   | g |   | | |   | e |   | | |   | s |   | | |   | e |   | | |   | t |   | | |   | s |   | | |   |   |   | | |   | o |   | | |   | u |   | | |   | t |   | | |   |   |   | | |   | o |   | | |   | f |   | | |   |   |   | | |   | 8 |   | | |   |   |   | | |   | - |   | | |   | - |   | | |   |   |   | | |   | s |   | | |   | c |   | | |   | o |   | | |   | r |   | | |   | e |   | | |   |   |   | | |   | n |   | | |   | o |   | | |   | r |   | | |   | m |   | | |   | a |   | | |   | l |   | | |   | i |   | | |   | z |   | | |   | e |   | | |   | d |   | | |   |   |   | | |   | t |   | | |   | o |   | | |   |   |   | | |   | 1 |   | | |   |   |   | | |   | | |   | | |   |   |   | | |   |   |   | | |   | | |   | | |   |   |   | | |   | h |   | | |   | t |   | | |   | t |   | | |   | p |   | | |   | s |   | | |   | : |   | | |   | / |   | | |   | / |   | | |   | g |   | | |   | i |   | | |   | t |   | | |   | h |   | | |   | u |   | | |   | b |   | | |   | . |   | | |   | c |   | | |   | o |   | | |   | m |   | | |   | / |   | | |   | o |   | | |   | s |   | | |   | s |   | | |   | f |   | | |   | / |   | | |   | s |   | | |   | c |   | | |   | o |   | | |   | r |   | | |   | e |   | | |   | c |   | | |   | a |   | | |   | r |   | | |   | d |   | | |   | / |   | | |   | b |   | | |   | l |   | | |   | o |   | | |   | b |   | | |   | / |   | | |   | 7 |   | | |   | e |   | | |   | d |   | | |   | 8 |   | | |   | 8 |   | | |   | 6 |   | | |   | f |   | | |   | 1 |   | | |   | b |   | | |   | d |   | | |   | 9 |   | | |   | 1 |   | | |   | 7 |   | | |   | d |   | | |   | 1 |   | | |   | 9 |   | | |   | c |   | | |   | b |   | | |   | 9 |   | | |   | d |   | | |   | 6 |   | | |   | c |   | | |   | e |   | | |   | 6 |   | | |   | c |   | | |   | 1 |   | | |   | 0 |   | | |   | e |   | | |   | 8 |   | | |   | 0 |   | | |   | e |   | | |   | 8 |   | | |   | 1 |   | | |   | f |   | | |   | a |   | | |   | 3 |   | | |   | 1 |   | | |   | c |   | | |   | 3 |   | | |   | 9 |   | | |   | / |   | | |   | d |   | | |   | o |   | | |   | c |   | | |   | s |   | | |   | / |   | | |   | c |   | | |   | h |   | | |   | e |   | | |   | c |   | | |   | k |   | | |   | s |   | | |   | . |   | | |   | m |   | | |   | d |   | | |   | # |   | | |   | c |   | | |   | o |   | | |   | d |   | | |   | e |   | | |   | - |   | | |   | r |   | | |   | e |   | | |   | v |   | | |   | i |   | | |   | e |   | | |   | w |   | | |   |   |   | | |   | |
-| 9 / 10 | License | license file detected | Info: License file found in expected location: LICENSE:1 Warn: Any licence detected not an FSF or OSI recognized license: LICENSE:1 | https://github.com/ossf/scorecard/blob/7ed886f1bd917d19cb9d6ce6c10e80e81fa31c39/docs/checks.md#license |
-| 10 / 10 | Pinned-Dependencies | all dependencies are pinned | Info: GitHub-owned GitHubActions are pinned Info: Third-party GitHubActions are pinned Info: Dockerfile dependencies are pinned Info: no insecure (not pinned by hash) dependency downloads found in Dockerfiles Info: no insecure (not pinned by hash) dependency downloads found in shell scripts Info: Pip installs are pinned Info: npm installs are pinned | https://github.com/ossf/scorecard/blob/7ed886f1bd917d19cb9d6ce6c10e80e81fa31c39/docs/checks.md#pinned-dependencies |
-| 10 / 10 | Security-Policy | security policy file detected | Info: security policy file detected: SECURITY.md:1 Info: Found linked content: SECURITY.md:1 Info: Found disclosure, vulnerability, and/or timelines in security policy: SECURITY.md:1 Info: Found text in security policy: SECURITY.md:1 | https://github.com/ossf/scorecard/blob/7ed886f1bd917d19cb9d6ce6c10e80e81fa31c39/docs/checks.md#security-policy |
-| 10 / 10 | Vulnerabilities | no vulnerabilities detected |  | https://github.com/ossf/scorecard/blob/7ed886f1bd917d19cb9d6ce6c10e80e81fa31c39/docs/checks.md#vulnerabilities |
+### .build Folder
+This folder should contain all scripts related to build process (PowerShell, Docker compose…).
 
+### dep Folder
+This is the directory where all your dependencies should be stored.
+
+### documentation or doc Folder
+The documentation folder
+
+### repo_check_results Folder
+The repo check results folder
+
+### res Folder
+For all static resources in your project. For example, images.
+
+### samples Folder
+Providing “Hello World” & Co code that supports the documentation.
+
+### tools Folder
+Convenience directory for your use. Should contain scripts to automate tasks in the project, for example, build scripts, rename scripts. Usually contains .sh, .cmd files for example.
+
+## Repo folder structure
+
+Git Special Files go here
+
+### .gitignore
+List of blobs for git to ignore. Affects commands like git add and git clean. You may use gitignore.io to generate a clean and useful gitignore file.
+see also https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore
+
+### .gitattributes
+Let’s you define attributes on files (e.g., to change how files look in a diff).
+
+### .mailmap
+Lets you tell git that duplicate names or emails in the history are actually the same person.
+
+### .gitmodules
+Let’s you define submodules (subdirectories of your git repository which are checkouts of other git repositories).
+
+## GitHub Special Files & Folders
+
+### README File
+README or README.txt or README.md or README.rst etc. is a file that answer the What, Why and How of the project. Git like GitLab or GitHub will recognize and automatically surface the README to repository visitors. Here is an awesome list for more professional readme files.
+
+### LICENSE File
+LICENSE or LICENSE.txt or LICENSE.md etc. is a file that explains the legal licensing, such as any rights, any restrictions, any regulations, etc. 
+
+### CHANGELOG File
+CHANGELOG or CHANGELOG.txt or CHANGELOG.md or CHANGELOG.rst etc. is a file that describes what's happening in the repo. Version number increases, software updates, bug fixes… are examples of the file’s content.
+
+### CONTRIBUTORS File
+CONTRIBUTORS or CONTRIBUTORS.txt or CONTRIBUTORS.md etc. is a file that lists people who have contributed to the repo.
+
+### AUTHORS File
+AUTHORS or AUTHORS.txt or AUTHORS.md etc. is a file that lists people who are significant authors of the project, such as the people who are legally related to the work.
+
+### SUPPORT File
+SUPPORT or SUPPORT.txt or SUPPORT.md etc. is a file that explains how a reader can get help with the repository. GitHub links this file on the page "New Issue".
+
+### SECURITY File
+SECURITY (represented by security.txt and available here: https://ndaal.eu/.well-known/security.txt) describes your project's security policies, including a list of versions that are currently being maintained with security updates. It also gives instructions on how your users can submit a report of a vulnerability. Fore more details, check the following link.
+
+### CODE_OF_CONDUCT File
+CODE_OF_CONDUCT is a file that explains how to engage in a community and how to address any problems among members of your project's community. 
+
+Our CODE_OF_CONDUCT based on Contributor Covenant 2.1.
+
+### CONTRIBUTING File
+
+CONTRIBUTING is a file that explains how people should contribute, and that can help verify people are submitting well-formed pull requests and opening useful issues. GitHub links this file on page "New Issue" and the page "New Pull Request". This helps people understand how to contribute.
+
+### ACKNOWLEDGMENTS File
+ACKNOWLEDGMENTS or ACKNOWLEDGMENTS.txt or ACKNOWLEDGMENTS.md etc. is a file that describes related work, such as other projects that are dependencies, or libraries, or modules, or have their own copyrights or licenses that you want to include in your project.
+
+### CODEOWNERS File
+CODEOWNERS is a file that defines individuals or teams that are responsible for code in a repository. Code owners are automatically requested for review when someone opens a pull request that modifies code that they own. When someone with admin or owner permissions has enabled required reviews, they also can optionally require approval from a code owner before the author can merge a pull request in the repository.
+
+### FUNDING File
+funding.yml is a file to raise funding for or support your project.
+
+### ISSUE_TEMPLATE File
+When you add an issue template to your repository, project contributors will automatically see the template’s contents in the issue body. Templates customize and standardize the information you’d like included when contributors open issues. To add multiple issue templates to a repository create an ISSUE_TEMPLATE/ directory in your project root. Within that ISSUE_TEMPLATE/ directory you can create as many issue templates as you need, for example ISSUE_TEMPLATE/bugs.md. This list contains multiple templates for issues and pull requests.
+
+### PULL_REQUEST_TEMPLATE File
+When you add a PULL_REQUEST_TEMPLATE file to your repository, project contributors will automatically see the template's contents in the pull request body. Templates customize and standardize the information you'd like included when contributors create pull requests. You can create a PULL_REQUEST_TEMPLATE/ subdirectory in any of the supported folders to contain multiple pull request templates.
+
+## Other Files
+
+Special Files like the Software Bill of Materials (SBOM) or crawling and indexing information based on robots.txt go here
+
+### SBOM File
+sbom.json  is a file for Software Bill of Materials (SBOM). A Software Bill of Materials (SBOM) is a complete, formally structured list of components, libraries, and modules that are required to build (i.e. compile and link) a given piece of software and the supply chain relationships between them.
+
+- https://www.linuxfoundation.org/blog/blog/what-is-an-sbom
+- https://www.csoonline.com/article/573185/what-is-an-sbom-software-bill-of-materials-explained.html
+- 
+
+### humans.txt File
+What is humans.txt?
+It's an initiative for knowing the people behind a website. It's a TXT file that contains information about the different people who have contributed to building the website.
+Where is it located?
+In the site root. Just next to the robots.txt file.
+Why should I?
+You don't have to if you don't want. The only aim of this initiative is to know who the authors of the sites we visit are.
+Meta Name or humans.txt?
+This is not a fight, you don't have to choose one or the other. Humans.txt is just a way to have more information about the authors of the site.
+The internet is for humans...
+We are always saying that, but the only file we generate is one full of additional information for the searchbots: robots.txt. Then why not doing one for ourselves?
+- https://humanstxt.org/
+
+### robots.txt File
+The robots.txt file is to prevent the crawling and indexing of certain parts
+of your site by web crawlers and spiders run by sites like Yahoo!
+and Google. By telling these "robots" where not to go on your site,
+you save bandwidth and server resources.
+
+https://www.searchenginejournal.com/robots-txt-security-risks/289719/
+
+Security wise, robots.txt usage has two rules.
+
+Do not try to implement any security through robots.txt. The robots file is
+nothing more than a kind suggestion, and while most search engine crawlers 
+respect it, malicious crawlers have a good laugh and continue at their 
+business. If it's linked to, it can be found.
+
+Do not expose interesting information through robots.txt. Specifically,
+if you rely on the URL to control access to certain resources (which is a
+huge alarm bell by itself), adding it to robots.txt will only make the 
+problem worse: an attacker who scans robots.txt will now see the secret URL
+you were trying to hide, and concentrate efforts on that part of your site
+(you don't want it indexed, and it's named 
+'sekrit-admin-part-do-not-tell-anyone', so it's probably interesting).
+
+### structure.txt File
+output of tree of the repo
+
+### .gitleaks.toml File
+repo specific whitelists for secret scanning based on gitleaks
+
+### content_summary.txt File
+
+content_summary.txt File is created by the rust program tokei 
+in our CI/CD pipeline.
+Tokei is a program that displays statistics about your code. Tokei will show
+the number of files, total lines within those files and code, comments, and 
+blanks grouped by language. 
+
+This File represents a summary of these information.
+
+### content_long_list.txt File
+content_long_list.txt File is created by the rust program tokei 
+by our CI/CD pipeline.
+Tokei is a program that displays statistics about your code. Tokei will show
+the number of files, total lines within those files and code, comments, and 
+blanks grouped by language. 
+
+This File represents a detailed overview of these information.
+
+### scorecard File
+Scorecard assesses open source projects for security risks through a series
+of automated checks. It was created by OSS developers to help improve 
+the health of critical projects that the community depends on.
+
+You can use it to proactively assess and make informed decisions about 
+accepting security risks within your codebase. You can also use the tool 
+to evaluate other projects and dependencies, and work with maintainers 
+to improve codebases you might want to integrate.
+
+- https://securityscorecards.dev/
+
+We put the scorecard File scorecard.md in /documentation/scorecard/
+
+## Hints
+If you see only a placeholder.txt File in a folder you can ignore 
+this directory. It was automatically created by our CI/CD pipeline.
+
+### .gitkeep .placeholder placeholder.txt approach FILE
+Use an empty file called .gitkeep .placeholder placeholder.txt in order
+to force the presence of the folder in the versioning system.
+
+Although it may seem not such a big difference:
+
+- You use a file that has the single purpose of keeping the folder. 
+  You don't put there any info you don't want to put.
+
+  For instance, you should use READMEs as, well, READMEs with useful 
+  information, not as an excuse to keep the folder.
+
+  Separation of concerns is always a good thing, and you can still add a 
+  .gitignore to ignore unwanted files.
+
+- Naming it .gitkeep, .placeholder, placeholder.txt makes it very clear
+  and straightforward from the filename itself (and also to other developers,
+  which is good for a shared project and one of the core purposes of a 
+  Git repository) that this file is
+
+  - A file unrelated to the code (because of the leading dot and the name)
+  - A file clearly related to Git
+  - Its purpose (keep) is clearly stated and consistent and 
+    semantically opposed in its meaning to ignore
