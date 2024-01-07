@@ -39,32 +39,33 @@
 ├── structure.txt
 ├── test
 └── tools
-    └── Ansible_Role_Auditd
-        ├── README.md
-        ├── defaults
-        │   └── main
-        │       └── auditd.yml
-        ├── handlers
-        │   └── main.yml
-        ├── molecule
-        │   └── default
-        │       ├── converge.yml
-        │       ├── molecule.yml
-        │       ├── tests
-        │       │   ├── __pycache__
-        │       │   │   └── test_default.cpython-39-pytest-7.4.0.pyc
-        │       │   └── test_default.py
-        │       └── verify.yml
-        ├── tasks
-        │   ├── Debian.yml
-        │   ├── RedHat.yml
-        │   ├── Suse.yml
-        │   ├── assert.yml
-        │   └── main.yml
-        ├── templates
-        │   ├── auditd.conf.j2
-        │   └── syslog.conf.j2
-        └── vars
-            └── main.yml
+    ├── Ansible_Role_Auditd
+    │   ├── README.md
+    │   ├── defaults
+    │   │   └── main
+    │   │       └── auditd.yml
+    │   ├── handlers
+    │   │   └── main.yml
+    │   ├── molecule
+    │   │   └── default
+    │   │       ├── converge.yml
+    │   │       ├── molecule.yml
+    │   │       ├── tests
+    │   │       │   ├── __pycache__
+    │   │       │   │   └── test_default.cpython-39-pytest-7.4.0.pyc
+    │   │       │   └── test_default.py
+    │   │       └── verify.yml
+    │   ├── tasks
+    │   │   ├── Debian.yml
+    │   │   ├── RedHat.yml
+    │   │   ├── Suse.yml
+    │   │   ├── assert.yml
+    │   │   └── main.yml
+    │   ├── templates
+    │   │   ├── auditd.conf.j2
+    │   │   └── syslog.conf.j2
+    │   └── vars
+    │       └── main.yml
+    └── git_checkin_auditd.sh
 
-22 directories, 46 files
+22 directories, 47 files
