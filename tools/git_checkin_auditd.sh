@@ -65,7 +65,7 @@ DESTINATION="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_auditd_public/"
 echo "${DESTINATION}"
 
 cd "${DESTINATION}" || exit
-echo "${DESTINATION}"
+echo "Changed to the desired directory: ${DESTINATION}"
 
 git config --list
 "/${HOMEDIR}/${USERSCRIPT}/repos/scripts/git_credential.sh"
@@ -133,7 +133,7 @@ if [ ! -d "${DIRECTORY}" ]; then
     mkdir -p -v "${DIRECTORY}"
     touch "${DIRECTORY}/placeholder.txt"
     echo -e "${YELLOW} the directory ${DIRECTORY} is created"
-    wget --continue --verbose -N --tries=10 "https://raw.githubusercontent.com/deep-security/auditd-config/master/audit.rules" -P "${DIRECTORY}"
+    wget --continue --verbose -N --tries=10 --check-certificate "https://raw.githubusercontent.com/deep-security/auditd-config/master/audit.rules" -P "${DIRECTORY}"
     rm -f -v "${DIRECTORY}/placeholder.txt"
 fi
 
@@ -179,8 +179,9 @@ do
     echo " "
 
     #git branch master || true
-    git branch vPierre || true
-    git checkout vPierre || true
+    branch_name="vPierre"
+    git branch "${branch_name}" || true
+    git checkout "${branch_name}" || true
     
     git config pull.rebase false
     git pull --verbose
@@ -252,25 +253,25 @@ Function_Remove_placeholder_Files () {
 
 Function_Create_Default_Files_for_Repos () {
     echo "Create Default Files for Repos"
-    wget --continue --verbose -N --tries=10 "https://ndaal.eu/.well-known/security.txt" || true
-    wget --continue --verbose -N --tries=10 "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/blob/453358018843aae46da5be681a4635d24f7637c4/.gitignore" || true
+    wget --continue --verbose -N --tries=10 --check-certificate "https://ndaal.eu/.well-known/security.txt" || true
+    wget --continue --verbose -N --tries=10 --check-certificate "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/blob/453358018843aae46da5be681a4635d24f7637c4/.gitignore" || true
 
     echo "Create CODE_OF_CONDUCT Files for Repos"
-    wget --continue --verbose -N --tries=10 --output-document "CODE_OF_CONDUCT.txt" "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.txt"
-    wget --continue --verbose -N --tries=10 --output-document "CODE_OF_CONDUCT.md" "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md"
-    wget --continue --verbose -N --tries=10 --output-document "CODE_OF_CONDUCT_DE.txt" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.txt"
-    wget --continue --verbose -N --tries=10 --output-document "CODE_OF_CONDUCT_DE.md" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.md"
+    wget --continue --verbose -N --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT.txt" "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.txt"
+    wget --continue --verbose -N --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT.md" "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md"
+    wget --continue --verbose -N --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT_DE.txt" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.txt"
+    wget --continue --verbose -N --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT_DE.md" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.md"
 
     echo "Create robots.txt for Repos"
-    wget --continue --verbose -N --tries=10 --output-document "robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/blob/main/robots.txt"
-    wget --continue --verbose -N --tries=10 --output-document "${DESTINATION}documentation/robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/blob/main/robots.txt"
+    wget --continue --verbose -N --tries=10 --check-certificate --output-document "robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/blob/main/robots.txt"
+    wget --continue --verbose -N --tries=10 --check-certificate --output-document "${DESTINATION}documentation/robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/blob/main/robots.txt"
 
     echo "Create Vulnerability Disclosure Policy.md for Repos"
-    wget --continue --verbose -N --tries=10 "https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy/-/blob/da969cad350128a4b2166f774bfffab6bcb631a4/Vulnerability_Disclosure_Policy.md"
+    wget --continue --verbose -N --tries=10 --check-certificate "https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy/-/blob/da969cad350128a4b2166f774bfffab6bcb631a4/Vulnerability_Disclosure_Policy.md"
 }
 
 cd "${DESTINATION}" || exit
-echo "${DESTINATION}"
+echo "Changed to the desired directory: ${DESTINATION}"
 
 Function_Create_Default_Files_for_Repos
 Function_Remove_placeholder_Files
@@ -282,7 +283,7 @@ DESTINATION="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_auditd/"
 echo "${DESTINATION}"
 
 cd "${DESTINATION}" || exit
-echo "${DESTINATION}"
+echo "Changed to the desired directory: ${DESTINATION}"
 
 Function_Create_Default_Files_for_Repos
 Function_Create_several_Directories
