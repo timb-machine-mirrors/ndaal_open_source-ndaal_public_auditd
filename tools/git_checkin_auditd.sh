@@ -289,6 +289,7 @@ Function_Create_Default_Files_for_Repos
 Function_Create_several_Directories
 Function_Remove_placeholder_Files
 Function_Remove_Unwished_Files
+git repack -a -d -f --depth=250 --window=250
 Function_Create_Default_Information_for_Repos
 Function_Git_Push_Repos
 
