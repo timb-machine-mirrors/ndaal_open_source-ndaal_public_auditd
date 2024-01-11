@@ -58,11 +58,16 @@ echo "Home directory: ${HOMEDIR}"
 # Your user! In which context it SHOULD run
 echo "User script: ${USERSCRIPT}"
 
-readonly DIRDATE="$(date +"%Y-%m-%d")"
+DIRDATE="$(date +"%Y-%m-%d")"
+readonly DIRDATE
 echo "Current date: ${DIRDATE}"
 
 DESTINATION="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_auditd_public/"
 echo "${DESTINATION}"
+
+echo "Check if some tools are available"
+command -v "git" || { echo "git not found. Please install it."; exit 1; }
+command -v "wget" || { echo "wget not found. Please install it."; exit 1; }
 
 cd "${DESTINATION}" || exit
 echo "Changed to the desired directory: ${DESTINATION}"
@@ -194,7 +199,7 @@ Function_Git_Push_Repos () {
     echo "Git Push to Repos"
     echo " "
     git add --verbose -A || true
-    git commit -m "update collect test data" || true
+    git commit -m "update auditd" || true
     git push origin HEAD:master || true
     git push --verbose --force || true
 }
@@ -276,6 +281,7 @@ echo "Changed to the desired directory: ${DESTINATION}"
 Function_Create_Default_Files_for_Repos
 Function_Remove_placeholder_Files
 Function_Remove_Unwished_Files
+git repack -a -d -f --depth=250 --window=250
 Function_Create_Default_Information_for_Repos
 Function_Git_Push_Repos
 
