@@ -2498,20 +2498,20 @@
 ## T1105 remote file copy
 
 ### ftp
--w /usr/bin/ftp -p x -k T1105_remote_file_copy
--w /usr/sbin/ftp -p x -k T1105_remote_file_copy
+-w /usr/bin/ftp -p x -k T1105_Remote_File_Copy
+-w /usr/sbin/ftp -p x -k T1105_Remote_File_Copy
 
 ### sftp
--w /usr/bin/sftp -p x -k T1105_remote_file_copy
--w /usr/sbin/sftp -p x -k T1105_remote_file_copy
+-w /usr/bin/sftp -p x -k T1105_Remote_File_Copy
+-w /usr/sbin/sftp -p x -k T1105_Remote_File_Copy
 
 ### scp
--w /usr/bin/scp -p x -k T1105_remote_file_copy
--w /usr/sbin/scp -p x -k T1105_remote_file_copy
+-w /usr/bin/scp -p x -k T1105_Remote_File_Copy
+-w /usr/sbin/scp -p x -k T1105_Remote_File_Copy
 
 ### rsync
--w /usr/bin/rsync -p x -k T1105_remote_file_copy
--w /usr/sbin/rsync -p x -k T1105_remote_file_copy
+-w /usr/bin/rsync -p x -k T1105_Remote_File_Copy
+-w /usr/sbin/rsync -p x -k T1105_Remote_File_Copy
 
 ## T1133_External_Remote_Services
 -w /usr/sbin/sshd -p x -k T1133_External_Remote_Services
