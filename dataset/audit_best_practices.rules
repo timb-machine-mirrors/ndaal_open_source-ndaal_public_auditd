@@ -1958,13 +1958,13 @@
 -w /usr/bin/pip3 -p x -k T1072_Third_Party_Software
 -w /usr/local/bin/pip3 -p x -k T1072_Third_Party_Software
 
--w /usr/bin/pipx -p x -k T1072_third_party_software
--w /usr/local/bin/pipx -p x -k T1072_third_party_software
+-w /usr/bin/pipx -p x -k T1072_Third_Party_Software
+-w /usr/local/bin/pipx -p x -k T1072_Third_Party_Software
 
 ## Python
 ### T1072 third party software
--w /usr/bin/python -p x -k T1072_third_party_software
--w /opt/rh/rh-python36/root/usr/bin/python -p x -k T1072_third_party_software
+-w /usr/bin/python -p x -k T1072_Third_Party_Software
+-w /opt/rh/rh-python36/root/usr/bin/python -p x -k T1072_Third_Party_Software
 
 ## npm
 ### T1072 third party software
