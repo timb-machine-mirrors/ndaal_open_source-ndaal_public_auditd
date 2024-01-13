@@ -2253,23 +2253,23 @@
 
 ## T1018 Remote system Discovery
 
--w /usr/bin/arp -p x -k T1018_Remote_system_Discovery
--w /usr/sbin/arp -p x -k T1018_Remote_system_Discovery
+-w /usr/bin/arp -p x -k T1018_Remote_System_Discovery
+-w /usr/sbin/arp -p x -k T1018_Remote_System_Discovery
 
--w /usr/bin/nslookup -p x -k T1018_Remote_system_Discovery
--w /usr/sbin/nslookup -p x -k T1018_Remote_system_Discovery
+-w /usr/bin/nslookup -p x -k T1018_Remote_System_Discovery
+-w /usr/sbin/nslookup -p x -k T1018_Remote_System_Discovery
 
 ## dig
-### T1018_Remote_system_Discovery
+### T1018_Remote_System_Discovery
 ### https://github.com/polarityio/dig
--w /usr/bin/dig -p x -k T1018_Remote_system_Discovery
--w /usr/sbin/dig -p x -k T1018_Remote_system_Discovery
+-w /usr/bin/dig -p x -k T1018_Remote_System_Discovery
+-w /usr/sbin/dig -p x -k T1018_Remote_System_Discovery
 
--a always,exit -F arch=b32 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_system_Discovery
--a always,exit -F arch=b64 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_system_Discovery
+-a always,exit -F arch=b32 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_System_Discovery
 
--a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_system_Discovery
--a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_system_Discovery
+-a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_System_Discovery
 
 ## T1081 Credentials In Files
 
