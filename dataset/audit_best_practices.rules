@@ -1512,20 +1512,20 @@
 -w /usr/bin/socat -p x -k T1219_Remote_Access_Tools
 ## Double
 
-# -w /usr/bin/wireshark -p x -k T1049_System_Network_Connections_discovery
+# -w /usr/bin/wireshark -p x -k T1049_System_Network_Connections_Discovery
 
 ## tshark
 
--w /usr/bin/tshark -p x -k T1049_System_Network_Connections_discovery
--w /usr/sbin/tshark -p x -k T1049_System_Network_Connections_discovery
+-w /usr/bin/tshark -p x -k T1049_System_Network_Connections_Discovery
+-w /usr/sbin/tshark -p x -k T1049_System_Network_Connections_Discovery
 ### macOS
--w /usr/local/bin/tshark -p x -k T1049_System_Network_Connections_discovery
+-w /usr/local/bin/tshark -p x -k T1049_System_Network_Connections_Discovery
 
 ## rawshark
--w /usr/bin/rawshark -p x -k T1049_System_Network_Connections_discovery
--w /usr/sbin/rawshark -p x -k T1049_System_Network_Connections_discovery
+-w /usr/bin/rawshark -p x -k T1049_System_Network_Connections_Discovery
+-w /usr/sbin/rawshark -p x -k T1049_System_Network_Connections_Discovery
 ### macOS
--w /usr/local/bin/rawshark -p x -k T1049_System_Network_Connections_discovery
+-w /usr/local/bin/rawshark -p x -k T1049_System_Network_Connections_Discovery
 
 # -w /usr/bin/rdesktop -p x -k T1219_Remote_Access_Tools
 # -w /usr/local/bin/rdesktop -p x -k T1219_Remote_Access_Tools
@@ -1545,10 +1545,10 @@
 -w /usr/sbin/freerdp-shadow-cli -p x -k T1219_Remote_Access_Tools
 
 ## nmap
--w /usr/bin/nmap -p x -k T1049_System_Network_Connections_discovery
--w /usr/sbin/nmap -p x -k T1049_System_Network_Connections_discovery
+-w /usr/bin/nmap -p x -k T1049_System_Network_Connections_Discovery
+-w /usr/sbin/nmap -p x -k T1049_System_Network_Connections_Discovery
 ### macOS
--w /usr/local/bin/nmap -p x -k T1049_System_Network_Connections_discovery
+-w /usr/local/bin/nmap -p x -k T1049_System_Network_Connections_Discovery
 
 -w /usr/bin/sftp -p x -k T1219_Remote_Access_Tools
 
