@@ -908,8 +908,8 @@
 #### The network environment should not be modified by anything other than administrator action. 
 #### Any change to network parameters should be audited.
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_networkconfig_modification
--a always,exit -F arch=b32 -S sethostname -S setdomainname -k network_modifications
--a always,exit -F arch=b64 -S sethostname -S setdomainname -k network_modifications
+-a always,exit -F arch=b32 -S sethostname -S setdomainname -k network_modificationss
+-a always,exit -F arch=b64 -S sethostname -S setdomainname -k network_modificationss
 
 ### Detect Remote Shell Use
 -a always,exit -F arch=b32 -F exe=/bin/bash -F success=1 -S connect -k "remote_shell"
@@ -931,7 +931,7 @@
 ### Changes to other files
 
 -w /etc/network/ -p wa -k network
--a always,exit -F dir=/etc/NetworkManager/ -F perm=wa -k network_modification
+-a always,exit -F dir=/etc/NetworkManager/ -F perm=wa -k network_modifications
 
 ## T1016 System Network Configuration Discovery
 
