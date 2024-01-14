@@ -1552,9 +1552,9 @@
 
 -w /usr/bin/sftp -p x -k T1219_Remote_Access_Tools
 
-## T1005 Data from Local System
+## T1005_Data_From_Local_System
 
--w /usr/bin/mv -p x -k T1005_Data_from_Local_System
+-w /usr/bin/mv -p x -k T1005_Data_From_Local_System
 
 ## Added to catch netcat on Ubuntu
 -w /bin/nc.openbsd -p x -k susp_activity
@@ -2490,10 +2490,10 @@
 #### macOS
 -w /usr/sbin/tcpdump -p x -k T1040_Network_Sniffing
 
-## T1005 Data from Local System
+## T1005_Data_From_Local_System
 
--w /usr/bin/cp -p x -k T1005_Data_from_Local_System
--w /usr/bin/dd -p x -k T1005_Data_from_Local_System
+-w /usr/bin/cp -p x -k T1005_Data_From_Local_System
+-w /usr/bin/dd -p x -k T1005_Data_From_Local_System
 
 ## T1105 remote file copy
 
