@@ -223,40 +223,40 @@
 ### 10.5.5 Use file-integrity monitoring or change-detection software on logs
 ### -a always,exit -F dir=/var/log/audit/ -F perm=wa -F key=10.5.5-modification-audit
 
--w /var/log/audit/ -p wra -k T1005_Data_From_Local_System_audit_log
+-w /var/log/audit/ -p wra -k T1005_Data_From_Local_System_Audit_Log
 #### macOS
--w /var/audit/ -p wra -k T1005_Data_From_Local_System_audit_log
+-w /var/audit/ -p wra -k T1005_Data_From_Local_System_Audit_Log
 
 ## Auditd configuration
 ### Modifications to audit configuration that occur while the audit collection functions are operating
 
--w /etc/audit/ -p wa -k T1005_Data_From_Local_System_audit_log
--w /etc/libaudit.conf -p wa -k T1005_Data_From_Local_System_audit_log
--w /etc/audisp/ -p wa -k T1005_Data_From_Local_System_audit_log
--w /etc/sysconfig/auditd -p wa -k T1005_Data_From_Local_System_audit_log
+-w /etc/audit/ -p wa -k T1005_Data_From_Local_System_Audit_Log
+-w /etc/libaudit.conf -p wa -k T1005_Data_From_Local_System_Audit_Log
+-w /etc/audisp/ -p wa -k T1005_Data_From_Local_System_Audit_Log
+-w /etc/sysconfig/auditd -p wa -k T1005_Data_From_Local_System_Audit_Log
 
 
 ## Monitor for use of audit management tools
--w /sbin/auditctl -p x -k T1005_Data_From_Local_System_audit_log
--w /usr/sbin/auditctl -p x -k T1005_Data_From_Local_System_audit_log
+-w /sbin/auditctl -p x -k T1005_Data_From_Local_System_Audit_Log
+-w /usr/sbin/auditctl -p x -k T1005_Data_From_Local_System_Audit_Log
 
--w /sbin/auditd -p x -k T1005_Data_From_Local_System_audit_log
--w /usr/sbin/auditd -p x -k T1005_Data_From_Local_System_audit_log
+-w /sbin/auditd -p x -k T1005_Data_From_Local_System_Audit_Log
+-w /usr/sbin/auditd -p x -k T1005_Data_From_Local_System_Audit_Log
 
 ### augenrules
--w /sbin/augenrules -p x -k T1005_Data_From_Local_System_audit_log
--w /usr/sbin/augenrules -p x -k T1005_Data_From_Local_System_audit_log
+-w /sbin/augenrules -p x -k T1005_Data_From_Local_System_Audit_Log
+-w /usr/sbin/augenrules -p x -k T1005_Data_From_Local_System_Audit_Log
 
 ### lib64/ld-linux-x86-64.so.2
--a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_audit_log
--a always,exit -F arch=b64 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_audit_log
+-a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_Audit_Log
 
 ### auditctl
--a always,exit -F arch=b32 -F exe=/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
--a always,exit -F arch=b64 -F exe=/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
+-a always,exit -F arch=b32 -F exe=/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F exe=/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F exe=/usr/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
--a always,exit -F arch=b64 -F exe=/usr/sbin/auditctl -k T1005_Data_From_Local_System_audit_log
+-a always,exit -F arch=b32 -F exe=/usr/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F exe=/usr/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
 
 ## Access to all audit trails
 ## PCI-DSS
@@ -265,8 +265,8 @@
 ### ausearch
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F path=/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_audit_log
--a always,exit -F path=/usr/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_audit_log
+-a always,exit -F path=/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F path=/usr/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_Audit_Log
 
 ### PCI-DSS
 ### 10.2.4 Invalid logical access attempts. This is naturally met by pam. You
@@ -280,26 +280,26 @@
 ### aureport
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F path=/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_audit_log
--a always,exit -F path=/usr/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_audit_log
+-a always,exit -F path=/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F path=/usr/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_Audit_Log
 
 ### aulast
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F path=/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_audit_log
--a always,exit -F path=/usr/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_audit_log
+-a always,exit -F path=/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F path=/usr/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_Audit_Log
 
 ### aulastlogin
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F path=/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_audit_log
--a always,exit -F path=/usr/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_audit_log
+-a always,exit -F path=/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F path=/usr/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_Audit_Log
 
 ### auvirt
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F path=/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_audit_log
--a always,exit -F path=/usr/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_audit_log
+-a always,exit -F path=/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F path=/usr/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_Audit_Log
 
 # Keep an eye on Docker
 
