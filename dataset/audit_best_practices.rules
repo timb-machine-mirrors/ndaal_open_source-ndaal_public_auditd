@@ -1044,13 +1044,13 @@
 -w /usr/lib/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
 
 ## https://systemd.network/systemd.generator.html
--w /etc/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_systemd_generator
--w /usr/local/lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_systemd_generator
--w /usr/lib/systemd/system-generators -p wa -k T1543_Create_or_Modify_System_Process_systemd_generator
+-w /etc/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-w /usr/local/lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-w /usr/lib/systemd/system-generators -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
 
--w /etc/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_systemd_generator
--w /usr/local/lib/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_systemd_generator
--w /lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_systemd_generator
+-w /etc/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-w /usr/local/lib/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-w /lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
 
 
 ## SELinux events that modify the system's Mandatory Access Controls (MAC)
