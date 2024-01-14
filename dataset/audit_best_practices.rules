@@ -2828,8 +2828,8 @@
 ## https://smxi.org/docs/inxi-installation.htm
 
 -w /etc/inxi.conf -p wa -k inxi
--w /usr/bin/inxi -p wa -k inxi
--w /usr/local/bin/inxi -p wa -k inxi
+-w /usr/bin/inxi -p x -k inxi
+-w /usr/local/bin/inxi -p x -k inxi
 
 # IBM TSM - IBM Spectrum Protect
 ## https://technote101.com/ibm-spectrum-protect-tsm/how-to-install-tsm-server-ibm-spectrum-protect-on-linux/
@@ -2845,10 +2845,10 @@
 -w /etc/init.d/osqueryd -p wa -k osquery
 -w /etc/osquery/ -p wa -k osquery
 -w /etc/sysconfig/osqueryd -p wa -k osquery
--w /opt/osquery/bin/osqueryctl -p wa -k osquery
--w /opt/osquery/bin/osqueryd -p wa -k osquery
--w /usr/local/bin/osqueryi -p wa -k osquery
--w /opt/osquery/bin/osqueryctl -p wa -k osquery
+-w /opt/osquery/bin/osqueryctl -p x -k osquery
+-w /opt/osquery/bin/osqueryd -p x -k osquery
+-w /usr/local/bin/osqueryi -p x -k osquery
+-w /opt/osquery/bin/osqueryctl -p x -k osquery
 -w /usr/lib/systemd/system/osqueryd.service -p wa -k osquery
 -w /opt/osquery/share/osquery/certs/certs.pem -p wra -k osquery
 -w /opt/osquery/share/osquery/lenses/ -p wa -k osquery
