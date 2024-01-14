@@ -1126,7 +1126,7 @@
 
 ## Pre-OS Boot
 ### https://attack.mitre.org/techniques/T1542/003/
--w /boot/grub2/grub.cfg -p wa -k T1542.003_1
+-w /boot/grub2/grub.cfg -p wa -k T1542.003_Pre-OS_Boot_Bootkit
 
 ## Privileged Command Execution Related Events
 
