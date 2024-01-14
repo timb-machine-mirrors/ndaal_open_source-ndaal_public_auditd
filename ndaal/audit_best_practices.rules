@@ -2742,9 +2742,9 @@
 -w /usr/bin/dtrx -p x -k T1002_Data_Compressed
 -w /usr/local/bin/dtrx -p x -k T1002_Data_Compressed
 
-## T1068 Exploitation for Privilege Escalation
+## T1068 Exploitation For Privilege Escalation
 
--w /usr/bin/ -p wa -k T1068_Exploitation_for_Privilege_Escalation
+-w /usr/bin/ -p wa -k T1068_Exploitation_For_Privilege_Escalation
 
 ## Anonymous File Creation
 ### These rules watch the use of memfd_create 
