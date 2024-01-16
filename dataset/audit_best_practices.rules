@@ -2637,20 +2637,132 @@
 
 ### https://www.gnu.org/software/gzip/
 -w /usr/bin/gzip -p x -k T1002_Data_Compressed
--w /usr/bin/gunzip -p x -k T1002_Data_Compressed
+-w /usr/sbin/gzip -p x -k T1002_Data_Compressed
+-w /usr/local/bin/gzip -p x -k T1002_Data_Compressed
 
-### https://www.gnu.org/software/tar/manual/
+-w /usr/bin/gunzip -p x -k T1002_Data_Compressed
+-w /usr/sbin/gunzip -p x -k T1002_Data_Compressed
+-w /usr/local/bin/gunzip -p x -k T1002_Data_Compressed
+
+-w /usr/bin/gzexe -p x -k T1002_Data_Compressed
+-w /usr/sbin/gzexe -p x -k T1002_Data_Compressed
+-w /usr/local/bin/gzexe -p x -k T1002_Data_Compressed
+
+-w /usr/bin/uncompress -p x -k T1002_Data_Compressed
+-w /usr/sbin/uncompress -p x -k T1002_Data_Compressed
+-w /usr/local/bin/uncompress -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zcat -p x -k T1002_Data_Compressed
+-w /usr/sbin/zcat -p x -k T1002_Data_Compressed
+-w /usr/local/bin/zcat -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zcmp -p x -k T1002_Data_Compressed
+-w /usr/sbin/zcmp -p x -k T1002_Data_Compressed
+-w /usr/local/bin/zcmp -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zdiff -p x -k T1002_Data_Compressed
+-w /usr/sbin/zdiff -p x -k T1002_Data_Compressed
+-w /usr/local/bin/zdiff -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zegrep -p x -k T1002_Data_Compressed
+-w /usr/sbin/zegrep -p x -k T1002_Data_Compressed
+-w /usr/local/bin/zegrep -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zfgrep -p x -k T1002_Data_Compressed
+-w /usr/sbin/zfgrep -p x -k T1002_Data_Compressed
+-w /usr/local/bin/zfgrep -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zforce -p x -k T1002_Data_Compressed
+-w /usr/sbin/zforce -p x -k T1002_Data_Compressed
+-w /usr/local/bin/zforce -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zgrep -p x -k T1002_Data_Compressed
+-w /usr/sbin/zgrep -p x -k T1002_Data_Compressed
+-w /usr/local/bin/zgrep -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zless -p x -k T1002_Data_Compressed
+-w /usr/sbin/zless -p x -k T1002_Data_Compressed
+-w /usr/local/bin/zless -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zmore -p x -k T1002_Data_Compressed
+-w /usr/sbin/zmore -p x -k T1002_Data_Compressed
+-w /usr/local/bin/zmore -p x -k T1002_Data_Compressed
+
+-w /usr/bin/znew -p x -k T1002_Data_Compressed
+-w /usr/sbin/znew -p x -k T1002_Data_Compressed
+-w /usr/local/bin/znew -p x -k T1002_Data_Compressed
+
+### https://www.gnu.org/software/tar/
 -w /usr/bin/tar -p x -k T1002_Data_Compressed
+-w /usr/sbin/tar -p x -k T1002_Data_Compressed
+-w /usr/local/bin/tar -p x -k T1002_Data_Compressed
+
+-w /usr/bin/rmt-tar -p x -k T1002_Data_Compressed
+-w /usr/sbin/rmt-tar -p x -k T1002_Data_Compressed
+-w /usr/local/bin/rmt-tar -p x -k T1002_Data_Compressed
+
+-w /usr/bin/tarcat -p x -k T1002_Data_Compressed
+-w /usr/sbin/tarcat -p x -k T1002_Data_Compressed
+-w /usr/local/bin/tarcat -p x -k T1002_Data_Compressed
+
+-w /etc/rmt -p x -k T1002_Data_Compressed
+
+-w /usr/lib/mime/packages/tar -p x -k T1002_Data_Compressed
 
 ### https://sourceware.org/bzip2/
 -w /usr/bin/bzip2 -p x -k T1002_Data_Compressed
--w /usr/bin/bunzip2 -p x -k T1002_Data_Compressed
--w /usr/bin/bzcat -p x -k T1002_Data_Compressed
--w /usr/bin/bzip2recover -p x -k T1002_Data_Compressed
+-w /usr/sbin/bzip2 -p x -k T1002_Data_Compressed
 
+-w /usr/bin/bunzip2 -p x -k T1002_Data_Compressed
+-w /usr/sbin/bunzip2 -p x -k T1002_Data_Compressed
+
+-w /usr/bin/bzcat -p x -k T1002_Data_Compressed
+-w /usr/sbin/bzcat -p x -k T1002_Data_Compressed
+
+-w /usr/bin/bzip2recover -p x -k T1002_Data_Compressed
+-w /usr/sbin/bzip2recover -p x -k T1002_Data_Compressed
+
+### https://p7zip.sourceforge.net/
 -w /usr/bin/p7zip -p x -k T1002_Data_Compressed
+-w /usr/sbin/p7zip -p x -k T1002_Data_Compressed
 -w /usr/local/bin/p7zip -p x -k T1002_Data_Compressed
 
+-w /usr/bin/7zr -p x -k T1002_Data_Compressed
+-w /usr/sbin/7zr -p x -k T1002_Data_Compressed
+-w /usr/local/bin/7zr -p x -k T1002_Data_Compressed
+
+-w /usr/lib/p7zip/7zr -p x -k T1002_Data_Compressed
+
+### https://www.rkeene.org/oss/dact
+-w /usr/bin/dact -p x -k T1002_Data_Compressed
+-w /usr/sbin/dact -p x -k T1002_Data_Compressed
+-w /usr/local/bin/dact -p x -k T1002_Data_Compressed
+
+-w /etc/dact.conf -p wa -k T1002_Data_Compressed
+
+### https://upx.github.io/
+-w /usr/bin/upx-ucl -p x -k T1002_Data_Compressed
+-w /usr/sbin/upx-ucl -p x -k T1002_Data_Compressed
+-w /usr/local/bin/upx-ucl -p x -k T1002_Data_Compressed
+
+### https://github.com/ib/xarchiver
+-w /usr/bin/xarchiver -p x -k T1002_Data_Compressed
+-w /usr/sbin/xarchiver -p x -k T1002_Data_Compressed
+-w /usr/local/bin/xarchiver -p x -k T1002_Data_Compressed
+
+-w /usr/lib/mime/packages/xarchiver -p x -k T1002_Data_Compressed
+-w /usr/lib/thunar-archive-plugin/xarchiver.tap -p x -k T1002_Data_Compressed
+
+### https://www.gnu.org/software/cpio/
+-w /usr/bin/cpio -p x -k T1002_Data_Compressed
+-w /usr/sbin/cpio -p x -k T1002_Data_Compressed
+-w /usr/local/bin/cpio -p x -k T1002_Data_Compressed
+
+-w /usr/bin/mt-gnu -p x -k T1002_Data_Compressed
+-w /usr/sbin/mt-gnu -p x -k T1002_Data_Compressed
+-w /usr/local/bin/mt-gnu -p x -k T1002_Data_Compressed
+
+###
 -w /usr/bin/7z -p x -k T1002_Data_Compressed
 -w /usr/local/bin/7zz -p x -k T1002_Data_Compressed
 
@@ -2680,11 +2792,64 @@
 
 ### https://www.lzop.org/
 -w /usr/bin/lzop -p x -k T1002_Data_Compressed
+-w /usr/sbin/lzop -p x -k T1002_Data_Compressed
 -w /usr/local/bin/lzop -p x -k T1002_Data_Compressed
 
-### https://www.samba.org/~tridge/
+### https://rzip.samba.org/
 -w /usr/bin/rzip -p x -k T1002_Data_Compressed
+-w /usr/sbin/rzip -p x -k T1002_Data_Compressed
 -w /usr/local/bin/rzip -p x -k T1002_Data_Compressed
+
+-w /usr/bin/runzip -p x -k T1002_Data_Compressed
+-w /usr/sbin/runzip -p x -k T1002_Data_Compressed
+-w /usr/local/bin/runzip -p x -k T1002_Data_Compressed
+
+### https://tukaani.org/xz/
+-w /usr/bin/lzmainfo -p x -k T1002_Data_Compressed
+-w /usr/sbin/lzmainfo -p x -k T1002_Data_Compressed
+-w /usr/local/bin/lzmainfo -p x -k T1002_Data_Compressed
+
+-w /usr/bin/unxz -p x -k T1002_Data_Compressed
+-w /usr/sbin/unxz -p x -k T1002_Data_Compressed
+-w /usr/local/bin/unxz -p x -k T1002_Data_Compressed
+
+-w /usr/bin/xz -p x -k T1002_Data_Compressed
+-w /usr/sbin/xz -p x -k T1002_Data_Compressed
+-w /usr/local/bin/xz -p x -k T1002_Data_Compressed
+
+-w /usr/bin/xzcat -p x -k T1002_Data_Compressed
+-w /usr/sbin/xzcat -p x -k T1002_Data_Compressed
+-w /usr/local/bin/xzcat -p x -k T1002_Data_Compressed
+
+-w /usr/bin/xzcmp -p x -k T1002_Data_Compressed
+-w /usr/sbin/xzcmp -p x -k T1002_Data_Compressed
+-w /usr/local/bin/xzcmp -p x -k T1002_Data_Compressed
+
+-w /usr/bin/xzdiff -p x -k T1002_Data_Compressed
+-w /usr/sbin/xzdiff -p x -k T1002_Data_Compressed
+-w /usr/local/bin/xzdiff -p x -k T1002_Data_Compressed
+
+-w /usr/bin/xzegrep -p x -k T1002_Data_Compressed
+-w /usr/sbin/xzegrep -p x -k T1002_Data_Compressed
+-w /usr/local/bin/xzegrep -p x -k T1002_Data_Compressed
+
+-w /usr/bin/xzfgrep -p x -k T1002_Data_Compressed
+-w /usr/sbin/xzfgrep -p x -k T1002_Data_Compressed
+-w /usr/local/bin/xzfgrep -p x -k T1002_Data_Compressed
+
+-w /usr/bin/xzgrep -p x -k T1002_Data_Compressed
+-w /usr/sbin/xzgrep -p x -k T1002_Data_Compressed
+-w /usr/local/bin/xzgrep -p x -k T1002_Data_Compressed
+
+-w /usr/bin/xzless -p x -k T1002_Data_Compressed
+-w /usr/sbin/xzless -p x -k T1002_Data_Compressed
+-w /usr/local/bin/xzless -p x -k T1002_Data_Compressed
+
+-w /usr/bin/xzmore -p x -k T1002_Data_Compressed
+-w /usr/sbin/xzmore -p x -k T1002_Data_Compressed
+-w /usr/local/bin/xzmore -p x -k T1002_Data_Compressed
+
+
 
 ### https://www.nongnu.org/lzip/plzip.html
 -w /usr/bin/plzip -p x -k T1002_Data_Compressed
@@ -2701,7 +2866,7 @@
 -w /usr/bin/pixz -p x -k T1002_Data_Compressed
 -w /usr/local/bin/pixz -p x -k T1002_Data_Compressed
 
-# https://github.com/madler/pigz
+### https://github.com/madler/pigz
 -w /usr/bin/pigz -p x -k T1002_Data_Compressed
 -w /usr/local/bin/pigz -p x -k T1002_Data_Compressed
 -w /usr/bin/unpigz -p x -k T1002_Data_Compressed
@@ -2710,25 +2875,25 @@
 -w /usr/bin/zstd -p x -k T1002_Data_Compressed
 -w /usr/local/bin/zstd -p x -k T1002_Data_Compressed
 
-# https://unarchiver.c3.cx/commandline
+### https://unarchiver.c3.cx/commandline
 -w /usr/bin/unar -p x -k T1002_Data_Compressed
 -w /usr/local/bin/unar -p x -k T1002_Data_Compressed
 
-# https://www.cabextract.org.uk/
+### https://www.cabextract.org.uk/
 -w /usr/bin/cabextract -p x -k T1002_Data_Compressed
 -w /usr/local/bin/cabextract -p x -k T1002_Data_Compressed
 
-# https://github.com/google/brotli
+### https://github.com/google/brotli
 -w /usr/bin/brotli -p x -k T1002_Data_Compressed
 -w /usr/local/bin/brotli -p x -k T1002_Data_Compressed
 
-# https://www.rarlab.com/
+### https://www.rarlab.com/
 -w /usr/bin/rar -p x -k T1002_Data_Compressed
 -w /usr/bin/unrar -p x -k T1002_Data_Compressed
 -w /usr/local/bin/rar -p x -k T1002_Data_Compressed
 -w /usr/local/bin/unrar -p x -k T1002_Data_Compressed
 
-# https://www.nongnu.org/atool/
+### https://www.nongnu.org/atool/
 -w /usr/bin/atool -p x -k T1002_Data_Compressed
 -w /usr/local/bin/atool -p x -k T1002_Data_Compressed
 -w /usr/bin/apack -p x -k T1002_Data_Compressed
@@ -2738,9 +2903,41 @@
 -w /usr/bin/acat -p x -k T1002_Data_Compressed
 -w /usr/local/bin/acat -p x -k T1002_Data_Compressed
 
-# https://github.com/dtrx-py/dtrx
+### https://github.com/dtrx-py/dtrx
 -w /usr/bin/dtrx -p x -k T1002_Data_Compressed
 -w /usr/local/bin/dtrx -p x -k T1002_Data_Compressed
+
+### https://github.com/ani6al/arc
+-w /usr/bin/arc -p x -k T1002_Data_Compressed
+-w /usr/sbin/arc -p x -k T1002_Data_Compressed
+-w /usr/local/bin/arc -p x -k T1002_Data_Compressed
+
+-w /usr/bin/marc -p x -k T1002_Data_Compressed
+-w /usr/sbin/marc -p x -k T1002_Data_Compressed
+-w /usr/local/bin/marc -p x -k T1002_Data_Compressed
+
+# https://sourceforge.net/projects/arj/
+-w /usr/bin/arj -p x -k T1002_Data_Compressed
+-w /usr/sbin/arj -p x -k T1002_Data_Compressed
+-w /usr/local/bin/arj -p x -k T1002_Data_Compressed
+
+-w /usr/bin/arj-register -p x -k T1002_Data_Compressed
+-w /usr/sbin/arj-register -p x -k T1002_Data_Compressed
+-w /usr/local/bin/arj-register -p x -k T1002_Data_Compressed
+
+-w /usr/bin/arjdisp -p x -k T1002_Data_Compressed
+-w /usr/sbin/arjdisp -p x -k T1002_Data_Compressed
+-w /usr/local/bin/arjdisp -p x -k T1002_Data_Compressed
+
+-w /usr/bin/rearj -p x -k T1002_Data_Compressed
+-w /usr/sbin/rearj -p x -k T1002_Data_Compressed
+-w /usr/local/bin/rearj -p x -k T1002_Data_Compressed
+
+# https://www.cabextract.org.uk/
+-w /usr/bin/cabextract -p x -k T1002_Data_Compressed
+-w /usr/sbin/cabextract -p x -k T1002_Data_Compressed
+-w /usr/local/bin/cabextract -p x -k T1002_Data_Compressed
+
 
 ## T1068 Exploitation For Privilege Escalation
 
