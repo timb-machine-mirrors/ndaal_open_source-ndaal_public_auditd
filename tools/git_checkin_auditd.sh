@@ -184,11 +184,11 @@ Function_Git_Pull_Repos () {
     echo " "
 
     #git branch master || true
-    branch_name="vPierre"
-    git branch "${branch_name}" || true
-    git checkout "${branch_name}" || true
+    #branch_name="master"
+    #git branch "${branch_name}" || true
+    #git checkout "${branch_name}" || true
     
-    git config pull.rebase false
+    #git config pull.rebase false
     git pull --verbose
     )
 }
