@@ -1,3 +1,4 @@
+# audit.rule
 # Copyright Pierre Gronau, ndaal
 # Apache 2.0 license
 #
@@ -1018,15 +1019,18 @@
 ## Mail configuration
 
 -w /etc/aliases -p wa -k mail
+### https://www.postfix.org/
 -w /etc/postfix/ -p wa -k mail
+### https://www.exim.org/
 -w /etc/exim4/ -p wa -k mail
+-w /etc/smtpd/smtpd.conf -p wa -k mail
 
 ## SSH configuration
 ### -w /etc/ssh/sshd_config -k sshd
 ### -w /etc/ssh/sshd_config.d -k sshd
 
--w /etc/ssh/sshd_config -k T1021_Remote_Services
--w /etc/ssh/sshd_config.d -k T1021_Remote_Services
+-w /etc/ssh/sshd_config -p wa -k T1021_Remote_Services
+-w /etc/ssh/sshd_config.d -p wa -k T1021_Remote_Services
 
 ### root ssh key tampering
 
@@ -1711,6 +1715,8 @@
 ### https://gtfobins.github.io/gtfobins/dash/
 -w /bin/dash -p x -k susp_shell
 -w /usr/bin/dash -p x -k susp_shell
+#### macOS
+-w /usr/local/bin/dash -p x -k susp_shell
 
 ### https://gtfobins.github.io/gtfobins/fish/
 -w /bin/fish -p x -k susp_shell
@@ -1736,6 +1742,8 @@
 ### https://gtfobins.github.io/gtfobins/posh/
 -w /bin/posh -p x -k susp_shell
 -w /usr/bin/posh -p x -k susp_shell
+#### macOS
+-w /usr/local/bin/posh -p x -k susp_shell
 
 ### rbash
 -w /bin/rbash -p x -k susp_shell
@@ -1752,6 +1760,8 @@
 ### tcsh
 -w /bin/tcsh -p x -k susp_shell
 -w /usr/bin/tcsh -p x -k susp_shell
+#### macOS
+-w /usr/local/bin/tcsh -p x -k susp_shell
 
 ### https://gtfobins.github.io/gtfobins/tclsh/
 -w /bin/tclsh -p x -k susp_shell
@@ -2630,8 +2640,21 @@
 
 ## T1002 Data Compressed
 
+### https://infozip.sourceforge.net/Zip.html
 -w /usr/bin/zip -p x -k T1002_Data_Compressed
+-w /usr/sbin/zip -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zipcloak -p x -k T1002_Data_Compressed
+-w /usr/sbin/zipcloak -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zipnote -p x -k T1002_Data_Compressed
+-w /usr/sbin/zipnote -p x -k T1002_Data_Compressed
+
+-w /usr/bin/zipsplit -p x -k T1002_Data_Compressed
+-w /usr/sbin/zipsplit -p x -k T1002_Data_Compressed
+
 -w /usr/bin/unzip -p x -k T1002_Data_Compressed
+-w /usr/sbin/unzip -p x -k T1002_Data_Compressed
 
 ### https://www.gnu.org/software/gzip/
 -w /usr/bin/gzip -p x -k T1002_Data_Compressed
@@ -2903,6 +2926,7 @@
 
 ### https://github.com/dtrx-py/dtrx
 -w /usr/bin/dtrx -p x -k T1002_Data_Compressed
+-w /usr/sbin/dtrx -p x -k T1002_Data_Compressed
 -w /usr/local/bin/dtrx -p x -k T1002_Data_Compressed
 
 ### https://github.com/ani6al/arc
