@@ -158,7 +158,7 @@
 # -D
 
 ## This suppresses syscall auditing for all tasks started
-## with this rule in effect.  Remove it if you need syscall
+## with this rule in effect. Remove it if you need syscall
 ## auditing.
 # -a task,never
 
@@ -435,10 +435,10 @@
 
 ### CRI-O
 #### https://github.com/cri-o
-# -w /etc/containers/registries.conf -p CRI-O
-# -w /etc/crio/crio.conf.d -p CRI-O
-# -w /etc/crio/crio.conf.d/01-log-level.conf -p CRI-O
-# -w /usr/local/bin/crio -k CRI-O
+# -w /etc/containers/registries.conf -p wa -k CRI-O
+# -w /etc/crio/crio.conf.d -p wa -k CRI-O
+# -w /etc/crio/crio.conf.d/01-log-level.conf -p wa -k CRI-O
+# -w /usr/local/bin/crio -p x -k CRI-O
 
 ### aks-auditd
 #### kube-system
@@ -485,8 +485,8 @@
 -w /usr/bin/virtualbox -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/sbin/virtualbox -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
--w /usr/bin/virt-manager -p x -k  -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/sbin/virt-manager -p x -k  -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/bin/virt-manager -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /usr/sbin/virt-manager -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 -w /lib/udev/VBoxCreateUSBNode.sh -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/lib/udev/VBoxCreateUSBNode.sh -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
@@ -581,21 +581,19 @@
 
 #### https://communities.vmware.com/t5/VMware-Fusion-Documents/A-Beginner-s-Guide-to-VMware-Fusion/ta-p/2797381
 #### Fusion UI log ("/Users/yourusername/Library/Logs/VMware Fusion/vmware-vmfusion.log")
-# -w /Users/yourusername/Library/Logs/VMware Fusion  -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
-#### Just as the vmware-vmx process creates vmware.log, the Fusion UI  process creates this log. 
+# -w /Users/yourusername/Library/Logs/VMware Fusion -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+#### Just as the vmware-vmx process creates vmware.log, the Fusion UI process creates this log. 
 #### Like vmware.log, this is a rotating log.
-#### You shouldn't normally have to deal with these, Fusion should  automatically take care 
-#### of connecting them to the guest when you choose  Virtual Machine > Install VMware Tools.
-#### User-wide configuration, essentially .vmx defaults. Individual .vmx  files override this. 
-#### ("/Users/yourusername/Library/Preferences/VMware  Fusion/config")
-# -w /Users/yourusername/Library/Preferences/VMware  -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
-#### User-wide preferences, mostly UI controls. Individual .vmx settings  do not override this because 
-#### these settings do not apply to individual  VMs. ("/Users/yourusername/Library/Preferences/VMware Fusion/preferences")
-# -w /Users/yourusername/Library/Preferences/VMware Fusion/preferences  -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
-#### Note the difference between the config and preferences files is  mostly by convention, 
-#### it's possible (but bad practice) to mix entries  between them. This doesn't always work, though.
-
- -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+#### You shouldn't normally have to deal with these, Fusion should automatically take care 
+#### of connecting them to the guest when you choose Virtual Machine > Install VMware Tools.
+#### User-wide configuration, essentially .vmx defaults. Individual .vmx files override this. 
+#### ("/Users/yourusername/Library/Preferences/VMware Fusion/config")
+# -w /Users/yourusername/Library/Preferences/VMware -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+#### User-wide preferences, mostly UI controls. Individual .vmx settings do not override this because 
+#### these settings do not apply to individual VMs. ("/Users/yourusername/Library/Preferences/VMware Fusion/preferences")
+# -w /Users/yourusername/Library/Preferences/VMware Fusion/preferences -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+#### Note the difference between the config and preferences files is mostly by convention, 
+#### it's possible (but bad practice) to mix entries between them. This doesn't always work, though.
 
 ### Parallels Desktop on macOS
 #### https://www.parallels.com/products/desktop/
@@ -735,11 +733,11 @@
 -a exit,always -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -k time
 -a exit,always -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -k time
 
--a exit,always -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0  -k time
--a exit,always -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0  -k time
+-a exit,always -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k time
+-a exit,always -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k time
 
--a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0  -k time    
--a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0  -k time
+-a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k time
+-a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k time
 
 -a always,exit -F arch=b32 -S clock_settime -k T1070.006_3
 -a always,exit -F arch=b64 -S clock_settime -k T1070.006_4
@@ -998,8 +996,8 @@
 ## Pam configuration
 ### T1556 Modify Authentication Process
 
--w /etc/security/limits.conf -p wa  -k T1556_Modify_Authentication_Process
--w /etc/security/limits.d -p wa  -k T1556_Modify_Authentication_Process
+-w /etc/security/limits.conf -p wa -k T1556_Modify_Authentication_Process
+-w /etc/security/limits.d -p wa -k T1556_Modify_Authentication_Process
 -w /etc/security/pam_env.conf -p wa -k T1556_Modify_Authentication_Process
 
 #### namespace
@@ -1131,8 +1129,8 @@
 ## Privileged Command Execution Related Events
 
 ### execve
--a exit,always -F arch=b32 -S execve -F euid=0  -k T1166_Seuid_and_Setgid
--a exit,always -F arch=b64 -S execve -F euid=0  -k T1166_Seuid_and_Setgid
+-a exit,always -F arch=b32 -S execve -F euid=0 -k T1166_Seuid_and_Setgid
+-a exit,always -F arch=b64 -S execve -F euid=0 -k T1166_Seuid_and_Setgid
 
 -a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k T1166_Seuid_and_Setgid
@@ -1328,7 +1326,7 @@
 ### -a always,exit -F arch=b32 -S lsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
 ### -a always,exit -F arch=b32 -S removexattr -F auid>=1000 -F auid!=-1 -k perm_mod
 ### -a always,exit -F arch=b32 -S setxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S chmod  -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b64 -S chmod -F auid>=1000 -F auid!=-1 -k perm_mod
 ### -a always,exit -F arch=b64 -S chown -F auid>=1000 -F auid!=-1 -k perm_mod
 ### -a always,exit -F arch=b64 -S fchmod -F auid>=1000 -F auid!=-1 -k perm_mod
 ### -a always,exit -F arch=b64 -S fchmodat -F auid>=1000 -F auid!=-1 -k perm_mod
@@ -1345,7 +1343,7 @@
 -a always,exit -F dir=/home -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
 
 -a always,exit -F arch=b32 -S chmod -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
--a always,exit -F arch=b64 -S chmod  -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
+-a always,exit -F arch=b64 -S chmod -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 
 -a always,exit -F arch=b32 -S chown -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S chown -F auid>=500 -F auid!=-1 -k T1166_Seuid_and_Setgid
@@ -1563,7 +1561,7 @@
 ## https://www.trendmicro.com/en_us/research/23/i/earth-lusca-employs-new-linux-backdoor.html
 
 -w /dev/ptmx -p x -k susp_activity_Earth_Lusca
--w /dev/pts -p wa -k  susp_activity_Earth_Lusca
+-w /dev/pts -p wa -k susp_activity_Earth_Lusca
 
 ## Sbin suspicious activity
 
@@ -1625,7 +1623,7 @@
 ## PCI-DSS
 ## 10.2.2 Log administrative action. To meet this, you need to enable tty
 ## logging. The pam config below should be placed into su and sudo pam stacks.
-## session   required pam_tty_audit.so disable=* enable=root
+## session required pam_tty_audit.so disable=* enable=root
 
 ## pkexec invocation
 ### may indicate privilege escalation CVE-2021-4034
@@ -1871,14 +1869,14 @@
 # Socket Creations
 # will catch both IPv4 and IPv6
 
--a always,exit -F arch=b32 -S socket -F a0=2  -k T1011_Exfiltration_Over_Other_Network_Medium
--a always,exit -F arch=b64 -S socket -F a0=2  -k T1011_Exfiltration_Over_Other_Network_Medium
+-a always,exit -F arch=b32 -S socket -F a0=2 -k T1011_Exfiltration_Over_Other_Network_Medium
+-a always,exit -F arch=b64 -S socket -F a0=2 -k T1011_Exfiltration_Over_Other_Network_Medium
 
 -a always,exit -F arch=b32 -S socket -F a0=10 -k T1011_Exfiltration_Over_Other_Network_Medium
 -a always,exit -F arch=b64 -S socket -F a0=10 -k T1011_Exfiltration_Over_Other_Network_Medium
 
 # Software Management
-   
+
 ## RPM (Redhat/CentOS)
 ### T1072 third party software
 ### -w /usr/bin/rpm -p x -k software_mgmt
@@ -1896,7 +1894,7 @@
 ### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/managing_software_with_the_dnf_tool/assembly_configuring-yum_managing-software-with-the-dnf-tool
 ### -w /usr/bin/dnf -p x -k software_mgmt
 
--w /etc/dnf/dnf.conf -p x -k T1072_Third_Party_Software
+-w /etc/dnf/dnf.conf -p wa -k T1072_Third_Party_Software
 
 -w /usr/bin/dnf -p x -k T1072_Third_Party_Software
 -w /usr/sbin/dnf -p x -k T1072_Third_Party_Software
@@ -1913,7 +1911,7 @@
 ### -w /usr/bin/zypper -k software_mgmt
 
 ### https://www.suse.com/support/kb/doc/?id=000019262
--w /etc/zypp/zypp.conf -p x -k T1072_Third_Party_Software
+-w /etc/zypp/zypp.conf -p wa -k T1072_Third_Party_Software
 
 -w /etc/zypp/credentials.d/ -p x -k T1072_Third_Party_Software
 
@@ -1944,7 +1942,7 @@
 ### https://wiki.archlinux.org/title/Pacman
 ### T1072 third party software
 
--w /etc/pacman.conf -p x -k T1072_Third_Party_Software
+-w /etc/pacman.conf -p wa -k T1072_Third_Party_Software
 -w /etc/pacman.d -p x -k T1072_Third_Party_Software
 
 ## PIP(3) (Python installs)
@@ -1995,7 +1993,7 @@
 -w /usr/bin/luarocks -p x -k T1072_Third_Party_Software
 -w /usr/sbin/luarocks -p x -k T1072_Third_Party_Software
 
-## X Binary Package System  (XBPS installs)
+## X Binary Package System (XBPS installs)
 ### T1072 third party software
 ### https://github.com/void-linux/xbps
 ### Repositories can be declared in a configuration file of the configuration or system configuration directories:
@@ -2949,7 +2947,7 @@
 ### When combined with "fexecve" can be used to stealthily run binaries in memory without touching disk
 ### https://magisterquis.github.io/2018/03/31/in-memory-only-elf-execution.html
 
--a always,exit -F arch=b32 -S memfd_create -F key=anon_file_create   
+-a always,exit -F arch=b32 -S memfd_create -F key=anon_file_create
 -a always,exit -F arch=b64 -S memfd_create -F key=anon_file_create
 
 # Modify logging configuration
