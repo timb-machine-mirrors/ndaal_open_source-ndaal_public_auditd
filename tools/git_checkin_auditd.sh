@@ -178,8 +178,6 @@ fi
 echo -e "${reset}"
 
 Function_Git_Pull_Repos () {
-for n in "${array[@]}"
-do
     (
     echo " "
     echo "Git Pull from Repos"
@@ -193,7 +191,6 @@ do
     git config pull.rebase false
     git pull --verbose
     )
-done
 }
 
 Function_Git_Push_Repos () {
