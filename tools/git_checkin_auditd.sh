@@ -88,6 +88,8 @@ xcp -v  "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_auditd_public/README.md" "/${HOME
 xcp -v "/${HOMEDIR}/${USERSCRIPT}/repos/git_checkin_auditd.sh" "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_auditd_public/tools" || true
 xcp -v "/${HOMEDIR}/${USERSCRIPT}/repos/git_checkin_auditd.sh" "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_auditd/tools" || true
 
+xcp -v "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_ml_infra_deploy/documentation/source/_auditd/_audit.rules/audit_best_practices.rules" "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_ml_anomaly_detection/code/roles/auditd/files/rules/audit.rule" || true
+
 Function_Create_several_Directories () {
 
 DIRECTORY="${DESTINATION}.build"
@@ -298,6 +300,24 @@ Function_Remove_Unwished_Files
 git repack -a -d -f --depth=250 --window=250
 Function_Create_Default_Information_for_Repos
 Function_Git_Push_Repos
+
+DESTINATION="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_ml_anomaly_detection/"
+echo "${DESTINATION}"
+
+cd "${DESTINATION}" || exit
+echo "Changed to the desired directory: ${DESTINATION}"
+
+Function_Git_Pull_Repos
+
+Function_Create_Default_Files_for_Repos
+Function_Create_several_Directories
+Function_Remove_placeholder_Files
+Function_Remove_Unwished_Files
+git repack -a -d -f --depth=250 --window=250
+Function_Create_Default_Information_for_Repos
+Function_Git_Push_Repos
+
+
 
 script_name1="$(basename "${0}")"
 echo "script_name1: ${script_name1}"
