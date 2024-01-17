@@ -304,7 +304,7 @@ echo "${DESTINATION}"
 cd "${DESTINATION}" || exit
 echo "Changed to the desired directory: ${DESTINATION}"
 
-Function_Git_Pull_Repos
+#Function_Git_Pull_Repos
 
 Function_Create_Default_Files_for_Repos
 Function_Create_several_Directories
