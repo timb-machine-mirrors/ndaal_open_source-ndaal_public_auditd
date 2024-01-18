@@ -3142,6 +3142,23 @@
 
 -a exit,always -F arch=b32 -S socketcall -F a0=3 -k T1043_Commonly_Used_Port
 
+##| --------------------------------------------------------------------------------
+##| MISC OS:
+##|
+##|  init_module - Initialize a loadable module entry
+##|		-EPERM The user must have administrator module modification capabilities.
+##|  delete_module - Delete a loadable module
+##|		-EPERM The user must have administrator module modification capabilities.
+##|  pivot_root - change the root file system
+##|  		-EPERM  The calling process does not have the CAP_SYS_ADMIN capability.
+##|  mount: -EACCES A  component  of  a  path was not searchable; 
+##|  mknod: -EPERM  mode requested creation of something other than a regular file, FIFO (named pipe), or Unix domain socket
+##|
+##| --------------------------------------------------------------------------------
+-a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EPERM   -k SYS_OS_ERR
+#-a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EACCESS -k SYS_OS_ERR
+-a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -k SYS_OS
+
 # socketcall system call
 # The socketcall system call is a multiplexed system call. Multiplexed means 
 # that there is only one system call for all possible calls and that libc 
