@@ -401,7 +401,7 @@
 -w /usr/share/containers/mounts.conf -p wa -k podman
 
 ### macOS
--w /usr/local/bin/podman -k podman
+-w /usr/local/bin/podman -p x -k podman
 -w /usr/lib/systemd/system/podman-auto-update.service -k podman
 -w /usr/lib/systemd/system/podman-auto-update.timer -k podman
 -w /usr/lib/systemd/system/podman-restart.service -k podman
@@ -409,11 +409,11 @@
 -w /usr/lib/systemd/system/podman.socket -k podman
 -w /usr/lib/systemd/user/podman.service -k podman
 -w /usr/lib/systemd/user/podman.socket -k podman
--w /usr/share/containers/mounts.conf -k podman
+-w /usr/share/containers/mounts.conf -p wa -k podman
 
--w /etc/containers/registries.conf -k podman
--w /etc/containers/storage.conf -k podman
--w /etc/containers/mounts.conf -k podman
+-w /etc/containers/registries.conf -p wa -k podman
+-w /etc/containers/storage.conf -p wa -k podman
+-w /etc/containers/mounts.conf -p wa -k podman
 
 ### podman on SUSE SLES
 #### https://documentation.suse.com/en-us/sle-containers/all/html/SLE-container-guide/cha-podman-overview.html
@@ -425,11 +425,11 @@
 -w /usr/lib/systemd/system/podman.socket -k podman
 -w /usr/lib/systemd/user/podman.service -k podman
 -w /usr/lib/systemd/user/podman.socket -k podman
--w /usr/share/containers/mounts.conf -k podman
+-w /usr/share/containers/mounts.conf -p wa -k podman
 
--w /etc/containers/registries.conf -k podman
--w /etc/containers/storage.conf -k podman
--w /etc/containers/mounts.conf -k podman
+-w /etc/containers/registries.conf -p wa -k podman
+-w /etc/containers/storage.conf -p wa -k podman
+-w /etc/containers/mounts.conf -p wa -k podman
 
 ### podman on Red Hat RHEL
 #### https://www.redhat.com/en/blog/working-linux-containers-rhel-8-podman-image-builder-and-web-console
@@ -438,11 +438,11 @@
 -w /usr/lib/systemd/system/io.podman.socket -k podman
 -w /usr/lib/systemd/user/io.podman.service -k podman
 -w /usr/lib/systemd/user/io.podman.socket -k podman
--w /usr/share/containers/mounts.conf -k podman
+-w /usr/share/containers/mounts.conf -p wa -k podman
 
--w /etc/containers/registries.conf -k podman
--w /etc/containers/storage.conf -k podman
--w /etc/containers/mounts.conf -k podman
+-w /etc/containers/registries.conf -p wa -k podman
+-w /etc/containers/storage.conf -p wa -k podman
+-w /etc/containers/mounts.conf -p wa -k podman
 
 ### CRI-O
 #### https://github.com/cri-o
@@ -1739,10 +1739,10 @@
 -w /sbin/clush -p x -k susp_shell
 -w /usr/sbin/clush -p x -k susp_shell
 
--w /etc/clustershell/clush.conf -p x -k susp_shell
+-w /etc/clustershell/clush.conf -p wa -k susp_shell
 ### macOS
 -w /usr/local/bin/clush -p x -k susp_shell
--w /etc/clustershell/clush.conf -p x -k susp_shell
+-w /etc/clustershell/clush.conf -p wa -k susp_shell
 
 ### https://github.com/liljencrantz/crush/
 -w /bin/crush -p x -k susp_shell
@@ -3055,7 +3055,7 @@
 -w /etc/syslog.conf -p wa -k syslog_config_change
 
 ## fluentd
--w /etc/fluent/ -p wa -k fluentd_dir_change
+-w /etc/fluent -p wa -k fluentd_dir_change
 -w /etc/fluent/fluent.conf -p wa -k fluentd_config_change
 
 ## td-agent
@@ -3065,6 +3065,11 @@
 ## fluent-bit
 -w /etc/td-agent-bit/ -p wa -k fluentbit_dir_change
 -w /etc/td-agent-bit/td-agent-bit.conf -p wa -k fluentbit_dir_change
+
+## Filebeat
+-w /etc/filebeat -p wa -k filebeat_dir_change
+-w /usr/share/filebeat/bin -p wa -k filebeat_dir_change
+-w /usr/share/filebeat -p wa -k filebeat_dir_change
 
 ## oms-agent
 -w /etc/opt/microsoft/omsagent/ -p wa -k oms-agent_dir_change
