@@ -1,0 +1,32 @@
+# Common large paths
+node_modules/
+build/
+dist/
+vendor/
+.env/
+.venv/
+.tox/
+*.min.js
+.npm/
+.yarn/
+
+# Common test paths
+test/
+tests/
+*_test.go
+
+# Semgrep rules folder
+.semgrep
+
+# Semgrep-action log folder
+.semgrep_logs/
+
+# paths 
+tools/Windows/UniExtract2_nightly/
+tools/Windows/UniExtract2_RC3/
+
+# files
+.gitleaks.toml
+.gitleaksignore
+.gitignore
+

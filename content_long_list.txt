@@ -29,12 +29,12 @@
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
  Plain Text                                                                                                      9         1315            0         1054          261
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
- ./structure.txt                                                                                                             71            0           70            1
+ ./content_long_list.txt                                                                                                      0            0            0            0
  ./security.txt                                                                                                              34            0           27            7
+ ./structure.txt                                                                                                             71            0           70            1
+ ./CODE_OF_CONDUCT.txt                                                                                                       97            0           92            5
  ./humans.txt                                                                                                                39            0           12           27
  ./content_summary.txt                                                                                                       15            0           15            0
- ./CODE_OF_CONDUCT.txt                                                                                                       97            0           92            5
- ./content_long_list.txt                                                                                                      0            0            0            0
  ./CODE_OF_CONDUCT_DE.txt                                                                                                   109            0          104            5
  ./robots.txt                                                                                                               497            0          389          108
  ./documentation/robots.txt                                                                                                 453            0          345          108
@@ -45,8 +45,8 @@
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
  ./SECURITY.md                                                                                                               61            0           39           22
  ./Vulnerability_Disclosure_Policy.md                                                                                       456            0          348          108
- ./CODE_OF_CONDUCT_DE.md                                                                                                    144            0          107           37
  ./CODE_OF_CONDUCT.md                                                                                                       134            0           97           37
+ ./CODE_OF_CONDUCT_DE.md                                                                                                    144            0          107           37
  ./documentation/scorecard/scorecard.md                                                                                      17            0           13            4
  ./documentation/code_of_conduct.md                                                                                         134            0           97           37
  ./README.md                                                                                                                310            0          211           99
