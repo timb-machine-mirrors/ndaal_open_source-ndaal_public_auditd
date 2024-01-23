@@ -283,15 +283,22 @@ Function_Create_Default_Files_for_Repos () {
     wget --continue --verbose -N --tries=10 --check-certificate "https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy/-/blob/da969cad350128a4b2166f774bfffab6bcb631a4/Vulnerability_Disclosure_Policy.md"
 }
 
+Function_Checkin_of_Repo () {
+    echo "Checkin of Repo"
+    Function_Create_several_Directories
+    Function_Create_Default_Files_for_Repos
+    Function_Remove_placeholder_Files
+    Function_Remove_Unwished_Files
+    git repack -a -d -f --depth=250 --window=250
+    Function_Create_Default_Information_for_Repos
+    Function_Git_Push_Repos
+    echo "Finished checkin of Repo"
+}
+
 cd "${DESTINATION}" || exit
 echo "Changed to the desired directory: ${DESTINATION}"
 
-Function_Create_Default_Files_for_Repos
-Function_Remove_placeholder_Files
-Function_Remove_Unwished_Files
-git repack -a -d -f --depth=250 --window=250
-Function_Create_Default_Information_for_Repos
-Function_Git_Push_Repos
+Function_Checkin_of_Repo
 
 DESTINATION="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_auditd/"
 echo "${DESTINATION}"
@@ -299,13 +306,7 @@ echo "${DESTINATION}"
 cd "${DESTINATION}" || exit
 echo "Changed to the desired directory: ${DESTINATION}"
 
-Function_Create_Default_Files_for_Repos
-Function_Create_several_Directories
-Function_Remove_placeholder_Files
-Function_Remove_Unwished_Files
-git repack -a -d -f --depth=250 --window=250
-Function_Create_Default_Information_for_Repos
-Function_Git_Push_Repos
+Function_Checkin_of_Repo
 
 DESTINATION="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_ml_anomaly_detection/"
 echo "${DESTINATION}"
@@ -313,17 +314,9 @@ echo "${DESTINATION}"
 cd "${DESTINATION}" || exit
 echo "Changed to the desired directory: ${DESTINATION}"
 
-#Function_Git_Pull_Repos
+Function_Checkin_of_Repo
 
-Function_Create_Default_Files_for_Repos
-Function_Create_several_Directories
-Function_Remove_placeholder_Files
-Function_Remove_Unwished_Files
-git repack -a -d -f --depth=250 --window=250
-Function_Create_Default_Information_for_Repos
-Function_Git_Push_Repos
-
-
+cleanup
 
 script_name1="$(basename "${0}")"
 echo "script_name1: ${script_name1}"
