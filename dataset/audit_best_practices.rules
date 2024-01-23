@@ -312,6 +312,9 @@
 -w /etc/systemd/journald.conf -p wa -k journald
 -w /etc/systemd/journald.conf.d -p wa -k journald
 
+-w /var/log/journal/ -p wa -k journald
+-w /run/log/journal/ -p wa -k journald
+
 # Keep an eye on Docker
 
 -w /usr/bin/docker -k docker
