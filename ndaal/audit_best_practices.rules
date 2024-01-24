@@ -2007,12 +2007,18 @@
 ### -w /usr/bin/pip3 -p x -k software_mgmt
 
 -w /usr/bin/pip -p x -k T1072_Third_Party_Software
+
+### macOS
 -w /usr/local/bin/pip -p x -k T1072_Third_Party_Software
 
 -w /usr/bin/pip3 -p x -k T1072_Third_Party_Software
+
+### macOS
 -w /usr/local/bin/pip3 -p x -k T1072_Third_Party_Software
 
 -w /usr/bin/pipx -p x -k T1072_Third_Party_Software
+
+### macOS
 -w /usr/local/bin/pipx -p x -k T1072_Third_Party_Software
 
 ## Python
@@ -2069,7 +2075,7 @@
 -w /etc/etc/xbps.d -p x -k T1072_Third_Party_Software
 -w /usr/share/xbps.d -p x -k T1072_Third_Party_Software
 
-## brew on maxOS (brew installs)
+## brew on macOS (brew installs)
 ### T1072 third party software
 ### https://brew.sh
 
@@ -2124,6 +2130,23 @@
 -a always,exit -F arch=b32 -S unshare,setns -F key=container-config
 -a always,exit -F arch=b64 -S unshare,setns -F key=container-config
 
+## Go
+-w /usr/bin/go -p x -k T1072_Third_Party_Software
+
+### macOS
+-w /usr/local/bin/go -p x -k T1072_Third_Party_Software
+
+## Nim
+-w /usr/bin/nim -p x -k T1072_Third_Party_Software
+
+### macOS
+-w /usr/local/bin/nim -p x -k T1072_Third_Party_Software
+
+## Ruby
+-w /usr/bin/ruby -p x -k T1072_Third_Party_Software
+
+### macOS
+-w /usr/bin/ruby -p x -k T1072_Third_Party_Software
 
 ## Kubelet
 -w /usr/bin/kubelet -k kubelet
@@ -2160,6 +2183,7 @@
 # certutil
 -w /usr/bin/certutil -p x -k T1140_Deobfuscate
 -w /usr/sbin/certutil -p x -k T1140_Deobfuscate
+
 ## macOS
 -w /usr/local/bin/certutil -p x -k T1140_Deobfuscate
 
@@ -2301,11 +2325,15 @@
 ### pgrep
 #### T1057_Process_Discovery
 -w /usr/bin/pgrep -p x -k T1057_Process_Discovery
+
+### macOS
 -w /usr/local/bin/pgrep -p x -k T1057_Process_Discovery
 
 ### pidof
 #### T1057_Process_Discovery
 -w /usr/sbin/pidof -p x -k T1057_Process_Discovery
+
+### macOS
 -w /usr/local/bin/pidof -p x -k T1057_Process_Discovery
 
 ## T1016 System Network Configuration Discovery
@@ -2350,12 +2378,14 @@
 
 -w /usr/bin/grep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/grep -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/grep -p x -k T1081_Credentials_In_Files
 
 ## egrep
 -w /usr/bin/egrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/egrep -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/egrep -p x -k T1081_Credentials_In_Files
 
@@ -2363,6 +2393,7 @@
 ### https://github.com/Genivia/ugrep
 -w /usr/bin/ugrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/ugrep -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/ugrep -p x -k T1081_Credentials_In_Files
 
@@ -2371,12 +2402,14 @@
 
 -w /usr/bin/bgrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/bgrep -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/bgrep -p x -k T1081_Credentials_In_Files
 
 ### https://github.com/BurntSushi/ripgrep
 
 -w /usr/bin/rg -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/rg -p x -k T1081_Credentials_In_Files
 
@@ -2384,37 +2417,43 @@
 ### https://github.com/awgn/cgrep
 -w /usr/bin/cgrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/cgrep -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/cgrep -p x -k T1081_Credentials_In_Files
 
-### https://github.com/jpr5/ngrep
+## https://github.com/jpr5/ngrep
 -w /usr/bin/ngrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/ngrep -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/ngrep -p x -k T1081_Credentials_In_Files
 
-### https://github.com/vrothberg/vgrep
+## https://github.com/vrothberg/vgrep
 -w /usr/bin/vgrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/vgrep -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/vgrep -p x -k T1081_Credentials_In_Files
 
-### https://github.com/gvansickle/ucg
+## https://github.com/gvansickle/ucg
 
 -w /usr/bin/ucg -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/ucg -p x -k T1081_Credentials_In_Files
 
-### https://github.com/monochromegane/the_platinum_searcher
+## https://github.com/monochromegane/the_platinum_searcher
 
 -w /usr/bin/pt -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/pt -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/pt -p x -k T1081_Credentials_In_Files
 
-### https://github.com/ggreer/the_silver_searcher
+## https://github.com/ggreer/the_silver_searcher
 -w /usr/bin/ag -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/ag -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/ag -p x -k T1081_Credentials_In_Files
 
@@ -2422,12 +2461,15 @@
 ### https://beyondgrep.com
 
 -w /usr/bin/ack -p x -k T1081_Credentials_In_Files
+
+### macOS
 -w /usr/local/bin/ack -p x -k T1081_Credentials_In_Files
 
 ## semgrep
 ## https://github.com/returntocorp/semgrep
 -w /usr/bin/semgrep -p x -k T1081_Credentials_In_Files
 -w /usr/sbin/semgrep -p x -k T1081_Credentials_In_Files
+
 ### macOS
 -w /usr/local/bin/semgrep -p x -k T1081_Credentials_In_Files
 
@@ -2674,6 +2716,7 @@
 
 ## ssh
 -w /usr/bin/ssh -p x -k T1219_Remote_Access_Tools
+
 ### macOS
 -w /usr/local/bin/ssh -p x -k T1219_Remote_Access_Tools
 
@@ -2682,12 +2725,14 @@
 ## rdesktop
 -w /usr/bin/rdesktop -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/rdesktop -p x -k T1219_Remote_Access_Tools
+
 ### macOS
 -w /usr/local/bin/rdesktop -p x -k T1219_Remote_Access_Tools
 
 ## xfreerdp
 -w /usr/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/xfreerdp -p x -k T1219_Remote_Access_Tools
+
 ### macOS
 -w /usr/local/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
 
@@ -2702,6 +2747,7 @@
 ## vncviewer
 -w /usr/bin/vncviewer -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/vncviewer -p x -k T1219_Remote_Access_Tools
+
 ### macOS
 -w /usr/local/bin/vncviewer -p x -k T1219_Remote_Access_Tools
 
@@ -2724,74 +2770,123 @@
 -w /usr/bin/unzip -p x -k T1002_Data_Compressed
 -w /usr/sbin/unzip -p x -k T1002_Data_Compressed
 
-### https://www.gnu.org/software/gzip/
+## https://www.gnu.org/software/gzip/
 -w /usr/bin/gzip -p x -k T1002_Data_Compressed
 -w /usr/sbin/gzip -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/gzip -p x -k T1002_Data_Compressed
 
+## gunzip
 -w /usr/bin/gunzip -p x -k T1002_Data_Compressed
 -w /usr/sbin/gunzip -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/gunzip -p x -k T1002_Data_Compressed
 
+## gzexe
 -w /usr/bin/gzexe -p x -k T1002_Data_Compressed
 -w /usr/sbin/gzexe -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/gzexe -p x -k T1002_Data_Compressed
 
+## uncompress
 -w /usr/bin/uncompress -p x -k T1002_Data_Compressed
 -w /usr/sbin/uncompress -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/uncompress -p x -k T1002_Data_Compressed
 
+## zcat
 -w /usr/bin/zcat -p x -k T1002_Data_Compressed
 -w /usr/sbin/zcat -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/zcat -p x -k T1002_Data_Compressed
 
+## zcmp
 -w /usr/bin/zcmp -p x -k T1002_Data_Compressed
 -w /usr/sbin/zcmp -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/zcmp -p x -k T1002_Data_Compressed
 
+## zdiff
 -w /usr/bin/zdiff -p x -k T1002_Data_Compressed
 -w /usr/sbin/zdiff -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/zdiff -p x -k T1002_Data_Compressed
 
+## zegrep
 -w /usr/bin/zegrep -p x -k T1002_Data_Compressed
 -w /usr/sbin/zegrep -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/zegrep -p x -k T1002_Data_Compressed
 
+## zfgrep
 -w /usr/bin/zfgrep -p x -k T1002_Data_Compressed
 -w /usr/sbin/zfgrep -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/zfgrep -p x -k T1002_Data_Compressed
 
+## zforce
 -w /usr/bin/zforce -p x -k T1002_Data_Compressed
 -w /usr/sbin/zforce -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/zforce -p x -k T1002_Data_Compressed
 
+## zgrep
 -w /usr/bin/zgrep -p x -k T1002_Data_Compressed
 -w /usr/sbin/zgrep -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/zgrep -p x -k T1002_Data_Compressed
 
+## zless
 -w /usr/bin/zless -p x -k T1002_Data_Compressed
 -w /usr/sbin/zless -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/zless -p x -k T1002_Data_Compressed
 
+## zmore
 -w /usr/bin/zmore -p x -k T1002_Data_Compressed
 -w /usr/sbin/zmore -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/zmore -p x -k T1002_Data_Compressed
 
+## znew
 -w /usr/bin/znew -p x -k T1002_Data_Compressed
 -w /usr/sbin/znew -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/znew -p x -k T1002_Data_Compressed
 
-### https://www.gnu.org/software/tar/
+## https://www.gnu.org/software/tar/
 -w /usr/bin/tar -p x -k T1002_Data_Compressed
 -w /usr/sbin/tar -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/tar -p x -k T1002_Data_Compressed
 
+## rmt
 -w /usr/bin/rmt-tar -p x -k T1002_Data_Compressed
 -w /usr/sbin/rmt-tar -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/rmt-tar -p x -k T1002_Data_Compressed
 
+## tarcat
 -w /usr/bin/tarcat -p x -k T1002_Data_Compressed
 -w /usr/sbin/tarcat -p x -k T1002_Data_Compressed
+
+### macOS
 -w /usr/local/bin/tarcat -p x -k T1002_Data_Compressed
 
 -w /etc/rmt -p x -k T1002_Data_Compressed

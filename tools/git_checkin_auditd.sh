@@ -4,7 +4,7 @@
 # License: All content is licensed under the terms of <the MIT License>
 # Developed on: Debian 12.x; macOS Sonoma x86 architecture
 # Tested on: Debian 12.x; macOS Sonoma x86 architecture
-
+#
 # Exit on error. Append "|| true" if you expect an error.
 set -o errexit
 # Exit on error inside any functions or subshells.
@@ -16,7 +16,7 @@ set -o nounset
 set -o pipefail
 # Turn on traces, useful while debugging but commented out by default
 # set -o xtrace
-
+#
 # Set $IFS to only newline and tab.
 #
 # http://www.dwheeler.com/essays/filenames-in-shell.html

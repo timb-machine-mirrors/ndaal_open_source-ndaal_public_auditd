@@ -131,12 +131,11 @@ Providing “Hello World” & Co code that supports the documentation.
 Convenience directory for your use. Should contain scripts to automate tasks in the project, for example, build scripts, rename scripts. Usually contains .sh, .cmd files for example.
 
 ## Repo folder structure
-
 Git Special Files go here
 
-### .gitignore
+### .gitignore File
 List of blobs for git to ignore. Affects commands like git add and git clean. You may use gitignore.io to generate a clean and useful gitignore file.
-see also https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore
+see also <https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore>
 
 ### .gitattributes
 Let’s you define attributes on files (e.g., to change how files look in a diff).
@@ -147,7 +146,75 @@ Lets you tell git that duplicate names or emails in the history are actually the
 ### .gitmodules
 Let’s you define submodules (subdirectories of your git repository which are checkouts of other git repositories).
 
-## GitHub Special Files & Folders
+### .semgrepignore File
+The .semgrepignore File describes two types of ignore operations for semgrep:
+
+- Ignoring as exclusion. Exclude or skip specific files and folders from 
+  the scope of Semgrep scans in your repository or working directory. 
+  Ignoring in this context means that Semgrep does not generate findings 
+  for the ignored files and folders.
+- Ignoring as triage action. Ignore specific parts of code that would have 
+  generated a finding. Ignoring in this context means that Semgrep generates 
+  a finding record and automatically triages it as Ignored, a triage state.
+
+At least the following define ignored files and folders rules are in place 
+and active:
+
+```
+# Common large paths
+node_modules/
+build/
+dist/
+vendor/
+.env/
+.venv/
+.tox/
+*.min.js
+.npm/
+.yarn/
+
+# Common test paths
+test/
+tests/
+*_test.go
+
+# Semgrep rules folder
+.semgrep
+
+# Semgrep-action log folder
+.semgrep_logs/
+
+# paths 
+
+# files
+.gitleaks.toml
+.gitleaksignore
+.gitignore 
+```
+
+### .ansible-lint File
+Ansible Lint is a command-line tool for linting playbooks, roles and collections aimed toward any Ansible users. Its main goal is to promote proven practices, patterns and behaviors while avoiding common pitfalls that can easily lead to bugs or make code harder to maintain.
+
+At least our .ansible-lint File has the following content:
+
+```
+---
+#
+# Ansible managed
+#
+exclude_paths:
+  - ./meta/preferences.yml
+  - ./molecule/default/prepare.yml
+  - ./molecule/default/converge.yml
+  - ./molecule/default/verify.yml
+  - ./molecule/default/collections.yml
+  - ./.tox
+  - ./.cache
+```
+
+- <https://github.com/ansible/ansible-lint>
+
+## Git Special Files & Folders
 
 ### README File
 README or README.txt or README.md or README.rst etc. is a file that answer the What, Why and How of the project. Git like GitLab or GitHub will recognize and automatically surface the README to repository visitors. Here is an awesome list for more professional readme files.
@@ -168,7 +235,10 @@ AUTHORS or AUTHORS.txt or AUTHORS.md etc. is a file that lists people who are si
 SUPPORT or SUPPORT.txt or SUPPORT.md etc. is a file that explains how a reader can get help with the repository. GitHub links this file on the page "New Issue".
 
 ### SECURITY File
-SECURITY (represented by security.txt and available here: https://ndaal.eu/.well-known/security.txt) describes your project's security policies, including a list of versions that are currently being maintained with security updates. It also gives instructions on how your users can submit a report of a vulnerability. Fore more details, check the following link.
+SECURITY (represented by security.txt and available here: <https://ndaal.eu/.well-known/security.txt>) describes our project's security policies, including a list of versions that are currently being maintained with security updates. It also gives instructions on how your users can submit a report of a vulnerability. Fore more details, check the following link.
+
+### Vulnerability Disclosure Policy File
+Vulnerability Disclosure Policy (represented by Vulnerability_Disclosure_Policy.md and available here: <https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy>) describes our project's Vulnerability Disclosure Policy.
 
 ### CODE_OF_CONDUCT File
 CODE_OF_CONDUCT is a file that explains how to engage in a community and how to address any problems among members of your project's community. 
@@ -176,8 +246,7 @@ CODE_OF_CONDUCT is a file that explains how to engage in a community and how to 
 Our CODE_OF_CONDUCT based on Contributor Covenant 2.1.
 
 ### CONTRIBUTING File
-
-CONTRIBUTING is a file that explains how people should contribute, and that can help verify people are submitting well-formed pull requests and opening useful issues. GitHub links this file on page "New Issue" and the page "New Pull Request". This helps people understand how to contribute.
+CONTRIBUTING is a file that explains how people should contribute, and that can help verify people are submitting well-formed pull requests and opening useful issues. Git links this file on page "New Issue" and the page "New Pull Request". This helps people understand how to contribute.
 
 ### ACKNOWLEDGMENTS File
 ACKNOWLEDGMENTS or ACKNOWLEDGMENTS.txt or ACKNOWLEDGMENTS.md etc. is a file that describes related work, such as other projects that are dependencies, or libraries, or modules, or have their own copyrights or licenses that you want to include in your project.
@@ -194,16 +263,15 @@ When you add an issue template to your repository, project contributors will aut
 ### PULL_REQUEST_TEMPLATE File
 When you add a PULL_REQUEST_TEMPLATE file to your repository, project contributors will automatically see the template's contents in the pull request body. Templates customize and standardize the information you'd like included when contributors create pull requests. You can create a PULL_REQUEST_TEMPLATE/ subdirectory in any of the supported folders to contain multiple pull request templates.
 
-## Other Files
-
+## Other File(s)
 Special Files like the Software Bill of Materials (SBOM) or crawling and indexing information based on robots.txt go here
 
 ### SBOM File
 sbom.json  is a file for Software Bill of Materials (SBOM). A Software Bill of Materials (SBOM) is a complete, formally structured list of components, libraries, and modules that are required to build (i.e. compile and link) a given piece of software and the supply chain relationships between them.
 
-- https://www.linuxfoundation.org/blog/blog/what-is-an-sbom
-- https://www.csoonline.com/article/573185/what-is-an-sbom-software-bill-of-materials-explained.html
-- 
+- <https://www.linuxfoundation.org/blog/blog/what-is-an-sbom>
+- <https://www.csoonline.com/article/573185/what-is-an-sbom-software-bill-of-materials-explained.html>
+- <https://www.nist.gov/itl/executive-order-14028-improving-nations-cybersecurity/software-security-supply-chains-software-1>
 
 ### humans.txt File
 What is humans.txt?
@@ -216,7 +284,7 @@ Meta Name or humans.txt?
 This is not a fight, you don't have to choose one or the other. Humans.txt is just a way to have more information about the authors of the site.
 The internet is for humans...
 We are always saying that, but the only file we generate is one full of additional information for the searchbots: robots.txt. Then why not doing one for ourselves?
-- https://humanstxt.org/
+- <https://humanstxt.org/>
 
 ### robots.txt File
 The robots.txt file is to prevent the crawling and indexing of certain parts
@@ -224,7 +292,7 @@ of your site by web crawlers and spiders run by sites like Yahoo!
 and Google. By telling these "robots" where not to go on your site,
 you save bandwidth and server resources.
 
-https://www.searchenginejournal.com/robots-txt-security-risks/289719/
+- <https://www.searchenginejournal.com/robots-txt-security-risks/289719/>
 
 Security wise, robots.txt usage has two rules.
 
@@ -244,8 +312,8 @@ you were trying to hide, and concentrate efforts on that part of your site
 ### structure.txt File
 output of tree of the repo
 
-### .gitleaks.toml File
-repo specific whitelists for secret scanning based on gitleaks
+### .gitleaksignore File
+You can ignore specific findings by creating a .gitleaksignore file at the root of your repo. In release v8.10.0 Gitleaks added a Fingerprint value to the Gitleaks report. Each leak, or finding, has a Fingerprint that uniquely identifies a secret. Add this fingerprint to the .gitleaksignore file to ignore that specific secret.
 
 ### content_summary.txt File
 
@@ -276,15 +344,70 @@ accepting security risks within your codebase. You can also use the tool
 to evaluate other projects and dependencies, and work with maintainers 
 to improve codebases you might want to integrate.
 
-- https://securityscorecards.dev/
+- <https://securityscorecards.dev/>
 
 We put the scorecard File scorecard.md in /documentation/scorecard/
+
+### checksum File(s)
+Checksum files, often accompanied by their cryptographic collision-resistant 
+hash values, serve the purpose of ensuring the integrity of artifacts 
+within a public Git repository. These hash values act as unique fingerprints
+for files, generated using algorithms like SHA-256, SHA-512, or others. 
+By providing checksum files alongside artifacts, contributors and 
+visitors can:
+
+#### Verify Data Integrity
+Checksums act as a digital signature for files, ensuring that the content 
+hasn't been altered or corrupted.
+
+####Prevent Tampering
+Detect any unauthorized modifications to files, preventing malicious tampering
+or unintentional corruption.
+
+#### Ensure Authenticity
+Confirm that the artifacts were indeed produced by the expected source 
+and have not been replaced with malicious versions.
+
+#### Facilitate Secure Downloads
+Users can compare the calculated checksum of downloaded files 
+with the provided checksums to ensure they received 
+an unmodified copy.
+
+#### Maintain Data Consistency
+Provide a reliable mechanism for maintaining consistency 
+across distributed repositories and diverse contributors.
+
+In summary, checksum files and their associated hash values play 
+a crucial role in maintaining the trustworthiness and reliability
+of artifacts in a public Git repository, fostering a secure and 
+collaborative development environment.
+
+In our approach, we construct the names of checksum files based 
+on the original artifact file name and the hash algorithm used. 
+For example:
+
+For an artifact file named "alpine-standard-3.19.0-aarch64.iso" 
+using the blake2b hash algorithm, the corresponding checksum file name 
+would be "alpine-standard-3.19.0-aarch64.iso.blake2b".
+
+Similarly, for SHA-256, the checksum file name would be 
+"alpine-standard-3.19.0-aarch64.iso.sha256".
+
+For k12, the checksum file name would be 
+"alpine-standard-3.19.0-aarch64.iso.k12".
+
+This naming convention helps contributors and visitors quickly identify
+the checksum files associated with each artifact, streamlining the process
+of verifying the integrity of files in the repository. The use 
+of different hash algorithms provides flexibility and allows users 
+to choose the level of cryptographic strength based 
+on their security and compliance requirements.
 
 ## Hints
 If you see only a placeholder.txt File in a folder you can ignore 
 this directory. It was automatically created by our CI/CD pipeline.
 
-### .gitkeep .placeholder placeholder.txt approach FILE
+### .gitkeep .placeholder placeholder.txt approach File(s)
 Use an empty file called .gitkeep .placeholder placeholder.txt in order
 to force the presence of the folder in the versioning system.
 
