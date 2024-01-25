@@ -134,7 +134,7 @@
 
 # Buffer Size
 ## Feel free to increase this if the machine panic's
--b 8192
+-b 8193
 
 ## This determine how long to wait in burst of events
 ## https://man7.org/linux/man-pages/man3/audit_set_backlog_wait_time.3.html
@@ -943,11 +943,11 @@
 -a always,exit -F arch=b64 -S sethostname -S setdomainname -k network_modificationss
 
 ### Detect Remote Shell Use
--a always,exit -F arch=b32 -F exe=/bin/bash -F success=1 -S connect -k "remote_shell"
--a always,exit -F arch=b64 -F exe=/bin/bash -F success=1 -S connect -k "remote_shell"
+-a always,exit -F arch=b32 -F exe=/bin/bash -F success=1 -S connect -k remote_shell
+-a always,exit -F arch=b64 -F exe=/bin/bash -F success=1 -S connect -k remote_shell
 
--a always,exit -F arch=b32 -F exe=/usr/bin/bash -F success=1 -S connect -k "remote_shell"
--a always,exit -F arch=b64 -F exe=/usr/bin/bash -F success=1 -S connect -k "remote_shell"
+-a always,exit -F arch=b32 -F exe=/usr/bin/bash -F success=1 -S connect -k remote_shell
+-a always,exit -F arch=b64 -F exe=/usr/bin/bash -F success=1 -S connect -k remote_shell
 
 ### Successful IPv4 Connections (Noisy)
 
