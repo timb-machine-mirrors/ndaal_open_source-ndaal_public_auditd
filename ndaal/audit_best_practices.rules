@@ -3245,6 +3245,11 @@
 # -w /var/log/osquery/ -p wa -k osquery
 -w /var/osquery/ -p wa -k osquery
 
+# osquery
+## https://www.jenkins.io/
+
+-w /etc/default/jenkins -p wa -k jenkins
+
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
 
