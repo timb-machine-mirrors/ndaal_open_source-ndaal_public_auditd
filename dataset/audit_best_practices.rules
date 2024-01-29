@@ -404,19 +404,16 @@
 -w /usr/share/containers/mounts.conf -p wa -k podman
 
 ### macOS
--w /usr/local/bin/podman -p x -k podman
--w /usr/lib/systemd/system/podman-auto-update.service -k podman
--w /usr/lib/systemd/system/podman-auto-update.timer -k podman
--w /usr/lib/systemd/system/podman-restart.service -k podman
--w /usr/lib/systemd/system/podman.service -k podman
--w /usr/lib/systemd/system/podman.socket -k podman
--w /usr/lib/systemd/user/podman.service -k podman
--w /usr/lib/systemd/user/podman.socket -k podman
--w /usr/share/containers/mounts.conf -p wa -k podman
+#-w /usr/local/bin/podman -p x -k podman
+#-w /usr/lib/systemd/system/podman-auto-update.service -k podman
+#-w /usr/lib/systemd/system/podman-auto-update.timer -k podman
+#-w /usr/lib/systemd/system/podman-restart.service -k podman
+#-w /usr/lib/systemd/system/podman.service -k podman
+#-w /usr/lib/systemd/system/podman.socket -k podman
+#-w /usr/lib/systemd/user/podman.service -k podman
+#-w /usr/lib/systemd/user/podman.socket -k podman
+#-w /usr/share/containers/mounts.conf -p wa -k podman
 
--w /etc/containers/registries.conf -p wa -k podman
--w /etc/containers/storage.conf -p wa -k podman
--w /etc/containers/mounts.conf -p wa -k podman
 
 ### podman on SUSE SLES
 #### https://documentation.suse.com/en-us/sle-containers/all/html/SLE-container-guide/cha-podman-overview.html
@@ -2412,6 +2409,13 @@
 
 ### macOS
 -w /usr/local/bin/rg -p x -k T1081_Credentials_In_Files
+
+## zgrep
+-w /usr/bin/zgrep -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/zgrep -p x -k T1081_Credentials_In_Files
+
+### macOS
+-w /usr/local/bin/zgrep -p x -k T1081_Credentials_In_Files
 
 ## cgrep
 ### https://github.com/awgn/cgrep
