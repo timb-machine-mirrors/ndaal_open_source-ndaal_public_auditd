@@ -2045,10 +2045,14 @@
 ### -w /usr/bin/wajig -p x -k software_mgmt
 ### -w /usr/bin/snap -p x -k software_mgmt
 
+-w /etc/apt/listchanges.conf -p wa -k T1072_Third_Party_Software
+
 -w /usr/bin/dpkg -p x -k T1072_Third_Party_Software
 -w /usr/bin/apt -p x -k T1072_Third_Party_Software
 -w /usr/bin/apt-add-repository -p x -k T1072_Third_Party_Software
+-w /usr/bin/apt-config -p x -k T1072_Third_Party_Software
 -w /usr/bin/apt-get -p x -k T1072_Third_Party_Software
+-w /usr/bin/apt-key -p x -k T1072_Third_Party_Software
 -w /usr/bin/aptitude -p x -k T1072_Third_Party_Software
 -w /usr/bin/wajig -p x -k T1072_Third_Party_Software
 -w /usr/bin/snap -p x -k T1072_Third_Party_Software
@@ -3322,19 +3326,23 @@
 -w /opt/jenkins/home/secrets/master.key -p wa -k jenkins
 
 # initramfs-tools
--w /etc/initramfs-tools/initramfs.conf  -p wa -k initramfs-tools
--w /etc/initramfs-tools/update-initramfs.conf  -p wa -k initramfs-tools
+-w /etc/initramfs-tools/initramfs.conf -p wa -k initramfs-tools
+-w /etc/initramfs-tools/update-initramfs.conf -p wa -k initramfs-tools
 
 # apparmor
--w /etc/apparmor.d/  -p wa -k T1055_Process_Injection
--w /etc/apparmor/parser.conf  -p wa -k T1055_Process_Injection
--w /usr/bin/aa-enabled  -p x -k T1055_Process_Injection
--w /usr/bin/aa-exec  -p x -k T1055_Process_Injection
--w /usr/sbin/aa-remove-unknown  -p x -k T1055_Process_Injection
--w /usr/sbin/aa-status  -p x -k T1055_Process_Injection
--w /usr/sbin/aa-teardown  -p x -k T1055_Process_Injection
--w /usr/sbin/apparmor_status  -p x -k T1055_Process_Injection
--w /sbin/apparmor_parser  -p x -k T1055_Process_Injection
+-w /etc/apparmor.d/ -p wa -k T1055_Process_Injection
+-w /etc/apparmor/parser.conf -p wa -k T1055_Process_Injection
+-w /usr/bin/aa-enabled -p x -k T1055_Process_Injection
+-w /usr/bin/aa-exec -p x -k T1055_Process_Injection
+-w /usr/sbin/aa-remove-unknown -p x -k T1055_Process_Injection
+-w /usr/sbin/aa-status -p x -k T1055_Process_Injection
+-w /usr/sbin/aa-teardown -p x -k T1055_Process_Injection
+-w /usr/sbin/apparmor_status -p x -k T1055_Process_Injection
+-w /sbin/apparmor_parser -p x -k T1055_Process_Injection
+
+# lighttpd
+-w /etc/lighttpd/ -p wa -k lighttpd
+-w /etc/lighttpd/lighttpd.conf -p wa -k lighttpd
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
