@@ -229,6 +229,10 @@
 #### macOS
 -w /var/audit/ -p wra -k T1005_Data_From_Local_System_Audit_Log
 
+## Indicator Removal
+-w /var/log/secure/ -p wra -k T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
+-w /var/log/auth.log/ -p wra -k T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
+
 ## Auditd configuration
 ### Modifications to audit configuration that occur while the audit collection functions are operating
 
@@ -305,7 +309,7 @@
 
 # logrotate
 ## https://github.com/logrotate/logrotate
--w /etc/logrotate.d -p wa -k T1053.003_Scheduled Task_Job_Cron
+-w /etc/logrotate.d/ -p wa -k T1053.003_Scheduled Task_Job_Cron
 -w /etc/logrotate.conf -p wa -k T1053.003_Scheduled Task_Job_Cron
 
 # journald
@@ -822,7 +826,8 @@
 ### https://documentation.suse.com/smart/systems-management/html/systemd-working-with-timers/index.html
 
 -w /etc/systemd/system/ -p wa -k T1053.006_Scheduled Task_Systemd_Timers
--w /usr/lib/systemd/system -p wa -k T1053.006_Scheduled Task_Systemd_Timers
+-w /usr/lib/systemd/system/ -p wa -k T1053.006_Scheduled Task_Systemd_Timers
+-w /run/systemd/transient/ -p wa -k T1053.006_Scheduled Task_Systemd_Timers
 
 ## User, group, password databases
 ## PCI-DSS
@@ -1239,6 +1244,15 @@
 -w /etc/nsswitch.conf -p wa -k T1078_Valid_Accounts
 -w /etc/sssd/sssd.conf -p wa -k T1078_Valid_Accounts
 -w /etc/openldap/ldap.conf -p wa -k T1078_Valid_Accounts
+
+-w /usr/share/sssd/sssd.api.conf -p wa -k T1078_Valid_Accounts
+-w /usr/share/sssd/sssd.api.d/sssd-ad.conf -p wa -k T1078_Valid_Accounts
+-w /usr/share/sssd/sssd.api.d/sssd-simple.conf -p wa -k T1078_Valid_Accounts
+-w /usr/share/sssd/sssd.api.d/sssd-proxy.conf -p wa -k T1078_Valid_Accounts
+-w /usr/share/sssd/sssd.api.d/sssd-files.conf -p wa -k T1078_Valid_Accounts
+-w /usr/share/sssd/sssd.api.d/sssd-ldap.conf -p wa -k T1078_Valid_Accounts
+-w /usr/share/sssd/sssd.api.d/sssd-ipa.conf -p wa -k T1078_Valid_Accounts
+-w /usr/share/sssd/sssd.api.d/sssd-krb5.conf -p wa -k T1078_Valid_Accounts
 
 -a always,exit -F path=/usr/libexec/sssd/p11_child -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/libexec/sssd/krb5_child -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
@@ -3167,7 +3181,7 @@
 -w /etc/syslog.conf -p wa -k syslog_config_change
 
 ## fluentd
--w /etc/fluent -p wa -k fluentd_dir_change
+-w /etc/fluent/ -p wa -k fluentd_dir_change
 -w /etc/fluent/fluent.conf -p wa -k fluentd_config_change
 
 ## td-agent
