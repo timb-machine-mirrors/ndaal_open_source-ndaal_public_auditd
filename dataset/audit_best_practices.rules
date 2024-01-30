@@ -1313,6 +1313,19 @@
 -a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 
+-w /usr/share/dbus-1/session.conf -p wa -k T1078_Valid_Accounts
+-w /usr/share/dbus-1/system.conf -p wa -k T1078_Valid_Accounts
+
+### freedesktop
+#### https://freedesktop.org/
+
+-w /usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf -p wa -k freedesktop
+-w /usr/share/dbus-1/system.d/org.freedesktop.login1.conf -p wa -k freedesktop
+-w /usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf -p wa -k freedesktop
+-w /usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -p wa -k freedesktop
+-w /usr/share/dbus-1/system.d/org.freedesktop.network1.conf -p wa -k freedesktop
+-w /usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -p wa -k freedesktop
+
 ### vte-2.91
 -a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
 -a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -k T1078_Valid_Accounts
@@ -3296,16 +3309,6 @@
 
 -w /opt/jenkins/home/secrets/hudson.util.Secret -p wa -k jenkins
 -w /opt/jenkins/home/secrets/master.key -p wa -k jenkins
-
-# freedesktop
-## https://freedesktop.org/
-
--w /usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf -p wa -k freedesktop
--w /usr/share/dbus-1/system.d/org.freedesktop.login1.conf -p wa -k freedesktop
--w /usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf -p wa -k freedesktop
--w /usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -p wa -k freedesktop
--w /usr/share/dbus-1/system.d/org.freedesktop.network1.conf -p wa -k freedesktop
--w /usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -p wa -k freedesktop
 
 # initramfs-tools
 -w /etc/initramfs-tools/initramfs.conf  -p wa -k initramfs-tools
