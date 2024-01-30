@@ -170,7 +170,10 @@
 #-a never,user -F subj_type=crond_t
 
 ## https://chrony-project.org/
-## This prevents chrony from overwhelming the logs
+
+-w /etc/chrony/chrony.conf -p wa -k T1053.003_Scheduled Task_Job_Cron
+
+### This prevents chrony from overwhelming the logs
 -a never,exit -F arch=x86_64 -S adjtimex -F auid=-1 -F uid=chrony -F subj_type=chronyd_t
 
 ### This is not very interesting and wastes a lot of space if
