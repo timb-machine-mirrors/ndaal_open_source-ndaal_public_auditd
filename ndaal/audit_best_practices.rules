@@ -3311,6 +3311,17 @@
 -w /etc/initramfs-tools/initramfs.conf  -p wa -k initramfs-tools
 -w /etc/initramfs-tools/update-initramfs.conf  -p wa -k initramfs-tools
 
+# apparmor
+-w /etc/apparmor.d/  -p wa -k T1055_Process_Injection
+-w /etc/apparmor/parser.conf  -p wa -k T1055_Process_Injection
+-w /usr/bin/aa-enabled  -p x -k T1055_Process_Injection
+-w /usr/bin/aa-exec  -p x -k T1055_Process_Injection
+-w /usr/sbin/aa-remove-unknown  -p x -k T1055_Process_Injection
+-w /usr/sbin/aa-status  -p x -k T1055_Process_Injection
+-w /usr/sbin/aa-teardown  -p x -k T1055_Process_Injection
+-w /usr/sbin/apparmor_status  -p x -k T1055_Process_Injection
+-w /sbin/apparmor_parser  -p x -k T1055_Process_Injection
+
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
 
