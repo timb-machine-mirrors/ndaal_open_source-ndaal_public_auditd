@@ -1040,8 +1040,10 @@
 # -w /etc/ld.so.conf -p wa -k libpath
 # -w /etc/ld.so.conf.d/ -p wa -k libpath
 
--w /etc/ld.so.conf -p wa -k libpath -k T1055_Process_Injection
--w /etc/ld.so.conf.d/ -p wa -k libpath -k T1055_Process_Injection
+-w /etc/ld.so.conf -p wa -k T1055_Process_Injection
+-w /etc/ld.so.conf.d/ -p wa -k T1055_Process_Injection
+-w /etc/ld.so.conf.d/libc.conf -p wa -k T1055_Process_Injection
+-w /etc/ld.so.conf.d/x86_64-linux-gnu.conf -p wa -k T1055_Process_Injection
 
 ## Systemwide library preloads (LD_PRELOAD)
 
@@ -3126,6 +3128,7 @@
 -w /usr/local/bin/aunpack -p x -k T1002_Data_Compressed
 -w /usr/bin/acat -p x -k T1002_Data_Compressed
 -w /usr/local/bin/acat -p x -k T1002_Data_Compressed
+-w /etc/atool.conf -p wa -k T1002_Data_Compressed
 
 ### https://github.com/dtrx-py/dtrx
 -w /usr/bin/dtrx -p x -k T1002_Data_Compressed
