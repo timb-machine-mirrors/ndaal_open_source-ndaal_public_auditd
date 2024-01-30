@@ -781,6 +781,9 @@
 -a always,exit -F arch=b32 -S clock_settime -k T1070.006_Indicator_Removal_Timestomp
 -a always,exit -F arch=b64 -S clock_settime -k T1070.006_Indicator_Removal_Timestomp
 
+### timesyncd
+-w /etc/systemd/timesyncd.conf -p wa -k T1124_System_Time_Discovery
+
 ### utimes
 # -a always,exit -F arch=b32 -S utimes -k time
 # -a always,exit -F arch=b64 -S utimes -k time
