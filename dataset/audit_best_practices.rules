@@ -240,6 +240,12 @@
 ### Modifications to audit configuration that occur while the audit collection functions are operating
 
 -w /etc/audit/ -p wa -k T1005_Data_From_Local_System_Audit_Log
+-w /etc/audit/auditd.conf -p wa -k T1005_Data_From_Local_System_Audit_Log
+
+-w /etc/audit/plugins.d/ -p wa -k T1005_Data_From_Local_System_Audit_Log
+-w /etc/audit/plugins.d/syslog.conf -p wa -k T1005_Data_From_Local_System_Audit_Log
+-w /etc/audit/plugins.d/af_unix.conf -p wa -k T1005_Data_From_Local_System_Audit_Log
+
 -w /etc/libaudit.conf -p wa -k T1005_Data_From_Local_System_Audit_Log
 -w /etc/audisp/ -p wa -k T1005_Data_From_Local_System_Audit_Log
 -w /etc/sysconfig/auditd -p wa -k T1005_Data_From_Local_System_Audit_Log
@@ -3297,6 +3303,10 @@
 -w /usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -p wa -k freedesktop
 -w /usr/share/dbus-1/system.d/org.freedesktop.network1.conf -p wa -k freedesktop
 -w /usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -p wa -k freedesktop
+
+# initramfs-tools
+-w /etc/initramfs-tools/initramfs.conf  -p wa -k initramfs-tools
+-w /etc/initramfs-tools/update-initramfs.conf  -p wa -k initramfs-tools
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)

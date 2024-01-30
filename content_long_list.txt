@@ -30,24 +30,24 @@
  Plain Text                                                                                                      9         1315            0         1054          261
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
  ./content_long_list.txt                                                                                                      0            0            0            0
- ./humans.txt                                                                                                                39            0           12           27
- ./structure.txt                                                                                                             71            0           70            1
- ./content_summary.txt                                                                                                       15            0           15            0
  ./CODE_OF_CONDUCT.txt                                                                                                       97            0           92            5
- ./robots.txt                                                                                                               497            0          389          108
+ ./structure.txt                                                                                                             71            0           70            1
+ ./humans.txt                                                                                                                39            0           12           27
  ./security.txt                                                                                                              34            0           27            7
- ./CODE_OF_CONDUCT_DE.txt                                                                                                   109            0          104            5
+ ./robots.txt                                                                                                               497            0          389          108
  ./documentation/robots.txt                                                                                                 453            0          345          108
+ ./CODE_OF_CONDUCT_DE.txt                                                                                                   109            0          104            5
+ ./content_summary.txt                                                                                                       15            0           15            0
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
  Markdown                                                                                                        8         1428            0         1040          388
  |- YAML                                                                                                         1            5            5            0            0
  (Total)                                                                                                                   1433            5         1040          388
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
- ./CODE_OF_CONDUCT_DE.md                                                                                                    144            0          107           37
  ./SECURITY.md                                                                                                               61            0           39           22
- ./documentation/scorecard/scorecard.md                                                                                      17            0           13            4
  ./Vulnerability_Disclosure_Policy.md                                                                                       467            0          355          112
+ ./CODE_OF_CONDUCT_DE.md                                                                                                    144            0          107           37
  ./documentation/code_of_conduct.md                                                                                         134            0           97           37
+ ./documentation/scorecard/scorecard.md                                                                                      17            0           13            4
  ./CODE_OF_CONDUCT.md                                                                                                       134            0           97           37
  ./README.md                                                                                                                433            0          311          122
 -- ./tools/Ansible_Role_Auditd/README.md ------------------------------------------------------------------------------------------------------------------------------
