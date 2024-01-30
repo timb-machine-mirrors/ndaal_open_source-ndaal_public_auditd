@@ -300,6 +300,14 @@ echo "Changed to the desired directory: ${DESTINATION}"
 
 Function_Checkin_of_Repo
 
+DESTINATION="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_auditd_public/"
+echo "${DESTINATION}"
+
+cd "${DESTINATION}" || exit
+echo "Changed to the desired directory: ${DESTINATION}"
+
+Function_Checkin_of_Repo
+
 DESTINATION="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_auditd/"
 echo "${DESTINATION}"
 
