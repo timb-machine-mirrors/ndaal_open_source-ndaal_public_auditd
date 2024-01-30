@@ -280,7 +280,7 @@ Function_Create_Default_Files_for_Repos () {
     wget --continue --verbose -N --tries=10 --check-certificate --output-document "${DESTINATION}documentation/robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/blob/main/robots.txt"
 
     echo "Create Vulnerability Disclosure Policy.md for Repos"
-    wget --continue --verbose -N --tries=10 --check-certificate "https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy/-/blob/da969cad350128a4b2166f774bfffab6bcb631a4/Vulnerability_Disclosure_Policy.md"
+    wget --continue --verbose -N --tries=10 --check-certificate "https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy/-/raw/main/Vulnerability_Disclosure_Policy.md?ref_type=heads"
 }
 
 Function_Checkin_of_Repo () {
