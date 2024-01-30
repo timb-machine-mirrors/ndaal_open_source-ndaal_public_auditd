@@ -715,7 +715,11 @@
 ## Modprobe configuration
 
 -w /etc/modprobe.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--w /etc/modprobe.d -p wa -k T1215_Kernel_Modules_and_Extensions
+-w /etc/modprobe.d/ -p wa -k T1215_Kernel_Modules_and_Extensions
+-w /usr/lib/modprobe.d/ -p wa -k T1215_Kernel_Modules_and_Extensions
+-w /usr/lib/modprobe.d/fbdev-blacklist.conf -p wa -k T1215_Kernel_Modules_and_Extensions
+-w /usr/lib/modprobe.d/aliases.conf -p wa -k T1215_Kernel_Modules_and_Extensions
+-w /usr/lib/modprobe.d/systemd.conf -p wa -k T1215_Kernel_Modules_and_Extensions
 
 ## KExec usage (all actions)
 
@@ -3284,6 +3288,15 @@
 -w /opt/jenkins/home/secrets/hudson.util.Secret -p wa -k jenkins
 -w /opt/jenkins/home/secrets/master.key -p wa -k jenkins
 
+# freedesktop
+## https://freedesktop.org/
+
+-w /usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf -p wa -k freedesktop
+-w /usr/share/dbus-1/system.d/org.freedesktop.login1.conf -p wa -k freedesktop
+-w /usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf -p wa -k freedesktop
+-w /usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -p wa -k freedesktop
+-w /usr/share/dbus-1/system.d/org.freedesktop.network1.conf -p wa -k freedesktop
+-w /usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -p wa -k freedesktop
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
