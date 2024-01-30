@@ -1069,8 +1069,16 @@
 -w /etc/pam.d/common-password -p wa -k T1201_Password_Policy_Discovery
 -w /etc/pam.d/ -p wa -k T1556_Modify_Authentication_Process
 
+### others
+
 -w /etc/security/sepermit.conf -p wa -k T1071_Standard_Application_Layer_Protocol
 -w /etc/security/time.conf -p wa -k T1071_Standard_Application_Layer_Protocol
+
+-w /etc/security/access.conf -p wa -k T1556_Modify_Authentication_Process
+-w /etc/security/group.conf -p wa -k T1556_Modify_Authentication_Process
+-w /etc/security/user.conf -p wa -k T1556_Modify_Authentication_Process
+-w /etc/security/faillock.conf -p wa -k T1556_Modify_Authentication_Process
+-w /etc/security/pwquality.conf -p wa -k T1556_Modify_Authentication_Process
 
 ## Mail configuration
 
