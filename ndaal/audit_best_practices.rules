@@ -110,7 +110,7 @@
 ## sed -i'' 's/\ \/sbin\/ifconfig/\ \/usr\/sbin\/ifconfig/g' /etc/auditbeat/audit.rules.d/audit.rules
 ## sed -i'' 's/\ \/sbin\/xtables-nft-multi/\ \/usr\/sbin\/xtables-nft-multi/g' /etc/auditbeat/audit.rules.d/audit.rules
 
-## for E in $(grep '/bin/\|/sbin/' ./audit.rules | grep -o '\/.*/[[:alnum:]]*');  do                                    
+## for E in $(grep '/bin/\|/sbin/' ./audit.rules | grep -o '\/.*/[[:alnum:]]*'); do
 ## if [ ! -e $E ] && [ -e /usr$E ]; then echo "Diff $E"; fi
 ## if [ -e $E ] && [ ! -e /usr$E ]; then echo "Norm $E"; fi
 ## if [ ! -e $E ] && [ ! -e /usr$E ]; then echo "Nope $E"; fi
@@ -411,6 +411,9 @@
 -w /etc/containers/registries.conf -p wa -k podman
 -w /etc/containers/storage.conf -p wa -k podman
 -w /etc/containers/mounts.conf -p wa -k podman
+-w /etc/containers/libpod.conf -p wa -k podman
+
+-w /etc/cni/net.d/87-podman-bridge.conflist -p wa -k podman
 
 -w /usr/lib/tmpfiles.d/podman-docker.conf -p wa -k podman
 
