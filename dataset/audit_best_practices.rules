@@ -908,8 +908,8 @@
 
 #### The purpose of this rule is to detect when an admin may be abusing power
 #### by looking in user's home dir.
--a always,exit -F arch=b32 -F dir=/home -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
--a always,exit -F arch=b64 -F dir=/home -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
+-a always,exit -F arch=b32 -F dir=/home -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
+-a always,exit -F arch=b64 -F dir=/home -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
 
 ## Passwd
 ## -w /usr/bin/passwd -p x -k passwd_modification
