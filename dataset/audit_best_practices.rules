@@ -821,8 +821,8 @@
 ### https://www.man7.org/linux/man-pages/man5/systemd.timer.5.html
 ### https://documentation.suse.com/smart/systems-management/html/systemd-working-with-timers/index.html
 
--w /etc/anacrontab -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/anacrontab -p wa -k T1053.003_Scheduled Task_Job_Cron
+-w /etc/systemd/system/ -p wa -k T1053.006_Scheduled Task_Systemd_Timers
+-w /usr/lib/systemd/system -p wa -k T1053.006_Scheduled Task_Systemd_Timers
 
 ## User, group, password databases
 ## PCI-DSS
