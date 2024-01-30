@@ -134,7 +134,7 @@
 
 # Buffer Size
 ## Feel free to increase this if the machine panic's
--b 8193
+-b 8192
 
 ## This determine how long to wait in burst of events
 ## https://man7.org/linux/man-pages/man3/audit_set_backlog_wait_time.3.html
@@ -310,84 +310,84 @@
 
 # journald
 -w /etc/systemd/journald.conf -p wa -k journald
--w /etc/systemd/journald.conf.d -p wa -k journald
+-w /etc/systemd/journald.conf.d/ -p wa -k journald
 
 -w /var/log/journal/ -p wa -k journald
 -w /run/log/journal/ -p wa -k journald
 
 # Keep an eye on Docker
 
--w /usr/bin/docker -k docker
--w /usr/sbin/docker -k docker
+-w /usr/bin/docker -p wa -k docker
+-w /usr/sbin/docker -p wa -k docker
 ## macOS
--w /usr/local/bin/docker -k docker
+-w /usr/local/bin/docker -p wa -k docker
 
--w /usr/bin/docker-init -k docker
--w /usr/sbin/docker-init -k docker
+-w /usr/bin/docker-init -p wa -k docker
+-w /usr/sbin/docker-init -p wa -k docker
 
--w /usr/sbin/docker-proxy -k docker
+-w /usr/sbin/docker-proxy -p wa -k docker
 
--w /usr/bin/dockerd -k docker
--w /usr/sbin/dockerd -k docker
+-w /usr/bin/dockerd -p wa -k docker
+-w /usr/sbin/dockerd -p wa -k docker
 
--w /usr/sbin/ovrouter -k docker
+-w /usr/sbin/ovrouter -p wa -k docker
 
--w /var/lib/docker -k docker
--w /etc/docker -k docker
+-w /var/lib/docker -p wa -k docker
+-w /etc/docker -p wa -k docker
 
--w /lib/systemd/system/docker.service -k docker
--w /usr/lib/systemd/system/docker.service -k docker
+-w /lib/systemd/system/docker.service -p wa -k docker
+-w /usr/lib/systemd/system/docker.service -p wa -k docker
 
--w /lib/systemd/system/docker.socket -k docker
--w /usr/lib/systemd/system/docker.socket -k docker
+-w /lib/systemd/system/docker.socket -p wa -k docker
+-w /usr/lib/systemd/system/docker.socket -p wa -k docker
 
--w /etc/default/docker -k docker
--w /etc/docker/daemon.json -k docker
--w /etc/init.d/docker -k docker
+-w /etc/default/docker -p wa -k docker
+-w /etc/docker/daemon.json -p wa -k docker
+-w /etc/init.d/docker -p wa -k docker
 
--w /usr/bin/docker-containerd -k docker
--w /usr/sbin/docker-containerd -k docker
+-w /usr/bin/docker-containerd -p wa -k docker
+-w /usr/sbin/docker-containerd -p wa -k docker
 
--w /usr/bin/docker-runc -k docker
--w /usr/sbin/docker-runc -k docker
+-w /usr/bin/docker-runc -p wa -k docker
+-w /usr/sbin/docker-runc -p wa -k docker
 
 ## The current rule:
-## -w /var/lib/docker -k docker
+## -w /var/lib/docker -p wa -k docker
 ## will create a lot of logs on hosts running docker because 
 ## the watched path includes the docker volumes so that actions 
 ## inside any container running on the hosts will trigger 
 ## the rule.
 ## https://github.com/Neo23x0/auditd/pull/95
--w /var/lib/docker -p wa -k docker
+-w /var/lib/docker -p wa -p wa -k docker
 
--w /etc/docker -k docker
--w /etc/sysconfig/docker -k docker
--w /etc/sysconfig/docker-storage -k docker
+-w /etc/docker -p wa -k docker
+-w /etc/sysconfig/docker -p wa -k docker
+-w /etc/sysconfig/docker-storage -p wa -k docker
 
--w /lib/systemd/system/docker.service -k docker
--w /usr/lib/systemd/system/docker.service -k docker
+-w /lib/systemd/system/docker.service -p wa -k docker
+-w /usr/lib/systemd/system/docker.service -p wa -k docker
 
--w /lib/systemd/system/docker.socket -k docker
--w /usr/lib/systemd/system/docker.socket -k docker
+-w /lib/systemd/system/docker.socket -p wa -k docker
+-w /usr/lib/systemd/system/docker.socket -p wa -k docker
 
 ## CoreOS
 ### https://support.coreos.com/hc/en-us/articles/115005437348-Enabling-auditd
--w /run/torcx/bin/docker -p x -k docker
+-w /run/torcx/bin/docker -p x -p wa -k docker
 
 
 ## docker-compose
--w /usr/bin/docker-compose -k docker-compose
+-w /usr/bin/docker-compose -p wa -k docker-compose
 
 ## docker-registry
--w /etc/docker/registry/config.yml -k docker
+-w /etc/docker/registry/config.yml -p wa -k docker
 
--w /lib/systemd/system/docker-registry.service -k docker-registry
--w /usr/lib/systemd/system/docker-registry.service -k docker-registry
+-w /lib/systemd/system/docker-registry.service -p wa -k docker-registry
+-w /usr/lib/systemd/system/docker-registry.service -p wa -k docker-registry
 
--w /etc/init.d/docker-registry -k docker-registry
+-w /etc/init.d/docker-registry -p wa -k docker-registry
 
--w /usr/bin/docker-registry -k docker-registry
--w /usr/sbin/docker-registry -k docker-registry
+-w /usr/bin/docker-registry -p wa -k docker-registry
+-w /usr/sbin/docker-registry -p wa -k docker-registry
 
 ## Keep an eye on podman
 ### https://github.com/containers/podman
@@ -447,7 +447,7 @@
 ### CRI-O
 #### https://github.com/cri-o
 # -w /etc/containers/registries.conf -p wa -k CRI-O
-# -w /etc/crio/crio.conf.d -p wa -k CRI-O
+# -w /etc/crio/crio.conf.d/ -p wa -k CRI-O
 # -w /etc/crio/crio.conf.d/01-log-level.conf -p wa -k CRI-O
 # -w /usr/local/bin/crio -p x -k CRI-O
 
@@ -817,6 +817,13 @@
 -w /var/spool/at/ -p wa -k T1053.003_Scheduled Task_Job_Cron
 -w /etc/anacrontab -p wa -k T1053.003_Scheduled Task_Job_Cron
 
+## systemd.timer
+### https://www.man7.org/linux/man-pages/man5/systemd.timer.5.html
+### https://documentation.suse.com/smart/systems-management/html/systemd-working-with-timers/index.html
+
+-w /etc/anacrontab -p wa -k T1053.003_Scheduled Task_Job_Cron
+-w /etc/anacrontab -p wa -k T1053.003_Scheduled Task_Job_Cron
+
 ## User, group, password databases
 ## PCI-DSS
 ## 10.2.5.c All changes, additions, or deletions to any account are logged
@@ -1013,10 +1020,10 @@
 ## Library search paths
 
 # -w /etc/ld.so.conf -p wa -k libpath
-# -w /etc/ld.so.conf.d -p wa -k libpath
+# -w /etc/ld.so.conf.d/ -p wa -k libpath
 
 -w /etc/ld.so.conf -p wa -k libpath -k T1055_Process_Injection
--w /etc/ld.so.conf.d -p wa -k libpath -k T1055_Process_Injection
+-w /etc/ld.so.conf.d/ -p wa -k libpath -k T1055_Process_Injection
 
 ## Systemwide library preloads (LD_PRELOAD)
 
@@ -1059,7 +1066,9 @@
 ### -w /etc/ssh/sshd_config.d -k sshd
 
 -w /etc/ssh/sshd_config -p wa -k T1021_Remote_Services
--w /etc/ssh/sshd_config.d -p wa -k T1021_Remote_Services
+-w /etc/ssh/sshd_config.d/ -p wa -k T1021_Remote_Services
+-w /etc/ssh/ssh_config -p wa -k T1021_Remote_Services
+-w /etc/ssh/ssh_config.d/ -p wa -k T1021_Remote_Services
 
 ### root ssh key tampering
 
@@ -1072,6 +1081,7 @@
 
 -w /bin/systemctl -p x -k T1543_Create_or_Modify_System_Process
 -w /etc/systemd/ -p wa -k T1543_Create_or_Modify_System_Process
+-w /etc/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
 -w /usr/lib/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
 
 ## https://systemd.network/systemd.generator.html
@@ -3249,10 +3259,15 @@
 # -w /var/log/osquery/ -p wa -k osquery
 -w /var/osquery/ -p wa -k osquery
 
-# osquery
+# Jenkins
 ## https://www.jenkins.io/
 
 -w /etc/default/jenkins -p wa -k jenkins
+-w /opt/jenkins/config/jenkins.yaml -p wa -k jenkins
+
+-w /opt/jenkins/home/secrets/hudson.util.Secret -p wa -k jenkins
+-w /opt/jenkins/home/secrets/master.key -p wa -k jenkins
+
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
