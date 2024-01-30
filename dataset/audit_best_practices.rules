@@ -1039,12 +1039,12 @@
 ### T1556 Modify Authentication Process
 
 -w /etc/security/limits.conf -p wa -k T1556_Modify_Authentication_Process
--w /etc/security/limits.d -p wa -k T1556_Modify_Authentication_Process
+-w /etc/security/limits.d/ -p wa -k T1556_Modify_Authentication_Process
 -w /etc/security/pam_env.conf -p wa -k T1556_Modify_Authentication_Process
 
 #### namespace
 -w /etc/security/namespace.conf -p wa -k T1556_Modify_Authentication_Process
--w /etc/security/namespace.d -p wa -k T1556_Modify_Authentication_Process
+-w /etc/security/namespace.d/ -p wa -k T1556_Modify_Authentication_Process
 -w /etc/security/namespace.init -p wa -k T1556_Modify_Authentication_Process
 
 ### pam_unix.so
@@ -1052,7 +1052,7 @@
 
 ### pam.d
 -w /etc/pam.d/common-password -p wa -k T1201_Password_Policy_Discovery
--w /etc/pam.d -p wa -k T1556_Modify_Authentication_Process
+-w /etc/pam.d/ -p wa -k T1556_Modify_Authentication_Process
 
 -w /etc/security/sepermit.conf -p wa -k T1071_Standard_Application_Layer_Protocol
 -w /etc/security/time.conf -p wa -k T1071_Standard_Application_Layer_Protocol
@@ -1667,7 +1667,6 @@
 -w /usr/bin/getenforce -p x -k T1518_Software_Discovery
 -w /usr/sbin/getenforce -p x -k T1518_Software_Discovery
 
-
 ### may indicate privilege escalation CVE-2021-3560
 
 #### dbus-send invocation
@@ -2117,7 +2116,7 @@
 ### T1017_Application_Deployment_Software
 ### https://www.chef.io/chef/
 
--w /etc/chef -p wa -k T1017_Application_Deployment_Software
+-w /etc/chef/ -p wa -k T1017_Application_Deployment_Software
 
 ## Puppet
 ### T1017_Application_Deployment_Software
