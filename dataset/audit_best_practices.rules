@@ -327,6 +327,7 @@
 
 -w /var/log/journal/ -p wa -k journald
 -w /run/log/journal/ -p wa -k journald
+-w /usr/lib/systemd/journald.conf.d/ -p wa -k journald
 
 # Keep an eye on Docker
 
