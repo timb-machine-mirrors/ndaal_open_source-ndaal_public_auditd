@@ -1103,3 +1103,16 @@ gl.experiments = {};
 </body>
 </html>
 
+pt>
+<script nonce="Mv7Aq6PBb1tInc3EXBARSg==">
+//<![CDATA[
+gl = window.gl || {};
+gl.experiments = {};
+
+
+//]]>
+</script>
+
+</body>
+</html>
+
