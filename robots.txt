@@ -515,3 +515,16 @@ gl.experiments = {};
 </body>
 </html>
 
+t>
+<script nonce="CX4d+d3xtdjb2+KaJVyRZw==">
+//<![CDATA[
+gl = window.gl || {};
+gl.experiments = {};
+
+
+//]]>
+</script>
+
+</body>
+</html>
+
