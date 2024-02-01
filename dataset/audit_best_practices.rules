@@ -262,6 +262,12 @@
 -w /sbin/augenrules -p x -k T1005_Data_From_Local_System_Audit_Log
 -w /usr/sbin/augenrules -p x -k T1005_Data_From_Local_System_Audit_Log
 
+## auditbeat
+### https://www.elastic.co/guide/en/beats/auditbeat/index.html
+-w /etc/beat/ -p wa -k T1005_Data_From_Local_System_Audit_Log
+-w /etc/beat/auditbeat.yml -p wa -k T1005_Data_From_Local_System_Audit_Log
+-w /usr/share/beats/config/ -p wa -k T1005_Data_From_Local_System_Audit_Log
+
 ### lib64/ld-linux-x86-64.so.2
 -a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_Audit_Log
