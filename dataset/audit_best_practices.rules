@@ -1934,13 +1934,13 @@
 ### -w /etc/fish/ -p wa -k shell_profiles
 ### -w /etc/zsh/ -p wa -k shell_profiles
 
--w /etc/profile.d/ -k T1156_bash_profile_and_bashrc
--w /etc/profile -k T1156_bash_profile_and_bashrc
+-w /etc/profile.d/ -p wa -k T1156_bash_profile_and_bashrc
+-w /etc/profile -p wa -k T1156_bash_profile_and_bashrc
 
 -w /etc/shells -k T1156_bash_profile_and_bashrc
 
--w /etc/bashrc -k T1156_bash_profile_and_bashrc
--w /etc/bashrc_Apple_Terminal -k T1156_bash_profile_and_bashrc
+-w /etc/bashrc -p wa -k T1156_bash_profile_and_bashrc
+-w /etc/bashrc_Apple_Terminal -p wa -k T1156_bash_profile_and_bashrc
 
 -w /etc/csh.cshrc -k T1156_bash_profile_and_bashrc
 -w /etc/csh.login -k T1156_bash_profile_and_bashrc
