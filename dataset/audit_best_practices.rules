@@ -1050,6 +1050,7 @@
 -w /etc/init/ -p wa -k T1053.003_Scheduled_Task_Job_Cron
 
 ## Library search paths
+### https://www.man7.org/linux/man-pages/man8/ld.so.8.html
 
 # -w /etc/ld.so.conf -p wa -k libpath
 # -w /etc/ld.so.conf.d/ -p wa -k libpath
@@ -1060,6 +1061,7 @@
 -w /etc/ld.so.conf.d/x86_64-linux-gnu.conf -p wa -k T1055_Process_Injection
 
 ## Systemwide library preloads (LD_PRELOAD)
+
 
 # -w /etc/ld.so.preload -p wa -k systemwide_preloads
 -w /etc/ld.so.preload -k T1574_Hijack_Execution_Flow
