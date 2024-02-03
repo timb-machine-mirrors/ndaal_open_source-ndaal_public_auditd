@@ -711,9 +711,31 @@
 # Rules 
 
 ## Kernel parameters
+### Depending on your system and kernel, the sysctl.conf file might be called or located in the following locations:
+###
+### /etc/sysctl.conf
+###
+### /etc/sysctl.d/*.conf
+###
+### /run/sysctl.d/*.conf
+###
+### /usr/local/lib/sysctl.d/*.conf
+### 
+### /usr/lib/sysctl.d/*.conf
+###
+### /lib/sysctl.d/*.conf
 
 -w /etc/sysctl.conf -p wa -k sysctl
--w /etc/sysctl.d -p wa -k sysctl
+
+-w /etc/sysctl.d/ -p wa -k sysctl
+
+-w /run/sysctl.d/ -p wa -k sysctl
+
+-w /usr/local/lib/sysctl.d/ -p wa -k sysctl
+
+-w /usr/lib/sysctl.d/ -p wa -k sysctl
+
+-w /lib/sysctl.d/ -p wa -k sysctl
 
 ## Ensure auditd Collects Information on Kernel Module Loading and Unloading
 
@@ -961,6 +983,9 @@
 
 -w /etc/login.defs -p wa -k T1082_System_Information_Discovery
 -w /etc/securetty -p wa -k T1082_System_Information_Discovery
+-w /etc/usertty -p wa -k T1082_System_Information_Discovery
+-w /etc/nologin -p wa -k T1082_System_Information_Discovery
+
 ### Record Attempts to Alter Logon and Logout Events
 #### https://man7.org/linux/man-pages/man5/faillog.5.html
 -w /var/log/faillog -p wa -k T1082_System_Information_Discovery
@@ -2013,6 +2038,8 @@
 -w /usr/bin/rpm -p x -k T1072_Third_Party_Software
 -w /usr/sbin/rpm -p x -k T1072_Third_Party_Software
 
+-w /etc/rpmrc -p x -k T1072_Third_Party_Software
+
 -w /usr/bin/yum -p x -k T1072_Third_Party_Software
 -w /usr/sbin/yum -p x -k T1072_Third_Party_Software
 
@@ -2582,7 +2609,17 @@
 -w /usr/sbin/nmblookup -p x -k T1135_Network_Share_Discovery
 
 -w /etc/exports -p wa -k T1135_Network_Share_Discovery
+
+### A configuration file that defines and configures static 
+### file system mounts, including options for each mount point.
 -w /etc/fstab -p wa -k T1135_Network_Share_Discovery
+### A file that lists currently mounted file systems, the information 
+### about the device, mount point, and file system type.
+-w /etc/mtab -p wa -k T1135_Network_Share_Discovery
+### The configuration file for the mtools package, used for accessing 
+### and managing MS-DOS (FAT) file systems, specifying settings 
+### for tools like mcopy and mdir.
+-w /etc/mtools.conf -p wa -k T1135_Network_Share_Discovery
 
 ## T1497 Sandbox Evasion System Checks
 
@@ -2829,13 +2866,15 @@
 -w /usr/bin/LogMein -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/LogMein -p x -k T1219_Remote_Access_Tools
 
+## vnc
+-w /etc/vnc/policy.d/ -p x -k T1219_Remote_Access_Tools
+
 ## vncviewer
 -w /usr/bin/vncviewer -p x -k T1219_Remote_Access_Tools
 -w /usr/sbin/vncviewer -p x -k T1219_Remote_Access_Tools
 
 ### macOS
 -w /usr/local/bin/vncviewer -p x -k T1219_Remote_Access_Tools
-
 
 ## T1002 Data Compressed
 
@@ -3366,6 +3405,9 @@
 # checkmk
 ## https://docs.checkmk.com/latest/en/cmc_files.html
 -w /var/check_mk/core/config/ -p wa -k checkmk
+
+# samba
+-w /etc/samba/smb.conf -p wa -k  T1021.002_Remote_Services_SMB_Windows_Admin_Shares
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
