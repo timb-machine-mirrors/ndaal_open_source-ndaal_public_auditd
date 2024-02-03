@@ -2175,8 +2175,8 @@
 -w /usr/bin/xbps -p x -k T1072_Third_Party_Software
 -w /usr/sbin/xbps -p x -k T1072_Third_Party_Software
 
--w /etc/etc/xbps.d -p x -k T1072_Third_Party_Software
--w /usr/share/xbps.d -p x -k T1072_Third_Party_Software
+-w /etc/xbps.d/ -p wa -k T1072_Third_Party_Software
+-w /usr/share/xbps.d/ -p wa -k T1072_Third_Party_Software
 
 ## brew on macOS (brew installs)
 ### T1072 third party software
@@ -2203,9 +2203,10 @@
 ### https://github.com/puppetlabs/docs-archive
 ### https://serverfault.com/questions/846267/is-etc-puppetlabs-puppet-puppet-conf-on-puppet4-equivilent-to-etc-puppet-puppe
 
+### Puppet Node
 -w /etc/puppet/ -p wa -k T1017_Application_Deployment_Software
 
-### GDS specific secrets
+#### GDS specific secrets
 -w /etc/puppet/ssl -p wa -k T1017_Application_Deployment_Software-w /etc/puppetlab/puppet/ -p wa -k T1017_Application_Deployment_Software
 
 ### Puppet Server
@@ -3409,7 +3410,13 @@
 -w /var/check_mk/core/config/ -p wa -k checkmk
 
 # samba
--w /etc/samba/smb.conf -p wa -k  T1021.002_Remote_Services_SMB_Windows_Admin_Shares
+-w /etc/samba/smb.conf -p wa -k samba
+
+# apache2
+## https://httpd.apache.org/docs/current/en/configuring.html
+-w /etc/apache2/apache2.conf -p wa -k apache2
+-w /etc/apache2/ports.conf -p wa -k apache2
+-w /etc/apache2/ -p wa -k apache2
 
 # ppp
 ## https://linux.die.net/man/5/pppoe.conf
