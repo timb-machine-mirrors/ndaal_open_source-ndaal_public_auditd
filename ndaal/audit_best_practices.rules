@@ -3409,6 +3409,11 @@
 # samba
 -w /etc/samba/smb.conf -p wa -k  T1021.002_Remote_Services_SMB_Windows_Admin_Shares
 
+# ppp
+## https://linux.die.net/man/5/pppoe.conf
+-w /etc/ppp/resolv.conf -p wa -k ppp
+-w /etc/ppp/ -p wa -k ppp
+
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
 
