@@ -2186,10 +2186,6 @@
 
 # Special Software
 
-## GDS specific secrets
-
--w /etc/puppet/ssl -p wa -k puppet_ssl
-
 ## IBM Bigfix BESClient
 
 -a always,exit -F arch=b64 -S open -F dir=/opt/BESClient -F success=0 -k soft_besclient
@@ -2208,7 +2204,13 @@
 ### https://serverfault.com/questions/846267/is-etc-puppetlabs-puppet-puppet-conf-on-puppet4-equivilent-to-etc-puppet-puppe
 
 -w /etc/puppet/ -p wa -k T1017_Application_Deployment_Software
--w /etc/puppetlab/puppet/ -p wa -k T1017_Application_Deployment_Software
+
+### GDS specific secrets
+-w /etc/puppet/ssl -p wa -k T1017_Application_Deployment_Software-w /etc/puppetlab/puppet/ -p wa -k T1017_Application_Deployment_Software
+
+### Puppet Server
+#### https://www.puppet.com/docs/puppet/7/server/configuration#webserverconf
+-w /etc/puppetlabs/puppetserver/conf.d/ -p wa -k T1017_Application_Deployment_Software
 
 ## Salt
 ### T1017_Application_Deployment_Software
