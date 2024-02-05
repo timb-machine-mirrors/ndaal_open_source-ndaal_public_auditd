@@ -2141,8 +2141,14 @@
 ### https://www.npmjs.com
 ### https://docs.npmjs.com/cli/v6/commands/npm-audit
 
--w /usr/bin/npm -p x -k T1072_Third_Party_Software
--w /usr/sbin/npm -p x -k T1072_Third_Party_Software
+##deprecated# -w /usr/bin/npm -p x -k T1072_Third_Party_Software
+##deprecated# -w /usr/sbin/npm -p x -k T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/npm -k T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/npm -k T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/npm -k T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/npm -k T1072_Third_Party_Software
 
 ## Comprehensive Perl Archive Network (CPAN) (CPAN installs)
 ### T1072 third party software
@@ -2160,8 +2166,14 @@
 ### T1072 third party software
 ### https://rubygems.org
 
--w /usr/bin/gem -p x -k T1072_Third_Party_Software
--w /usr/sbin/gem -p x -k T1072_Third_Party_Software
+##deprecated# -w /usr/bin/gem -p x -k T1072_Third_Party_Software
+##deprecated# -w /usr/sbin/gem -p x -k T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/gem -k T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/gem -k T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/gem -k T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/gem -k T1072_Third_Party_Software
 
 ## LuaRocks (Lua installs)
 ### T1072 third party software
