@@ -2179,8 +2179,14 @@
 ### T1072 third party software
 ### https://luarocks.org
 
--w /usr/bin/luarocks -p x -k T1072_Third_Party_Software
--w /usr/sbin/luarocks -p x -k T1072_Third_Party_Software
+##deprecated# -w /usr/bin/luarocks -p x -k T1072_Third_Party_Software
+##deprecated# -w /usr/sbin/luarocks -p x -k T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/luarocks -k T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/luarocks -k T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/luarocks -k T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/luarocks -k T1072_Third_Party_Software
 
 ## X Binary Package System (XBPS installs)
 ### T1072 third party software
