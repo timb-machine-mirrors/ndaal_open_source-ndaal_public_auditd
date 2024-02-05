@@ -3532,7 +3532,6 @@
 ## multiplexing on ipc system calls. For these platforms, comment the first 
 ## two rules and add the plain system call rules without argument filtering.
 
-
 ## shmctl
 # -a entry,always -S ipc -F a0=24 -k T1559_Inter-Process_Communication
 ## shmget
@@ -3570,6 +3569,11 @@
 #-w /usr/lib/firefox-esr/distribution/policies.json -p wa -k firefox-policy
 #-w /usr/lib/firefox-esr/defaults/pref/autoconfig.js -p wa -k firefox-policy
 #-w /usr/lib/firefox-esr/firefox-esr.cfg -p wa -k firefox-policy
+
+# IO_URING RULES
+## Io_uring rules do not take an arch field. It is implicit in the specification of the filter. The following example rule watches for file opens through the io_uring subsystem:
+
+-a always,io_uring -S openat,openat2 -F -k access
 
 # Log all commands (Noisy)
 
