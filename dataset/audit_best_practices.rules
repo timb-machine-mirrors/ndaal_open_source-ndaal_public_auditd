@@ -3441,6 +3441,21 @@
 -w /etc/apache2/ports.conf -p wa -k apache2
 -w /etc/apache2/ -p wa -k apache2
 
+# tomcat 9
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/tomcat9/web.xml -k tomcat
+
+# zookeeper
+## https://zookeeper.apache.org/
+-a always,exit -F arch=b64 -F perm=wa -F path=/opt/zookeeper/conf/zoo.cfg -k zookeeper
+-a always,exit -F arch=b64 -F perm=wa -F path=/opt/zookeeper/conf/java.env -k zookeeper
+-a always,exit -F arch=b64 -F perm=wa -F dir=/opt/zookeeper/conf/ -k zookeeper
+
+-a always,exit -F arch=b64 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -k zookeeper
+
+# Solr
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/default/solr.in.sh -k solr
+-a always,exit -F arch=b64 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -k solr
+
 # ppp
 ## https://linux.die.net/man/5/pppoe.conf
 -w /etc/ppp/resolv.conf -p wa -k ppp
