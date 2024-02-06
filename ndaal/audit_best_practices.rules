@@ -3453,8 +3453,12 @@
 -a always,exit -F arch=b64 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -k zookeeper
 
 # Solr
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/default/solr.in.sh -k solr
 -a always,exit -F arch=b64 -F perm=wa -F path=/etc/default/solr.in.sh -k solr
+-a always,exit -F arch=b32 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -k solr
 -a always,exit -F arch=b64 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -k solr
+
+-a always,exit -F arch=b64 -F perm=wa -F dir=/opt/solrSSL/ -k solr
 
 # ppp
 ## https://linux.die.net/man/5/pppoe.conf
