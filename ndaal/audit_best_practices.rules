@@ -3443,6 +3443,7 @@
 
 # tomcat 9
 -a always,exit -F arch=b64 -F perm=wa -F path=/etc/tomcat9/web.xml -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/usr/local/tomcat/conf/ -k tomcat
 
 # zookeeper
 ## https://zookeeper.apache.org/
