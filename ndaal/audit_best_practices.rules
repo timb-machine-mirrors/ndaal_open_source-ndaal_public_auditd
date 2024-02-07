@@ -724,18 +724,29 @@
 ### /usr/lib/sysctl.d/*.conf
 ###
 ### /lib/sysctl.d/*.conf
+# -w /etc/sysctl.conf -p wa -k sysctl
+-a always,exit -F arch=b32 -F path=/etc/sysctl.conf -F perm=wa -k sysctl
+-a always,exit -F arch=b64 -F path=/etc/sysctl.conf -F perm=wa -k sysctl
 
--w /etc/sysctl.conf -p wa -k sysctl
+# -w /etc/sysctl.d/ -p wa -k sysctl
+-a always,exit -F arch=b32 -F dir=/etc/sysctl.d/ -F perm=wa -k sysctl
+-a always,exit -F arch=b64 -F dir=/etc/sysctl.d/ -F perm=wa -k sysctl
 
--w /etc/sysctl.d/ -p wa -k sysctl
+# -w /run/sysctl.d/ -p wa -k sysctl
+-a always,exit -F arch=b32 -F dir=/run/sysctl.d/ -F perm=wa -k sysctl
+-a always,exit -F arch=b64 -F dir=/run/sysctl.d/ -F perm=wa -k sysctl
 
--w /run/sysctl.d/ -p wa -k sysctl
+# -w /usr/local/lib/sysctl.d/ -p wa -k sysctl
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/sysctl.d/ -F perm=wa -k sysctl
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/sysctl.d/ -F perm=wa -k sysctl
 
--w /usr/local/lib/sysctl.d/ -p wa -k sysctl
+# -w /usr/lib/sysctl.d/ -p wa -k sysctl
+-a always,exit -F arch=b32 -F dir=/usr/lib/sysctl.d/ -F perm=wa -k sysctl
+-a always,exit -F arch=b64 -F dir=/usr/lib/sysctl.d/ -F perm=wa -k sysctl
 
--w /usr/lib/sysctl.d/ -p wa -k sysctl
-
--w /lib/sysctl.d/ -p wa -k sysctl
+# -w /lib/sysctl.d/ -p wa -k sysctl
+-a always,exit -F arch=b32 -F dir=/lib/sysctl.d/ -F perm=wa -k sysctl
+-a always,exit -F arch=b64 -F dir=/lib/sysctl.d/ -F perm=wa -k sysctl
 
 ## Ensure auditd Collects Information on Kernel Module Loading and Unloading
 
