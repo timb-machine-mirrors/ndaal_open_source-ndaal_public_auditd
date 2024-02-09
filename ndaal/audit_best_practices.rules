@@ -2319,6 +2319,7 @@
 ## https://www.openssl.org
 -w /usr/bin/openssl -p x -k T1140_Deobfuscate
 -w /usr/local/openssl/bin/openssl -p x -k T1140_Deobfuscate
+-w /usr/lib/ssl/openssl.cnf-p wa -k T1140_Deobfuscate
 
 ## macOS
 -w /usr/bin/openssl -p x -k T1140_Deobfuscate
