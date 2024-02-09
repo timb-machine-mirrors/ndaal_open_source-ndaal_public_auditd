@@ -764,12 +764,29 @@
 
 ## Modprobe configuration
 
--w /etc/modprobe.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--w /etc/modprobe.d/ -p wa -k T1215_Kernel_Modules_and_Extensions
--w /usr/lib/modprobe.d/ -p wa -k T1215_Kernel_Modules_and_Extensions
--w /usr/lib/modprobe.d/fbdev-blacklist.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--w /usr/lib/modprobe.d/aliases.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--w /usr/lib/modprobe.d/systemd.conf -p wa -k T1215_Kernel_Modules_and_Extensions
+# -w /etc/modprobe.conf -p wa -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/modprobe.conf -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/modprobe.conf -k T1215_Kernel_Modules_and_Extensions
+
+# -w /etc/modprobe.d/ -p wa -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/modprobe.d/ -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/modprobe.d/ -k T1215_Kernel_Modules_and_Extensions
+
+# -w /usr/lib/modprobe.d/ -p wa -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F dir=/usr/lib/modprobe.d/ -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F dir=/usr/lib/modprobe.d/ -k T1215_Kernel_Modules_and_Extensions
+
+# -w /usr/lib/modprobe.d/fbdev-blacklist.conf -p wa -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -k T1215_Kernel_Modules_and_Extensions
+
+# -w /usr/lib/modprobe.d/aliases.conf -p wa -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/aliases.conf -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/aliases.conf -k T1215_Kernel_Modules_and_Extensions
+
+# -w /usr/lib/modprobe.d/systemd.conf -p wa -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/systemd.conf -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/systemd.conf -k T1215_Kernel_Modules_and_Extensions
 
 ## KExec usage (all actions)
 
@@ -3461,8 +3478,13 @@
 
 # zookeeper
 ## https://zookeeper.apache.org/
+-a always,exit -F arch=b32 -F perm=wa -F path=/opt/zookeeper/conf/zoo.cfg -k zookeeper
 -a always,exit -F arch=b64 -F perm=wa -F path=/opt/zookeeper/conf/zoo.cfg -k zookeeper
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/opt/zookeeper/conf/java.env -k zookeeper
 -a always,exit -F arch=b64 -F perm=wa -F path=/opt/zookeeper/conf/java.env -k zookeeper
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/opt/zookeeper/conf/ -k zookeeper
 -a always,exit -F arch=b64 -F perm=wa -F dir=/opt/zookeeper/conf/ -k zookeeper
 
 -a always,exit -F arch=b64 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -k zookeeper
