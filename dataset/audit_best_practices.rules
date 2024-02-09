@@ -514,8 +514,8 @@
 
 ### VirtualBox
 #### https://github.com/Virtualbox-OSE/Virtualbox
-/etc/default/virtualbox
-/etc/init.d/virtualbox
+-w /etc/default/virtualbox -p wa -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-w /etc/init.d/virtualbox -p wa -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 -w /usr/bin/virtualbox -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
 -w /usr/sbin/virtualbox -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
