@@ -3488,6 +3488,7 @@
 -a always,exit -F arch=b32 -F perm=wa -F dir=/opt/zookeeper/conf/ -k zookeeper
 -a always,exit -F arch=b64 -F perm=wa -F dir=/opt/zookeeper/conf/ -k zookeeper
 
+-a always,exit -F arch=b32 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -k zookeeper
 -a always,exit -F arch=b64 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -k zookeeper
 
 # Solr
@@ -3496,12 +3497,41 @@
 -a always,exit -F arch=b32 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -k solr
 -a always,exit -F arch=b64 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -k solr
 
+-a always,exit -F arch=b32 -F perm=wa -F dir=/opt/solrSSL/ -k solr
 -a always,exit -F arch=b64 -F perm=wa -F dir=/opt/solrSSL/ -k solr
+
+# fail2ban
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/fail2ban/fail2ban.conf -k fail2ban
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/fail2ban/fail2ban.conf -k fail2ban
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/fail2ban/jail.conf -k fail2ban
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/fail2ban/jail.conf -k fail2ban
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/fail2ban/ -k fail2ban
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/fail2ban/ -k fail2ban
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/fail2ban/filter.d/ -k fail2ban
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/fail2ban/filter.d/ -k fail2ban
+
+# sshguard
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/sshguard/sshguard.conf -k sshguard
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/sshguard/sshguard.conf -k sshguard
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/sshguard/ -k sshguard
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/sshguard/ -k sshguard
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/sshguard -k sshguard
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/sshguard -k sshguard
 
 # ppp
 ## https://linux.die.net/man/5/pppoe.conf
--w /etc/ppp/resolv.conf -p wa -k ppp
--w /etc/ppp/ -p wa -k ppp
+# -w /etc/ppp/resolv.conf -p wa -k ppp
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/ppp/resolv.conf -k ppp
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/ppp/resolv.conf -k ppp
+
+#-w /etc/ppp/ -p wa -k ppp
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/ppp/ -k ppp
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/ppp/ -k ppp
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
