@@ -475,6 +475,22 @@
 # -w /etc/crio/crio.conf.d/01-log-level.conf -p wa -k CRI-O
 # -w /usr/local/bin/crio -p x -k CRI-O
 
+## lxc
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/lxc/default.conf -k lxc
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/lxc/default.conf -k lxc
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/lxc/ -k lxc
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/lxc/ -k lxc
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-start -k lxc
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-start -k lxc
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-stop -k lxc
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-stop -k lxc
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-update-config -k lxc
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-update-config -k lxc
+
 ### aks-auditd
 #### kube-system
 #### https://github.com/Azure/aks-auditd
