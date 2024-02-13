@@ -3539,6 +3539,16 @@
 -a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/sshguard -k sshguard
 -a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/sshguard -k sshguard
 
+# usbguard
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/usbguard/usbguard-daemon.conf -k usbguard
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/usbguard/usbguard-daemon.conf -k usbguard
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/usbguard/ -k usbguard
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/usbguard/ -k usbguard
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/usbguard -k usbguard
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/usbguard -k usbguard
+
 # ppp
 ## https://linux.die.net/man/5/pppoe.conf
 # -w /etc/ppp/resolv.conf -p wa -k ppp
