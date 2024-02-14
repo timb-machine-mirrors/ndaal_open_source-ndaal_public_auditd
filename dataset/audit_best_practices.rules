@@ -2028,6 +2028,7 @@
 -w /etc/xonsh/ -p wa -k T1156_bash_profile_and_bashrc
 
 -w /etc/zsh/ -p wa -k T1156_bash_profile_and_bashrc
+-w /etc/zshenv/ -p wa -k T1156_bash_profile_and_bashrc
 -w /etc/zshrc -p wa -k T1156_bash_profile_and_bashrc
 -w /etc/zshrc_Apple_Terminal -p wa -k T1156_bash_profile_and_bashrc
 -w /etc/zprofile -p wa -k T1156_bash_profile_and_bashrc
