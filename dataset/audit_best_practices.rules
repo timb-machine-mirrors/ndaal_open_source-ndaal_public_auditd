@@ -239,28 +239,50 @@
 ## Auditd configuration
 ### Modifications to audit configuration that occur while the audit collection functions are operating
 
--w /etc/audit/ -p wa -k T1005_Data_From_Local_System_Audit_Log
--w /etc/audit/auditd.conf -p wa -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/audit/auditd.conf -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/audit/auditd.conf -k T1005_Data_From_Local_System_Audit_Log
 
--w /etc/audit/plugins.d/ -p wa -k T1005_Data_From_Local_System_Audit_Log
--w /etc/audit/plugins.d/syslog.conf -p wa -k T1005_Data_From_Local_System_Audit_Log
--w /etc/audit/plugins.d/af_unix.conf -p wa -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/audit/ -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/audit/ -k T1005_Data_From_Local_System_Audit_Log
 
--w /etc/libaudit.conf -p wa -k T1005_Data_From_Local_System_Audit_Log
--w /etc/audisp/ -p wa -k T1005_Data_From_Local_System_Audit_Log
--w /etc/sysconfig/auditd -p wa -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/audit/plugins.d/ -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/audit/plugins.d/ -k T1005_Data_From_Local_System_Audit_Log
 
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/audit/plugins.d/syslog.conf -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/audit/plugins.d/syslog.conf -k T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/audit/plugins.d/af_unix.conf -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/audit/plugins.d/af_unix.conf -k T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/libaudit.conf -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/libaudit.conf -k T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/audisp/ -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/audisp/ -k T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/sysconfig/auditd/ -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/sysconfig/auditd/ -k T1005_Data_From_Local_System_Audit_Log
 
 ## Monitor for use of audit management tools
--w /sbin/auditctl -p x -k T1005_Data_From_Local_System_Audit_Log
--w /usr/sbin/auditctl -p x -k T1005_Data_From_Local_System_Audit_Log
 
--w /sbin/auditd -p x -k T1005_Data_From_Local_System_Audit_Log
--w /usr/sbin/auditd -p x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=x -F path=/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F perm=x -F path=/sbin/auditd -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/sbin/auditd -k T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/auditd -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/auditd -k T1005_Data_From_Local_System_Audit_Log
 
 ### augenrules
--w /sbin/augenrules -p x -k T1005_Data_From_Local_System_Audit_Log
--w /usr/sbin/augenrules -p x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=x -F path=/sbin/augenrules -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/sbin/augenrules -k T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/augenrules -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/augenrules -k T1005_Data_From_Local_System_Audit_Log
 
 ## auditbeat
 ### https://www.elastic.co/guide/en/beats/auditbeat/index.html
