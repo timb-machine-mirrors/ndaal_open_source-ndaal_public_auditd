@@ -560,8 +560,8 @@
 
 ### aqemu
 #### https://github.com/tobimensch/aqemu
-# -w /usr/bin/aqemu -p x -k aqemu
-# -w /usr/sbin/aqemu -p x -k aqemu
+-w /usr/bin/aqemu -p x -k aqemu
+-w /usr/sbin/aqemu -p x -k aqemu
 
 ### VirtualBox
 #### https://github.com/Virtualbox-OSE/Virtualbox
@@ -1123,8 +1123,8 @@
 -a always,exit -F arch=b64 -S connect -F a2=28 -F success=1 -F key=network_connect_6
 
 ### Changes to other files
-
--w /etc/network/ -p wa -k network
+# -w /etc/network/ -p wa -k network
+-a always,exit -F dir=/etc/network/ -F perm=wa -k network_modifications
 -a always,exit -F dir=/etc/NetworkManager/ -F perm=wa -k network_modifications
 
 ## T1016 System Network Configuration Discovery
