@@ -183,7 +183,7 @@
 ## If you are on a 64 bit platform, everything _should_ be running
 ## in 64 bit mode. This rule will detect any use of the 32 bit syscalls
 ## because this might be a sign of someone exploiting a hole in the 32
-## bit API.
+## bit ABI.
 -a always,exit -F arch=b32 -S all -F key=32bit-abi
 
 ## Make the loginuid immutable. This prevents tampering with the auid.
@@ -370,6 +370,18 @@
 # -w /usr/lib/systemd/journald.conf.d/ -p wa -k journald
 -a always,exit -F arch=b32 -F perm=wa -F dir=/usr/lib/systemd/journald.conf.d/ -k journald
 -a always,exit -F arch=b64 -F perm=wa -F dir=/usr/lib/systemd/journald.conf.d/ -k journald
+
+# Keep an eye on container
+## Use these rules if you want to log container events
+## watch for container creation
+## https://github.com/linux-audit/audit-userspace/blob/master/rules/41-containers.rules
+-a always,exit -F arch=b32 -S clone -F a0&0x7C020000 -F key=container-create
+-a always,exit -F arch=b64 -S clone -F a0&0x7C020000 -F key=container-create
+
+## watch for containers that may change their configuration
+## https://github.com/linux-audit/audit-userspace/blob/master/rules/41-containers.rules
+-a always,exit -F arch=b32 -S unshare,setns -F key=container-config
+-a always,exit -F arch=b64 -S unshare,setns -F key=container-config
 
 # Keep an eye on Docker
 
@@ -1046,6 +1058,7 @@
 
 #### The purpose of this rule is to detect when an admin may be abusing power
 #### by looking in user's home dir.
+#### https://github.com/linux-audit/audit-userspace/blob/master/rules/32-power-abuse.rules
 -a always,exit -F arch=b32 -F dir=/home -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
 -a always,exit -F arch=b64 -F dir=/home -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
 
@@ -1164,8 +1177,14 @@
 ### The network environment should not be modified by anything other than administrator action. 
 ### Any change to network parameters should be audited.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_networkconfig_modification
--w /etc/issue -p wa -k etcissue
--w /etc/issue.net -p wa -k etcissue
+# -w /etc/issue -p wa -k etcissue
+# -w /etc/issue.net -p wa -k etcissue
+
+-a always,exit -F arch=b32 -F path=/etc/issue -F perm=wa -F key=etcissue
+-a always,exit -F arch=b64 -F path=/etc/issue -F perm=wa -F key=etcissue
+
+-a always,exit -F arch=b32 -F path=/etc/issue.net -F perm=wa -F key=etcissue
+-a always,exit -F arch=b64 -F path=/etc/issue.net -F perm=wa -F key=etcissue
 
 ## System startup scripts
 ### -w /etc/inittab -p wa -k init
@@ -1343,6 +1362,19 @@
 -w /boot/grub2/grub.cfg -p wa -k T1542.003_Pre-OS_Boot_Bootkit
 
 ## Privileged Command Execution Related Events
+
+##- Use of privileged commands (unsuccessful and successful)
+## You can run the following commands to generate the rules (don't forget to
+## add arch=b32 rules, too):
+## https://github.com/linux-audit/audit-userspace/blob/master/rules/31-privileged.rules
+#find /bin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $1 }' > priv.rules
+#find /sbin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
+#find /usr/bin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
+#find /usr/sbin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
+#filecap /bin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F path=%s -F arch=b64 -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#filecap /sbin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F path=%s -F arch=b64 -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#filecap /usr/bin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#filecap /usr/sbin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
 
 ### execve
 -a always,exit -F arch=b32 -S execve -F euid=0 -k T1166_Seuid_and_Setgid
@@ -2356,15 +2388,6 @@
 
 -w /etc/otter/ -p wa -k T1017_Application_Deployment_Software
 
-## Use these rules if you want to log container events
-## watch for container creation
--a always,exit -F arch=b32 -S clone -F a0&0x7C020000 -F key=container-create
--a always,exit -F arch=b64 -S clone -F a0&0x7C020000 -F key=container-create
-
-## watch for containers that may change their configuration
--a always,exit -F arch=b32 -S unshare,setns -F key=container-config
--a always,exit -F arch=b64 -S unshare,setns -F key=container-config
-
 ## Go
 -w /usr/bin/go -p x -k T1072_Third_Party_Software
 
@@ -2569,6 +2592,7 @@
 
 ### pidof
 #### T1057_Process_Discovery
+-w /usr/bin/pidof -p x -k T1057_Process_Discovery
 -w /usr/sbin/pidof -p x -k T1057_Process_Discovery
 
 ### macOS
@@ -2576,17 +2600,34 @@
 
 ## T1016 System Network Configuration Discovery
 
--w /usr/sbin/route -p x -k T1016_System_Network_Configuration_Discovery
--w /usr/sbin/ifconfig -p x -k T1016_System_Network_Configuration_Discovery
--w /etc/resolv.conf -p wa -k T1016_System_Network_Configuration_Discovery
+# -w /usr/sbin/route -p x -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/route -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/route -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+# -w /usr/sbin/ifconfig -p x -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+# -w /etc/resolv.conf -p wa -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/etc/resolv.conf -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/etc/resolv.conf -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 
 ### /etc/hosts
 ### The network environment should not be modified by anything other than administrator action. 
 ### Any change to network parameters should be audited.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_networkconfig_modification
--w /etc/hosts.allow -p wa -k T1016_System_Network_Configuration_Discovery
--w /etc/hosts.deny -p wa -k T1016_System_Network_Configuration_Discovery
--w /etc/hosts -p wa -k T1016_System_Network_Configuration_Discovery
+# -w /etc/hosts.allow -p wa -k T1016_System_Network_Configuration_Discovery
+# -w /etc/hosts.deny -p wa -k T1016_System_Network_Configuration_Discovery
+# -w /etc/hosts -p wa -k T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/etc/hosts -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/etc/hosts -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/etc/hosts.allow -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/etc/hosts.allow -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/etc/hosts.deny -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/etc/hosts.deny -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 
 ## T1049 System Network Connections Discover
 
@@ -3551,6 +3592,19 @@
 # tomcat
 -a always,exit -F arch=b32 -F perm=wa -F dir=/usr/local/tomcat/conf/ -k tomcat
 -a always,exit -F arch=b64 -F perm=wa -F dir=/usr/local/tomcat/conf/ -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/opt/tomcat/latest/conf/tomcat-users.xml -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/opt/tomcat/latest/conf/tomcat-users.xml -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/opt/tomcat/latest/conf/ -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/opt/tomcat/latest/conf/ -k tomcat
+
+## tomcat 8
+-a always,exit -F arch=b32 -F perm=wa -F path=/opt/tomcat8/conf/server.xml -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/opt/tomcat8/conf/server.xml -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/opt/tomcat8/conf/ -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/opt/tomcat8/conf/ -k tomcat
 
 ## tomcat 9
 -a always,exit -F arch=b32 -F perm=wa -F path=/etc/tomcat9/web.xml -k tomcat
