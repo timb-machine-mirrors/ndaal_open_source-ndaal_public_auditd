@@ -537,3 +537,21 @@ eriments = {};
 </body>
 </html>
 
+nt';
+  });
+}
+
+//]]>
+</script>
+<script nonce="vbVkGKFYjLgWUduKShxuQw==">
+//<![CDATA[
+gl = window.gl || {};
+gl.experiments = {};
+
+
+//]]>
+</script>
+
+</body>
+</html>
+

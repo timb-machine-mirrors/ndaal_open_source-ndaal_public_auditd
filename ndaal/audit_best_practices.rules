@@ -3548,9 +3548,59 @@
 -w /etc/apache2/ports.conf -p wa -k apache2
 -w /etc/apache2/ -p wa -k apache2
 
-# tomcat 9
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/tomcat9/web.xml -k tomcat
+# tomcat
+-a always,exit -F arch=b32 -F perm=wa -F dir=/usr/local/tomcat/conf/ -k tomcat
 -a always,exit -F arch=b64 -F perm=wa -F dir=/usr/local/tomcat/conf/ -k tomcat
+
+## tomcat 9
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/tomcat9/web.xml -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/tomcat9/web.xml -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/tomcat9/ -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/tomcat9/ -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/usr/share/tomcat9/etc/ -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/usr/share/tomcat9/etc/ -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat9.conf -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat9.conf -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat9.conf -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat9.conf -k tomcat
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-start.sh -k tomcat
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-start.sh -k tomcat
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -k tomcat
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/var/lib/tomcat9/conf -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/var/lib/tomcat9/conf -k tomcat
+
+## tomcat 10
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/tomcat10/web.xml -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/tomcat10/web.xml -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/tomcat10/ -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/tomcat10/ -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F dir=/usr/share/tomcat10/etc/ -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/usr/share/tomcat10/etc/ -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat10.conf -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat10.conf -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat10.conf -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat10.conf -k tomcat
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-start.sh -k tomcat
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-start.sh -k tomcat
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -k tomcat
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -k tomcat
+
+-a always,exit -F arch=b32 -F perm=wa -F path=/var/lib/tomcat10/conf -k tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/var/lib/tomcat10/conf -k tomcat
 
 # zookeeper
 ## https://zookeeper.apache.org/

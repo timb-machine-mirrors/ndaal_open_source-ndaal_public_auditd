@@ -487,3 +487,22 @@ gl.experiments = {};
 </body>
 </html>
 
+d');
+    img.dataset.testid = 'js-lazy-loaded-content';
+  });
+}
+
+//]]>
+</script>
+<script nonce="fg75SgPwxpT/GjH3BPblQA==">
+//<![CDATA[
+gl = window.gl || {};
+gl.experiments = {};
+
+
+//]]>
+</script>
+
+</body>
+</html>
+
