@@ -1053,8 +1053,13 @@
 #### The actions taken by system administrators should be audited to keep a record of what was executed 
 #### on the system, as well as, for accountability purposes.
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_sysadmin_actions
--w /etc/sudoers -p wa -k T1169_Sudo
--w /etc/sudoers.d -p wa -k T1169_Sudo
+# -w /etc/sudoers -p wa -k T1169_Sudo
+-a always,exit -F arch=b32 -F path=/etc/sudoers -F perm=wa -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F path=/etc/sudoers -F perm=wa -F key=T1169_Sudo
+
+# -w /etc/sudoers.d -p wa -k T1169_Sudo
+-a always,exit -F arch=b32 -F dir=/etc/sudoers.d/ -F perm=wa -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=T1169_Sudo
 
 #### The purpose of this rule is to detect when an admin may be abusing power
 #### by looking in user's home dir.
@@ -1137,8 +1142,12 @@
 
 ### Changes to other files
 # -w /etc/network/ -p wa -k network
--a always,exit -F dir=/etc/network/ -F perm=wa -k network_modifications
--a always,exit -F dir=/etc/NetworkManager/ -F perm=wa -k network_modifications
+-a always,exit -F arch=b32 -F dir=/etc/network/ -F perm=wa -F key=network_modifications
+-a always,exit -F arch=b64 -F dir=/etc/network/ -F perm=wa -F key=network_modifications
+
+-a always,exit -F arch=b32 -F dir=/etc/NetworkManager/ -F perm=wa -F key=network_modifications
+-a always,exit -F arch=b64 -F dir=/etc/NetworkManager/ -F perm=wa -F key=network_modifications
+
 
 ## T1016 System Network Configuration Discovery
 
@@ -1291,8 +1300,13 @@
 ### other than administrator action. All changes to MAC policy should be audited.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_mac_modification
 
--w /etc/selinux/ -p wa -k MAC-policy
--w /usr/share/selinux/ -p wa -k MAC-policy
+# -w /etc/selinux/ -p wa -k MAC-policy
+-a always,exit -F arch=b32 -F dir=/etc/selinux/ -F perm=wa -F key=MAC-policy
+-a always,exit -F arch=b64 -F dir=/etc/selinux/ -F perm=wa -F key=MAC-policy
+
+# -w /usr/share/selinux/ -p wa -k MAC-policy
+-a always,exit -F arch=b32 -F dir=/usr/share/selinux/ -F perm=wa -F key=MAC-policy
+-a always,exit -F arch=b64 -F dir=/usr/share/selinux/ -F perm=wa -F key=MAC-policy
 
 ## Critical elements access failures
 
@@ -1581,9 +1595,16 @@
 ### Manual editing of these files may indicate nefarious activity, such as an attacker attempting 
 ### to remove evidence of an intrusion.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_session_events
--w /var/run/utmp -p wa -k T1108_Redundant_Access
--w /var/log/wtmp -p wa -k T1108_Redundant_Access
--w /var/log/btmp -p wa -k T1108_Redundant_Access
+# -w /var/run/utmp -p wa -k T1108_Redundant_Access
+# -w /var/log/wtmp -p wa -k T1108_Redundant_Access
+# -w /var/log/btmp -p wa -k T1108_Redundant_Access
+
+-a always,exit -F arch=b32 -F path=/var/run/utmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b64 -F path=/var/run/utmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b32 -F path=/var/log/btmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b64 -F path=/var/log/btmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b32 -F path=/var/log/wtmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b64 -F path=/var/log/wtmp -F perm=wa -F key=T1108_Redundant_Access
 
 ## Discretionary Access Control (DAC) modifications
 ### -a always,exit -F arch=b32 -S chmod -F auid>=1000 -F auid!=-1 -k perm_mod
