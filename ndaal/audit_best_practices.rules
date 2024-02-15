@@ -1020,7 +1020,9 @@
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_usergroup_modification_shadow
--w /etc/shadow -p wa -k T1087_Account_Discovery
+# -w /etc/shadow -p wa -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/shadow -F perm=wa -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/shadow -F perm=wa -F key=T1087_Account_Discovery
 
 ### /etc/gshadow
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
@@ -2191,16 +2193,25 @@
 ### -w /usr/bin/rpm -p x -k software_mgmt
 ### -w /usr/bin/yum -p x -k software_mgmt
 
--w /usr/bin/rpm -p x -k T1072_Third_Party_Software
--w /usr/sbin/rpm -p x -k T1072_Third_Party_Software
+# -w /usr/bin/rpm -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/rpm -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/rpm -F key=T1072_Third_Party_Software
 
--w /usr/bin/rpm -p x -k T1072_Third_Party_Software
--w /usr/sbin/rpm -p x -k T1072_Third_Party_Software
+# -w /usr/sbin/rpm -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/rpm -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/rpm -F key=T1072_Third_Party_Software
 
--w /etc/rpmrc -p x -k T1072_Third_Party_Software
+# -w /etc/rpmrc -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/rpmrc -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/rpmrc -F key=T1072_Third_Party_Software
 
--w /usr/bin/yum -p x -k T1072_Third_Party_Software
--w /usr/sbin/yum -p x -k T1072_Third_Party_Software
+# -w /usr/bin/yum -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/yum -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/yum -F key=T1072_Third_Party_Software
+
+# -w /usr/sbin/yum -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/yum -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/yum -F key=T1072_Third_Party_Software
 
 ## DNF (Fedora/RedHat 8/CentOS 8)
 ### T1072 third party software
@@ -2208,13 +2219,28 @@
 ### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/managing_software_with_the_dnf_tool/assembly_configuring-yum_managing-software-with-the-dnf-tool
 ### -w /usr/bin/dnf -p x -k software_mgmt
 
--w /etc/dnf/dnf.conf -p wa -k T1072_Third_Party_Software
+# -w /etc/dnf/dnf.conf -p wa -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/dnf/dnf.conf -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/dnf/dnf.conf -F key=T1072_Third_Party_Software
 
--w /usr/bin/dnf -p x -k T1072_Third_Party_Software
--w /usr/sbin/dnf -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/dnf/ -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/dnf/ -F key=T1072_Third_Party_Software
 
--w /usr/bin/dnf-3 -p x -k T1072_Third_Party_Software
--w /usr/sbin/dnf-3 -p x -k T1072_Third_Party_Software
+# -w /usr/bin/dnf -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/dnf -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/dnf -F key=T1072_Third_Party_Software
+
+# -w /usr/sbin/dnf -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/dnf -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/dnf -F key=T1072_Third_Party_Software
+
+# -w /usr/bin/dnf-3 -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/dnf-3 -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/dnf-3 -F key=T1072_Third_Party_Software
+
+# -w /usr/sbin/dnf-3 -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/dnf-3 -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/dnf-3 -F key=T1072_Third_Party_Software
 
 ## YAST/Zypper/RPM (SuSE)
 ### T1072 third party software
