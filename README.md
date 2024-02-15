@@ -138,7 +138,7 @@ List of blobs for git to ignore. Affects commands like git add and git clean. Yo
 see also <https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore>
 
 ### .gitattributes
-Let’s you define attributes on files (e.g., to change how files look in a diff).
+Let’s you define git attributes on files (e.g., to change how files look in a diff).
 
 ### .mailmap
 Lets you tell git that duplicate names or emails in the history are actually the same person.
@@ -147,7 +147,7 @@ Lets you tell git that duplicate names or emails in the history are actually the
 Let’s you define submodules (subdirectories of your git repository which are checkouts of other git repositories).
 
 ### .semgrepignore File
-The .semgrepignore File describes two types of ignore operations for Semgrep:
+The .semgrepignore file describes two types of ignore operations for Semgrep:
 
 - Ignoring as exclusion. Exclude or skip specific files and folders from
   the scope of Semgrep scans in your repository or working directory.
@@ -202,7 +202,7 @@ tests/
 ```
 
 ### .ansible-lint File
-Ansible Lint is a command-line tool for linting playbooks, roles and collections aimed toward any Ansible users. 
+Ansible Lint is a command-line tool for linting Ansible playbooks, roles and collections aimed toward any Ansible users. 
 Its main goal is to promote proven practices, patterns and behaviors while avoiding common pitfalls 
 that can easily lead to bugs or make code harder to maintain.
 
@@ -608,7 +608,6 @@ Although it may seem not such a big difference:
 # GitOps Folder Structure
 
 ## GitOps Principles
-
 GitOps is a set of principles for operating and managing software systems.
 These principles are derived from modern software operations, but are also rooted in pre-existing and widely adopted best practices.
 
@@ -638,11 +637,11 @@ When formulating GitOps standards, it is very important to establish a set of pr
 * **Do** support two axis of configuration: clusters and environments (prod, test, dev, etc)
 * **Do** be able to split individual cluster and environment configurations into separate repos as needed to support existing organizational practices (i.e. separate production configuration in a different repo from test and dev being the most common example)
 * **Do** prefer a multi-folder and/OR multi-repo structure over multi-branch, i.e do not use branching to hold different sets of files (i.e. dev in one branch, test in another). This does not preclude the use of branches for features, this is stating that there should not be permanent branches for clusters or environments.
-* **Do** minimize specific gitops tool (ArgoCD, ACM, etc) dependencies as much as possible
+* **Do** minimize specific GitOps tool (ArgoCD, ACM, etc) dependencies as much as possible
 * **Do** put dependent applications manifests in the same manifests repo when managed by the same team. A microservice or 3 tier app that is composed of multiple deployments and managed by the same team would likely be in the same repo. **Do not** put independent applications or applications managed by different teams in the same repo.
 
 ## More On Why Not Environment Branches?
-So in gitops you sometimes see organizations using *permanent* branches to represent different environments. In these cases you have a dev branch for the dev environment, a test branch for the test environment, etc.
+So in GitOps you sometimes see organizations using *permanent* branches to represent different environments. In these cases you have a dev branch for the dev environment, a test branch for the test environment, etc.
 
 This often seems like an ideal way to do things, promoting between environments simply comes a matter of merging from lower environment branches to higher environment branches. However in practice it can be quite challenging for the following reasons:
 
@@ -664,7 +663,7 @@ Obviously this does not preclude using branches for updates, PRs, etc but these 
 ## Repository Organization
 I am a fan of having one or or more catalog repositories to hold common elements that will be re-used across teams and other repositories. You can see this in action with the [Red Hat Canada Catalog](https://github.com/redhat-canada-gitops/catalog) repository where colleagues and I maintain a common set of components that we re-use across our individual repositories.
 
-This is made possible by a great but under-utilized feature of kustomize that enables it to reference remote repositories as a base or resource and then patch it as needed to meet your specific requirements. The key to making this work successfully is to ensure that when you reference the common repository you do so via a tag or commit ID. Not doing this means any time there is an update to the common repo you will automatically get that change deployed by your gitops tool. Using a tag or commit ID means you control when newer versions are brought in for application by updating it in your git repo.
+This is made possible by a great but under-utilized feature of kustomize that enables it to reference remote repositories as a base or resource and then patch it as needed to meet your specific requirements. The key to making this work successfully is to ensure that when you reference the common repository you do so via a tag or commit ID. Not doing this means any time there is an update to the common repo you will automatically get that change deployed by your GitOps tool. Using a tag or commit ID means you control when newer versions are brought in for application by updating it in your git repo.
 
 <b>Note:</b> As an FYI realize in my repos I'm very bad at following this practice of using a tag/commit ID when referencing remote repos, don't be Gerald and do the right thing :)
 
@@ -703,7 +702,7 @@ Below is the folder standard I use in my own repos, it is relatively opinionated
         <td valign="top">├components</td>
         <td valign="top">
             <ul>
-                <li>Provides yaml for all required apps, pipelines, and gitops tools.</li>
+                <li>Provides yaml for all required apps, pipelines, and GitOps tools.</li>
                 <li><em>Generally</em> I prefer to have no buildconfigs (i.e. for s2i) in app folders, those should be in tekton or jenkins pipelines folder</li>
                 <li>Avoid creating namespaces in components, this should be done in <em>environments</em> or <em>clusters</em> folders.
             </ul>
@@ -947,7 +946,7 @@ Below is the folder standard I use in my own repos, it is relatively opinionated
 </table>
 
 ## Promoting Manifest Changes
-A key question in any gitops scenario is how to manage promotion of changes in manifests between different environments and clusters. This process is heavily dependent on the structure and processes of the organization, however it is possible to define some basic characteristics that we are looking for as follows:
+A key question in any GitOps scenario is how to manage promotion of changes in manifests between different environments and clusters. This process is heavily dependent on the structure and processes of the organization, however it is possible to define some basic characteristics that we are looking for as follows:
 
 * Since every overlay depends on the base manifests, every change in the manifests needs to flow through the environments in hierarchical order, i.e. (dev > test > prod). We do not want a change to a base flowing to all environments simultaneously.
 * To prevent changes in manifests flowing directly to environments, the state of environments and clusters needs to be pinned in git (i.e. commit revision or tag).

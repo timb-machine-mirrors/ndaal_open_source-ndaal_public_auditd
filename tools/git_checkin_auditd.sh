@@ -283,6 +283,102 @@ Function_Create_Default_Files_for_Repos () {
     wget --secure-protocol=auto --https-only --continue --verbose -N --tries=10 --check-certificate  --output-document "Vulnerability_Disclosure_Policy.md" "https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy/-/raw/main/Vulnerability_Disclosure_Policy.md?ref_type=heads"
 }
 
+Function_Create_Repo_Structure () {
+
+    DIRECTORY="${DESTINATION}.build"
+    echo "${DIRECTORY}"
+
+    if [ ! -d "${DIRECTORY}" ]; then
+        # Control will enter here if ${DESTINATION} doesn't exist.
+        mkdir -p -v "${DIRECTORY}"
+        touch "${DIRECTORY}/placeholder.txt"
+        echo -e "${YELLOW} the directory ${DIRECTORY} is created"
+    fi
+
+    DIRECTORY="${DESTINATION}.config"
+    echo "${DIRECTORY}"
+
+    if [ ! -d "${DIRECTORY}" ]; then
+        # Control will enter here if ${DESTINATION} doesn't exist.
+        mkdir -p -v "${DIRECTORY}"
+        touch "${DIRECTORY}/placeholder.txt"
+        echo -e "${YELLOW} the directory ${DIRECTORY} is created"
+    fi
+
+    DIRECTORY="${DESTINATION}dep"
+    echo "${DIRECTORY}"
+
+    if [ ! -d "${DIRECTORY}" ]; then
+        # Control will enter here if ${DESTINATION} doesn't exist.
+        mkdir -p -v "${DIRECTORY}"
+        touch "${DIRECTORY}/placeholder.txt"
+        echo -e "${YELLOW} the directory ${DIRECTORY} is created"
+    fi
+
+    DIRECTORY="${DESTINATION}documentation"
+    echo "${DIRECTORY}"
+
+    if [ ! -d "${DIRECTORY}" ]; then
+        # Control will enter here if ${DESTINATION} doesn't exist.
+        mkdir -p -v "${DIRECTORY}"
+        #touch "${DIRECTORY}/placeholder.txt"
+        echo -e "${YELLOW} the directory ${DIRECTORY} is created"
+    fi
+
+    DIRECTORY="${DESTINATION}documentation/collected"
+    echo "${DIRECTORY}"
+
+    if [ ! -d "${DIRECTORY}" ]; then
+        # Control will enter here if ${DESTINATION} doesn't exist.
+        #mkdir -p -v "${DIRECTORY}"
+        #touch "${DIRECTORY}/placeholder.txt"
+        echo -e "${YELLOW} the directory ${DIRECTORY} is created"
+    fi
+
+    DIRECTORY="${DESTINATION}example"
+    echo "${DIRECTORY}"
+
+    if [ ! -d "${DIRECTORY}" ]; then
+        # Control will enter here if ${DESTINATION} doesn't exist.
+        mkdir -p -v "${DIRECTORY}"
+        touch "${DIRECTORY}/placeholder.txt"
+        echo -e "${YELLOW} the directory ${DIRECTORY} is created"
+    fi
+
+    cd "${DESTINATION}" || exit
+    echo "Changed to the desired directory: ${DESTINATION}"
+
+    DIRECTORY="${DESTINATION}res"
+    echo "${DIRECTORY}"
+
+    if [ ! -d "${DIRECTORY}" ]; then
+        # Control will enter here if ${DESTINATION} doesn't exist.
+        mkdir -p -v "${DIRECTORY}"
+        touch "${DIRECTORY}/placeholder.txt"
+        echo -e "${YELLOW} the directory ${DIRECTORY} is created"
+    fi
+
+    DIRECTORY="${DESTINATION}test"
+    echo "${DIRECTORY}"
+
+    if [ ! -d "${DIRECTORY}" ]; then
+        # Control will enter here if ${DESTINATION} doesn't exist.
+        mkdir -p -v "${DIRECTORY}"
+        touch "${DIRECTORY}/placeholder.txt"
+        echo -e "${YELLOW} the directory ${DIRECTORY} is created"
+    fi
+
+    DIRECTORY="${DESTINATION}tools"
+    echo "${DIRECTORY}"
+
+    if [ ! -d "${DIRECTORY}" ]; then
+        # Control will enter here if ${DESTINATION} doesn't exist.
+        mkdir -p -v "${DIRECTORY}"
+        touch "${DIRECTORY}/placeholder.txt"
+        echo -e "${YELLOW} the directory ${DIRECTORY} is created"
+    fi
+}
+
 Function_Checkin_of_Repo () {
     echo "Checkin of Repo"
     Function_Create_several_Directories
@@ -298,6 +394,8 @@ Function_Checkin_of_Repo () {
 cd "${DESTINATION}" || exit
 echo "Changed to the desired directory: ${DESTINATION}"
 
+Function_Create_Repo_Structure
+
 Function_Checkin_of_Repo
 
 DESTINATION="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_auditd_public/"
@@ -305,6 +403,8 @@ echo "${DESTINATION}"
 
 cd "${DESTINATION}" || exit
 echo "Changed to the desired directory: ${DESTINATION}"
+
+Function_Create_Repo_Structure
 
 Function_Checkin_of_Repo
 
@@ -314,6 +414,8 @@ echo "${DESTINATION}"
 cd "${DESTINATION}" || exit
 echo "Changed to the desired directory: ${DESTINATION}"
 
+Function_Create_Repo_Structure
+
 Function_Checkin_of_Repo
 
 DESTINATION="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_ml_anomaly_detection/"
@@ -321,6 +423,8 @@ echo "${DESTINATION}"
 
 cd "${DESTINATION}" || exit
 echo "Changed to the desired directory: ${DESTINATION}"
+
+Function_Create_Repo_Structure
 
 Function_Checkin_of_Repo
 
