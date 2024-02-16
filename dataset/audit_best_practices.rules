@@ -791,12 +791,12 @@
 -w /etc/filebeat/ -p wa -k filebeat
 
 -w /usr/share/filebeat/ -p wa -k filebeat
--w /usr/share/filebeat/bin -p x -k filebeat
+-w /usr/share/filebeat/bin/ -p x -k filebeat
 
 ### macOS
 #### https://www.elastic.co/guide/en/beats/filebeat/7.17/directory-layout.html
 -w /usr/local/var/homebrew/linked/filebeat-full -p x -k filebeat
--w /usr/local/var/homebrew/linked/filebeat-full/bin -p x -k filebeat
+-w /usr/local/var/homebrew/linked/filebeat-full/bin/ -p x -k filebeat
 -w /usr/local/etc/filebeat/ -p wa -k filebeat
 
 ## More information on how to filter events
