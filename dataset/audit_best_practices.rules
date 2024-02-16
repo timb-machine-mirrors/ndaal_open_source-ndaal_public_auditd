@@ -294,13 +294,6 @@
 -a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_Audit_Log
 
-### auditctl
--a always,exit -F arch=b32 -F exe=/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F exe=/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
-
--a always,exit -F arch=b32 -F exe=/usr/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F exe=/usr/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
-
 ## Access to all audit trails
 ## PCI-DSS
 ## 10.2.3 Access to all audit trails.
@@ -308,8 +301,11 @@
 ### ausearch
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F path=/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F path=/usr/sbin/ausearch -F perm=x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### PCI-DSS
 ### 10.2.4 Invalid logical access attempts. This is naturally met by pam. You
@@ -323,26 +319,38 @@
 ### aureport
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F path=/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F path=/usr/sbin/aureport -F perm=x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### aulast
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F path=/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F path=/usr/sbin/aulast -F perm=x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### aulastlogin
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F path=/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F path=/usr/sbin/aulastlogin -F perm=x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### auvirt
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F path=/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F path=/usr/sbin/auvirt -F perm=x -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 # logrotate
 ## https://github.com/logrotate/logrotate
@@ -2251,14 +2259,32 @@
 ### -w /usr/bin/zypper -k software_mgmt
 
 ### https://www.suse.com/support/kb/doc/?id=000019262
--w /etc/zypp/zypp.conf -p wa -k T1072_Third_Party_Software
+# -w /etc/zypp/zypp.conf -p wa -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/zypp/zypp.conf -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/zypp/zypp.conf -F key=T1072_Third_Party_Software
 
--w /etc/zypp/credentials.d/ -p x -k T1072_Third_Party_Software
+# -w /etc/zypp/credentials.d/ -p wa -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/zypp/zypp.conf -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/zypp/zypp.conf -F key=T1072_Third_Party_Software
 
--w /sbin/yast -p x -k T1072_Third_Party_Software
--w /sbin/yast2 -p x -k T1072_Third_Party_Software
--w /bin/rpm -p x -k T1072_Third_Party_Software
--w /usr/bin/zypper -k T1072_Third_Party_Software
+# -w /sbin/yast -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/sbin/yast -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/sbin/yast -F key=T1072_Third_Party_Software
+
+# -w /sbin/yast2 -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/sbin/yast2 -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/sbin/yast2 -F key=T1072_Third_Party_Software
+
+# -w /bin/rpm -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/bin/rpm -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/bin/rpm -F key=T1072_Third_Party_Software
+
+# -w /usr/bin/zypper -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/zypper -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/zypper -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/zypper -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/zypper -F key=T1072_Third_Party_Software
 
 ## DPKG / APT-GET (Debian/Ubuntu)
 ### T1072 third party software
