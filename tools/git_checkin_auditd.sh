@@ -92,6 +92,9 @@ xcp -v "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_ml_infra_deploy/documentation/sour
 xcp -v "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_ml_infra_deploy/documentation/source/_auditd/_audit.rules/audit.conf" "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_auditd_public/example" || true
 xcp -v "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_ml_infra_deploy/documentation/source/_auditd/_audit.rules/audit.conf" "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_auditd/example" || true
 
+xcp -v "/${HOMEDIR}/${USERSCRIPT}/repos/audit-userspace/rules/"* "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_auditd_public/example/" || true
+xcp -v "/${HOMEDIR}/${USERSCRIPT}/repos/audit-userspace/rules/"* "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_auditd/example/" || true
+
 xcp -v  "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_auditd_public/README.md" "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_auditd/README.md"
 
 xcp -v "/${HOMEDIR}/${USERSCRIPT}/repos/git_checkin_auditd.sh" "/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_auditd_public/tools" || true
