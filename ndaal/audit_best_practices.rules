@@ -1361,20 +1361,20 @@
 -a always,exit -F arch=b32 -S open -F dir=/sbin -F success=0 -k unauthedfileaccess
 -a always,exit -F arch=b64 -S open -F dir=/sbin -F success=0 -k unauthedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/usr/bin -F success=0 -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/usr/bin -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/usr/bin/ -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/bin/ -F success=0 -k unauthedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/usr/sbin -F success=0 -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/usr/sbin -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/usr/sbin/ -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/sbin/ -F success=0 -k unauthedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/var -F success=0 -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/var -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/var/ -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/var/ -F success=0 -k unauthedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/home -F success=0 -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/home -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/home/ -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/home/ -F success=0 -k unauthedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/srv -F success=0 -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/srv -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/srv/ -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/srv/ -F success=0 -k unauthedfileaccess
 
 ## Process ID change (switching accounts) applications
 ### -w /bin/su -p x -k priv_esc
@@ -2296,8 +2296,8 @@
 -a always,exit -F arch=b64 -F perm=wa -F path=/etc/zypp/zypp.conf -F key=T1072_Third_Party_Software
 
 # -w /etc/zypp/credentials.d/ -p wa -k T1072_Third_Party_Software
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/zypp/zypp.conf -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/zypp/zypp.conf -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/zypp/credentials.d/ -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/zypp/credentials.d/ -F key=T1072_Third_Party_Software
 
 # -w /sbin/yast -p x -k T1072_Third_Party_Software
 -a always,exit -F arch=b32 -F perm=x -F path=/sbin/yast -F key=T1072_Third_Party_Software
@@ -2454,7 +2454,7 @@
 
 ## IBM Bigfix BESClient
 
--a always,exit -F arch=b64 -S open -F dir=/opt/BESClient -F success=0 -k soft_besclient
+-a always,exit -F arch=b64 -S open -F dir=/opt/BESClient/ -F success=0 -k soft_besclient
 -w /var/opt/BESClient/ -p wa -k soft_besclient
 
 ## CHEF
@@ -3562,7 +3562,7 @@
 
 ## td-agent
 -w /etc/td-agent/ -p wa -k fluentd_dir_change
--w /etc/td-agent/td-agent.conf -p wa -k fluentd_dir_change
+-w /etc/td-agent/td-agent.conf -p wa -k fluentd_config_change
 
 ## fluent-bit
 -w /etc/td-agent-bit/ -p wa -k fluentbit_dir_change
