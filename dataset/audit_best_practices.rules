@@ -156,12 +156,12 @@
 
 ## This set of rules is to suppress the performance effects of the
 ## audit system. The result is that you only get hardwired events.
-# -D
+-D
 
 ## This suppresses syscall auditing for all tasks started
 ## with this rule in effect. Remove it if you need syscall
 ## auditing.
-# -a task,never
+-a task,never
 
 ## This is for don't audit rules. We put these early because audit
 ### is a first match wins system. Uncomment the rules you want.
@@ -178,16 +178,21 @@
 
 ### This is not very interesting and wastes a lot of space if
 ### the server is public facing
+### https://github.com/linux-audit/audit-userspace/blob/master/rules/20-dont-audit.rules
+
 #-a always,exclude -F msgtype=CRYPTO_KEY_USER
 
 ## If you are on a 64 bit platform, everything _should_ be running
 ## in 64 bit mode. This rule will detect any use of the 32 bit syscalls
 ## because this might be a sign of someone exploiting a hole in the 32
 ## bit ABI.
+
 -a always,exit -F arch=b32 -S all -F key=32bit-abi
 
 ## Make the loginuid immutable. This prevents tampering with the auid.
-### --loginuid-immutable
+
+--loginuid-immutable
+
 ### NOTE:
 ### 1) if this is being used on a 32 bit machine, comment out the b64 lines
 ### 2) These rules assume that login under the root account is not allowed.
@@ -196,6 +201,24 @@
 ### 4) If these rules generate too much spurious data for your tastes, limit the
 ### the syscall file rules with a directory, like -F dir=/etc
 ### 5) You can search for the results on the key fields in the rules
+
+## This rule will cause auditctl to continue loading rules when it runs
+## across an unsupported field or a rule with a syntax error however it will
+## report an error at exit. The normal action is to report the line and
+## issue with the rule and exit immediately with an error to get the admin's
+## attention to fix the rules.
+## https://github.com/linux-audit/audit-userspace/blob/master/rules/12-cont-fail.rules
+
+-c
+
+## This rule will cause auditctl to continue loading rules when it runs
+## across an unsupported field or a rule with a syntax error but exit with
+## success reason code. The normal action is to report the line and issue with
+## the rule and exit immediately with an error to get the admin's attention to
+## fix the rules.
+## https://github.com/linux-audit/audit-userspace/blob/master/rules/12-ignore-error.rules
+
+-i
 
 # Self Auditing
 
@@ -2605,9 +2628,9 @@
 ### If you are on a 64 bit platform, everything _should_ be running
 ### in 64 bit mode. This rule will detect any use of the 32 bit syscalls
 ### because this might be a sign of someone exploiting a hole in the 32
-### bit API.
+### bit ABI.
 
--a always,exit -F arch=b32 -S all -k 32bit_api
+-a always,exit -F arch=b32 -S all -k 32bit_abi
 
 ## These are rules are to locate poorly written programs.
 ## Its never planned to waste time on a syscall with incorrect parameters
