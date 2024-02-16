@@ -53,7 +53,6 @@
 │   ├── 70-einval.rules
 │   ├── 71-networking.rules
 │   ├── 99-finalize.rules
-│   ├── Makefile.am
 │   ├── README-rules
 │   ├── example_Debian_11_audit.rules
 │   ├── example_Debian_12_audit.rules
@@ -97,4 +96,4 @@
     │       └── main.yml
     └── git_checkin_auditd.sh
 
-22 directories, 76 files
+22 directories, 75 files
