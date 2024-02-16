@@ -1141,11 +1141,20 @@
 
 ### Record Attempts to Alter Logon and Logout Events
 #### https://man7.org/linux/man-pages/man5/faillog.5.html
--w /var/log/faillog -p wa -k T1082_System_Information_Discovery
+# -w /var/log/faillog -p wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/log/faillog -F perm=wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/log/faillog -F perm=wa -k T1082_System_Information_Discovery
 
--w /var/log/lastlog -p wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/run/faillock -F perm=wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/run/faillock -F perm=wa -k T1082_System_Information_Discovery
 
--w /var/log/tallylog -p wa -k T1082_System_Information_Discovery
+# -w /var/log/lastlog -p wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/log/lastlog -F perm=wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/log/lastlog -F perm=wa -k T1082_System_Information_Discovery
+
+# -w /var/log/tallylog -p wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/log/tallylog -F perm=wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/log/tallylog -F perm=wa -k T1082_System_Information_Discovery
 
 ## Network Environment
 
@@ -1343,8 +1352,8 @@
 
 ## Critical elements access failures
 
--a always,exit -F arch=b32 -S open -F dir=/etc -F success=0 -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/etc -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/etc/ -F success=0 -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/etc/ -F success=0 -k unauthedfileaccess
 
 -a always,exit -F arch=b32 -S open -F dir=/bin -F success=0 -k unauthedfileaccess
 -a always,exit -F arch=b64 -S open -F dir=/bin -F success=0 -k unauthedfileaccess
