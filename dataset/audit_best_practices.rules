@@ -548,10 +548,10 @@
 
 ### CRI-O
 #### https://github.com/cri-o
-# -w /etc/containers/registries.conf -p wa -k CRI-O
-# -w /etc/crio/crio.conf.d/ -p wa -k CRI-O
-# -w /etc/crio/crio.conf.d/01-log-level.conf -p wa -k CRI-O
-# -w /usr/local/bin/crio -p x -k CRI-O
+-w /etc/containers/registries.conf -p wa -k CRI-O
+-w /etc/crio/crio.conf.d/ -p wa -k CRI-O
+-w /etc/crio/crio.conf.d/01-log-level.conf -p wa -k CRI-O
+-w /usr/local/bin/crio -p x -k CRI-O
 
 ## lxc
 -a always,exit -F arch=b32 -F perm=wa -F path=/etc/lxc/default.conf -k lxc
@@ -599,7 +599,7 @@
 
 ### UTM 
 #### https://mac.getutm.app/
-# -w /usr/local/bin/utmctl -p x -k utm
+-w /usr/local/bin/utmctl -p x -k utm
 
 ### aqemu
 #### https://github.com/tobimensch/aqemu
