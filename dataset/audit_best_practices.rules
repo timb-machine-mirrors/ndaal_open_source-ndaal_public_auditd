@@ -259,53 +259,54 @@
 -w /var/log/secure/ -p wra -k T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
 -w /var/log/auth.log/ -p wra -k T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
 
+***********
 ## Auditd configuration
 ### Modifications to audit configuration that occur while the audit collection functions are operating
 
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/audit/auditd.conf -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/audit/auditd.conf -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/audit/auditd.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/auditd.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/audit/ -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/audit/ -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F dir=/etc/audit/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F dir=/etc/audit/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/audit/plugins.d/ -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/audit/plugins.d/ -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F dir=/etc/audit/plugins.d/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F dir=/etc/audit/plugins.d/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/audit/plugins.d/syslog.conf -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/audit/plugins.d/syslog.conf -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/audit/plugins.d/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/plugins.d/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/audit/plugins.d/af_unix.conf -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/audit/plugins.d/af_unix.conf -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/audit/plugins.d/af_unix.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/plugins.d/af_unix.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/libaudit.conf -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/libaudit.conf -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/libaudit.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/libaudit.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/audisp/ -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/audisp/ -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F dir=/etc/audisp/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F dir=/etc/audisp/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/sysconfig/auditd/ -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/sysconfig/auditd/ -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F dir=/etc/sysconfig/auditd/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F dir=/etc/sysconfig/auditd/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 ## Monitor for use of audit management tools
 
--a always,exit -F arch=b32 -F perm=x -F path=/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=x -F path=/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=x -F path=/sbin/auditctl -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/sbin/auditctl -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/auditctl -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/auditctl -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/auditctl -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=x -F path=/sbin/auditd -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=x -F path=/sbin/auditd -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=x -F path=/sbin/auditd -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/sbin/auditd -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/auditd -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/auditd -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/auditd -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/auditd -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### augenrules
--a always,exit -F arch=b32 -F perm=x -F path=/sbin/augenrules -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=x -F path=/sbin/augenrules -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=x -F path=/sbin/augenrules -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/sbin/augenrules -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/augenrules -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/augenrules -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/augenrules -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/augenrules -F key=T1005_Data_From_Local_System_Audit_Log
 
 ## auditbeat
 ### https://www.elastic.co/guide/en/beats/auditbeat/index.html
@@ -314,8 +315,8 @@
 -w /usr/share/beats/config/ -p wa -k T1005_Data_From_Local_System_Audit_Log
 
 ### lib64/ld-linux-x86-64.so.2
--a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F exe=/lib64/ld-linux-x86-64.so.2 -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F exe=/lib64/ld-linux-x86-64.so.2 -F key=T1005_Data_From_Local_System_Audit_Log
 
 ## Access to all audit trails
 ## PCI-DSS
