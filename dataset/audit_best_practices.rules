@@ -519,14 +519,14 @@
 
 ### podman on SUSE SLES
 #### https://documentation.suse.com/en-us/sle-containers/all/html/SLE-container-guide/cha-podman-overview.html
--w /usr/bin/podman -k podman
--w /usr/lib/systemd/system/podman-auto-update.service -k podman
--w /usr/lib/systemd/system/podman-auto-update.timer -k podman
--w /usr/lib/systemd/system/podman-restart.service -k podman
--w /usr/lib/systemd/system/podman.service -k podman
--w /usr/lib/systemd/system/podman.socket -k podman
--w /usr/lib/systemd/user/podman.service -k podman
--w /usr/lib/systemd/user/podman.socket -k podman
+-w /usr/bin/podman -p wa -k podman
+-w /usr/lib/systemd/system/podman-auto-update.service -p wa -k podman
+-w /usr/lib/systemd/system/podman-auto-update.timer -p wa -k podman
+-w /usr/lib/systemd/system/podman-restart.service -p wa -k podman
+-w /usr/lib/systemd/system/podman.service -p wa -k podman
+-w /usr/lib/systemd/system/podman.socket -p wa -k podman
+-w /usr/lib/systemd/user/podman.service -p wa -k podman
+-w /usr/lib/systemd/user/podman.socket -p wa -k podman
 -w /usr/share/containers/mounts.conf -p wa -k podman
 
 -w /etc/containers/registries.conf -p wa -k podman
@@ -535,11 +535,11 @@
 
 ### podman on Red Hat RHEL
 #### https://www.redhat.com/en/blog/working-linux-containers-rhel-8-podman-image-builder-and-web-console
--w /usr/bin/podman -k podman
--w /usr/lib/systemd/system/io.podman.service -k podman
--w /usr/lib/systemd/system/io.podman.socket -k podman
--w /usr/lib/systemd/user/io.podman.service -k podman
--w /usr/lib/systemd/user/io.podman.socket -k podman
+-w /usr/bin/podman -p wa -k podman
+-w /usr/lib/systemd/system/io.podman.service -p wa -k podman
+-w /usr/lib/systemd/system/io.podman.socket -p wa -k podman
+-w /usr/lib/systemd/user/io.podman.service -p wa -k podman
+-w /usr/lib/systemd/user/io.podman.socket -p wa -k podman
 -w /usr/share/containers/mounts.conf -p wa -k podman
 
 -w /etc/containers/registries.conf -p wa -k podman

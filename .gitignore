@@ -1157,3 +1157,21 @@ gl.experiments = {};
 </body>
 </html>
 
+t.testid = 'js-lazy-loaded-content';
+  });
+}
+
+//]]>
+</script>
+<script nonce="nwnN+ayXZeHXJM8rs4VOFw==">
+//<![CDATA[
+gl = window.gl || {};
+gl.experiments = {};
+
+
+//]]>
+</script>
+
+</body>
+</html>
+
