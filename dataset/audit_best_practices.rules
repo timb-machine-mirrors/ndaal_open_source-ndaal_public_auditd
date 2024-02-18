@@ -385,24 +385,24 @@
 # journald
 ## https://www.man7.org/linux/man-pages/man5/journald.conf.5.html
 # -w /etc/systemd/journald.conf -p wa -k journald
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/systemd/journald.conf -k journald
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/systemd/journald.conf -k journald
+-a always,exit -F arch=b32 -F path=/etc/systemd/journald.conf -F perm=wa -F key=journald
+-a always,exit -F arch=b64 -F path=/etc/systemd/journald.conf -F perm=wa -F key=journald
 
 # -w /etc/systemd/journald.conf.d/ -p wa -k journald
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/systemd/journald.conf.d/ -k journald
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/systemd/journald.conf.d/ -k journald
+-a always,exit -F arch=b32 -F dir=/etc/systemd/journald.conf.d/ -F perm=wa -F key=journald
+-a always,exit -F arch=b64 -F dir=/etc/systemd/journald.conf.d/ -F perm=wa -F key=journald
 
 # -w /var/log/journal/ -p wa -k journald
--a always,exit -F arch=b32 -F perm=wa -F dir=/var/log/journal/ -k journald
--a always,exit -F arch=b64 -F perm=wa -F dir=/var/log/journal/ -k journald
+-a always,exit -F arch=b32 -F dir=/var/log/journal/ -F perm=wa -F key=journald
+-a always,exit -F arch=b64 -F dir=/var/log/journal/ -F perm=wa -F key=journald
 
 # -w /run/log/journal/ -p wa -k journald
--a always,exit -F arch=b32 -F perm=wa -F dir=/run/log/journal/ -k journald
--a always,exit -F arch=b64 -F perm=wa -F dir=/run/log/journal/ -k journald
+-a always,exit -F arch=b32 -F dir=/run/log/journal/ -F perm=wa -F key=journald
+-a always,exit -F arch=b64 -F dir=/run/log/journal/ -F perm=wa -F key=journald
 
 # -w /usr/lib/systemd/journald.conf.d/ -p wa -k journald
--a always,exit -F arch=b32 -F perm=wa -F dir=/usr/lib/systemd/journald.conf.d/ -k journald
--a always,exit -F arch=b64 -F perm=wa -F dir=/usr/lib/systemd/journald.conf.d/ -k journald
+-a always,exit -F arch=b32 -F dir=/usr/lib/systemd/journald.conf.d/ -F perm=wa -F key=journald
+-a always,exit -F arch=b64 -F dir=/usr/lib/systemd/journald.conf.d/ -F perm=wa -F key=journald
 
 # Keep an eye on container
 ## Use these rules if you want to log container events
