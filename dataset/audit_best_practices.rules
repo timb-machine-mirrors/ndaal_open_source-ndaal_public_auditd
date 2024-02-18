@@ -2859,10 +2859,18 @@
 ### macOS
 -w /usr/local/bin/ag -p x -k T1081_Credentials_In_Files
 
+## https://github.com/svent/sift
+-w /usr/bin/sift -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/sift -p x -k T1081_Credentials_In_Files
+
+### macOS
+-w /usr/local/bin/sift -p x -k T1081_Credentials_In_Files
+
 ### https://github.com/beyondgrep/ack3
 ### https://beyondgrep.com
 
 -w /usr/bin/ack -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/ack -p x -k T1081_Credentials_In_Files
 
 ### macOS
 -w /usr/local/bin/ack -p x -k T1081_Credentials_In_Files
