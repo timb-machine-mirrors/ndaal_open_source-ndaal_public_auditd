@@ -1259,7 +1259,6 @@
 
 ## Systemwide library preloads (LD_PRELOAD)
 
-
 # -w /etc/ld.so.preload -p wa -k systemwide_preloads
 -w /etc/ld.so.preload -k T1574_Hijack_Execution_Flow
 
@@ -1423,14 +1422,14 @@
 ## You can run the following commands to generate the rules (don't forget to
 ## add arch=b32 rules, too):
 ## https://github.com/linux-audit/audit-userspace/blob/master/rules/31-privileged.rules
-#find /bin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $1 }' > priv.rules
-#find /sbin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
-#find /usr/bin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
-#find /usr/sbin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
-#filecap /bin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F path=%s -F arch=b64 -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
-#filecap /sbin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F path=%s -F arch=b64 -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
-#filecap /usr/bin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
-#filecap /usr/sbin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#find /bin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $1 }' > priv.rules
+#find /sbin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
+#find /usr/bin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
+#find /usr/sbin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
+#filecap /bin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F path=%s -F arch=b64 -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#filecap /sbin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F path=%s -F arch=b64 -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#filecap /usr/bin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#filecap /usr/sbin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F arch=b64 -F path=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
 
 ### execve
 -a always,exit -F arch=b32 -S execve -F euid=0 -k T1166_Seuid_and_Setgid
@@ -2790,12 +2789,23 @@
 ### macOS
 -w /usr/local/bin/bgrep -p x -k T1081_Credentials_In_Files
 
+## ripgrep
 ### https://github.com/BurntSushi/ripgrep
 
 -w /usr/bin/rg -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/rg -p x -k T1081_Credentials_In_Files
 
 ### macOS
 -w /usr/local/bin/rg -p x -k T1081_Credentials_In_Files
+
+## ripgrep-all
+### https://github.com/phiresky/ripgrep-all
+
+-w /usr/bin/rg -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/rg -p x -k T1081_Credentials_In_Files
+
+### macOS
+-w /usr/local/bin/rga -p x -k T1081_Credentials_In_Files
 
 ## zgrep
 -w /usr/bin/zgrep -p x -k T1081_Credentials_In_Files
@@ -2829,6 +2839,7 @@
 ## https://github.com/gvansickle/ucg
 
 -w /usr/bin/ucg -p x -k T1081_Credentials_In_Files
+-w /usr/sbin/ucg -p x -k T1081_Credentials_In_Files
 
 ### macOS
 -w /usr/local/bin/ucg -p x -k T1081_Credentials_In_Files
