@@ -556,20 +556,20 @@
 -w /usr/local/bin/crio -p x -k CRI-O
 
 ## lxc
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/lxc/default.conf -k lxc
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/lxc/default.conf -k lxc
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/lxc/default.conf -F key=lxc
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/lxc/default.conf -F key=lxc
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/lxc/ -k lxc
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/lxc/ -k lxc
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/lxc/ -F key=lxc
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/lxc/ -F key=lxc
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-start -k lxc
--a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-start -k lxc
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-start -F key=lxc
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-start -F key=lxc
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-stop -k lxc
--a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-stop -k lxc
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-stop -F key=lxc
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-stop -F key=lxc
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-update-config -k lxc
--a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-update-config -k lxc
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-update-config -F key=lxc
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-update-config -F key=lxc
 
 ### aks-auditd
 #### kube-system
@@ -841,76 +841,76 @@
 ###
 ### /lib/sysctl.d/*.conf
 # -w /etc/sysctl.conf -p wa -k sysctl
--a always,exit -F arch=b32 -F path=/etc/sysctl.conf -F perm=wa -k sysctl
--a always,exit -F arch=b64 -F path=/etc/sysctl.conf -F perm=wa -k sysctl
+-a always,exit -F arch=b32 -F path=/etc/sysctl.conf -F perm=wa -F key=sysctl
+-a always,exit -F arch=b64 -F path=/etc/sysctl.conf -F perm=wa -F key=sysctl
 
 # -w /etc/sysctl.d/ -p wa -k sysctl
--a always,exit -F arch=b32 -F dir=/etc/sysctl.d/ -F perm=wa -k sysctl
--a always,exit -F arch=b64 -F dir=/etc/sysctl.d/ -F perm=wa -k sysctl
+-a always,exit -F arch=b32 -F dir=/etc/sysctl.d/ -F perm=wa -F key=sysctl
+-a always,exit -F arch=b64 -F dir=/etc/sysctl.d/ -F perm=wa -F key=sysctl
 
 # -w /run/sysctl.d/ -p wa -k sysctl
--a always,exit -F arch=b32 -F dir=/run/sysctl.d/ -F perm=wa -k sysctl
--a always,exit -F arch=b64 -F dir=/run/sysctl.d/ -F perm=wa -k sysctl
+-a always,exit -F arch=b32 -F dir=/run/sysctl.d/ -F perm=wa -F key=sysctl
+-a always,exit -F arch=b64 -F dir=/run/sysctl.d/ -F perm=wa -F key=sysctl
 
 # -w /usr/local/lib/sysctl.d/ -p wa -k sysctl
--a always,exit -F arch=b32 -F dir=/usr/local/lib/sysctl.d/ -F perm=wa -k sysctl
--a always,exit -F arch=b64 -F dir=/usr/local/lib/sysctl.d/ -F perm=wa -k sysctl
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/sysctl.d/ -F perm=wa -F key=sysctl
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/sysctl.d/ -F perm=wa -F key=sysctl
 
 # -w /usr/lib/sysctl.d/ -p wa -k sysctl
--a always,exit -F arch=b32 -F dir=/usr/lib/sysctl.d/ -F perm=wa -k sysctl
--a always,exit -F arch=b64 -F dir=/usr/lib/sysctl.d/ -F perm=wa -k sysctl
+-a always,exit -F arch=b32 -F dir=/usr/lib/sysctl.d/ -F perm=wa -F key=sysctl
+-a always,exit -F arch=b64 -F dir=/usr/lib/sysctl.d/ -F perm=wa -F key=sysctl
 
 # -w /lib/sysctl.d/ -p wa -k sysctl
--a always,exit -F arch=b32 -F dir=/lib/sysctl.d/ -F perm=wa -k sysctl
--a always,exit -F arch=b64 -F dir=/lib/sysctl.d/ -F perm=wa -k sysctl
+-a always,exit -F arch=b32 -F dir=/lib/sysctl.d/ -F perm=wa -F key=sysctl
+-a always,exit -F arch=b64 -F dir=/lib/sysctl.d/ -F perm=wa -F key=sysctl
 
 ## Ensure auditd Collects Information on Kernel Module Loading and Unloading
 
--a always,exit -F perm=x -F auid!=-1 -F path=/sbin/insmod -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/insmod -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F perm=x -F auid!=-1 -F path=/sbin/insmod -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/insmod -F key=T1215_Kernel_Modules_and_Extensions
 
--a always,exit -F perm=x -F auid!=-1 -F path=/sbin/modprobe -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/modprobe -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F perm=x -F auid!=-1 -F path=/sbin/modprobe -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/modprobe -F key=T1215_Kernel_Modules_and_Extensions
 
--a always,exit -F perm=x -F auid!=-1 -F path=/sbin/rmmod -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/rmmod -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F perm=x -F auid!=-1 -F path=/sbin/rmmod -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/rmmod -F key=T1215_Kernel_Modules_and_Extensions
 
--a always,exit -F arch=b32 -S finit_module -S init_module -S delete_module -F auid!=-1 -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -S finit_module -S init_module -S delete_module -F auid!=-1 -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -S finit_module -S init_module -S delete_module -F auid!=-1 -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -S finit_module -S init_module -S delete_module -F auid!=-1 -F key=T1215_Kernel_Modules_and_Extensions
 
 ## Modprobe configuration
 
 # -w /etc/modprobe.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/modprobe.conf -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/modprobe.conf -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/modprobe.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/modprobe.conf -F key=T1215_Kernel_Modules_and_Extensions
 
 # -w /etc/modprobe.d/ -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/modprobe.d/ -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/modprobe.d/ -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/modprobe.d/ -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/modprobe.d/ -F key=T1215_Kernel_Modules_and_Extensions
 
 # -w /usr/lib/modprobe.d/ -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F dir=/usr/lib/modprobe.d/ -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F dir=/usr/lib/modprobe.d/ -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F dir=/usr/lib/modprobe.d/ -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F dir=/usr/lib/modprobe.d/ -F key=T1215_Kernel_Modules_and_Extensions
 
 # -w /usr/lib/modprobe.d/fbdev-blacklist.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F key=T1215_Kernel_Modules_and_Extensions
 
 # -w /usr/lib/modprobe.d/aliases.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/aliases.conf -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/aliases.conf -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/aliases.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/aliases.conf -F key=T1215_Kernel_Modules_and_Extensions
 
 # -w /usr/lib/modprobe.d/systemd.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/systemd.conf -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/systemd.conf -k T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/systemd.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/systemd.conf -F key=T1215_Kernel_Modules_and_Extensions
 
 ## KExec usage (all actions)
 
--a always,exit -F arch=b32 -S kexec_load -k KEXEC
--a always,exit -F arch=b64 -S kexec_load -k KEXEC
+-a always,exit -F arch=b32 -S kexec_load -F key=KEXEC
+-a always,exit -F arch=b64 -S kexec_load -F key=KEXEC
 
--a always,exit -F arch=b32 -S sys_kexec_load -k KEXEC
--a always,exit -F arch=b64 -S sys_kexec_load -k KEXEC
+-a always,exit -F arch=b32 -S sys_kexec_load -F key=KEXEC
+-a always,exit -F arch=b64 -S sys_kexec_load -F key=KEXEC
 
 ## Special files
 
@@ -2773,11 +2773,11 @@
 -w /usr/bin/dig -p x -k T1018_Remote_System_Discovery
 -w /usr/sbin/dig -p x -k T1018_Remote_System_Discovery
 
--a always,exit -F arch=b32 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_System_Discovery
--a always,exit -F arch=b64 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_System_Discovery
+-a always,exit -F arch=b32 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
 
--a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_System_Discovery
--a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -k T1018_Remote_System_Discovery
+-a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
 
 ## T1081 Credentials In Files
 
@@ -3736,137 +3736,137 @@
 -w /etc/apache2/ -p wa -k apache2
 
 # tomcat
--a always,exit -F arch=b32 -F perm=wa -F dir=/usr/local/tomcat/conf/ -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F dir=/usr/local/tomcat/conf/ -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F dir=/usr/local/tomcat/conf/ -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/usr/local/tomcat/conf/ -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F path=/opt/tomcat/latest/conf/tomcat-users.xml -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F path=/opt/tomcat/latest/conf/tomcat-users.xml -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F path=/opt/tomcat/latest/conf/tomcat-users.xml -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/opt/tomcat/latest/conf/tomcat-users.xml -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/opt/tomcat/latest/conf/ -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F dir=/opt/tomcat/latest/conf/ -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F dir=/opt/tomcat/latest/conf/ -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/opt/tomcat/latest/conf/ -F key=tomcat
 
 ## tomcat 8
--a always,exit -F arch=b32 -F perm=wa -F path=/opt/tomcat8/conf/server.xml -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F path=/opt/tomcat8/conf/server.xml -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F path=/opt/tomcat8/conf/server.xml -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/opt/tomcat8/conf/server.xml -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/opt/tomcat8/conf/ -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F dir=/opt/tomcat8/conf/ -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F dir=/opt/tomcat8/conf/ -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/opt/tomcat8/conf/ -F key=tomcat
 
 ## tomcat 9
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/tomcat9/web.xml -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/tomcat9/web.xml -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/tomcat9/web.xml -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/tomcat9/web.xml -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/tomcat9/ -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/tomcat9/ -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/tomcat9/ -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/tomcat9/ -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/usr/share/tomcat9/etc/ -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F dir=/usr/share/tomcat9/etc/ -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F dir=/usr/share/tomcat9/etc/ -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/usr/share/tomcat9/etc/ -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat9.conf -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat9.conf -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat9.conf -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat9.conf -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat9.conf -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat9.conf -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat9.conf -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat9.conf -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-start.sh -k tomcat
--a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-start.sh -k tomcat
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-start.sh -F key=tomcat
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-start.sh -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -k tomcat
--a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -k tomcat
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -F key=tomcat
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F path=/var/lib/tomcat9/conf -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F path=/var/lib/tomcat9/conf -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F path=/var/lib/tomcat9/conf -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/var/lib/tomcat9/conf -F key=tomcat
 
 ## tomcat 10
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/tomcat10/web.xml -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/tomcat10/web.xml -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/tomcat10/web.xml -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/tomcat10/web.xml -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/tomcat10/ -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/tomcat10/ -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/tomcat10/ -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/tomcat10/ -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/usr/share/tomcat10/etc/ -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F dir=/usr/share/tomcat10/etc/ -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F dir=/usr/share/tomcat10/etc/ -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F dir=/usr/share/tomcat10/etc/ -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat10.conf -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat10.conf -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat10.conf -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/sysusers.d/tomcat10.conf -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat10.conf -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat10.conf -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat10.conf -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/tmpfiles.d/tomcat10.conf -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-start.sh -k tomcat
--a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-start.sh -k tomcat
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-start.sh -F key=tomcat
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-start.sh -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -k tomcat
--a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -k tomcat
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -F key=tomcat
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=wa -F path=/var/lib/tomcat10/conf -k tomcat
--a always,exit -F arch=b64 -F perm=wa -F path=/var/lib/tomcat10/conf -k tomcat
+-a always,exit -F arch=b32 -F perm=wa -F path=/var/lib/tomcat10/conf -F key=tomcat
+-a always,exit -F arch=b64 -F perm=wa -F path=/var/lib/tomcat10/conf -F key=tomcat
 
 # zookeeper
 ## https://zookeeper.apache.org/
--a always,exit -F arch=b32 -F perm=wa -F path=/opt/zookeeper/conf/zoo.cfg -k zookeeper
--a always,exit -F arch=b64 -F perm=wa -F path=/opt/zookeeper/conf/zoo.cfg -k zookeeper
+-a always,exit -F arch=b32 -F perm=wa -F path=/opt/zookeeper/conf/zoo.cfg -F key=zookeeper
+-a always,exit -F arch=b64 -F perm=wa -F path=/opt/zookeeper/conf/zoo.cfg -F key=zookeeper
 
--a always,exit -F arch=b32 -F perm=wa -F path=/opt/zookeeper/conf/java.env -k zookeeper
--a always,exit -F arch=b64 -F perm=wa -F path=/opt/zookeeper/conf/java.env -k zookeeper
+-a always,exit -F arch=b32 -F perm=wa -F path=/opt/zookeeper/conf/java.env -F key=zookeeper
+-a always,exit -F arch=b64 -F perm=wa -F path=/opt/zookeeper/conf/java.env -F key=zookeeper
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/opt/zookeeper/conf/ -k zookeeper
--a always,exit -F arch=b64 -F perm=wa -F dir=/opt/zookeeper/conf/ -k zookeeper
+-a always,exit -F arch=b32 -F perm=wa -F dir=/opt/zookeeper/conf/ -F key=zookeeper
+-a always,exit -F arch=b64 -F perm=wa -F dir=/opt/zookeeper/conf/ -F key=zookeeper
 
--a always,exit -F arch=b32 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -k zookeeper
--a always,exit -F arch=b64 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -k zookeeper
+-a always,exit -F arch=b32 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -F key=zookeeper
+-a always,exit -F arch=b64 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -F key=zookeeper
 
 # Solr
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/default/solr.in.sh -k solr
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/default/solr.in.sh -k solr
--a always,exit -F arch=b32 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -k solr
--a always,exit -F arch=b64 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -k solr
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/default/solr.in.sh -F key=solr
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/default/solr.in.sh -F key=solr
+-a always,exit -F arch=b32 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -F key=solr
+-a always,exit -F arch=b64 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -F key=solr
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/opt/solrSSL/ -k solr
--a always,exit -F arch=b64 -F perm=wa -F dir=/opt/solrSSL/ -k solr
+-a always,exit -F arch=b32 -F perm=wa -F dir=/opt/solrSSL/ -F key=solr
+-a always,exit -F arch=b64 -F perm=wa -F dir=/opt/solrSSL/ -F key=solr
 
 # fail2ban
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/fail2ban/fail2ban.conf -k fail2ban
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/fail2ban/fail2ban.conf -k fail2ban
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/fail2ban/fail2ban.conf -F key=fail2ban
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/fail2ban/fail2ban.conf -F key=fail2ban
 
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/fail2ban/jail.conf -k fail2ban
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/fail2ban/jail.conf -k fail2ban
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/fail2ban/jail.conf -F key=fail2ban
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/fail2ban/jail.conf -F key=fail2ban
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/fail2ban/ -k fail2ban
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/fail2ban/ -k fail2ban
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/fail2ban/ -F key=fail2ban
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/fail2ban/ -F key=fail2ban
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/fail2ban/filter.d/ -k fail2ban
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/fail2ban/filter.d/ -k fail2ban
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/fail2ban/filter.d/ -F key=fail2ban
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/fail2ban/filter.d/ -F key=fail2ban
 
 # sshguard
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/sshguard/sshguard.conf -k sshguard
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/sshguard/sshguard.conf -k sshguard
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/sshguard/sshguard.conf -F key=sshguard
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/sshguard/sshguard.conf -F key=sshguard
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/sshguard/ -k sshguard
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/sshguard/ -k sshguard
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/sshguard/ -F key=sshguard
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/sshguard/ -F key=sshguard
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/sshguard -k sshguard
--a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/sshguard -k sshguard
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/sshguard -F key=sshguard
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/sshguard -F key=sshguard
 
 # usbguard
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/usbguard/usbguard-daemon.conf -k usbguard
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/usbguard/usbguard-daemon.conf -k usbguard
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/usbguard/usbguard-daemon.conf -F key=usbguard
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/usbguard/usbguard-daemon.conf -F key=usbguard
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/usbguard/ -k usbguard
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/usbguard/ -k usbguard
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/usbguard/ -F key=usbguard
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/usbguard/ -F key=usbguard
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/usbguard -k usbguard
--a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/usbguard -k usbguard
+-a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/usbguard -F key=usbguard
+-a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/usbguard -F key=usbguard
 
 # ppp
 ## https://linux.die.net/man/5/pppoe.conf
-# -w /etc/ppp/resolv.conf -p wa -k ppp
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/ppp/resolv.conf -k ppp
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/ppp/resolv.conf -k ppp
+# -w /etc/ppp/resolv.conf -p wa -F key=ppp
+-a always,exit -F arch=b32 -F perm=wa -F path=/etc/ppp/resolv.conf -F key=ppp
+-a always,exit -F arch=b64 -F perm=wa -F path=/etc/ppp/resolv.conf -F key=ppp
 
-#-w /etc/ppp/ -p wa -k ppp
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/ppp/ -k ppp
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/ppp/ -k ppp
+#-w /etc/ppp/ -p wa -F key=ppp
+-a always,exit -F arch=b32 -F perm=wa -F dir=/etc/ppp/ -F key=ppp
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/ppp/ -F key=ppp
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
