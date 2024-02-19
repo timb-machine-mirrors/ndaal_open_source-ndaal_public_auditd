@@ -1348,15 +1348,46 @@
 -w /etc/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
 -w /usr/lib/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
 
+# -w /bin/systemctl -p x -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b32 -F path=/bin/systemctl -F perm=x -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F path=/bin/systemctl -F perm=x -k T1543_Create_or_Modify_System_Process
+
+# -w /etc/systemd/ -p wa -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b32 -F dir=/etc/systemd/ -F perm=wa -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/etc/systemd/ -F perm=wa -k T1543_Create_or_Modify_System_Process
+
+# -w /etc/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b32 -F dir=/etc/systemd/system/ -F perm=wa -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/etc/systemd/system/ -F perm=wa -k T1543_Create_or_Modify_System_Process
+
+# -w /usr/lib/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system/ -F perm=wa -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system/ -F perm=wa -k T1543_Create_or_Modify_System_Process
+
 ## https://systemd.network/systemd.generator.html
--w /etc/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--w /usr/local/lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--w /usr/lib/systemd/system-generators -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+# -w /etc/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/etc/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/etc/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
 
--w /etc/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--w /usr/local/lib/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--w /lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+# -w /usr/local/lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
 
+# -w /usr/lib/systemd/system-generators -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system-generators -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system-generators -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+
+# -w /etc/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/etc/systemd/user-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/etc/systemd/user-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+
+# -w /usr/local/lib/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+
+# -w /lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/lib/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/lib/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
 
 ## SELinux events that modify the system's Mandatory Access Controls (MAC)
 ### The system's mandatory access policy (SELinux) should not be arbitrarily changed by anything 
