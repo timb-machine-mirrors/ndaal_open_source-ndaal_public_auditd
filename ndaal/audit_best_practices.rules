@@ -783,11 +783,11 @@
 
 ## High Volume Event Filter (especially on Linux Workstations)
 
--a never,exit -F arch=b32 -F dir=/dev/shm/ -k sharedmemaccess
--a never,exit -F arch=b64 -F dir=/dev/shm/ -k sharedmemaccess
+-a never,exit -F arch=b32 -F dir=/dev/shm/ -F key=sharedmemaccess
+-a never,exit -F arch=b64 -F dir=/dev/shm/ -F key=sharedmemaccess
 
--a never,exit -F arch=b32 -F dir=/var/lock/lvm/ -k locklvm
--a never,exit -F arch=b64 -F dir=/var/lock/lvm/ -k locklvm
+-a never,exit -F arch=b32 -F dir=/var/lock/lvm/ -F key=locklvm
+-a never,exit -F arch=b64 -F dir=/var/lock/lvm/ -F key=locklvm
 
 ## Filebeat 
 ### https://www.elastic.co/guide/en/beats/filebeat/current/directory-layout.html
@@ -914,18 +914,18 @@
 
 ## Special files
 
--a always,exit -F arch=b32 -S mknod -S mknodat -k specialfiles
--a always,exit -F arch=b64 -S mknod -S mknodat -k specialfiles
+-a always,exit -F arch=b32 -S mknod -S mknodat -F key=specialfiles
+-a always,exit -F arch=b64 -S mknod -S mknodat -F key=specialfiles
 
 ## Mount operations (only attributable)
 
--a always,exit -F arch=b32 -S mount -S umount -S umount2 -F auid!=-1 -k mount
--a always,exit -F arch=b64 -S mount -S umount2 -F auid!=-1 -k mount
+-a always,exit -F arch=b32 -S mount -S umount -S umount2 -F auid!=-1 -F key=mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F auid!=-1 -F key=mount
 
 ## Change swap (only attributable)
 
--a always,exit -F arch=b32 -S swapon -S swapoff -F auid!=-1 -k swap
--a always,exit -F arch=b64 -S swapon -S swapoff -F auid!=-1 -k swap
+-a always,exit -F arch=b32 -S swapon -S swapoff -F auid!=-1 -F key=swap
+-a always,exit -F arch=b64 -S swapon -S swapoff -F auid!=-1 -F key=swap
 
 ## Time Related Events
 ### PCI-DSS
@@ -943,20 +943,20 @@
 # -a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k time
 # -a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k time
 
--a always,exit -F arch=b32 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -k T1070.006_Indicator_Removal_Timestomp
--a always,exit -F arch=b64 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -k T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b32 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b64 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
 
--a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -k T1070.006_Indicator_Removal_Timestomp
--a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -k T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
 
--a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k T1070.006_Indicator_Removal_Timestomp
--a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
 
--a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k T1070.006_Indicator_Removal_Timestomp
--a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
 
--a always,exit -F arch=b32 -S clock_settime -k T1070.006_Indicator_Removal_Timestomp
--a always,exit -F arch=b64 -S clock_settime -k T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b32 -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b64 -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
 
 ### timesyncd
 -w /etc/systemd/timesyncd.conf -p wa -k T1124_System_Time_Discovery
@@ -965,15 +965,15 @@
 # -a always,exit -F arch=b32 -S utimes -k time
 # -a always,exit -F arch=b64 -S utimes -k time
 
--a always,exit -F arch=b32 -S utimes -k T1070.006_Indicator_Removal_Timestomp
--a always,exit -F arch=b64 -S utimes -k T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b32 -S utimes -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b64 -S utimes -F key=T1070.006_Indicator_Removal_Timestomp
 
 ### utimensat
-# -a always,exit -F arch=b32 -S utimensat -k T1070.006_Indicator_Removal_Timestomp
-# -a always,exit -F arch=b64 -S utimensat -k T1070.006_Indicator_Removal_Timestomp
+# -a always,exit -F arch=b32 -S utimensat -F key=T1070.006_Indicator_Removal_Timestomp
+# -a always,exit -F arch=b64 -S utimensat -F key=T1070.006_Indicator_Removal_Timestomp
 
--a always,exit -F arch=b32 -S utimensat -k T1070.006_Indicator_Removal_Timestomp
--a always,exit -F arch=b64 -S utimensat -k T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b32 -S utimensat -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b64 -S utimensat -F key=T1070.006_Indicator_Removal_Timestomp
 
 
 ### Local time zone
@@ -1058,8 +1058,8 @@
 -w /etc/group -p wa -k T1087_Account_Discovery
 
 ### /etc/passwd
--a always,exit -F arch=b32 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=-1 -k T1087_Account_Discovery
--a always,exit -F arch=b64 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=-1 -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1087_Account_Discovery
 
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
@@ -1067,8 +1067,8 @@
 -w /etc/passwd -p wra -k T1087_Account_Discovery
 
 ### /etc/shadow
--a always,exit -F arch=b32 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=-1 -k T1087_Account_Discovery
--a always,exit -F arch=b64 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=-1 -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1087_Account_Discovery
 
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
@@ -1099,8 +1099,8 @@
 
 ## T1548 Abuse Elevation Control Mechanism
 
--a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -k T1548_Abuse_Elevation_Control_Mechanism
--a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -k T1548_Abuse_Elevation_Control_Mechanism
+-a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
+-a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
 
 ## T1169 Sudo
 
@@ -1119,8 +1119,8 @@
 #### The purpose of this rule is to detect when an admin may be abusing power
 #### by looking in user's home dir.
 #### https://github.com/linux-audit/audit-userspace/blob/master/rules/32-power-abuse.rules
--a always,exit -F arch=b32 -F dir=/home -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
--a always,exit -F arch=b64 -F dir=/home -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -k T1169_Sudo
+-a always,exit -F arch=b32 -F dir=/home -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F dir=/home -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
 
 ## Passwd
 ## -w /usr/bin/passwd -p x -k passwd_modification
@@ -1164,19 +1164,19 @@
 ### Record Attempts to Alter Logon and Logout Events
 #### https://man7.org/linux/man-pages/man5/faillog.5.html
 # -w /var/log/faillog -p wa -k T1082_System_Information_Discovery
--a always,exit -F arch=b32 -F path=/var/log/faillog -F perm=wa -k T1082_System_Information_Discovery
--a always,exit -F arch=b64 -F path=/var/log/faillog -F perm=wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/log/faillog -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/log/faillog -F perm=wa -F key=T1082_System_Information_Discovery
 
--a always,exit -F arch=b32 -F path=/var/run/faillock -F perm=wa -k T1082_System_Information_Discovery
--a always,exit -F arch=b64 -F path=/var/run/faillock -F perm=wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/run/faillock -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/run/faillock -F perm=wa -F key=T1082_System_Information_Discovery
 
 # -w /var/log/lastlog -p wa -k T1082_System_Information_Discovery
--a always,exit -F arch=b32 -F path=/var/log/lastlog -F perm=wa -k T1082_System_Information_Discovery
--a always,exit -F arch=b64 -F path=/var/log/lastlog -F perm=wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/log/lastlog -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/log/lastlog -F perm=wa -F key=T1082_System_Information_Discovery
 
 # -w /var/log/tallylog -p wa -k T1082_System_Information_Discovery
--a always,exit -F arch=b32 -F path=/var/log/tallylog -F perm=wa -k T1082_System_Information_Discovery
--a always,exit -F arch=b64 -F path=/var/log/tallylog -F perm=wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/log/tallylog -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/log/tallylog -F perm=wa -F key=T1082_System_Information_Discovery
 
 ## Network Environment
 
@@ -1184,15 +1184,15 @@
 #### The network environment should not be modified by anything other than administrator action. 
 #### Any change to network parameters should be audited.
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_networkconfig_modification
--a always,exit -F arch=b32 -S sethostname -S setdomainname -k network_modifications
--a always,exit -F arch=b64 -S sethostname -S setdomainname -k network_modifications
+-a always,exit -F arch=b32 -S sethostname -S setdomainname -F key=network_modifications
+-a always,exit -F arch=b64 -S sethostname -S setdomainname -F key=network_modifications
 
 ### Detect Remote Shell Use
--a always,exit -F arch=b32 -F exe=/bin/bash -F success=1 -S connect -k remote_shell
--a always,exit -F arch=b64 -F exe=/bin/bash -F success=1 -S connect -k remote_shell
+-a always,exit -F arch=b32 -F exe=/bin/bash -F success=1 -S connect -F key=remote_shell
+-a always,exit -F arch=b64 -F exe=/bin/bash -F success=1 -S connect -F key=remote_shell
 
--a always,exit -F arch=b32 -F exe=/usr/bin/bash -F success=1 -S connect -k remote_shell
--a always,exit -F arch=b64 -F exe=/usr/bin/bash -F success=1 -S connect -k remote_shell
+-a always,exit -F arch=b32 -F exe=/usr/bin/bash -F success=1 -S connect -F key=remote_shell
+-a always,exit -F arch=b64 -F exe=/usr/bin/bash -F success=1 -S connect -F key=remote_shell
 
 ### Successful IPv4 Connections (Noisy)
 
@@ -1349,45 +1349,45 @@
 -w /usr/lib/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
 
 # -w /bin/systemctl -p x -k T1543_Create_or_Modify_System_Process
--a always,exit -F arch=b32 -F path=/bin/systemctl -F perm=x -k T1543_Create_or_Modify_System_Process
--a always,exit -F arch=b64 -F path=/bin/systemctl -F perm=x -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b32 -F path=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F path=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
 
 # -w /etc/systemd/ -p wa -k T1543_Create_or_Modify_System_Process
--a always,exit -F arch=b32 -F dir=/etc/systemd/ -F perm=wa -k T1543_Create_or_Modify_System_Process
--a always,exit -F arch=b64 -F dir=/etc/systemd/ -F perm=wa -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b32 -F dir=/etc/systemd/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/etc/systemd/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
 # -w /etc/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
--a always,exit -F arch=b32 -F dir=/etc/systemd/system/ -F perm=wa -k T1543_Create_or_Modify_System_Process
--a always,exit -F arch=b64 -F dir=/etc/systemd/system/ -F perm=wa -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b32 -F dir=/etc/systemd/system/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/etc/systemd/system/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
 # -w /usr/lib/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
--a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system/ -F perm=wa -k T1543_Create_or_Modify_System_Process
--a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system/ -F perm=wa -k T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
 ## https://systemd.network/systemd.generator.html
 # -w /etc/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b32 -F dir=/etc/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/etc/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/etc/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/etc/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
 # -w /usr/local/lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
 # -w /usr/lib/systemd/system-generators -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b32 -F path=/usr/lib/systemd/system-generators -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F path=/usr/lib/systemd/system-generators -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system-generators -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system-generators -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
 # -w /etc/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b32 -F dir=/etc/systemd/user-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/etc/systemd/user-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/etc/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/etc/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
 # -w /usr/local/lib/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
 # -w /lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b32 -F dir=/lib/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/lib/systemd/system-generators/ -F perm=wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
 ## SELinux events that modify the system's Mandatory Access Controls (MAC)
 ### The system's mandatory access policy (SELinux) should not be arbitrarily changed by anything 
