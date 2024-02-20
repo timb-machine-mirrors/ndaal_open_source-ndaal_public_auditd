@@ -1326,17 +1326,43 @@
 -w /etc/smtpd/smtpd.conf -p wa -k mail
 
 ## SSH configuration
+### OpenSSH
 ### -w /etc/ssh/sshd_config -k sshd
 ### -w /etc/ssh/sshd_config.d -k sshd
 
--w /etc/ssh/sshd_config -p wa -k T1021_Remote_Services
--w /etc/ssh/sshd_config.d/ -p wa -k T1021_Remote_Services
--w /etc/ssh/ssh_config -p wa -k T1021_Remote_Services
--w /etc/ssh/ssh_config.d/ -p wa -k T1021_Remote_Services
+# -w /etc/ssh/sshd_config -p wa -k T1021_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/ssh/sshd_config -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/ssh/sshd_config -F perm=wa -F key=T1021_Remote_Services
+
+# -w /etc/ssh/sshd_config.d/ -p wa -k T1021_Remote_Services
+-a always,exit -F arch=b32 -F dir=/etc/ssh/sshd_config.d/ -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F dir=/etc/ssh/sshd_config.d/ -F perm=wa -F key=T1021_Remote_Services
+
+# -w /etc/ssh/ssh_config -p wa -k T1021_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/ssh/ssh_config -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/ssh/ssh_config -F perm=wa -F key=T1021_Remote_Services
+
+# -w /etc/ssh/ssh_config.d/ -p wa -k T1021_Remote_Services
+-a always,exit -F arch=b32 -F dir=/etc/ssh/ssh_config.d/ -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F dir=/etc/ssh/ssh_config.d/ -F perm=wa -F key=T1021_Remote_Services
 
 ### root ssh key tampering
+# -w /root/.ssh -p wa -k rootkey
+-a always,exit -F arch=b32 -F path=/root/.ssh -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/root/.ssh -F perm=wa -F key=T1021_Remote_Services
 
--w /root/.ssh -p wa -k rootkey
+### dropbear
+-a always,exit -F arch=b32 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/etc/config/dropbear -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/config/dropbear -F perm=wa -F key=T1021_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/etc/default/dropbear -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/default/dropbear -F perm=wa -F key=T1021_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/dropbear.service -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/dropbear.service -F perm=wa -F key=T1021_Remote_Services
 
 # Systemd
 ## T1543 Create or Modify System Process

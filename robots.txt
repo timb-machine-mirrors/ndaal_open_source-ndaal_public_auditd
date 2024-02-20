@@ -555,3 +555,15 @@ gl.experiments = {};
 </body>
 </html>
 
+cript nonce="PkH3iYwAEVp/e1lNJ/nstQ==">
+//<![CDATA[
+gl = window.gl || {};
+gl.experiments = {};
+
+
+//]]>
+</script>
+
+</body>
+</html>
+
