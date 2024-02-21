@@ -1317,10 +1317,11 @@
 -w /etc/security/pwquality.conf -p wa -k T1556_Modify_Authentication_Process
 
 ## Mail configuration
-
 -w /etc/aliases -p wa -k mail
+
 ### https://www.postfix.org/
 -w /etc/postfix/ -p wa -k mail
+
 ### https://www.exim.org/
 -w /etc/exim4/ -p wa -k mail
 -w /etc/smtpd/smtpd.conf -p wa -k mail
@@ -1352,6 +1353,7 @@
 -a always,exit -F arch=b64 -F path=/root/.ssh -F perm=wa -F key=T1021_Remote_Services
 
 ### dropbear
+#### https://github.com/mkj/dropbear/tree/master
 -a always,exit -F arch=b32 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
 -a always,exit -F arch=b64 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
 
@@ -2422,40 +2424,84 @@
 ### https://wiki.archlinux.org/title/Pacman
 ### T1072 third party software
 
--w /etc/pacman.conf -p wa -k T1072_Third_Party_Software
--w /etc/pacman.d -p x -k T1072_Third_Party_Software
+# -w /etc/pacman.conf -p wa -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Third_Party_Software
+
+# -w /etc/pacman.d -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/etc/pacman.d/ -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F dir=/etc/pacman.d/ -F perm=x -F key=T1072_Third_Party_Software 
+
+-a always,exit -F arch=b32 -F dir=/etc/pacman.d/gnupg/ -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F dir=/etc/pacman.d/gnupg/ -F perm=x -F key=T1072_Third_Party_Software 
 
 ## PIP(3) (Python installs)
 ### T1072 third party software
 ### -w /usr/bin/pip -p x -k software_mgmt
 ### -w /usr/bin/pip3 -p x -k software_mgmt
 
--w /usr/bin/pip -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/pip -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/pip -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pip -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/pip -F perm=x -F key=T1072_Third_Party_Software
 
 ### macOS
--w /usr/local/bin/pip -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pip -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pip -F perm=x -F key=T1072_Third_Party_Software
 
--w /usr/bin/pip3 -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pip3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/pip3 -F perm=x -F key=T1072_Third_Party_Software
 
 ### macOS
--w /usr/local/bin/pip3 -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
 
--w /usr/bin/pipx -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
 
 ### macOS
--w /usr/local/bin/pipx -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
 
 ## Python
 ### T1072 third party software
--w /usr/bin/python -p x -k T1072_Third_Party_Software
--w /usr/bin/python2 -p x -k T1072_Third_Party_Software
--w /usr/bin/python2.7 -p x -k T1072_Third_Party_Software
--w /usr/bin/python3 -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/python -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/python -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/bin/python2 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/python2 -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/python2 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/python2 -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/bin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/bin/python3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/python3 -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/python3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/python3 -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/opt/rh/rh-python36/root/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/opt/rh/rh-python36/root/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
 
 #### macOS
--w /usr/local/bin/python3 -p x -k T1072_Third_Party_Software
-
--w /opt/rh/rh-python36/root/usr/bin/python -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/python3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/local/bin/python3 -F perm=x -F key=T1072_Third_Party_Software
 
 ## npm
 ### T1072 third party software
@@ -2475,8 +2521,6 @@
 ### T1072 third party software
 ### https://www.cpan.org
 
-##deprecated# -w /usr/bin/cpan -p x -k T1072_Third_Party_Software
-##deprecated# -w /usr/sbin/cpan -p x -k T1072_Third_Party_Software
 -a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/cpan -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/cpan -F key=T1072_Third_Party_Software
 
@@ -2487,9 +2531,6 @@
 ### T1072 third party software
 ### https://rubygems.org
 
-##deprecated# -w /usr/bin/gem -p x -k T1072_Third_Party_Software
-##deprecated# -w /usr/sbin/gem -p x -k T1072_Third_Party_Software
-
 -a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/gem -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/gem -F key=T1072_Third_Party_Software
 
@@ -2499,9 +2540,6 @@
 ## LuaRocks (Lua installs)
 ### T1072 third party software
 ### https://luarocks.org
-
-##deprecated# -w /usr/bin/luarocks -p x -k T1072_Third_Party_Software
-##deprecated# -w /usr/sbin/luarocks -p x -k T1072_Third_Party_Software
 
 -a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/luarocks -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/luarocks -F key=T1072_Third_Party_Software
