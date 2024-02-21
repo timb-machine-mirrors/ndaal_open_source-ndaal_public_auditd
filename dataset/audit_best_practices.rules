@@ -2554,17 +2554,25 @@
 ### <sysconfdir>/xbps.d - The configuration directory (set to /etc/xbps.d)
 ### <sharedir>/xbps.d - The system directory (set to /usr/share/xbps.d)
 
--w /usr/bin/xbps -p x -k T1072_Third_Party_Software
--w /usr/sbin/xbps -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/xbps -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/xbps -F perm=x -F key=T1072_Third_Party_Software
 
--w /etc/xbps.d/ -p wa -k T1072_Third_Party_Software
--w /usr/share/xbps.d/ -p wa -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/xbps -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/xbps -F perm=x -F key=T1072_Third_Party_Software 
+
+-a always,exit -F arch=b32 -F dir=/etc/xbps.d/ -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F dir=/etc/xbps.d/ -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F dir=/usr/share/xbps.d/ -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F dir=/usr/share/xbps.d/ -F perm=x -F key=T1072_Third_Party_Software
+
 
 ## brew on macOS (brew installs)
 ### T1072 third party software
 ### https://brew.sh
 
--w /usr/local/bin/brew -p x -k T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/brew -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/local/bin/brew -F perm=x -F key=T1072_Third_Party_Software 
 
 # Special Software
 
