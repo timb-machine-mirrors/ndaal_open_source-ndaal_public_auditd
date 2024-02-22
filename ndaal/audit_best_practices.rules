@@ -2683,8 +2683,8 @@
 
 #-a always,exit -F arch=b32 -F euid=0 -S execve -k rootcmd
 #-a always,exit -F arch=b64 -F euid=0 -S execve -k rootcmd
-#-a always,exit -F arch=b32 -F euid=0 -F auid>=500 -F auid!=-1 -S execve -k T1169_Sudo
-#-a always,exit -F arch=b64 -F euid=0 -F auid>=500 -F auid!=-1 -S execve -k T1169_Sudo
+#-a always,exit -F arch=b32 -F euid=0 -F auid>=500 -F auid!=-1 -S execve -F key=T1169_Sudo
+#-a always,exit -F arch=b64 -F euid=0 -F auid>=500 -F auid!=-1 -S execve -F key=T1169_Sudo
 
 -a always,exit -F arch=b32 -F euid=0 -S execve -F key=T1169_Sudo
 -a always,exit -F arch=b64 -F euid=0 -S execve -F key=T1169_Sudo
@@ -2884,154 +2884,264 @@
 
 ## T1081 Credentials In Files
 
--w /usr/bin/grep -p x -k T1081_Credentials_In_Files
--w /usr/sbin/grep -p x -k T1081_Credentials_In_Files
+## grep
+-a always,exit -F arch=b32 -F path=/usr/bin/grep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/grep -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/grep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/grep -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/grep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/grep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/grep -F perm=x -F key=T1081_Credentials_In_Files
 
 ## egrep
--w /usr/bin/egrep -p x -k T1081_Credentials_In_Files
--w /usr/sbin/egrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/egrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/egrep -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/egrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/egrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/egrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/egrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/egrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ## ugrep
 ### https://github.com/Genivia/ugrep
--w /usr/bin/ugrep -p x -k T1081_Credentials_In_Files
--w /usr/sbin/ugrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/ugrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ## bgrep
 ### https://github.com/tmbinc/bgrep
+-a always,exit -F arch=b32 -F path=/usr/bin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
 
--w /usr/bin/bgrep -p x -k T1081_Credentials_In_Files
--w /usr/sbin/bgrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/bgrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ## ripgrep
 ### https://github.com/BurntSushi/ripgrep
+-a always,exit -F arch=b32 -F path=/usr/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
 
--w /usr/bin/rg -p x -k T1081_Credentials_In_Files
--w /usr/sbin/rg -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/rg -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
 
 ## ripgrep-all
 ### https://github.com/phiresky/ripgrep-all
+-a always,exit -F arch=b32 -F path=/usr/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
 
--w /usr/bin/rg -p x -k T1081_Credentials_In_Files
--w /usr/sbin/rg -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/rga -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rga -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rga -F perm=x -F key=T1081_Credentials_In_Files
 
 ## zgrep
--w /usr/bin/zgrep -p x -k T1081_Credentials_In_Files
--w /usr/sbin/zgrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/zgrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ## cgrep
 ### https://github.com/awgn/cgrep
--w /usr/bin/cgrep -p x -k T1081_Credentials_In_Files
--w /usr/sbin/cgrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/cgrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ## https://github.com/jpr5/ngrep
--w /usr/bin/ngrep -p x -k T1081_Credentials_In_Files
--w /usr/sbin/ngrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/ngrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ## https://github.com/vrothberg/vgrep
--w /usr/bin/vgrep -p x -k T1081_Credentials_In_Files
--w /usr/sbin/vgrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/vgrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ## https://github.com/gvansickle/ucg
+-a always,exit -F arch=b32 -F path=/usr/bin/ucg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/ucg -F perm=x -F key=T1081_Credentials_In_Files
 
--w /usr/bin/ucg -p x -k T1081_Credentials_In_Files
--w /usr/sbin/ucg -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/ucg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/ucg -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/ucg -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ucg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ucg -F perm=x -F key=T1081_Credentials_In_Files
 
 ## https://github.com/monochromegane/the_platinum_searcher
+-a always,exit -F arch=b32 -F path=/usr/bin/pt -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/pt -F perm=x -F key=T1081_Credentials_In_Files
 
--w /usr/bin/pt -p x -k T1081_Credentials_In_Files
--w /usr/sbin/pt -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/pt -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/pt -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/pt -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pt -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pt -F perm=x -F key=T1081_Credentials_In_Files
 
 ## https://github.com/ggreer/the_silver_searcher
--w /usr/bin/ag -p x -k T1081_Credentials_In_Files
--w /usr/sbin/ag -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/ag -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/ag -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ag -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/ag -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/ag -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ag -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ag -F perm=x -F key=T1081_Credentials_In_Files
 
 ## https://github.com/svent/sift
--w /usr/bin/sift -p x -k T1081_Credentials_In_Files
--w /usr/sbin/sift -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/sift -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/sift -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/sift -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/sift -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/sift -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/sift -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/sift -F perm=x -F key=T1081_Credentials_In_Files
 
 ### https://github.com/beyondgrep/ack3
 ### https://beyondgrep.com
+-a always,exit -F arch=b32 -F path=/usr/bin/ack -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/ack -F perm=x -F key=T1081_Credentials_In_Files
 
--w /usr/bin/ack -p x -k T1081_Credentials_In_Files
--w /usr/sbin/ack -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/ack -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/ack -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/ack -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ack -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ack -F perm=x -F key=T1081_Credentials_In_Files
 
 ## semgrep
 ## https://github.com/returntocorp/semgrep
--w /usr/bin/semgrep -p x -k T1081_Credentials_In_Files
--w /usr/sbin/semgrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
--w /usr/local/bin/semgrep -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
 
--w /usr/bin/vi -p x -k T1081_Credentials_In_Files
--w /usr/bin/vim -p x -k T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/vi -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/vi -F perm=x -F key=T1081_Credentials_In_Files
+
+-a always,exit -F arch=b32 -F path=/usr/bin/vim -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/vim -F perm=x -F key=T1081_Credentials_In_Files
 
 ## T1083 File And Directory Discovery
 
--w /usr/bin/ls -p x -k T1083_File_and_Directory_Discovery
--w /usr/bin/dir -p x -k T1083_File_and_Directory_Discovery
--w /usr/bin/tree -p x -k T1083_File_and_Directory_Discovery
--w /usr/bin/find -p x -k T1083_File_and_Directory_Discovery
--w /usr/bin/locate -p x -k T1083_File_and_Directory_Discovery
--w /usr/bin/pwd -p x -k T1083_File_and_Directory_Discovery
+### ls
+-a always,exit -F arch=b32 -F path=/usr/bin/ls -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ls -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ls -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ls -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+### dir
+-a always,exit -F arch=b32 -F path=/usr/bin/dir -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/dir -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dir -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/dir -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+### tree
+-a always,exit -F arch=b32 -F path=/usr/bin/tree -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/tree -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/tree -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/tree -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+### find
+-a always,exit -F arch=b32 -F path=/usr/bin/find -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/find -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/find -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/find -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+### locate
+-a always,exit -F arch=b32 -F path=/usr/bin/locate -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/locate -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/locate -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/locate -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+### pwd
+-a always,exit -F arch=b32 -F path=/usr/bin/pwd -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/pwd -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## T1135 Network Share Discovery
 
--w /usr/bin/showmount -p x -k T1135_Network_Share_Discovery
--w /usr/sbin/showmount -p x -k T1135_Network_Share_Discovery
+## T1135 Network Share Discovery
 
--w /usr/bin/exportfs -p x -k T1135_Network_Share_Discovery
--w /usr/sbin/exportfs -p x -k T1135_Network_Share_Discovery
+### showmount
+-a always,exit -F arch=b32 -F path=/usr/bin/showmount -F perm=x -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/showmount -F perm=x -F key=T1135_Network_Share_Discovery
 
--w /usr/bin/nmblookup -p x -k T1135_Network_Share_Discovery
--w /usr/sbin/nmblookup -p x -k T1135_Network_Share_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/showmount -F perm=x -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/showmount -F perm=x -F key=T1135_Network_Share_Discovery
 
--w /etc/exports -p wa -k T1135_Network_Share_Discovery
+### exportfs
+-a always,exit -F arch=b32 -F path=/usr/bin/exportfs -F perm=x -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/exportfs -F perm=x -F key=T1135_Network_Share_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/exportfs -F perm=x -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/exportfs -F perm=x -F key=T1135_Network_Share_Discovery
+
+### nmblookup
+-a always,exit -F arch=b32 -F path=/usr/bin/nmblookup -F perm=x -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/nmblookup -F perm=x -F key=T1135_Network_Share_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/nmblookup -F perm=x -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/nmblookup -F perm=x -F key=T1135_Network_Share_Discovery
+
+### exports
+-a always,exit -F arch=b32 -F path=/etc/exports -F perm=wa -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b64 -F path=/etc/exports -F perm=wa -F key=T1135_Network_Share_Discovery
 
 ### A configuration file that defines and configures static 
 ### file system mounts, including options for each mount point.
