@@ -4202,17 +4202,27 @@
 # inxi
 ## https://github.com/smxi/inxi
 ## https://smxi.org/docs/inxi-installation.htm
+-a always,exit -F arch=b32 -F path=/etc/inxi.conf -F perm=x -F key=inxi
+-a always,exit -F arch=b64 -F path=/etc/inxi.conf -F perm=x -F key=inxi
 
--w /etc/inxi.conf -p wa -k inxi
--w /usr/bin/inxi -p x -k inxi
--w /usr/local/bin/inxi -p x -k inxi
+-a always,exit -F arch=b32 -F path=/usr/bin/inxi -F perm=x -F key=inxi
+-a always,exit -F arch=b64 -F path=/usr/bin/inxi -F perm=x -F key=inxi
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/inxi -F perm=x -F key=inxi
+-a always,exit -F arch=b64 -F path=/usr/sbin/inxi -F perm=x -F key=inxi
+
+## macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/inxi -F perm=x -F key=inxi
+-a always,exit -F arch=b64 -F path=/usr/local/bin/inxi -F perm=x -F key=inxi
+
 
 # IBM TSM - IBM Spectrum Protect
 ## https://technote101.com/ibm-spectrum-protect-tsm/how-to-install-tsm-server-ibm-spectrum-protect-on-linux/
 ## https://technote101.com/blog/how-to-create-tsm-server-instance-ibm-spectrum-protect-version-8/
 ## https://www.ibm.com/docs/en/spectrum-protect/8.1.9?topic=steps-linux-configuring-server-client-communications-unix-systems
 ## https://www.ibm.com/support/pages/troubleshoot-issues-ibm-spectrum-protect-environment-using-servermon-component
--w /opt/tivoli/ -p wa -k IBM_Spectrum_Protect
+-a always,exit -F arch=b32 -F dir=/opt/tivoli/ -F perm=wa -F key=IBM_Spectrum_Protect
+-a always,exit -F arch=b64 -F dir=/opt/tivoli/ -F perm=wa -F key=IBM_Spectrum_Protect 
 
 
 # osquery
@@ -4236,12 +4246,17 @@
 
 # Jenkins
 ## https://www.jenkins.io/
+-a always,exit -F arch=b32 -F path=/etc/default/jenkins -F perm=wa -F key=jenkins
+-a always,exit -F arch=b64 -F path=/etc/default/jenkins -F perm=wa -F key=jenkins 
 
--w /etc/default/jenkins -p wa -k jenkins
--w /opt/jenkins/config/jenkins.yaml -p wa -k jenkins
+-a always,exit -F arch=b32 -F path=/opt/jenkins/config/jenkins.yaml -F perm=wa -F key=jenkins
+-a always,exit -F arch=b64 -F path=/opt/jenkins/config/jenkins.yaml -F perm=wa -F key=jenkins 
 
--w /opt/jenkins/home/secrets/hudson.util.Secret -p wa -k jenkins
--w /opt/jenkins/home/secrets/master.key -p wa -k jenkins
+-a always,exit -F arch=b32 -F path=/opt/jenkins/home/secrets/hudson.util.Secret -F perm=wa -F key=jenkins
+-a always,exit -F arch=b64 -F path=/opt/jenkins/home/secrets/hudson.util.Secret -F perm=wa -F key=jenkins 
+
+-a always,exit -F arch=b32 -F path=/opt/jenkins/home/secrets/master.key -F perm=wa -F key=jenkins
+-a always,exit -F arch=b64 -F path=/opt/jenkins/home/secrets/master.key -F perm=wa -F key=jenkins 
 
 # initramfs-tools
 -w /etc/initramfs-tools/initramfs.conf -p wa -k initramfs-tools
@@ -4259,16 +4274,21 @@
 -w /sbin/apparmor_parser -p x -k T1055_Process_Injection
 
 # lighttpd
--w /etc/lighttpd/ -p wa -k lighttpd
--w /etc/lighttpd/lighttpd.conf -p wa -k lighttpd
+-a always,exit -F arch=b32 -F path=/etc/lighttpd/lighttpd.conf -F perm=wa -F key=lighttpd
+-a always,exit -F arch=b64 -F path=/etc/lighttpd/lighttpd.conf -F perm=wa -F key=lighttpd
+
+-a always,exit -F arch=b32 -F dir=/etc/lighttpd/ -F perm=wa -F key=lighttpd
+-a always,exit -F arch=b64 -F dir=/etc/lighttpd/ -F perm=wa -F key=lighttpd
 
 # nagios
 ## https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/3/en/configmain.html
--w /usr/local/nagios/etc/ -p wa -k nagios
+-a always,exit -F arch=b32 -F dir=/usr/local/nagios/etc/ -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F dir=/usr/local/nagios/etc/ -F perm=wa -F key=nagios
 
 # checkmk
 ## https://docs.checkmk.com/latest/en/cmc_files.html
--w /var/check_mk/core/config/ -p wa -k checkmk
+-a always,exit -F arch=b32 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk
+-a always,exit -F arch=b64 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk 
 
 # samba
 -w /etc/samba/smb.conf -p wa -k samba
