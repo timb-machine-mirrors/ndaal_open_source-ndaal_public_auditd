@@ -428,6 +428,75 @@
 
 # Keep an eye on Docker
 
+-a always,exit -F arch=b32 -F path=/usr/bin/docker -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker -F perm=x -F key=docker
+## macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/docker -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/local/bin/docker -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-init -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-init -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-init -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-init -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-proxy -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-proxy -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/bin/dockerd -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/dockerd -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dockerd -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/dockerd -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ovrouter -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/ovrouter -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/var/lib/docker -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/var/lib/docker -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F dir=/etc/docker/ -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F dir=/etc/docker/ -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/docker.service -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/docker.service -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/docker.service -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/docker.service -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/etc/default/docker -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/default/docker -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/etc/docker/daemon.json -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/docker/daemon.json -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/docker -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/init.d/docker -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-containerd -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-containerd -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
+
+-w /usr/bin/docker-runc -p wa -k docker
+# Original line commented out
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-runc -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-runc -F perm=wa -F key=docker
+-w /usr/sbin/docker-runc -p wa -k docker
+# Original line commented out
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-runc -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-runc -F perm=wa -F key=docker
+
 -w /usr/bin/docker -p wa -k docker
 -w /usr/sbin/docker -p wa -k docker
 ## macOS
@@ -4413,34 +4482,53 @@
 -a always,exit -F arch=b64 -F perm=wa -F dir=/etc/fail2ban/filter.d/ -F key=fail2ban
 
 # sshguard
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/sshguard/sshguard.conf -F key=sshguard
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/sshguard/sshguard.conf -F key=sshguard
+-a always,exit -F arch=b32 -F path=/etc/sshguard/sshguard.conf -F perm=x -F key=sshguard
+-a always,exit -F arch=b64 -F path=/etc/sshguard/sshguard.conf -F perm=x -F key=sshguard
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/sshguard/ -F key=sshguard
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/sshguard/ -F key=sshguard
+-a always,exit -F arch=b32 -F dir=/etc/sshguard/ -F perm=x -F key=sshguard
+-a always,exit -F arch=b64 -F dir=/etc/sshguard/ -F perm=x -F key=sshguard
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/sbin/sshguard -F key=sshguard
--a always,exit -F arch=b64 -F perm=x -F path=/usr/sbin/sshguard -F key=sshguard
+-a always,exit -F arch=b32 -F path=/usr/sbin/sshguard -F perm=x -F key=sshguard
+-a always,exit -F arch=b64 -F path=/usr/sbin/sshguard -F perm=x -F key=sshguard
 
 # usbguard
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/usbguard/usbguard-daemon.conf -F key=usbguard
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/usbguard/usbguard-daemon.conf -F key=usbguard
+-a always,exit -F arch=b32 -F path=/etc/usbguard/usbguard-daemon.conf -F perm=wa -F key=usbguard
+-a always,exit -F arch=b64 -F path=/etc/usbguard/usbguard-daemon.conf -F perm=wa -F key=usbguard
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/usbguard/ -F key=usbguard
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/usbguard/ -F key=usbguard
+-a always,exit -F arch=b32 -F dir=/etc/usbguard/ -F perm=wa -F key=usbguard
+-a always,exit -F arch=b64 -F dir=/etc/usbguard/ -F perm=wa -F key=usbguard
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/usbguard -F key=usbguard
--a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/usbguard -F key=usbguard
+-a always,exit -F arch=b32 -F path=/usr/bin/usbguard -F perm=x -F key=usbguard
+-a always,exit -F arch=b64 -F path=/usr/bin/usbguard -F perm=x -F key=usbguard
 
 # ppp
 ## https://linux.die.net/man/5/pppoe.conf
 # -w /etc/ppp/resolv.conf -p wa -F key=ppp
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/ppp/resolv.conf -F key=ppp
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/ppp/resolv.conf -F key=ppp
+-a always,exit -F arch=b32 -F path=/etc/ppp/resolv.conf -F perm=wa -F key=ppp
+-a always,exit -F arch=b64 -F path=/etc/ppp/resolv.conf -F perm=wa -F key=ppp
 
 #-w /etc/ppp/ -p wa -F key=ppp
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/ppp/ -F key=ppp
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/ppp/ -F key=ppp
+-a always,exit -F arch=b32 -F dir=/etc/ppp/ -F perm=wa -F key=ppp
+-a always,exit -F arch=b64 -F dir=/etc/ppp/ -F perm=wa -F key=ppp
+
+# Axway Secure Transport
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
+-a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
+-a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/var/logs/admin/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+-a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/var/logs/admin/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/var/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+-a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/var/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+-a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+
+
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
