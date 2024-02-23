@@ -251,14 +251,19 @@
 ### 10.5.5 Use file-integrity monitoring or change-detection software on logs
 ### -a always,exit -F dir=/var/log/audit/ -F perm=wa -F key=10.5.5-modification-audit
 
--w /var/log/audit/ -p wra -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F dir=/var/log/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F dir=/var/log/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
 
 #### macOS
--w /var/audit/ -p wra -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F dir=/var/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F dir=/var/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log 
 
 ## Indicator Removal
--w /var/log/secure/ -p wra -k T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
--w /var/log/auth.log/ -p wra -k T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
+-a always,exit -F arch=b32 -F dir=/var/log/secure/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
+-a always,exit -F arch=b64 -F dir=/var/log/secure/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
+
+-a always,exit -F arch=b32 -F dir=/var/log/auth.log/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
+-a always,exit -F arch=b64 -F dir=/var/log/auth.log/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
 
 ## Auditd configuration
 ### Modifications to audit configuration that occur while the audit collection functions are operating
@@ -311,9 +316,14 @@
 
 ## auditbeat
 ### https://www.elastic.co/guide/en/beats/auditbeat/index.html
--w /etc/beat/ -p wa -k T1005_Data_From_Local_System_Audit_Log
--w /etc/beat/auditbeat.yml -p wa -k T1005_Data_From_Local_System_Audit_Log
--w /usr/share/beats/config/ -p wa -k T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log 
+
+-a always,exit -F arch=b32 -F dir=/etc/beat/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F dir=/etc/beat/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F dir=/usr/share/beats/config/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F dir=/usr/share/beats/config/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### lib64/ld-linux-x86-64.so.2
 -a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -F key=T1005_Data_From_Local_System_Audit_Log
@@ -379,8 +389,11 @@
 
 # logrotate
 ## https://github.com/logrotate/logrotate
--w /etc/logrotate.d/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/logrotate.conf -p wa -k T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/logrotate.conf -F perm=x -F key=T1053_Scheduled Task_Job
+-a always,exit -F arch=b64 -F path=/etc/logrotate.conf -F perm=x -F key=T1053_Scheduled Task_Job
+
+-a always,exit -F arch=b32 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled Task_Job
+-a always,exit -F arch=b64 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled Task_Job
 
 # journald
 ## https://www.man7.org/linux/man-pages/man5/journald.conf.5.html
@@ -488,14 +501,11 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
 
--w /usr/bin/docker-runc -p wa -k docker
-# Original line commented out
--a always,exit -F arch=b32 -F path=/usr/bin/docker-runc -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F path=/usr/bin/docker-runc -F perm=wa -F key=docker
--w /usr/sbin/docker-runc -p wa -k docker
-# Original line commented out
--a always,exit -F arch=b32 -F path=/usr/sbin/docker-runc -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F path=/usr/sbin/docker-runc -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-runc -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-runc -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-runc -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-runc -F perm=x -F key=docker
 
 -w /usr/bin/docker -p wa -k docker
 -w /usr/sbin/docker -p wa -k docker
@@ -635,20 +645,20 @@
 -w /usr/local/bin/crio -p x -k CRI-O
 
 ## lxc
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/lxc/default.conf -F key=lxc
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/lxc/default.conf -F key=lxc
+-a always,exit -F arch=b32 -F -F path=/etc/lxc/default.conf perm=wa -F key=lxc
+-a always,exit -F arch=b64 -F path=/etc/lxc/default.conf perm=wa -F key=lxc
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/lxc/ -F key=lxc
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/lxc/ -F key=lxc
+-a always,exit -F arch=b32 -F dir=/etc/lxc/ perm=wa -F key=lxc
+-a always,exit -F arch=b64 -F dir=/etc/lxc/ perm=wa -F key=lxc
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-start -F key=lxc
--a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-start -F key=lxc
+-a always,exit -F arch=b32 -F path=/usr/bin/lxc-start perm=wa -F key=lxc
+-a always,exit -F arch=b64 -F path=/usr/bin/lxc-start perm=wa -F key=lxc
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-stop -F key=lxc
--a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-stop -F key=lxc
+-a always,exit -F arch=b32 -F path=/usr/bin/lxc-stop perm=wa -F key=lxc
+-a always,exit -F arch=b64 -F path=/usr/bin/lxc-stop perm=wa -F key=lxc
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/bin/lxc-update-config -F key=lxc
--a always,exit -F arch=b64 -F perm=x -F path=/usr/bin/lxc-update-config -F key=lxc
+-a always,exit -F arch=b32 -F path=/usr/bin/lxc-update-config -F key=lxc
+-a always,exit -F arch=b64 -F path=/usr/bin/lxc-update-config -F key=lxc
 
 ### aks-auditd
 #### kube-system
@@ -680,12 +690,16 @@
 
 ### UTM 
 #### https://mac.getutm.app/
--w /usr/local/bin/utmctl -p x -k utm
+-a always,exit -F arch=b32 -F path=/usr/local/bin/utmctl -F perm=x -F key=utm
+-a always,exit -F arch=b64 -F path=/usr/local/bin/utmctl -F perm=x -F key=utm
 
 ### aqemu
 #### https://github.com/tobimensch/aqemu
--w /usr/bin/aqemu -p x -k aqemu
--w /usr/sbin/aqemu -p x -k aqemu
+-a always,exit -F arch=b32 -F path=/usr/bin/aqemu -F perm=x -F key=aqemu
+-a always,exit -F arch=b64 -F path=/usr/bin/aqemu -F perm=x -F key=aqemu
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aqemu -F perm=x -F key=aqemu
+-a always,exit -F arch=b64 -F path=/usr/sbin/aqemu -F perm=x -F key=aqemu
 
 ### VirtualBox
 #### https://github.com/Virtualbox-OSE/Virtualbox
@@ -818,11 +832,9 @@
 
 ## Splunk
 #### https://www.splunk.com/
-# -w /usr/bin/splunk -p x -k splunk
 -a always,exit -F arch=b32 -F path=/usr/bin/splunk -F perm=x -F key=splunk
 -a always,exit -F arch=b64 -F path=/usr/bin/splunk -F perm=x -F key=splunk
 
-# -w /usr/sbin/splunk -p x -k splunk
 -a always,exit -F arch=b32 -F path=/usr/sbin/splunk -F perm=x -F key=splunk
 -a always,exit -F arch=b64 -F path=/usr/sbin/splunk -F perm=x -F key=splunk
 
@@ -888,15 +900,12 @@
 
 ### macOS
 #### https://www.elastic.co/guide/en/beats/filebeat/7.17/directory-layout.html
-# -w /usr/local/var/homebrew/linked/filebeat-full -p x -k filebeat
 -a always,exit -F arch=b32 -F path=/usr/local/var/homebrew/linked/filebeat-full -F perm=x -F key=filebeat
 -a always,exit -F arch=b64 -F path=/usr/local/var/homebrew/linked/filebeat-full -F perm=x -F key=filebeat
 
-# -w /usr/local/var/homebrew/linked/filebeat-full/bin/ -p x -k filebeat
 -a always,exit -F arch=b32 -F dir=/usr/local/var/homebrew/linked/filebeat-full/bin/ -F perm=x -F key=filebeat 
 -a always,exit -F arch=b64 -F dir=/usr/local/var/homebrew/linked/filebeat-full/bin/ -F perm=x -F key=filebeat
 
-# -w /usr/local/etc/filebeat/ -p wa -k filebeat
 -a always,exit -F arch=b32 -F dir=/usr/local/etc/filebeat/ -F perm=wa -F key=filebeat  
 -a always,exit -F arch=b64 -F dir=/usr/local/etc/filebeat/ -F perm=wa -F key=filebeat
 
@@ -919,27 +928,21 @@
 ### /usr/lib/sysctl.d/*.conf
 ###
 ### /lib/sysctl.d/*.conf
-# -w /etc/sysctl.conf -p wa -k sysctl
 -a always,exit -F arch=b32 -F path=/etc/sysctl.conf -F perm=wa -F key=sysctl
 -a always,exit -F arch=b64 -F path=/etc/sysctl.conf -F perm=wa -F key=sysctl
 
-# -w /etc/sysctl.d/ -p wa -k sysctl
 -a always,exit -F arch=b32 -F dir=/etc/sysctl.d/ -F perm=wa -F key=sysctl
 -a always,exit -F arch=b64 -F dir=/etc/sysctl.d/ -F perm=wa -F key=sysctl
 
-# -w /run/sysctl.d/ -p wa -k sysctl
 -a always,exit -F arch=b32 -F dir=/run/sysctl.d/ -F perm=wa -F key=sysctl
 -a always,exit -F arch=b64 -F dir=/run/sysctl.d/ -F perm=wa -F key=sysctl
 
-# -w /usr/local/lib/sysctl.d/ -p wa -k sysctl
 -a always,exit -F arch=b32 -F dir=/usr/local/lib/sysctl.d/ -F perm=wa -F key=sysctl
 -a always,exit -F arch=b64 -F dir=/usr/local/lib/sysctl.d/ -F perm=wa -F key=sysctl
 
-# -w /usr/lib/sysctl.d/ -p wa -k sysctl
 -a always,exit -F arch=b32 -F dir=/usr/lib/sysctl.d/ -F perm=wa -F key=sysctl
 -a always,exit -F arch=b64 -F dir=/usr/lib/sysctl.d/ -F perm=wa -F key=sysctl
 
-# -w /lib/sysctl.d/ -p wa -k sysctl
 -a always,exit -F arch=b32 -F dir=/lib/sysctl.d/ -F perm=wa -F key=sysctl
 -a always,exit -F arch=b64 -F dir=/lib/sysctl.d/ -F perm=wa -F key=sysctl
 
@@ -959,29 +962,26 @@
 
 ## Modprobe configuration
 
-# -w /etc/modprobe.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/modprobe.conf -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/modprobe.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/etc/modprobe.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/etc/modprobe.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 
-# -w /etc/modprobe.d/ -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/modprobe.d/ -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/modprobe.d/ -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F dir=/etc/modprobe.d/ -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F perm=wa -F dir=/etc/modprobe.d/ -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 
-# -w /usr/lib/modprobe.d/ -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F dir=/usr/lib/modprobe.d/ -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F dir=/usr/lib/modprobe.d/ -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F dir=/usr/lib/modprobe.d/ -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F dir=/usr/lib/modprobe.d/ -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 
 # -w /usr/lib/modprobe.d/fbdev-blacklist.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 
 # -w /usr/lib/modprobe.d/aliases.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/aliases.conf -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/aliases.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/aliases.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/aliases.conf -F key=T1215_Kernel_Modules_and_Extensions
 
 # -w /usr/lib/modprobe.d/systemd.conf -p wa -k T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b32 -F perm=wa -F path=/usr/lib/modprobe.d/systemd.conf -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F perm=wa -F path=/usr/lib/modprobe.d/systemd.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/systemd.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/systemd.conf -F key=T1215_Kernel_Modules_and_Extensions
 
 ## KExec usage (all actions)
 
