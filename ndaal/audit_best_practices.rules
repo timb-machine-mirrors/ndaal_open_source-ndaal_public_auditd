@@ -4511,8 +4511,9 @@
 -a always,exit -F arch=b32 -F dir=/etc/ppp/ -F perm=wa -F key=ppp
 -a always,exit -F arch=b64 -F dir=/etc/ppp/ -F perm=wa -F key=ppp
 
-# Axway Secure Transport
+# Axway
 
+## Axway Secure Transport
 -a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
 -a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
 
@@ -4528,7 +4529,24 @@
 -a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
 -a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
 
+## Axway B2Bi
+-a always,exit -F arch=b32 -F dir=/opt/axway/b2bi/Interchange/conf/ -F perm=wa -F key=Axway_B2Bi_Configuration
+-a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Interchange/conf/ -F perm=wa -F key=Axway_B2Bi_Configuration
 
+-a always,exit -F arch=b32 -F dir=/opt/axway/b2bi/Interchange/logs/ -F perm=wa -F key=Axway_B2Bi_Logs
+-a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Interchange/logs/ -F perm=wa -F key=Axway_B2Bi_Logs
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/b2bi/Integrator/config/java/ -F perm=wa -F key=Axway_B2Bi_Configuration
+-a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Integrator/config/java/ -F perm=wa -F key=Axway_B2Bi_Configuration
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/b2bi/Integrator/data//log/ -F perm=wa -F key=Axway_B2Bi_Logs
+-a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Integrator/data//log/ -F perm=wa -F key=Axway_B2Bi_Logs
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/b2bi/Integrator/data/trace/ -F perm=wa -F key=Axway_B2Bi_Logs
+-a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Integrator/data/trace/ -F perm=wa -F key=Axway_B2Bi_Logs
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/b2bi/Integrator/data/ -F perm=wa -F key=Axway_B2Bi_Logs
+-a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Integrator/data/ -F perm=wa -F key=Axway_B2Bi_Logs
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
