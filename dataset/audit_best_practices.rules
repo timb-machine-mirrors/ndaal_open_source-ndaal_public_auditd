@@ -4271,12 +4271,20 @@
 
 # cfg2html
 ## https://github.com/cfg2html/cfg2html
+-a always,exit -F arch=b32 -F path=/etc/cfg2html/default.conf -F perm=wa -F key=cfg2html
+-a always,exit -F arch=b64 -F path=/etc/cfg2html/default.conf -F perm=wa -F key=cfg2html
 
--w /etc/cfg2html/default.conf -p wa -k cfg2html
--w /etc/cfg2html/local.conf -p wa -k cfg2html
--w /etc/cfg2html/files -p wa -k cfg2html
--w /etc/cfg2html/systeminfo -p wa -k cfg2html
--w /etc/cfg2html/plugins -p wa -k cfg2html
+-a always,exit -F arch=b32 -F path=/etc/cfg2html/local.conf -F perm=wa -F key=cfg2html
+-a always,exit -F arch=b64 -F path=/etc/cfg2html/local.conf -F perm=wa -F key=cfg2html
+
+-a always,exit -F arch=b32 -F path=/etc/cfg2html/files -F perm=wa -F key=cfg2html
+-a always,exit -F arch=b64 -F path=/etc/cfg2html/files -F perm=wa -F key=cfg2html
+
+-a always,exit -F arch=b32 -F path=/etc/cfg2html/systeminfo -F perm=wa -F key=cfg2html
+-a always,exit -F arch=b64 -F path=/etc/cfg2html/systeminfo -F perm=wa -F key=cfg2html
+
+-a always,exit -F arch=b32 -F path=/etc/cfg2html/plugins -F perm=wa -F key=cfg2html
+-a always,exit -F arch=b64 -F path=/etc/cfg2html/plugins -F perm=wa -F key=cfg2html
 
 # inxi
 ## https://github.com/smxi/inxi
@@ -4370,13 +4378,19 @@
 -a always,exit -F arch=b64 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk 
 
 # samba
--w /etc/samba/smb.conf -p wa -k samba
+-a always,exit -F arch=b32 -F path=/etc/samba/smb.conf -F perm=wa -F key=samba
+-a always,exit -F arch=b64 -F path=/etc/samba/smb.conf -F perm=wa -F key=samba
 
 # apache2
 ## https://httpd.apache.org/docs/current/en/configuring.html
--w /etc/apache2/apache2.conf -p wa -k apache2
--w /etc/apache2/ports.conf -p wa -k apache2
--w /etc/apache2/ -p wa -k apache2
+-a always,exit -F arch=b32 -F path=/etc/apache2/apache2.conf -F perm=wa -F key=apache2
+-a always,exit -F arch=b64 -F path=/etc/apache2/apache2.conf -F perm=wa -F key=apache2
+
+-a always,exit -F arch=b32 -F path=/etc/apache2/ports.conf -F perm=wa -F key=apache2
+-a always,exit -F arch=b64 -F path=/etc/apache2/ports.conf -F perm=wa -F key=apache2
+
+-a always,exit -F arch=b32 -F dir=/etc/apache2/ -F perm=wa -F key=apache2
+-a always,exit -F arch=b64 -F dir=/etc/apache2/ -F perm=wa -F key=apache2
 
 # tomcat
 -a always,exit -F arch=b32 -F perm=wa -F dir=/usr/local/tomcat/conf/ -F key=tomcat
@@ -4447,39 +4461,39 @@
 
 # zookeeper
 ## https://zookeeper.apache.org/
--a always,exit -F arch=b32 -F perm=wa -F path=/opt/zookeeper/conf/zoo.cfg -F key=zookeeper
--a always,exit -F arch=b64 -F perm=wa -F path=/opt/zookeeper/conf/zoo.cfg -F key=zookeeper
+-a always,exit -F arch=b32 -F path=/opt/zookeeper/conf/zoo.cfg -F perm=wa -F key=zookeeper
+-a always,exit -F arch=b64 -F path=/opt/zookeeper/conf/zoo.cfg -F perm=wa -F key=zookeeper
 
--a always,exit -F arch=b32 -F perm=wa -F path=/opt/zookeeper/conf/java.env -F key=zookeeper
--a always,exit -F arch=b64 -F perm=wa -F path=/opt/zookeeper/conf/java.env -F key=zookeeper
+-a always,exit -F arch=b32 -F path=/opt/zookeeper/conf/java.env -F perm=wa -F key=zookeeper
+-a always,exit -F arch=b64 -F path=/opt/zookeeper/conf/java.env -F perm=wa -F key=zookeeper
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/opt/zookeeper/conf/ -F key=zookeeper
--a always,exit -F arch=b64 -F perm=wa -F dir=/opt/zookeeper/conf/ -F key=zookeeper
+-a always,exit -F arch=b32 -F dir=/opt/zookeeper/conf/ -F perm=wa -F key=zookeeper
+-a always,exit -F arch=b64 -F dir=/opt/zookeeper/conf/ -F perm=wa -F key=zookeeper
 
--a always,exit -F arch=b32 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -F key=zookeeper
--a always,exit -F arch=b64 -F perm=x -F path=/opt/zookeeper/bin/zkServer.sh -F key=zookeeper
+-a always,exit -F arch=b32 -F path=/opt/zookeeper/bin/zkServer.sh -F perm=x -F key=zookeeper
+-a always,exit -F arch=b64 -F path=/opt/zookeeper/bin/zkServer.sh -F perm=x -F key=zookeeper
 
 # Solr
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/default/solr.in.sh -F key=solr
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/default/solr.in.sh -F key=solr
--a always,exit -F arch=b32 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -F key=solr
--a always,exit -F arch=b64 -F perm=wa -F path=/opt/solr/server/solr/solr.xml -F key=solr
+-a always,exit -F arch=b32 -F path=/etc/default/solr.in.sh -F perm=wa -F key=solr
+-a always,exit -F arch=b64 -F path=/etc/default/solr.in.sh -F perm=wa -F key=solr
+-a always,exit -F arch=b32 -F path=/opt/solr/server/solr/solr.xml -F perm=wa -F key=solr
+-a always,exit -F arch=b64 -F path=/opt/solr/server/solr/solr.xml -F perm=wa -F key=solr
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/opt/solrSSL/ -F key=solr
--a always,exit -F arch=b64 -F perm=wa -F dir=/opt/solrSSL/ -F key=solr
+-a always,exit -F arch=b32 -F dir=/opt/solrSSL/ -F perm=wa -F key=solr
+-a always,exit -F arch=b64 -F dir=/opt/solrSSL/ -F perm=wa -F key=solr
 
 # fail2ban
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/fail2ban/fail2ban.conf -F key=fail2ban
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/fail2ban/fail2ban.conf -F key=fail2ban
+-a always,exit -F arch=b32 -F path=/etc/fail2ban/fail2ban.conf -F perm=wa -F key=fail2ban
+-a always,exit -F arch=b64 -F path=/etc/fail2ban/fail2ban.conf -F perm=wa -F key=fail2ban
 
--a always,exit -F arch=b32 -F perm=wa -F path=/etc/fail2ban/jail.conf -F key=fail2ban
--a always,exit -F arch=b64 -F perm=wa -F path=/etc/fail2ban/jail.conf -F key=fail2ban
+-a always,exit -F arch=b32 -F path=/etc/fail2ban/jail.conf -F perm=wa -F key=fail2ban
+-a always,exit -F arch=b64 -F path=/etc/fail2ban/jail.conf -F perm=wa -F key=fail2ban
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/fail2ban/ -F key=fail2ban
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/fail2ban/ -F key=fail2ban
+-a always,exit -F arch=b32 -F dir=/etc/fail2ban/ -F perm=wa -F key=fail2ban
+-a always,exit -F arch=b64 -F dir=/etc/fail2ban/ -F perm=wa -F key=fail2ban
 
--a always,exit -F arch=b32 -F perm=wa -F dir=/etc/fail2ban/filter.d/ -F key=fail2ban
--a always,exit -F arch=b64 -F perm=wa -F dir=/etc/fail2ban/filter.d/ -F key=fail2ban
+-a always,exit -F arch=b32 -F dir=/etc/fail2ban/filter.d/ -F perm=wa -F key=fail2ban
+-a always,exit -F arch=b64 -F dir=/etc/fail2ban/filter.d/ -F perm=wa -F key=fail2ban
 
 # sshguard
 -a always,exit -F arch=b32 -F path=/etc/sshguard/sshguard.conf -F perm=x -F key=sshguard
