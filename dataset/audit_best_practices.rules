@@ -4512,8 +4512,9 @@
 -a always,exit -F arch=b64 -F dir=/etc/ppp/ -F perm=wa -F key=ppp
 
 # Axway
-
+## https://www.axway.com
 ## Axway Secure Transport
+### https://www.axway.com/en/products/managed-file-transfer/securetransport
 -a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
 -a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
 
@@ -4530,6 +4531,7 @@
 -a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
 
 ## Axway B2Bi
+### https://www.axway.com/de/products/b2b-integration
 -a always,exit -F arch=b32 -F dir=/opt/axway/b2bi/Interchange/conf/ -F perm=wa -F key=Axway_B2Bi_Configuration
 -a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Interchange/conf/ -F perm=wa -F key=Axway_B2Bi_Configuration
 
