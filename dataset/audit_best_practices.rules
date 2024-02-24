@@ -2200,39 +2200,59 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/nft -F perm=x -F key=sbin_susp
 
 ### tcpdump
-#### double
-# -w /usr/bin/tcpdump -p x -k sbin_susp
-# -w /usr/sbin/tcpdump -p x -k sbin_susp
+-a always,exit -F arch=b32 -F path=/usr/bin/tcpdump -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/bin/tcpdump -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/tcpdump -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/sbin/tcpdump -F perm=x -F key=sbin_susp
 
 ## double
 #-w /usr/sbin/traceroute -p x -k sbin_susp
 -w /usr/sbin/ufw -p x -k sbin_susp
 
 ## pfctl
--w /usr/bin/pfctl -p x -k T1518_Software_Discovery
--w /usr/sbin/pfctl -p x -k T1518_Software_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/pfctl -F perm=x -F key=T1518_Software_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/pfctl -F perm=x -F key=T1518_Software_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pfctl -F perm=x -F key=T1518_Software_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/pfctl -F perm=x -F key=T1518_Software_Discovery
 
 ## pf
--w /usr/bin/pf -p x -k T1518_Software_Discovery
--w /usr/sbin/pf -p x -k T1518_Software_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/pf -F perm=x -F key=T1518_Software_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/pf -F perm=x -F key=T1518_Software_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pf -F perm=x -F key=T1518_Software_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/pf -F perm=x -F key=T1518_Software_Discovery
 
 ## getenforce
--w /usr/bin/getenforce -p x -k T1518_Software_Discovery
--w /usr/sbin/getenforce -p x -k T1518_Software_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/getenforce -F perm=x -F key=T1518_Software_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/getenforce -F perm=x -F key=T1518_Software_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/getenforce -F perm=x -F key=T1518_Software_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/getenforce -F perm=x -F key=T1518_Software_Discovery
 
 ### may indicate privilege escalation CVE-2021-3560
 
 #### dbus-send invocation
--w /usr/bin/dbus-send -p x -k dbus_send
--w /usr/sbin/dbus-send -p x -k dbus_send
+-a always,exit -F arch=b32 -F path=/usr/bin/dbus-send -F perm=x -F key=dbus_send
+-a always,exit -F arch=b64 -F path=/usr/bin/dbus-send -F perm=x -F key=dbus_send
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dbus-send -F perm=x -F key=dbus_send
+-a always,exit -F arch=b64 -F path=/usr/sbin/dbus-send -F perm=x -F key=dbus_send
 
 #### gdbus
--w /usr/bin/gdbus -p x -k gdubs_call
--w /usr/sbin/gdbus -p x -k gdubs_call
+-a always,exit -F arch=b32 -F path=/usr/bin/gdbus -F perm=x -F key=gdubs_call
+-a always,exit -F arch=b64 -F path=/usr/bin/gdbus -F perm=x -F key=gdubs_call
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/gdbus -F perm=x -F key=gdubs_call
+-a always,exit -F arch=b64 -F path=/usr/sbin/gdbus -F perm=x -F key=gdubs_call
 
 #### busctl
--w /usr/bin/busctl -p x -k busctl_call
--w /usr/sbin/busctl -p x -k busctl_call
+-a always,exit -F arch=b32 -F path=/usr/bin/busctl -F perm=x -F key=busctl_call
+-a always,exit -F arch=b64 -F path=/usr/bin/busctl -F perm=x -F key=busctl_call
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/busctl -F perm=x -F key=busctl_call
+-a always,exit -F arch=b64 -F path=/usr/sbin/busctl -F perm=x -F key=busctl_call
 
 ## PCI-DSS
 ## 10.2.1 Implement audit trails to detect user accesses to cardholder data
@@ -2268,30 +2288,33 @@
 ### https://www.suse.com/support/kb/doc/?id=000020564
 ### http://packetstormsecurity.com/files/166200/Polkit-pkexec-Privilege-Escalation.html
 
-#-w /usr/bin/pkexec -p x -k pkexec
 ## Special case for pkexec. It is not audit aware, specifically watch it
--a always,exit -F path=/usr/bin/pkexec -F perm=x -F key=pkexec
+-a always,exit -F arch=b32 -F path=/usr/bin/pkexec -F perm=x -F key=pkexec
+-a always,exit -F arch=b64 -F path=/usr/bin/pkexec -F perm=x -F key=pkexec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pkexec -F perm=x -F key=pkexec
+-a always,exit -F arch=b64 -F path=/usr/sbin/pkexec -F perm=x -F key=pkexec
 
 ## Special case for systemd-run. It is not audit aware, specifically watch it
--a always,exit -F path=/usr/bin/systemd-run -F perm=x -F auid!=unset -F key=systemd-run
-
+-a always,exit -F arch=b32 -F path=/usr/bin/systemd-run -F perm=x -F auid!=unset -F key=systemd-run
+-a always,exit -F arch=b64 -F path=/usr/bin/systemd-run -F perm=x -F auid!=unset -F key=systemd-run
 
 # AF_SECURITY -------------------------------------------------------------------------------
 ## Uncomment only if tap interface is configured
-#-a always,exit -F arch=b64 -S socket -F a0=14 -k net
+#-a always,exit -F arch=b64 -S socket -F a0=14 -F key=net
 ## AF_KEY
-#-a always,exit -F arch=b64 -S socket -F a0=15 -k net
+#-a always,exit -F arch=b64 -S socket -F a0=15 -F key=net
 ## AF_NETLINK
-#-a always,exit -F arch=b64 -S socket -F a0=16 -k net
+#-a always,exit -F arch=b64 -S socket -F a0=16 -F key=net
 ## AF_PACKET
-#-a always,exit -F arch=b64 -S socket -F a0=17 -k net
+#-a always,exit -F arch=b64 -S socket -F a0=17 -F key=net
 ## AF_LLC
-#-a always,exit -F arch=b64 -S socket -F a0=26 -k net
+#-a always,exit -F arch=b64 -S socket -F a0=26 -F key=net
 ## AF_XDP
-#-a always,exit -F arch=b64 -S socket -F a0=44 -k net
+#-a always,exit -F arch=b64 -S socket -F a0=44 -F key=net
 ## AF_INET + SOCK_RAW
-#-a always,exit -F arch=b64 -S socket -F a1=3 -k net
-#-a always,exit -F arch=b64 -S listen -k net
+#-a always,exit -F arch=b64 -S socket -F a1=3 -F key=net
+#-a always,exit -F arch=b64 -S listen -F key=net
 
 ## Suspicious shells
 
