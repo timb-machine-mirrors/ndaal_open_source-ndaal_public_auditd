@@ -2629,6 +2629,25 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/xonsh -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/local/bin/xonsh -F perm=x -F key=susp_shell
 
+### http://mirbsd.de/mksh
+-a always,exit -F arch=b32 -F path=/etc/mkshrc -F perm=wa -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/etc/mkshrc -F perm=wa -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/etc/skel/.mkshrc -F perm=wa -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/etc/skel/.mkshrc -F perm=wa -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/bin/lksh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/lksh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/bin/mksh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/mksh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/bin/rlksh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/rlksh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/bin/rmksh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/rmksh -F perm=x -F key=susp_shell
+
 ### https://github.com/xxh/xxh
 -a always,exit -F arch=b32 -F path=/bin/xxh -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/bin/xxh -F perm=x -F key=susp_shell
