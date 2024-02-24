@@ -1010,17 +1010,17 @@
 ### PCI-DSS
 ### 10.4.2b Time data is protected.
 ### We will place rules to check time synchronization
-# -a always,exit -F arch=b32 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -k time
-# -a always,exit -F arch=b64 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -k time
+# -a always,exit -F arch=b32 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -F key=time
+# -a always,exit -F arch=b64 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -F key=time
 #
-# -a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -k time
-# -a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -k time
+# -a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F key=time
+# -a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F key=time
 #
-# -a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k time
-# -a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k time
+# -a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=time
+# -a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=time
 #
-# -a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k time
-# -a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -k time
+# -a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=time
+# -a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=time
 
 -a always,exit -F arch=b32 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
 -a always,exit -F arch=b64 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
