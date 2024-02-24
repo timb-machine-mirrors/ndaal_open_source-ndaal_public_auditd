@@ -2319,133 +2319,229 @@
 ## Suspicious shells
 
 ### https://gtfobins.github.io/gtfobins/ash/
--w /bin/ash -p x -k susp_shell
--w /usr/bin/ash -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/ash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/ash -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/ash -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/bash/
--w /bin/bash -p x -k susp_shell
--w /usr/bin/bash -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/bash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/bash -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/bash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/bash -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/busybox/
--w /bin/busybox -p x -k susp_shell
--w /usr/bin/busybox -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/busybox -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/busybox -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/busybox -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/busybox -F perm=x -F key=susp_shell
 
 ### https://clustershell.readthedocs.io/
+-a always,exit -F arch=b32 -F path=/etc/clustershell/clush.conf -F perm=wa -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/etc/clustershell/clush.conf -F perm=wa -F key=susp_shell
 
--w /bin/clush -p x -k susp_shell
--w /usr/bin/clush -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/clush -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/clush -F perm=x -F key=susp_shell
 
--w /sbin/clush -p x -k susp_shell
--w /usr/sbin/clush -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/bin/clush -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/clush -F perm=x -F key=susp_shell
 
--w /etc/clustershell/clush.conf -p wa -k susp_shell
+-a always,exit -F arch=b32 -F path=/sbin/clush -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/sbin/clush -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/clush -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/sbin/clush -F perm=x -F key=susp_shell
+
 ### macOS
--w /usr/local/bin/clush -p x -k susp_shell
--w /etc/clustershell/clush.conf -p wa -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/local/bin/clush -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/clush -F perm=x -F key=susp_shell
 
 ### https://github.com/liljencrantz/crush/
--w /bin/crush -p x -k susp_shell
--w /usr/bin/crush -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/crush -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/crush -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/crush -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/crush -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/csh/
--w /bin/csh -p x -k susp_shell
--w /usr/bin/csh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/csh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/csh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/csh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/csh -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/dash/
--w /bin/dash -p x -k susp_shell
--w /usr/bin/dash -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/dash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/dash -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/dash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/dash -F perm=x -F key=susp_shell
 #### macOS
--w /usr/local/bin/dash -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/local/bin/dash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/dash -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/fish/
--w /bin/fish -p x -k susp_shell
--w /usr/bin/fish -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/fish -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/fish -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/fish -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/fish -F perm=x -F key=susp_shell
 
 ### https://linux.die.net/man/1/ginsh
 ### https://gtfobins.github.io/gtfobins/ginsh/
--w /bin/ginsh -p x -k susp_shell
--w /usr/bin/ginsh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/ginsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/ginsh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ginsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/ginsh -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/luatex/
--w /bin/luatex -p x -k susp_shell
--w /usr/bin/luatex -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/luatex -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/luatex -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/luatex -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/luatex -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/ksh/
--w /bin/ksh -p x -k susp_shell
--w /usr/bin/ksh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/ksh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/ksh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ksh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/ksh -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/ksshell/
--w /bin/ksshell -p x -k susp_shell
--w /usr/bin/ksshell -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/ksshell -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/ksshell -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ksshell -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/ksshell -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/posh/
--w /bin/posh -p x -k susp_shell
--w /usr/bin/posh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/posh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/posh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/posh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/posh -F perm=x -F key=susp_shell
+
 #### macOS
--w /usr/local/bin/posh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/local/bin/posh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/posh -F perm=x -F key=susp_shell
 
 ### rbash
--w /bin/rbash -p x -k susp_shell
--w /usr/bin/rbash -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/rbash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/rbash -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/rbash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/rbash -F perm=x -F key=susp_shell
 
 ### sh
--w /bin/sh -p x -k susp_shell
--w /usr/bin/sh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/sh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/sh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/sh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/sh -F perm=x -F key=susp_shell
+
 #### macOS
--w /usr/local/bin/bash -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/local/bin/bash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/bash -F perm=x -F key=susp_shell
+
 #### Solaris
-# -w /usr/xpg4/bin/sh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/xpg4/bin/sh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/xpg4/bin/sh -F perm=x -F key=susp_shell
 
 ### tcsh
--w /bin/tcsh -p x -k susp_shell
--w /usr/bin/tcsh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/tcsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/tcsh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/tcsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/tcsh -F perm=x -F key=susp_shell
+
 #### macOS
--w /usr/local/bin/tcsh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/local/bin/tcsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/tcsh -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/tclsh/
--w /bin/tclsh -p x -k susp_shell
--w /usr/bin/tclsh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/tclsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/tclsh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/tclsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/tclsh -F perm=x -F key=susp_shell
 
 ### https://github.com/tmux/tmux
 #### https://gtfobins.github.io/gtfobins/tmux/
--w /bin/tmux -p x -k susp_shell
--w /sbin/tmux -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/tmux -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/tmux -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/sbin/tmux -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/sbin/tmux -F perm=x -F key=susp_shell
+
 #### macOS
--w /usr/local/bin/tmux -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/local/bin/tmux -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/tmux -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/wish/
--w /bin/wish -p x -k susp_shell
--w /usr/bin/wish -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/wish -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/wish -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/wish -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/wish -F perm=x -F key=susp_shell
 
 ### https://xon.sh/
--w /bin/xonsh -p x -k susp_shell
--w /usr/bin/xonsh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/xonsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/xonsh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/xonsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/xonsh -F perm=x -F key=susp_shell
 
 ### https://github.com/xxh/xxh
+-a always,exit -F arch=b32 -F path=/bin/xxh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/xxh -F perm=x -F key=susp_shell
 
--w /bin/xxh -p x -k susp_shell
--w /usr/bin/xxh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/bin/xxh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/xxh -F perm=x -F key=susp_shell
 
--w /sbin/xxh -p x -k susp_shell
--w /usr/sbin/xxh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/sbin/xxh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/sbin/xxh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/xxh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/sbin/xxh -F perm=x -F key=susp_shell
 
 #### macOS
--w /usr/local/bin/xxh -p x -k susp_shell
--w /usr/local/bin/xxh.bash -p x -k susp_shell
--w /usr/local/bin/xxh.xsh -p x -k susp_shell
--w /usr/local/bin/xxh.zsh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xxh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xxh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xxh.bash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xxh.bash -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xxh.xsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xxh.xsh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xxh.zsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xxh.zsh -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/yash/
--w /bin/yash -p x -k susp_shell
--w /usr/bin/yash -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/yash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/yash -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/yash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/yash -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/zsh/
--w /bin/zsh -p x -k susp_shell
--w /usr/bin/zsh -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/bin/zsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/zsh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/zsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/zsh -F perm=x -F key=susp_shell
 
 ### macOS
--w /usr/local/bin/xonsh -p x -k susp_shell
--w /bin/open -p x -k susp_shell
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xonsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xonsh -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/bin/open -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/open -F perm=x -F key=susp_shell
 
 ## Shell/profile configurations
 ### https://github.com/bfuzzy/auditd-attack/blob/master/auditd-attack.rules
