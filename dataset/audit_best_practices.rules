@@ -1958,129 +1958,246 @@
 ### -w /usr/bin/nmap -p x -k susp_activity
 ### -w /usr/bin/systemd-detect-virt -p x -k susp_activity
 
--w /usr/bin/wget -p x -k T1219_Remote_Access_Tools
--w /usr/sbin/wget -p x -k T1219_Remote_Access_Tools
-#### macOS
--w /usr/local/bin/wget -p x -k T1219_Remote_Access_Tools
+### wget
+-a always,exit -F arch=b32 -F path=/usr/bin/wget -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/wget -F perm=x -F key=T1219_Remote_Access_Tools
 
--w /usr/bin/curl -p x -k T1219_Remote_Access_Tools
--w /usr/sbin/curl -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/sbin/wget -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/wget -F perm=x -F key=T1219_Remote_Access_Tools
 #### macOS
--w /usr/bin/curl -p x -k T1219_Remote_Access_Tools
--w /usr/local/opt/curl/bin/curl -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/local/bin/wget -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/wget -F perm=x -F key=T1219_Remote_Access_Tools
 
--w /usr/bin/base64 -p x -k T1140_Deobfuscate
--w /usr/sbin/base64 -p x -k T1140_Deobfuscate
+### curl
+-a always,exit -F arch=b32 -F path=/usr/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/curl -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/curl -F perm=x -F key=T1219_Remote_Access_Tools
 #### macOS
--w /usr/bin/base64 -p x -k T1140_Deobfuscate
+-a always,exit -F arch=b32 -F path=/usr/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/opt/curl/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/opt/curl/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
+
+### base64
+-a always,exit -F arch=b32 -F path=/usr/bin/base64 -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F path=/usr/bin/base64 -F perm=x -F key=T1140_Deobfuscate
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/base64 -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F path=/usr/sbin/base64 -F perm=x -F key=T1140_Deobfuscate
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/base64 -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F path=/usr/sbin/base64 -F perm=x -F key=T1140_Deobfuscate
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/bin/base64 -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F path=/usr/bin/base64 -F perm=x -F key=T1140_Deobfuscate
 
 ### nc
--w /bin/nc -p x -k T1219_Remote_Access_Tools
--w /usr/bin/nc -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
 
 ### netcat
--w /bin/netcat -p x -k T1219_Remote_Access_Tools
--w /usr/bin/netcat -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/sbin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/sbin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+
+#### Added to catch netcat on Ubuntu
+-a always,exit -F arch=b32 -F path=/bin/nc.openbsd -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/nc.openbsd -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/bin/nc.traditional -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/nc.traditional -F perm=x -F key=T1219_Remote_Access_Tools
+
 #### macOS
--w /usr/local/bin/netcat -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/local/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+
 
 ### ncat
--w /bin/ncat -p x -k T1219_Remote_Access_Tools
--w /usr/bin/ncat -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/bin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/sbin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/sbin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
 
 ### ss
--w /bin/ss -p x -k T1219_Remote_Access_Tools
--w /usr/bin/ss -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/sbin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/sbin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
 
 # Double placeholder
 # -w /usr/bin/ssh -p x -k T1219_Remote_Access_Tools
 # -w /usr/local/bin/ssh -p x -k T1219_Remote_Access_Tools
 
--w /usr/bin/scp -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/bin/scp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/scp -F perm=x -F key=T1219_Remote_Access_Tools
 
--w /usr/bin/sftp -p x -k T1219_Remote_Access_Tools
--w /usr/local/bin/sftp -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/sbin/scp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/scp -F perm=x -F key=T1219_Remote_Access_Tools
 
--w /usr/bin/ftp -p x -k T1219_Remote_Access_Tools
--w /usr/bin/socat -p x -k T1219_Remote_Access_Tools
+### sftp
+-a always,exit -F arch=b32 -F path=/usr/bin/sftp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/sftp -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/sftp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/sftp -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/sftp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/sftp -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ftp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/ftp -F perm=x -F key=T1219_Remote_Access_Tools
+
+### socat
+-a always,exit -F arch=b32 -F path=/usr/bin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+
 ## Double
-
 # -w /usr/bin/wireshark -p x -k T1049_System_Network_Connections_Discovery
 
 ## tshark
+-a always,exit -F arch=b32 -F path=/usr/bin/tshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/tshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
 
--w /usr/bin/tshark -p x -k T1049_System_Network_Connections_Discovery
--w /usr/sbin/tshark -p x -k T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/tshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/tshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
 ### macOS
--w /usr/local/bin/tshark -p x -k T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b32 -F path=/usr/local/bin/tshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/tshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
 
 ## rawshark
--w /usr/bin/rawshark -p x -k T1049_System_Network_Connections_Discovery
--w /usr/sbin/rawshark -p x -k T1049_System_Network_Connections_Discovery
-### macOS
--w /usr/local/bin/rawshark -p x -k T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/rawshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/rawshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
 
-# -w /usr/bin/rdesktop -p x -k T1219_Remote_Access_Tools
-# -w /usr/local/bin/rdesktop -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/sbin/rawshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/rawshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rawshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rawshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
+
+## rdesktop
+-a always,exit -F arch=b32 -F path=/usr/bin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## wlfreerdp
--w /usr/bin/wlfreerdp -p x -k T1219_Remote_Access_Tools
--w /usr/sbin/wlfreerdp -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/bin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## xfreerdp
--w /usr/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
--w /usr/sbin/xfreerdp -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 ### macOS
--w /usr/local/bin/xfreerdp -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## freerdp-shadow-cli
--w /usr/bin/freerdp-shadow-cli -p x -k T1219_Remote_Access_Tools
--w /usr/sbin/freerdp-shadow-cli -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/bin/freerdp-shadow-cli -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/freerdp-shadow-cli -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/freerdp-shadow-cli -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/freerdp-shadow-cli -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## nmap
--w /usr/bin/nmap -p x -k T1049_System_Network_Connections_Discovery
--w /usr/sbin/nmap -p x -k T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/nmap -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/nmap -F perm=x -F key=T1049_System_Network_Connections_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/nmap -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/nmap -F perm=x -F key=T1049_System_Network_Connections_Discovery
 ### macOS
--w /usr/local/bin/nmap -p x -k T1049_System_Network_Connections_Discovery
-
--w /usr/bin/sftp -p x -k T1219_Remote_Access_Tools
-
-## Added to catch netcat on Ubuntu
--w /bin/nc.openbsd -p x -k susp_activity
--w /bin/nc.traditional -p x -k susp_activity
+-a always,exit -F arch=b32 -F path=/usr/local/bin/nmap -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/nmap -F perm=x -F key=T1049_System_Network_Connections_Discovery
 
 ## https://www.trendmicro.com/en_us/research/23/i/earth-lusca-employs-new-linux-backdoor.html
+-a always,exit -F arch=b32 -F path=/dev/ptmx -F perm=x -F key=susp_activity_Earth_Lusca
+-a always,exit -F arch=b64 -F path=/dev/ptmx -F perm=x -F key=susp_activity_Earth_Lusca
 
--w /dev/ptmx -p x -k susp_activity_Earth_Lusca
--w /dev/pts -p wa -k susp_activity_Earth_Lusca
+-a always,exit -F arch=b32 -F path=/dev/pts -F perm=wa -F key=susp_activity_Earth_Lusca
+-a always,exit -F arch=b64 -F path=/dev/pts -F perm=wa -F key=susp_activity_Earth_Lusca
 
 ## Sbin suspicious activity
 
-### iptables
--w /sbin/iptables -p x -k sbin_susp
--w /usr/sbin/iptables -p x -k sbin_susp
+-a always,exit -F arch=b32 -F path=/sbin/iptables -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/sbin/iptables -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/iptables -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/sbin/iptables -F perm=x -F key=sbin_susp
 
 ### ip6tables
--w /sbin/ip6tables -p x -k sbin_susp
--w /usr/sbin/ip6tables -p x -k sbin_susp
+-a always,exit -F arch=b32 -F path=/sbin/ip6tables -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/sbin/ip6tables -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ip6tables -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/sbin/ip6tables -F perm=x -F key=sbin_susp
 
 ### ifconfig
--w /sbin/ifconfig -p x -k sbin_susp
--w /usr/sbin/ifconfig -p x -k sbin_susp
+-a always,exit -F arch=b32 -F path=/sbin/ifconfig -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/sbin/ifconfig -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ifconfig -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/sbin/ifconfig -F perm=x -F key=sbin_susp
 
 ### arptables
--w /sbin/arptables -p x -k sbin_susp
--w /usr/sbin/arptables -p x -k sbin_susp
+-a always,exit -F arch=b32 -F path=/sbin/arptables -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/sbin/arptables -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/arptables -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/sbin/arptables -F perm=x -F key=sbin_susp
 
 ### ebtables
--w /sbin/ebtables -p x -k sbin_susp
--w /usr/sbin/ebtables -p x -k sbin_susp
+-a always,exit -F arch=b32 -F path=/sbin/ebtables -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/sbin/ebtables -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ebtables -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/sbin/ebtables -F perm=x -F key=sbin_susp
 
 ### xtables-nft-multi
--w /sbin/xtables-nft-multi -p x -k sbin_susp
--w /usr/sbin/xtables-nft-multi -p x -k sbin_susp
+-a always,exit -F arch=b32 -F path=/sbin/xtables-nft-multi -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/sbin/xtables-nft-multi -F perm=x -F key=sbin_susp
 
--w /usr/sbin/nft -p x -k sbin_susp
+-a always,exit -F arch=b32 -F path=/usr/sbin/xtables-nft-multi -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/sbin/xtables-nft-multi -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/nft -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/sbin/nft -F perm=x -F key=sbin_susp
 
 ### tcpdump
 #### double
