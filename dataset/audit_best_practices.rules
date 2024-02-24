@@ -2613,11 +2613,21 @@
 -a always,exit -F arch=b64 -F path=/usr/bin/wish -F perm=x -F key=susp_shell
 
 ### https://xon.sh/
+-a always,exit -F arch=b32 -F path=/etc/xonsh/xonshrc -F perm=wa -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/etc/xonsh/xonshrc -F perm=wa -F key=susp_shell
+
+-a always,exit -F arch=b32 -F dir=/etc/xonsh/ -F perm=wa -F key=susp_shell
+-a always,exit -F arch=b64 -F dir=/etc/xonsh/ -F perm=wa -F key=susp_shell
+
 -a always,exit -F arch=b32 -F path=/bin/xonsh -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/bin/xonsh -F perm=x -F key=susp_shell
 
 -a always,exit -F arch=b32 -F path=/usr/bin/xonsh -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/bin/xonsh -F perm=x -F key=susp_shell
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xonsh -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xonsh -F perm=x -F key=susp_shell
 
 ### https://github.com/xxh/xxh
 -a always,exit -F arch=b32 -F path=/bin/xxh -F perm=x -F key=susp_shell
@@ -2659,12 +2669,13 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/zsh -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/bin/zsh -F perm=x -F key=susp_shell
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/xonsh -F perm=x -F key=susp_shell
--a always,exit -F arch=b64 -F path=/usr/local/bin/xonsh -F perm=x -F key=susp_shell
 
 -a always,exit -F arch=b32 -F path=/bin/open -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/bin/open -F perm=x -F key=susp_shell
+
+### https://github.com/koenw/resh
+-a always,exit -F arch=b32 -F path=/etc/resh.toml -F perm=wa -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/etc/resh.toml -F perm=wa -F key=susp_shell
 
 ## Shell/profile configurations
 ### https://github.com/bfuzzy/auditd-attack/blob/master/auditd-attack.rules
