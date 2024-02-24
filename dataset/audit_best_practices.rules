@@ -1041,22 +1041,20 @@
 -w /etc/systemd/timesyncd.conf -p wa -k T1124_System_Time_Discovery
 
 ### utimes
-# -a always,exit -F arch=b32 -S utimes -k time
-# -a always,exit -F arch=b64 -S utimes -k time
+# -a always,exit -F arch=b32 -S utimes -F key=time
+# -a always,exit -F arch=b64 -S utimes -F key=time
 
 -a always,exit -F arch=b32 -S utimes -F key=T1070.006_Indicator_Removal_Timestomp
 -a always,exit -F arch=b64 -S utimes -F key=T1070.006_Indicator_Removal_Timestomp
 
 ### utimensat
-# -a always,exit -F arch=b32 -S utimensat -F key=T1070.006_Indicator_Removal_Timestomp
-# -a always,exit -F arch=b64 -S utimensat -F key=T1070.006_Indicator_Removal_Timestomp
-
 -a always,exit -F arch=b32 -S utimensat -F key=T1070.006_Indicator_Removal_Timestomp
 -a always,exit -F arch=b64 -S utimensat -F key=T1070.006_Indicator_Removal_Timestomp
 
 
 ### Local time zone
--w /etc/localtime -p wa -k localtime
+-a always,exit -F arch=b32 -F path=/etc/localtime -F perm=wa -F key=localtime
+-a always,exit -F arch=b64 -F path=/etc/localtime -F perm=wa -F key=localtime
 
 ### This prevents chrony from overwhelming the logs
 #### -a never,exit -F arch=b64 -S adjtimex -F auid=unset -F uid=chrony -F subj_type=chronyd_t
@@ -1067,62 +1065,140 @@
 
 ## Stunnel
 ### https://www.stunnel.org
--w /etc/stunnel/stunnel.conf -p wa -k T1079_Multilayer_Encryption
--w /etc/stunnel/stunnel.pem -p wa -k T1079_Multilayer_Encryption
+-a always,exit -F arch=b32 -F path=/etc/stunnel/stunnel.conf -F perm=wa -F key=T1079_Multilayer_Encryption
+-a always,exit -F arch=b64 -F path=/etc/stunnel/stunnel.conf -F perm=wa -F key=T1079_Multilayer_Encryption
 
--w /usr/bin/stunnel -p x -k T1079_Multilayer_Encryption
--w /usr/sbin/stunnel -p x -k T1079_Multilayer_Encryption
+-a always,exit -F arch=b32 -F path=/etc/stunnel/stunnel.pem -F perm=wa -F key=T1079_Multilayer_Encryption
+-a always,exit -F arch=b64 -F path=/etc/stunnel/stunnel.pem -F perm=wa -F key=T1079_Multilayer_Encryption
+
+-a always,exit -F arch=b32 -F path=/usr/bin/stunnel -F perm=x -F key=T1079_Multilayer_Encryption
+-a always,exit -F arch=b64 -F path=/usr/bin/stunnel -F perm=x -F key=T1079_Multilayer_Encryption
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/stunnel -F perm=x -F key=T1079_Multilayer_Encryption
+-a always,exit -F arch=b64 -F path=/usr/sbin/stunnel -F perm=x -F key=T1079_Multilayer_Encryption
 
 ## Cron configuration & scheduled jobs
 ### https://www.man7.org/linux/man-pages/man8/cron.8.html
+-a always,exit -F arch=b32 -F path=/var/spool/atspool -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/var/spool/atspool -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 
--w /var/spool/atspool -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/cron.allow -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/cron.deny -p wa -k T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/cron.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/cron.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 
--w /etc/cron.d/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/cron.daily/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/cron.hourly/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/cron.weekly/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/cron.monthly/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/crontab -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /var/spool/cron/root -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /var/spool/cron/crontabs/ -k T1053.003_Scheduled Task_Job_Cron
--w /etc/at.allow -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/at.deny -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /var/spool/at/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/anacrontab -p wa -k T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/cron.deny -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/cron.deny -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/cron.d/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/cron.d/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/cron.daily/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/cron.daily/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/cron.hourly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/cron.hourly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/cron.weekly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/cron.weekly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/cron.monthly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/cron.monthly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F path=/var/spool/cron/root -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/var/spool/cron/root -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/var/spool/cron/crontabs/  -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/var/spool/cron/crontabs/  -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F path=/etc/at.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/at.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F path=/etc/at.deny -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/at.deny -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/var/spool/at/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/var/spool/at/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F path=/etc/anacrontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/anacrontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 
 ### macOS
--w /var/at/
--w /private/var/at/tabs/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /Library/StartupItems/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /System/Library/StartupItems/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /Library/LaunchAgents/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /System/Library/LaunchAgents/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /usr/lib/cron/jobs/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /usr/lib/cron/tabs/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/periodic.conf -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/periodic.conf.local -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/periodic/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/daily.local/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/weekly.local/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/monthly.local/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/periodic/daily/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/periodic/weekly/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/periodic/monthly/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /usr/local/etc/periodic/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /etc/crontab -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /Library/LaunchDaemons/ -p wa -k T1053.003_Scheduled Task_Job_Cron
--w /System/Library/LaunchDaemons/ -p wa -k T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/var/at/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/var/at/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/private/var/at/tabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/private/var/at/tabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/System/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/System/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/System/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/System/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/cron/jobs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/usr/lib/cron/jobs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/cron/tabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/usr/lib/cron/tabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F path=/etc/periodic.conf -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/periodic.conf -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F path=/etc/periodic.conf.local -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/periodic.conf.local -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/daily.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/daily.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/weekly.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/weekly.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/monthly.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/monthly.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/periodic/daily/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/periodic/daily/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/periodic/weekly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/periodic/weekly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/periodic/monthly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/periodic/monthly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/usr/local/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/usr/local/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/System/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/System/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 
 ## systemd.timer
 ### https://www.man7.org/linux/man-pages/man5/systemd.timer.5.html
 ### https://documentation.suse.com/smart/systems-management/html/systemd-working-with-timers/index.html
+-a always,exit -F arch=b32 -F dir=/etc/systemd/system/ -F perm=wa -F key=T1053.006_Scheduled_Task_Systemd_Timers
+-a always,exit -F arch=b64 -F dir=/etc/systemd/system/ -F perm=wa -F key=T1053.006_Scheduled_Task_Systemd_Timers
 
--w /etc/systemd/system/ -p wa -k T1053.006_Scheduled_Task_Systemd_Timers
--w /usr/lib/systemd/system/ -p wa -k T1053.006_Scheduled_Task_Systemd_Timers
--w /run/systemd/transient/ -p wa -k T1053.006_Scheduled_Task_Systemd_Timers
+-a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=T1053.006_Scheduled_Task_Systemd_Timers
+-a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=T1053.006_Scheduled_Task_Systemd_Timers
+
+-a always,exit -F arch=b32 -F dir=/run/systemd/transient/ -F perm=wa -F key=T1053.006_Scheduled_Task_Systemd_Timers
+-a always,exit -F arch=b64 -F dir=/run/systemd/transient/ -F perm=wa -F key=T1053.006_Scheduled_Task_Systemd_Timers
 
 ## User, group, password databases
 ## PCI-DSS
@@ -1134,7 +1210,8 @@
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_usergroup_modification_group
--w /etc/group -p wa -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/group -F perm=wa -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/group -F perm=wa -F key=T1087_Account_Discovery
 
 ### /etc/passwd
 -a always,exit -F arch=b32 -F dir=/etc/passwd -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1087_Account_Discovery
@@ -1143,7 +1220,8 @@
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_usergroup_modification_passwd
--w /etc/passwd -p wra -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/passwd -F perm=wra -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/passwd -F perm=wra -F key=T1087_Account_Discovery
 
 ### /etc/shadow
 -a always,exit -F arch=b32 -F dir=/etc/shadow -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1087_Account_Discovery
@@ -1152,7 +1230,6 @@
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_usergroup_modification_shadow
-# -w /etc/shadow -p wa -k T1087_Account_Discovery
 -a always,exit -F arch=b32 -F dir=/etc/shadow -F perm=wa -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F dir=/etc/shadow -F perm=wa -F key=T1087_Account_Discovery
 
@@ -1160,21 +1237,25 @@
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_usergroup_modification_gshadow
--w /etc/gshadow -p r -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/gshadow -F perm=wra -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/gshadow -F perm=wra -F key=T1087_Account_Discovery
 
 ### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 ### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_usergroup_modification_opasswd
 ### -w /etc/security/opasswd -p wa -k audit_rules_usergroup_modification
--w /etc/security/opasswd -p wa -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/security/opasswd -F perm=wa -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/security/opasswd -F perm=wa -F key=T1087_Account_Discovery 
 
 ### nologin
--w /sbin/nologin -k T1087_Account_Discovery
--w /usr/sbin/nologin -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/sbin/nologin -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/nologin -F perm=x -F key=T1087_Account_Discovery
 
-# Sudoers file changes
-## -w /etc/sudoers -p wa -k actions
-## -w /etc/sudoers.d/ -p wa -k actions
+-a always,exit -F arch=b32 -F path=/usr/sbin/nologin -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/nologin -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
+-a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
 
 ## T1548 Abuse Elevation Control Mechanism
 
@@ -1187,24 +1268,22 @@
 #### The actions taken by system administrators should be audited to keep a record of what was executed 
 #### on the system, as well as, for accountability purposes.
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_sysadmin_actions
-# -w /etc/sudoers -p wa -k T1169_Sudo
--a always,exit -F arch=b32 -F dir=/etc/sudoers -F perm=wa -F key=T1169_Sudo
--a always,exit -F arch=b64 -F dir=/etc/sudoers -F perm=wa -F key=T1169_Sudo
+-a always,exit -F arch=b32 -F path=/etc/sudoers -F perm=wa -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F path=/etc/sudoers -F perm=wa -F key=T1169_Sudo
 
-# -w /etc/sudoers.d -p wa -k T1169_Sudo
 -a always,exit -F arch=b32 -F dir=/etc/sudoers.d/ -F perm=wa -F key=T1169_Sudo
 -a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=T1169_Sudo
 
 #### The purpose of this rule is to detect when an admin may be abusing power
 #### by looking in user's home dir.
 #### https://github.com/linux-audit/audit-userspace/blob/master/rules/32-power-abuse.rules
--a always,exit -F arch=b32 -F dir=/home -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
--a always,exit -F arch=b64 -F dir=/home -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
+-a always,exit -F arch=b32 -F dir=/home/ -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F dir=/home/ -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
 
 ## Passwd
 ## -w /usr/bin/passwd -p x -k passwd_modification
-
--w /usr/bin/passwd -p x -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/bin/passwd -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/passwd -F perm=x -F key=T1078_Valid_Accounts
 
 ## Tools to change group identifiers
 ### -w /usr/sbin/groupadd -p x -k group_modification
@@ -1215,18 +1294,34 @@
 ### -w /usr/sbin/usermod -p x -k user_modification
 ### -w /usr/sbin/adduser -p x -k user_modification
 
--w /usr/sbin/groupadd -p x -k T1078_Valid_Accounts
--w /usr/sbin/groupmod -p x -k T1078_Valid_Accounts
--w /usr/sbin/addgroup -p x -k T1078_Valid_Accounts
--w /usr/sbin/useradd -p x -k T1136_Create_Account_Domain_Account
--w /usr/sbin/userdel -p x -k T1078_Valid_Accounts
--w /usr/sbin/usermod -p x -k T1078_Valid_Accounts
--w /usr/sbin/adduser -p x -k T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b32 -F path=/usr/sbin/groupadd -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/groupadd -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/groupmod -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/groupmod -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/addgroup -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/addgroup -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/useradd -F perm=x -F key=T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b64 -F path=/usr/sbin/useradd -F perm=x -F key=T1136_Create_Account_Domain_Account
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/userdel -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/userdel -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/usermod -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/usermod -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/adduser -F perm=x -F key=T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b64 -F path=/usr/sbin/adduser -F perm=x -F key=T1136_Create_Account_Domain_Account
 
 ## T1136 Create Account Domain Account
 
--w /usr/bin/realm -p x -k T1136_Create_Account_Domain_Account
--w /usr/sbin/realm -p x -k T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b32 -F path=/usr/bin/realm -F perm=x -F key=T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b64 -F path=/usr/bin/realm -F perm=x -F key=T1136_Create_Account_Domain_Account
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/realm -F perm=x -F key=T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b64 -F path=/usr/sbin/realm -F perm=x -F key=T1136_Create_Account_Domain_Account
 
 ## Login configuration and information
 ### -w /etc/login.defs -p wa -k login
@@ -1235,27 +1330,31 @@
 ### -w /var/log/lastlog -p wa -k login
 ### -w /var/log/tallylog -p wa -k login
 
--w /etc/login.defs -p wa -k T1082_System_Information_Discovery
--w /etc/securetty -p wa -k T1082_System_Information_Discovery
--w /etc/usertty -p wa -k T1082_System_Information_Discovery
--w /etc/nologin -p wa -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/etc/login.defs -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/etc/login.defs -F perm=wa -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/etc/securetty -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/etc/securetty -F perm=wa -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/etc/usertty -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/etc/usertty -F perm=wa -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/etc/nologin -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/etc/nologin -F perm=wa -F key=T1082_System_Information_Discovery
 
 ### Record Attempts to Alter Logon and Logout Events
 #### https://man7.org/linux/man-pages/man5/faillog.5.html
-# -w /var/log/faillog -p wa -k T1082_System_Information_Discovery
--a always,exit -F arch=b32 -F dir=/var/log/faillog -F perm=wa -F key=T1082_System_Information_Discovery
--a always,exit -F arch=b64 -F dir=/var/log/faillog -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/log/faillog -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/log/faillog -F perm=wa -F key=T1082_System_Information_Discovery
 
--a always,exit -F arch=b32 -F dir=/var/run/faillock -F perm=wa -F key=T1082_System_Information_Discovery
--a always,exit -F arch=b64 -F dir=/var/run/faillock -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/run/faillock -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/run/faillock -F perm=wa -F key=T1082_System_Information_Discovery
 
-# -w /var/log/lastlog -p wa -k T1082_System_Information_Discovery
--a always,exit -F arch=b32 -F dir=/var/log/lastlog -F perm=wa -F key=T1082_System_Information_Discovery
--a always,exit -F arch=b64 -F dir=/var/log/lastlog -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/log/lastlog -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/log/lastlog -F perm=wa -F key=T1082_System_Information_Discovery
 
-# -w /var/log/tallylog -p wa -k T1082_System_Information_Discovery
--a always,exit -F arch=b32 -F dir=/var/log/tallylog -F perm=wa -F key=T1082_System_Information_Discovery
--a always,exit -F arch=b64 -F dir=/var/log/tallylog -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/var/log/tallylog -F perm=wa -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/var/log/tallylog -F perm=wa -F key=T1082_System_Information_Discovery
 
 ## Network Environment
 
@@ -1295,35 +1394,64 @@
 ## T1016 System Network Configuration Discovery
 
 ### ip
--w /bin/ip -p x -k T1016_System_Network_Configuration_Discovery
--w /usr/bin/ip -p x -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/bin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/bin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
--w /sbin/ip -p x -k T1016_System_Network_Configuration_Discovery
--w /usr/sbin/ip -p x -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/sbin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
 ### traceroute
--w /bin/traceroute -p x -k T1016_System_Network_Configuration_Discovery
--w /usr/bin/traceroute -p x -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/bin/traceroute -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/bin/traceroute -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
--w /sbin/traceroute -p x -k T1016_System_Network_Configuration_Discovery
--w /usr/sbin/traceroute -p x -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/sbin/traceroute -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/traceroute -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/traceroute -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/traceroute -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/traceroute -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/traceroute -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
 ### tracepath
--w /bin/tracepath -p x -k T1016_System_Network_Configuration_Discovery
--w /usr/bin/tracepath -p x -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/bin/tracepath -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/bin/tracepath -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/tracepath -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/tracepath -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/tracepath -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/tracepath -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/tracepath -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/tracepath -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
 ### sysctl
--w /usr/bin/sysctl -p x -k T1016_System_Network_Configuration_Discovery
--w /usr/sbin/sysctl -p x -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/sysctl -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/sysctl -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
--w /proc/sys/net/ipv4/ip_forward -p wa -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/sysctl -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/sysctl -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/proc/sys/net/ipv4/ip_forward -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/proc/sys/net/ipv4/ip_forward -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 
 ### /etc/sysconfig/network
 #### The network environment should not be modified by anything other than administrator action. 
 #### Any change to network parameters should be audited.
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_networkconfig_modification
--w /etc/sysconfig/network -p wa -k T1016_System_Network_Configuration_Discovery
--w /etc/sysconfig/network-scripts/ifcfg-device -p wa -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/etc/sysconfig/network -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/network -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/etc/sysconfig/network-scripts/ifcfg-device -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/network-scripts/ifcfg-device -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
+
 
 ### Changes to issue
 ### The network environment should not be modified by anything other than administrator action. 
@@ -1332,11 +1460,11 @@
 # -w /etc/issue -p wa -k etcissue
 # -w /etc/issue.net -p wa -k etcissue
 
--a always,exit -F arch=b32 -F dir=/etc/issue -F perm=wa -F key=etcissue
--a always,exit -F arch=b64 -F dir=/etc/issue -F perm=wa -F key=etcissue
+-a always,exit -F arch=b32 -F path=/etc/issue -F perm=wa -F key=etcissue
+-a always,exit -F arch=b64 -F path=/etc/issue -F perm=wa -F key=etcissue
 
--a always,exit -F arch=b32 -F dir=/etc/issue.net -F perm=wa -F key=etcissue
--a always,exit -F arch=b64 -F dir=/etc/issue.net -F perm=wa -F key=etcissue
+-a always,exit -F arch=b32 -F path=/etc/issue.net -F perm=wa -F key=etcissue
+-a always,exit -F arch=b64 -F path=/etc/issue.net -F perm=wa -F key=etcissue
 
 ## System startup scripts
 ### -w /etc/inittab -p wa -k init
@@ -1409,17 +1537,17 @@
 ### OpenSSH
 ### -w /etc/ssh/sshd_config -k sshd
 ### -w /etc/ssh/sshd_config.d -k sshd
--a always,exit -F arch=b32 -F dir=/usr/sbin/sshd -F perm=x -F key=T1021_Remote_Services
--a always,exit -F arch=b64 -F dir=/usr/sbin/sshd -F perm=x -F key=T1021_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/sshd -F perm=x -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/sshd -F perm=x -F key=T1021_Remote_Services
 
--a always,exit -F arch=b32 -F dir=/etc/pam.d/sshd -F perm=wa -F key=T1021_Remote_Services
--a always,exit -F arch=b64 -F dir=/etc/pam.d/sshd -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/pam.d/sshd -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/pam.d/sshd -F perm=wa -F key=T1021_Remote_Services
 
--a always,exit -F arch=b32 -F dir=/etc/ssh/sshd_config -F perm=wa -F key=T1021_Remote_Services
--a always,exit -F arch=b64 -F dir=/etc/ssh/sshd_config -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/ssh/sshd_config -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/ssh/sshd_config -F perm=wa -F key=T1021_Remote_Services
 
--a always,exit -F arch=b32 -F dir=/etc/ssh/ssh_config -F perm=wa -F key=T1021_Remote_Services
--a always,exit -F arch=b64 -F dir=/etc/ssh/ssh_config -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/ssh/ssh_config -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/ssh/ssh_config -F perm=wa -F key=T1021_Remote_Services
 
 -a always,exit -F arch=b32 -F dir=/etc/ssh/sshd_config.d/ -F perm=wa -F key=T1021_Remote_Services
 -a always,exit -F arch=b64 -F dir=/etc/ssh/sshd_config.d/ -F perm=wa -F key=T1021_Remote_Services
@@ -1428,22 +1556,22 @@
 -a always,exit -F arch=b64 -F dir=/etc/ssh/ssh_config.d/ -F perm=wa -F key=T1021_Remote_Services
 
 ### root ssh key tampering
--a always,exit -F arch=b32 -F dir=/root/.ssh -F perm=wa -F key=T1021_Remote_Services
--a always,exit -F arch=b64 -F dir=/root/.ssh -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b32 -F path=/root/.ssh -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/root/.ssh -F perm=wa -F key=T1021_Remote_Services
 
 ### dropbear
 #### https://github.com/mkj/dropbear/tree/master
 -a always,exit -F arch=b32 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
 -a always,exit -F arch=b64 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
 
--a always,exit -F arch=b32 -F dir=/etc/config/dropbear -F perm=wa -F key=T1021_Remote_Services
--a always,exit -F arch=b64 -F dir=/etc/config/dropbear -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/config/dropbear -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/config/dropbear -F perm=wa -F key=T1021_Remote_Services
 
--a always,exit -F arch=b32 -F dir=/etc/default/dropbear -F perm=wa -F key=T1021_Remote_Services
--a always,exit -F arch=b64 -F dir=/etc/default/dropbear -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/default/dropbear -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/default/dropbear -F perm=wa -F key=T1021_Remote_Services
 
--a always,exit -F arch=b32 -F dir=/lib/systemd/system/dropbear.service -F perm=wa -F key=T1021_Remote_Services
--a always,exit -F arch=b64 -F dir=/lib/systemd/system/dropbear.service -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/dropbear.service -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/dropbear.service -F perm=wa -F key=T1021_Remote_Services
 
 # Systemd
 ## T1543 Create or Modify System Process
@@ -1456,8 +1584,8 @@
 -w /usr/lib/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
 
 # -w /bin/systemctl -p x -k T1543_Create_or_Modify_System_Process
--a always,exit -F arch=b32 -F dir=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
--a always,exit -F arch=b64 -F dir=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b32 -F path=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F path=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
 
 # -w /etc/systemd/ -p wa -k T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b32 -F dir=/etc/systemd/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
