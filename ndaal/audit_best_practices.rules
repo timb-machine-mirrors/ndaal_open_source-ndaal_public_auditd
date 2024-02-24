@@ -336,11 +336,11 @@
 ### ausearch
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F arch=b32 -F dir=/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/usr/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/usr/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### PCI-DSS
 ### 10.2.4 Invalid logical access attempts. This is naturally met by pam. You
@@ -354,43 +354,43 @@
 ### aureport
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F arch=b32 -F dir=/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/usr/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/usr/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/aureport -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### aulast
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F arch=b32 -F dir=/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/usr/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/usr/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### aulastlogin
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F arch=b32 -F dir=/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/usr/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/usr/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### auvirt
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F arch=b32 -F dir=/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/usr/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/usr/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 # logrotate
 ## https://github.com/logrotate/logrotate
--a always,exit -F arch=b32 -F dir=/etc/logrotate.conf -F perm=x -F key=T1053_Scheduled Task_Job
--a always,exit -F arch=b64 -F dir=/etc/logrotate.conf -F perm=x -F key=T1053_Scheduled Task_Job
+-a always,exit -F arch=b32 -F path=/etc/logrotate.conf -F perm=x -F key=T1053_Scheduled Task_Job
+-a always,exit -F arch=b64 -F path=/etc/logrotate.conf -F perm=x -F key=T1053_Scheduled Task_Job
 
 -a always,exit -F arch=b32 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled Task_Job
 -a always,exit -F arch=b64 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled Task_Job
@@ -398,8 +398,8 @@
 # journald
 ## https://www.man7.org/linux/man-pages/man5/journald.conf.5.html
 # -w /etc/systemd/journald.conf -p wa -k journald
--a always,exit -F arch=b32 -F dir=/etc/systemd/journald.conf -F perm=wa -F key=journald
--a always,exit -F arch=b64 -F dir=/etc/systemd/journald.conf -F perm=wa -F key=journald
+-a always,exit -F arch=b32 -F path=/etc/systemd/journald.conf -F perm=wa -F key=journald
+-a always,exit -F arch=b64 -F path=/etc/systemd/journald.conf -F perm=wa -F key=journald
 
 # -w /etc/systemd/journald.conf.d/ -p wa -k journald
 -a always,exit -F arch=b32 -F dir=/etc/systemd/journald.conf.d/ -F perm=wa -F key=journald
@@ -424,8 +424,8 @@
 -a always,exit -F arch=b32 -F dir=/usr/share/logwatch/scripts/ -F perm=wa -F key=logwatch
 -a always,exit -F arch=b64 -F dir=/usr/share/logwatch/scripts/ -F perm=wa -F key=logwatch
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/logwatch -F perm=x -F key=logwatch
--a always,exit -F arch=b64 -F dir=/usr/sbin/logwatch -F perm=x -F key=logwatch
+-a always,exit -F arch=b32 -F path=/usr/sbin/logwatch -F perm=x -F key=logwatch
+-a always,exit -F arch=b64 -F path=/usr/sbin/logwatch -F perm=x -F key=logwatch
 
 # Keep an eye on container
 ## Use these rules if you want to log container events
@@ -441,71 +441,71 @@
 
 # Keep an eye on Docker
 
--a always,exit -F arch=b32 -F dir=/usr/bin/docker -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/bin/docker -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/bin/docker -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker -F perm=x -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/docker -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/sbin/docker -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker -F perm=x -F key=docker
 ## macOS
--a always,exit -F arch=b32 -F dir=/usr/local/bin/docker -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/local/bin/docker -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/local/bin/docker -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/local/bin/docker -F perm=x -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/bin/docker-init -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/bin/docker-init -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-init -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-init -F perm=x -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/docker-init -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/sbin/docker-init -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-init -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-init -F perm=x -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/docker-proxy -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/sbin/docker-proxy -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-proxy -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-proxy -F perm=x -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/bin/dockerd -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/bin/dockerd -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/bin/dockerd -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/dockerd -F perm=x -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/dockerd -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/sbin/dockerd -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/sbin/dockerd -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/dockerd -F perm=x -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/ovrouter -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/sbin/ovrouter -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/sbin/ovrouter -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/ovrouter -F perm=x -F key=docker
 
--a always,exit -F arch=b32 -F dir=/var/lib/docker -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/var/lib/docker -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/var/lib/docker -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/var/lib/docker -F perm=x -F key=docker
 
--a always,exit -F arch=b32 -F dir=/etc/docker/ -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F dir=/etc/docker/ -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/etc/docker/ -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/docker/ -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F dir=/lib/systemd/system/docker.service -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F dir=/lib/systemd/system/docker.service -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/docker.service -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/docker.service -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system/docker.service -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system/docker.service -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/docker.service -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/docker.service -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F dir=/lib/systemd/system/docker.socket -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F dir=/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/docker.socket -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F dir=/etc/default/docker -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F dir=/etc/default/docker -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/etc/default/docker -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/default/docker -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F dir=/etc/docker/daemon.json -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F dir=/etc/docker/daemon.json -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/etc/docker/daemon.json -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/docker/daemon.json -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F dir=/etc/init.d/docker -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F dir=/etc/init.d/docker -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/etc/init.d/docker -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/init.d/docker -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/bin/docker-containerd -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/bin/docker-containerd -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-containerd -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-containerd -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/docker-containerd -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/sbin/docker-containerd -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/bin/docker-runc -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/bin/docker-runc -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-runc -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-runc -F perm=x -F key=docker
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/docker-runc -F perm=x -F key=docker
--a always,exit -F arch=b64 -F dir=/usr/sbin/docker-runc -F perm=x -F key=docker
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-runc -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-runc -F perm=x -F key=docker
 
 -w /usr/bin/docker -p wa -k docker
 -w /usr/sbin/docker -p wa -k docker
@@ -645,20 +645,20 @@
 -w /usr/local/bin/crio -p x -k CRI-O
 
 ## lxc
--a always,exit -F arch=b32 -F -F dir=/etc/lxc/default.conf perm=wa -F key=lxc
--a always,exit -F arch=b64 -F dir=/etc/lxc/default.conf perm=wa -F key=lxc
+-a always,exit -F arch=b32 -F -F path=/etc/lxc/default.conf perm=wa -F key=lxc
+-a always,exit -F arch=b64 -F path=/etc/lxc/default.conf perm=wa -F key=lxc
 
--a always,exit -F arch=b32 -F dir=/etc/lxc/ perm=wa -F key=lxc
--a always,exit -F arch=b64 -F dir=/etc/lxc/ perm=wa -F key=lxc
+-a always,exit -F arch=b32 -F path=/etc/lxc/ perm=wa -F key=lxc
+-a always,exit -F arch=b64 -F path=/etc/lxc/ perm=wa -F key=lxc
 
--a always,exit -F arch=b32 -F dir=/usr/bin/lxc-start perm=wa -F key=lxc
--a always,exit -F arch=b64 -F dir=/usr/bin/lxc-start perm=wa -F key=lxc
+-a always,exit -F arch=b32 -F path=/usr/bin/lxc-start perm=wa -F key=lxc
+-a always,exit -F arch=b64 -F path=/usr/bin/lxc-start perm=wa -F key=lxc
 
--a always,exit -F arch=b32 -F dir=/usr/bin/lxc-stop perm=wa -F key=lxc
--a always,exit -F arch=b64 -F dir=/usr/bin/lxc-stop perm=wa -F key=lxc
+-a always,exit -F arch=b32 -F path=/usr/bin/lxc-stop perm=wa -F key=lxc
+-a always,exit -F arch=b64 -F path=/usr/bin/lxc-stop perm=wa -F key=lxc
 
--a always,exit -F arch=b32 -F dir=/usr/bin/lxc-update-config -F key=lxc
--a always,exit -F arch=b64 -F dir=/usr/bin/lxc-update-config -F key=lxc
+-a always,exit -F arch=b32 -F path=/usr/bin/lxc-update-config -F key=lxc
+-a always,exit -F arch=b64 -F path=/usr/bin/lxc-update-config -F key=lxc
 
 ### aks-auditd
 #### kube-system
@@ -676,7 +676,7 @@
 -w /usr/bin/qemu -p x -k qemu
 -w /usr/bin/qemu-system-x86_64 -p x -k qemu-system-x86_64
 
--a always,exit -F dir=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=qemu-bridge-helper
+-a always,exit -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=qemu-bridge-helper
 
 #### qemu on macOS
 ##### https://wiki.qemu.org/Hosts/Mac
@@ -690,16 +690,16 @@
 
 ### UTM 
 #### https://mac.getutm.app/
--a always,exit -F arch=b32 -F dir=/usr/local/bin/utmctl -F perm=x -F key=utm
--a always,exit -F arch=b64 -F dir=/usr/local/bin/utmctl -F perm=x -F key=utm
+-a always,exit -F arch=b32 -F path=/usr/local/bin/utmctl -F perm=x -F key=utm
+-a always,exit -F arch=b64 -F path=/usr/local/bin/utmctl -F perm=x -F key=utm
 
 ### aqemu
 #### https://github.com/tobimensch/aqemu
--a always,exit -F arch=b32 -F dir=/usr/bin/aqemu -F perm=x -F key=aqemu
--a always,exit -F arch=b64 -F dir=/usr/bin/aqemu -F perm=x -F key=aqemu
+-a always,exit -F arch=b32 -F path=/usr/bin/aqemu -F perm=x -F key=aqemu
+-a always,exit -F arch=b64 -F path=/usr/bin/aqemu -F perm=x -F key=aqemu
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/aqemu -F perm=x -F key=aqemu
--a always,exit -F arch=b64 -F dir=/usr/sbin/aqemu -F perm=x -F key=aqemu
+-a always,exit -F arch=b32 -F path=/usr/sbin/aqemu -F perm=x -F key=aqemu
+-a always,exit -F arch=b64 -F path=/usr/sbin/aqemu -F perm=x -F key=aqemu
 
 ### VirtualBox
 #### https://github.com/Virtualbox-OSE/Virtualbox
@@ -832,11 +832,11 @@
 
 ## Splunk
 #### https://www.splunk.com/
--a always,exit -F arch=b32 -F dir=/usr/bin/splunk -F perm=x -F key=splunk
--a always,exit -F arch=b64 -F dir=/usr/bin/splunk -F perm=x -F key=splunk
+-a always,exit -F arch=b32 -F path=/usr/bin/splunk -F perm=x -F key=splunk
+-a always,exit -F arch=b64 -F path=/usr/bin/splunk -F perm=x -F key=splunk
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/splunk -F perm=x -F key=splunk
--a always,exit -F arch=b64 -F dir=/usr/sbin/splunk -F perm=x -F key=splunk
+-a always,exit -F arch=b32 -F path=/usr/sbin/splunk -F perm=x -F key=splunk
+-a always,exit -F arch=b64 -F path=/usr/sbin/splunk -F perm=x -F key=splunk
 
 # Filters
 
@@ -862,15 +862,15 @@
 
 ## VMware tools
 ## enable it if you are using a VMware environment
-#-a exit,never -F arch=b32 -S fork -F success=0 -F dir=/usr/lib/vmware-tools -F subj_type=initrc_t -F exit=-2
-#-a exit,never -F arch=b64 -S fork -F success=0 -F dir=/usr/lib/vmware-tools -F subj_type=initrc_t -F exit=-2
+## https://kb.vmware.com/s/article/1014294
+#-a exit,never -F arch=b32 -S fork -F success=0 -F path=/usr/lib/vmware-tools -F subj_type=initrc_t -F exit=-2
+#-a exit,never -F arch=b64 -S fork -F success=0 -F path=/usr/lib/vmware-tools -F subj_type=initrc_t -F exit=-2
 
 #-a exit,never -F arch=b32 -S all -F exe=/usr/bin/vmtoolsd
 #-a exit,never -F arch=b64 -S all -F exe=/usr/bin/vmtoolsd
 
-### CentOS
-#-a exit,never -F arch=b32 -S fork -F success=0 -F dir=/etc/vmware-tools -F subj_type=initrc_t -F exit=-2
-#-a exit,never -F arch=b64 -S fork -F success=0 -F dir=/etc/vmware-tools -F subj_type=initrc_t -F exit=-2
+#-a exit,never -F arch=b32 -S fork -F success=0 -F dir=/etc/vmware-tools/ -F subj_type=initrc_t -F exit=-2
+#-a exit,never -F arch=b64 -S fork -F success=0 -F dir=/etc/vmware-tools/ -F subj_type=initrc_t -F exit=-2
 
 ## High Volume Event Filter (especially on Linux Workstations)
 
@@ -1677,11 +1677,6 @@
 -w /bin/sudo -p x -k T1169_Sudo
 -w /usr/bin/sudo -p x -k T1169_Sudo
 
-### sudoers
-#### double
-#### -w /etc/sudoers -p rw -k T1169_Sudo
-#### -w /etc/sudoers.d -p rw -k T1169_Sudo
-
 ## Power state
 
 ### shutdown
@@ -1730,55 +1725,55 @@
 -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -F key=T1166_Seuid_and_Setgid
 
 ### ping
--a always,exit -F dir=/bin/ping -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/bin/ping6 -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/ping -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/ping6 -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### umount
--a always,exit -F dir=/bin/umount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/umount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/umount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/umount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### mount
--a always,exit -F dir=/bin/mount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/mount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/mount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/mount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### fusermount
--a always,exit -F dir=/bin/fusermount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/fusermount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/fusermount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/fusermount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 
 ### NFS mount
--a always,exit -F dir=/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### usernetctl
--a always,exit -F dir=/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### pwck
--a always,exit -F dir=/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### wall
--a always,exit -F dir=/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/wall -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/wall -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### netreport
--a always,exit -F dir=/sbin/netreport -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/netreport -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/netreport -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/netreport -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### postdrop
 #### V-72175 - All uses of the postdrop command must be audited.
--a always,exit -F dir=/sbin/postdrop -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/postdrop -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/postdrop -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/postdrop -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### postqueue
 #### V-72177 - All uses of the postqueue command must be audited.
--a always,exit -F dir=/sbin/postqueue -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/postqueue -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/postqueue -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/postqueue -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### polkit
--a always,exit -F dir=/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### System Security Services Daemon (SSSD)
 #### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system-level_authentication_guide/configuring_services
@@ -1797,49 +1792,49 @@
 -w /usr/share/sssd/sssd.api.d/sssd-ipa.conf -p wa -k T1078_Valid_Accounts
 -w /usr/share/sssd/sssd.api.d/sssd-krb5.conf -p wa -k T1078_Valid_Accounts
 
--a always,exit -F dir=/usr/libexec/sssd/p11_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/libexec/sssd/krb5_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/libexec/sssd/ldap_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/libexec/sssd/selinux_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/libexec/sssd/proxy_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/sssd/p11_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/sssd/krb5_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/sssd/ldap_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/sssd/selinux_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/sssd/proxy_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### Xorg
--a always,exit -F dir=/bin/Xorg -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/Xorg -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/Xorg -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/Xorg -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### chfn
--a always,exit -F dir=/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### userhelper
 ### V-72157 - All uses of the userhelper command must be audited.
--a always,exit -F dir=/sbin/userhelper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/userhelper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/userhelper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/userhelper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### staprun
--a always,exit -F dir=/bin/staprun -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/staprun -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/staprun -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/staprun -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### gpasswd
 ### V-72153 - All uses of the gpasswd command must be audited.
--a always,exit -F dir=/bin/gpasswd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/gpasswd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/gpasswd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/gpasswd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### chage
--a always,exit -F dir=/bin/chage -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/chage -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chage -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chage -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### chfn
--a always,exit -F dir=/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### chsh
--a always,exit -F dir=/bin/chsh -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/chsh -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chsh -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chsh -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### dbus
--a always,exit -F dir=/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 -w /usr/share/dbus-1/session.conf -p wa -k T1078_Valid_Accounts
 -w /usr/share/dbus-1/system.conf -p wa -k T1078_Valid_Accounts
@@ -1855,59 +1850,59 @@
 -w /usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -p wa -k freedesktop
 
 ### vte-2.91
--a always,exit -F dir=/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### kde4
--a always,exit -F dir=/usr/libexec/kde4/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/libexec/kde4/kdesud -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/kde4/kdesud -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### setfiles
--a always,exit -F dir=/usr/bin/setfiles -F perm=x -F auid>=500 -F auid!=-1 -F key=-F T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/setfiles -F perm=x -F auid>=500 -F auid!=-1 -F key=-F T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/setfiles -F perm=x -F auid>=500 -F auid!=-1 -F key=-F T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/setfiles -F perm=x -F auid>=500 -F auid!=-1 -F key=-F T1078_Valid_Accounts
 
 ### spice-gtk
--a always,exit -F dir=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
--a always,exit -F dir=/usr/sbin/userdel -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/userdel -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 # V-72159 - All uses of the su command must be audited.
--a always,exit -F dir=/bin/su -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/bin/chgrp -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/su -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chgrp -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 # V-72185 - All uses of the pam_timestamp_check command must be audited.
--a always,exit -F dir=/sbin/pam_timestamp_check -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pam_timestamp_check -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 # V-72151 - All uses of the unix_chkpwd command must be audited.
--a always,exit -F dir=/sbin/unix_chkpwd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/suexec -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/usermod -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/newusers -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/groupdel -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/unix_chkpwd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/suexec -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/newusers -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/groupdel -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 # V-72135 - All uses of the semanage command must be audited.
--a always,exit -F dir=/usr/sbin/semanage -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/sbin/ccreds_validate -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/semanage -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/ccreds_validate -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 # V-72179 - All uses of the ssh-keysign command must be audited.
--a always,exit -F dir=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/rlogin -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rlogin -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 # V-72169 - All uses of the sudoedit command must be audited.
--a always,exit -F dir=/usr/bin/sudoedit -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/at -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/rsh -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/kgrantpty -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/crontab -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/sudoedit -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/at -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rsh -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/kgrantpty -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/crontab -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 # V-72161 - All uses of the sudo command must be audited.
--a always,exit -F dir=/usr/bin/sudo -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/rcp -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/passwd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rcp -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/passwd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
--a always,exit -F dir=/usr/bin/getfacl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/setfacl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/chacl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/getfacl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
--a always,exit -F dir=/usr/bin/chcon -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/newgrp -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/newrole -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F dir=/usr/bin/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/newgrp -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/newrole -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 # V-72137 - All uses of the setsebool command must be audited.
--a always,exit -F dir=/usr/sbin/setsebool -F perm=x -F auid>=500 -F auid!=-1 -F key=V-72137
+-a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=500 -F auid!=-1 -F key=V-72137
 
 ## Media Export Related Events
 ### Ensure auditd Collects Information on Exporting to Media (successful)
@@ -1928,12 +1923,12 @@
 # -w /var/log/wtmp -p wa -k T1108_Redundant_Access
 # -w /var/log/btmp -p wa -k T1108_Redundant_Access
 
--a always,exit -F arch=b32 -F dir=/var/run/utmp -F perm=wa -F key=T1108_Redundant_Access
--a always,exit -F arch=b64 -F dir=/var/run/utmp -F perm=wa -F key=T1108_Redundant_Access
--a always,exit -F arch=b32 -F dir=/var/log/btmp -F perm=wa -F key=T1108_Redundant_Access
--a always,exit -F arch=b64 -F dir=/var/log/btmp -F perm=wa -F key=T1108_Redundant_Access
--a always,exit -F arch=b32 -F dir=/var/log/wtmp -F perm=wa -F key=T1108_Redundant_Access
--a always,exit -F arch=b64 -F dir=/var/log/wtmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b32 -F path=/var/run/utmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b64 -F path=/var/run/utmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b32 -F path=/var/log/btmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b64 -F path=/var/log/btmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b32 -F path=/var/log/wtmp -F perm=wa -F key=T1108_Redundant_Access
+-a always,exit -F arch=b64 -F path=/var/log/wtmp -F perm=wa -F key=T1108_Redundant_Access
 
 ## Discretionary Access Control (DAC) modifications
 ### -a always,exit -F arch=b32 -S chmod -F auid>=1000 -F auid!=-1 -k perm_mod
@@ -1963,7 +1958,7 @@
 ### -a always,exit -F arch=b64 -S removexattr -F auid>=1000 -F auid!=-1 -k perm_mod
 ### -a always,exit -F arch=b64 -S setxattr -F auid>=1000 -F auid!=-1 -k perm_mod
 
--a always,exit -F dir=/home -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
+-a always,exit -F dir=/home/ -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
 
 -a always,exit -F arch=b32 -S chmod -F auid>=500 -F auid!=-1 -F key=T1166_Seuid_and_Setgid
 -a always,exit -F arch=b64 -S chmod -F auid>=500 -F auid!=-1 -F key=T1166_Seuid_and_Setgid
