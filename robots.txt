@@ -589,3 +589,21 @@ gl.experiments = {};
 </body>
 </html>
 
+t.testid = 'js-lazy-loaded-content';
+  });
+}
+
+//]]>
+</script>
+<script nonce="rJapAKYovxhiRJvBSgjVRg==">
+//<![CDATA[
+gl = window.gl || {};
+gl.experiments = {};
+
+
+//]]>
+</script>
+
+</body>
+</html>
+
