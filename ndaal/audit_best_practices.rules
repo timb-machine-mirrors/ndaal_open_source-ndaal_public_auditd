@@ -2648,6 +2648,23 @@
 -a always,exit -F arch=b32 -F path=/bin/rmksh -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/bin/rmksh -F perm=x -F key=susp_shell
 
+### https://elv.sh/
+-a always,exit -F arch=b32 -F path=/bin/elvish -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/bin/elvish -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/sbin/elvish -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/sbin/elvish -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/bin/elvish -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/bin/elvish -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/elvish -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/sbin/elvish -F perm=x -F key=susp_shell
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/elvish -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/elvish -F perm=x -F key=susp_shell
+
 ### https://github.com/xxh/xxh
 -a always,exit -F arch=b32 -F path=/bin/xxh -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/bin/xxh -F perm=x -F key=susp_shell
@@ -2687,7 +2704,6 @@
 
 -a always,exit -F arch=b32 -F path=/usr/bin/zsh -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/bin/zsh -F perm=x -F key=susp_shell
-
 
 -a always,exit -F arch=b32 -F path=/bin/open -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/bin/open -F perm=x -F key=susp_shell
@@ -5143,9 +5159,9 @@
 ## socketcall system calls. For these platforms, comment the rule and add the 
 ## plain system call rules with a filter on PF_INET6.
 
-# -a entry,always -S socketcall -F a0=1 -F a1=10 -k T1043_Commonly_Used_Port
+# -a entry,always -S socketcall -F a0=1 -F a1=10 -F key=T1043_Commonly_Used_Port
 ## Use this line on x86_64, ia64 instead
-# -a entry,always -S socket -F a0=10 -k T1043_Commonly_Used_Port
+# -a entry,always -S socket -F a0=10 -F key=T1043_Commonly_Used_Port
 
 ## Audit the socketcall system call. The filter flag is set to filter for 
 ## a0=5 as the first argument to socketcall, which translates to the accept 
@@ -5154,9 +5170,9 @@
 ## For these platforms, comment the rule and add the plain system call rule 
 ## without argument filtering.
 
-# -a entry,always -S socketcall -F a0=5 -k T1043_Commonly_Used_Port
+# -a entry,always -S socketcall -F a0=5 -F key=T1043_Commonly_Used_Port
 ## Use this line on x86_64, ia64 instead
-# -a entry, always -S accept -k T1043_Commonly_Used_Port
+# -a entry, always -S accept -F key=T1043_Commonly_Used_Port
 
 # ipc system call
 # /usr/include/linux/ipc.h
@@ -5174,9 +5190,9 @@
 ## without argument filtering.
 
 ## msgctl
-# -a entry,always -S ipc -F a0=14 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=14 -F key=T1559_Inter-Process_Communication
 ## msgget
-# -a entry,always -S ipc -F a0=13 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=13 -F key=T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
 -a entry,always -S msgctl -F key=T1559_Inter-Process_Communication
 -a entry,always -S msgget -F key=T1559_Inter-Process_Communication
@@ -5189,13 +5205,13 @@
 ## add the plain system call rules without argument filtering.
 
 ## semctl
-# -a entry,always -S ipc -F a0=3 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=3 -F key=T1559_Inter-Process_Communication
 ## semget
-# -a entry,always -S ipc -F a0=2 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=2 -F key=T1559_Inter-Process_Communication
 ## semop
-# -a entry,always -S ipc -F a0=1 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=1 -F key=T1559_Inter-Process_Communication
 ## semtimedop
-# -a entry,always -S ipc -F a0=4 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=4 -F key=T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
 -a entry,always -S semctl -F key=T1559_Inter-Process_Communication
 -a entry,always -S semget -F key=T1559_Inter-Process_Communication
@@ -5209,9 +5225,9 @@
 ## two rules and add the plain system call rules without argument filtering.
 
 ## shmctl
-# -a entry,always -S ipc -F a0=24 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=24 -F key=T1559_Inter-Process_Communication
 ## shmget
-# -a entry,always -S ipc -F a0=23 -k T1559_Inter-Process_Communication
+# -a entry,always -S ipc -F a0=23 -F key=T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
 -a entry,always -S shmctl -F key=T1559_Inter-Process_Communication
 -a entry,always -S shmget -F key=T1559_Inter-Process_Communication
@@ -5253,12 +5269,12 @@
 
 # Log all commands (Noisy)
 
-# -a always,exit -F arch=b32 -S execve -k T1059_CommandLine_Interface
-# -a always,exit -F arch=b64 -S execve -k T1059_CommandLine_Interface
+# -a always,exit -F arch=b32 -S execve -F key=T1059_CommandLine_Interface
+# -a always,exit -F arch=b64 -S execve -F key=T1059_CommandLine_Interface
 
 ## alternative 
-# -a always,exit -F arch=b64 -F euid>=500 -S execve -k T1059_CommandLine_Interface
-# -a always,exit -F arch=b32 -F euid>=500 -S execve -k T1059_CommandLine_Interface
+# -a always,exit -F arch=b64 -F euid>=500 -S execve -F key=T1059_CommandLine_Interface
+# -a always,exit -F arch=b32 -F euid>=500 -S execve -F key=T1059_CommandLine_Interface
 
 # Kill Process
 ## Note: bash (and many other shells) has a built-in “kill” command which doesn’t 
