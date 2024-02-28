@@ -63,7 +63,7 @@
 # - Federal Information Security Management Act (FISMA)
 # - Payment Card Industry — Data Security Standard (PCI-DSS)
 # - Security Technical Implementation Guides (STIG)
-   
+
 # Audit has also been:
 
 # - Evaluated by National Information Assurance Partnership (NIAP) and 
@@ -821,14 +821,29 @@
 
 ### Parallels Desktop on macOS
 #### https://www.parallels.com/products/desktop/
--w /usr/local/bin/prl_convert -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/prl_disk_tool -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/prl_perf_ctl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/prlcore2dmp -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/prlctl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/prlexec -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/prlsrvctl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /Library/Preferences/Parallels -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prl_convert -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prl_convert -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prl_disk_tool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prl_disk_tool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prl_perf_ctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prl_perf_ctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prlcore2dmp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prlcore2dmp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prlctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prlctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prlexec -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prlexec -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prlsrvctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prlsrvctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/Library/Preferences/Parallels -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/Library/Preferences/Parallels -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 ## Splunk
 #### https://www.splunk.com/
@@ -886,15 +901,12 @@
 -a never,exit -F arch=b32 -F dir=/opt/filebeat/ -F perm=wa -F key=filebeat
 -a never,exit -F arch=b64 -F dir=/opt/filebeat/ -F perm=wa -F key=filebeat
 
-# -w /etc/filebeat/ -p wa -k filebeat
 -a always,exit -F arch=b32 -F dir=/etc/filebeat/ -F perm=wa -F key=filebeat
 -a always,exit -F arch=b64 -F dir=/etc/filebeat/ -F perm=wa -F key=filebeat
 
-# -w /usr/share/filebeat/ -p wa -k filebeat
 -a always,exit -F arch=b32 -F dir=/usr/share/filebeat/ -F perm=wa -F key=filebeat
 -a always,exit -F arch=b64 -F dir=/usr/share/filebeat/ -F perm=wa -F key=filebeat
 
-# -w /usr/share/filebeat/bin/ -p x -k filebeat
 -a always,exit -F arch=b64 -F dir=/usr/share/filebeat/bin/ -F perm=x -F key=filebeat
 -a always,exit -F arch=b32 -F dir=/usr/share/filebeat/bin/ -F perm=x -F key=filebeat
 
@@ -971,15 +983,12 @@
 -a always,exit -F arch=b32 -F dir=/usr/lib/modprobe.d/ -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -F dir=/usr/lib/modprobe.d/ -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 
-# -w /usr/lib/modprobe.d/fbdev-blacklist.conf -p wa -k T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 
-# -w /usr/lib/modprobe.d/aliases.conf -p wa -k T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/aliases.conf -F key=T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/aliases.conf -F key=T1215_Kernel_Modules_and_Extensions
 
-# -w /usr/lib/modprobe.d/systemd.conf -p wa -k T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/systemd.conf -F key=T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/systemd.conf -F key=T1215_Kernel_Modules_and_Extensions
 
@@ -1038,7 +1047,8 @@
 -a always,exit -F arch=b64 -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
 
 ### timesyncd
--w /etc/systemd/timesyncd.conf -p wa -k T1124_System_Time_Discovery
+-a always,exit -F arch=b32 -F path=/etc/systemd/timesyncd.conf -F perm=wa -F key=T1124_System_Time_Discovery
+-a always,exit -F arch=b64 -F path=/etc/systemd/timesyncd.conf -F perm=wa -F key=T1124_System_Time_Discovery
 
 ### utimes
 # -a always,exit -F arch=b32 -S utimes -F key=time
@@ -1050,7 +1060,6 @@
 ### utimensat
 -a always,exit -F arch=b32 -S utimensat -F key=T1070.006_Indicator_Removal_Timestomp
 -a always,exit -F arch=b64 -S utimensat -F key=T1070.006_Indicator_Removal_Timestomp
-
 
 ### Local time zone
 -a always,exit -F arch=b32 -F path=/etc/localtime -F perm=wa -F key=localtime
@@ -1383,13 +1392,11 @@
 -a always,exit -F arch=b64 -S connect -F a2=28 -F success=1 -F key=network_connect_6
 
 ### Changes to other files
-# -w /etc/network/ -p wa -k network
 -a always,exit -F arch=b32 -F dir=/etc/network/ -F perm=wa -F key=network_modifications
 -a always,exit -F arch=b64 -F dir=/etc/network/ -F perm=wa -F key=network_modifications
 
 -a always,exit -F arch=b32 -F dir=/etc/NetworkManager/ -F perm=wa -F key=network_modifications
 -a always,exit -F arch=b64 -F dir=/etc/NetworkManager/ -F perm=wa -F key=network_modifications
-
 
 ## T1016 System Network Configuration Discovery
 
@@ -1471,9 +1478,14 @@
 ### -w /etc/init.d/ -p wa -k init
 ### -w /etc/init/ -p wa -k init
 
--w /etc/inittab -p wa -k T1053.003_Scheduled_Task_Job_Cron
--w /etc/init.d/ -p wa -k T1053.003_Scheduled_Task_Job_Cron
--w /etc/init/ -p wa -k T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/inittab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/inittab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+
+-a always,exit -F arch=b32 -F dir=/etc/init.d/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/init.d/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron 
+
+-a always,exit -F arch=b32 -F dir=/etc/init/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/init/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron 
 
 ## Library search paths
 ### https://www.man7.org/linux/man-pages/man8/ld.so.8.html
@@ -1481,10 +1493,17 @@
 # -w /etc/ld.so.conf -p wa -k libpath
 # -w /etc/ld.so.conf.d/ -p wa -k libpath
 
--w /etc/ld.so.conf -p wa -k T1055_Process_Injection
--w /etc/ld.so.conf.d/ -p wa -k T1055_Process_Injection
--w /etc/ld.so.conf.d/libc.conf -p wa -k T1055_Process_Injection
--w /etc/ld.so.conf.d/x86_64-linux-gnu.conf -p wa -k T1055_Process_Injection
+-a always,exit -F arch=b32 -F path=/etc/ld.so.conf -F perm=wa -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/etc/ld.so.conf -F perm=wa -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F dir=/etc/ld.so.conf.d/ -F perm=wa -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F dir=/etc/ld.so.conf.d/ -F perm=wa -F key=T1055_Process_Injection 
+
+-a always,exit -F arch=b32 -F path=/etc/ld.so.conf.d/libc.conf -F perm=wa -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/etc/ld.so.conf.d/libc.conf -F perm=wa -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/etc/ld.so.conf.d/x86_64-linux-gnu.conf -F perm=wa -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/etc/ld.so.conf.d/x86_64-linux-gnu.conf -F perm=wa -F key=T1055_Process_Injection
 
 ## Systemwide library preloads (LD_PRELOAD)
 
@@ -1493,45 +1512,76 @@
 
 ## Pam configuration
 ### T1556 Modify Authentication Process
+-a always,exit -F arch=b32 -F path=/etc/pam.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/pam.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 
--w /etc/pam.conf -p wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/etc/security/limits.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/limits.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 
--w /etc/security/limits.conf -p wa -k T1556_Modify_Authentication_Process
--w /etc/security/limits.d/ -p wa -k T1556_Modify_Authentication_Process
--w /etc/security/pam_env.conf -p wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/etc/security/pam_env.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/pam_env.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+
+-a always,exit -F arch=b32 -F dir=/etc/security/limits.d/ -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F dir=/etc/security/limits.d/ -F perm=wa -F key=T1556_Modify_Authentication_Process
 
 #### namespace
--w /etc/security/namespace.conf -p wa -k T1556_Modify_Authentication_Process
--w /etc/security/namespace.d/ -p wa -k T1556_Modify_Authentication_Process
--w /etc/security/namespace.init -p wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/etc/security/namespace.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/namespace.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+
+-a always,exit -F arch=b32 -F path=/etc/security/namespace.init -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/namespace.init -F perm=wa -F key=T1556_Modify_Authentication_Process
+
+-a always,exit -F arch=b32 -F dir=/etc/security/namespace.d/ -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F dir=/etc/security/namespace.d/ -F perm=wa -F key=T1556_Modify_Authentication_Process
 
 ### pam_unix.so
--w /usr/lib64/security/pam_unix.so -p wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/usr/lib64/security/pam_unix.so -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/usr/lib64/security/pam_unix.so -F perm=wa -F key=T1556_Modify_Authentication_Process
 
 ### pam.d
--w /etc/pam.d/common-password -p wa -k T1201_Password_Policy_Discovery
--w /etc/pam.d/ -p wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/etc/pam.d/common-password -F perm=wa -F key=T1201_Password_Policy_Discovery
+-a always,exit -F arch=b64 -F path=/etc/pam.d/common-password -F perm=wa -F key=T1201_Password_Policy_Discovery
+
+-a always,exit -F arch=b32 -F dir=/etc/pam.d/ -F perm=wa -F key=T1201_Password_Policy_Discovery
+-a always,exit -F arch=b64 -F dir=/etc/pam.d/ -F perm=wa -F key=T1201_Password_Policy_Discovery
 
 ### others
+-a always,exit -F arch=b32 -F path=/etc/security/sepermit.conf -F perm=wa -k T1071_Standard_Application_Layer_Protocol
+-a always,exit -F arch=b64 -F path=/etc/security/sepermit.conf -F perm=wa -k T1071_Standard_Application_Layer_Protocol
 
--w /etc/security/sepermit.conf -p wa -k T1071_Standard_Application_Layer_Protocol
--w /etc/security/time.conf -p wa -k T1071_Standard_Application_Layer_Protocol
+-a always,exit -F arch=b32 -F path=/etc/security/time.conf -F perm=wa -k T1071_Standard_Application_Layer_Protocol
+-a always,exit -F arch=b64 -F path=/etc/security/time.conf -F perm=wa -k T1071_Standard_Application_Layer_Protocol
 
--w /etc/security/access.conf -p wa -k T1556_Modify_Authentication_Process
--w /etc/security/group.conf -p wa -k T1556_Modify_Authentication_Process
--w /etc/security/user.conf -p wa -k T1556_Modify_Authentication_Process
--w /etc/security/faillock.conf -p wa -k T1556_Modify_Authentication_Process
--w /etc/security/pwquality.conf -p wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/etc/security/access.conf -F perm=wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/access.conf -F perm=wa -k T1556_Modify_Authentication_Process
+
+-a always,exit -F arch=b32 -F path=/etc/security/group.conf -F perm=wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/group.conf -F perm=wa -k T1556_Modify_Authentication_Process
+
+-a always,exit -F arch=b32 -F path=/etc/security/user.conf -F perm=wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/user.conf -F perm=wa -k T1556_Modify_Authentication_Process
+
+-a always,exit -F arch=b32 -F path=/etc/security/faillock.conf -F perm=wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/faillock.conf -F perm=wa -k T1556_Modify_Authentication_Process
+
+-a always,exit -F arch=b32 -F path=/etc/security/pwquality.conf -F perm=wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/pwquality.conf -F perm=wa -k T1556_Modify_Authentication_Process
 
 ## Mail configuration
--w /etc/aliases -p wa -k mail
+-a always,exit -F arch=b32 -F path=/etc/aliases -F perm=wa -k mail
+-a always,exit -F arch=b64 -F path=/etc/aliases -F perm=wa -k mail
 
 ### https://www.postfix.org/
--w /etc/postfix/ -p wa -k mail
+-a always,exit -F arch=b32 -F dir=/etc/postfix/ -F perm=wa -k mail
+-a always,exit -F arch=b64 -F dir=/etc/postfix/ -F perm=wa -k mail
 
 ### https://www.exim.org/
--w /etc/exim4/ -p wa -k mail
--w /etc/smtpd/smtpd.conf -p wa -k mail
+-a always,exit -F arch=b32 -F path=/etc/smtpd/smtpd.conf -F perm=wa -k mail
+-a always,exit -F arch=b64 -F path=/etc/smtpd/smtpd.conf -F perm=wa -k mail
+
+-a always,exit -F arch=b32 -F dir=/etc/exim4/ -F perm=wa -k mail
+-a always,exit -F arch=b64 -F dir=/etc/exim4/ -F perm=wa -k mail
+
 
 ## SSH configuration
 ### OpenSSH
@@ -1561,9 +1611,6 @@
 
 ### dropbear
 #### https://github.com/mkj/dropbear/tree/master
--a always,exit -F arch=b32 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
--a always,exit -F arch=b64 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
-
 -a always,exit -F arch=b32 -F path=/etc/config/dropbear -F perm=wa -F key=T1021_Remote_Services
 -a always,exit -F arch=b64 -F path=/etc/config/dropbear -F perm=wa -F key=T1021_Remote_Services
 
@@ -1573,54 +1620,42 @@
 -a always,exit -F arch=b32 -F path=/lib/systemd/system/dropbear.service -F perm=wa -F key=T1021_Remote_Services
 -a always,exit -F arch=b64 -F path=/lib/systemd/system/dropbear.service -F perm=wa -F key=T1021_Remote_Services
 
+-a always,exit -F arch=b32 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
+
 # Systemd
 ## T1543 Create or Modify System Process
 ## -w /bin/systemctl -p x -k systemd
 ## -w /etc/systemd/ -p wa -k systemd
 
--w /bin/systemctl -p x -k T1543_Create_or_Modify_System_Process
--w /etc/systemd/ -p wa -k T1543_Create_or_Modify_System_Process
--w /etc/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
--w /usr/lib/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
-
-# -w /bin/systemctl -p x -k T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b32 -F path=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b64 -F path=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
 
-# -w /etc/systemd/ -p wa -k T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b32 -F dir=/etc/systemd/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b64 -F dir=/etc/systemd/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
-# -w /etc/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b32 -F dir=/etc/systemd/system/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b64 -F dir=/etc/systemd/system/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
-# -w /usr/lib/systemd/system/ -p wa -k T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
 ## https://systemd.network/systemd.generator.html
-# -w /etc/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
 -a always,exit -F arch=b32 -F dir=/etc/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 -a always,exit -F arch=b64 -F dir=/etc/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
-# -w /usr/local/lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
 -a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 -a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
-# -w /usr/lib/systemd/system-generators -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system-generators -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system-generators -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
-# -w /etc/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
 -a always,exit -F arch=b32 -F dir=/etc/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 -a always,exit -F arch=b64 -F dir=/etc/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
-# -w /usr/local/lib/systemd/user-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
 -a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 -a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
-# -w /lib/systemd/system-generators/ -p wa -k T1543_Create_or_Modify_System_Process_Systemd_Generator
 -a always,exit -F arch=b32 -F dir=/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 -a always,exit -F arch=b64 -F dir=/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
 
@@ -1629,11 +1664,9 @@
 ### other than administrator action. All changes to MAC policy should be audited.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_mac_modification
 
-# -w /etc/selinux/ -p wa -k MAC-policy
 -a always,exit -F arch=b32 -F dir=/etc/selinux/ -F perm=wa -F key=MAC-policy
 -a always,exit -F arch=b64 -F dir=/etc/selinux/ -F perm=wa -F key=MAC-policy
 
-# -w /usr/share/selinux/ -p wa -k MAC-policy
 -a always,exit -F arch=b32 -F dir=/usr/share/selinux/ -F perm=wa -F key=MAC-policy
 -a always,exit -F arch=b64 -F dir=/usr/share/selinux/ -F perm=wa -F key=MAC-policy
 
@@ -1669,31 +1702,53 @@
 ### -w /etc/sudoers -p rw -k priv_esc
 ### -w /etc/sudoers.d -p rw -k priv_esc
 
-### su
--w /bin/su -p x -k T1169_Sudo
--w /usr/bin/su -p x -k T1169_Sudo
+-a always,exit -F arch=b32 -F path=/bin/su -F perm=x -k T1169_Sudo
+-a always,exit -F arch=b64 -F path=/bin/su -F perm=x -k T1169_Sudo
+
+-a always,exit -F arch=b32 -F path=/usr/bin/su -F perm=x -k T1169_Sudo
+-a always,exit -F arch=b64 -F path=/usr/bin/su -F perm=x -k T1169_Sudo
 
 ### sudo
--w /bin/sudo -p x -k T1169_Sudo
--w /usr/bin/sudo -p x -k T1169_Sudo
+-a always,exit -F arch=b32 -F path=/bin/sudo -F perm=x -k T1169_Sudo
+-a always,exit -F arch=b64 -F path=/bin/sudo -F perm=x -k T1169_Sudo
+
+-a always,exit -F arch=b32 -F path=/usr/bin/sudo -F perm=x -k T1169_Sudo
+-a always,exit -F arch=b64 -F path=/usr/bin/sudo -F perm=x -k T1169_Sudo
+
+### sudoers
+#### double
+#### -w /etc/sudoers -p rw
+#### -w /etc/sudoers.d -p rw
 
 ## Power state
 
 ### shutdown
--w /sbin/shutdown -p x -k power
--w /usr/sbin/shutdown -p x -k power
+-a always,exit -F arch=b32 -F path=/sbin/shutdown -F perm=x -k power
+-a always,exit -F arch=b64 -F path=/sbin/shutdown -F perm=x -k power
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/shutdown -F perm=x -k power
+-a always,exit -F arch=b64 -F path=/usr/sbin/shutdown -F perm=x -k power
 
 ### poweroff
--w /sbin/poweroff -p x -k power
--w /usr/sbin/poweroff -p x -k power
+-a always,exit -F arch=b32 -F path=/sbin/poweroff -F perm=x -k power
+-a always,exit -F arch=b64 -F path=/sbin/poweroff -F perm=x -k power
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/poweroff -F perm=x -k power
+-a always,exit -F arch=b64 -F path=/usr/sbin/poweroff -F perm=x -k power
 
 ### reboot
--w /sbin/reboot -p x -k power
--w /usr/sbin/reboot -p x -k power
+-a always,exit -F arch=b32 -F path=/sbin/reboot -F perm=x -k power
+-a always,exit -F arch=b64 -F path=/sbin/reboot -F perm=x -k power
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/reboot -F perm=x -k power
+-a always,exit -F arch=b64 -F path=/usr/sbin/reboot -F perm=x -k power
 
 ### halt
--w /sbin/halt -p x -k power
--w /usr/sbin/halt -p x -k power
+-a always,exit -F arch=b32 -F path=/sbin/halt -F perm=x -k power
+-a always,exit -F arch=b64 -F path=/sbin/halt -F perm=x -k power
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/halt -F perm=x -k power
+-a always,exit -F arch=b64 -F path=/usr/sbin/halt -F perm=x -k power
 
 ## Pre-OS Boot
 ### https://attack.mitre.org/techniques/T1542/003/
