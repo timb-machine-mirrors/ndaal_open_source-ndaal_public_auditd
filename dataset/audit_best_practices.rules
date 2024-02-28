@@ -1833,25 +1833,53 @@
 ### System Security Services Daemon (SSSD)
 #### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system-level_authentication_guide/configuring_services
 #### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/configuring_authentication_and_authorization_in_rhel/index
+-a always,exit -F arch=b32 -F path=/etc/nsswitch.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/nsswitch.conf -F perm=wa -k T1078_Valid_Accounts
 
--w /etc/nsswitch.conf -p wa -k T1078_Valid_Accounts
--w /etc/sssd/sssd.conf -p wa -k T1078_Valid_Accounts
--w /etc/openldap/ldap.conf -p wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/etc/sssd/sssd.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/sssd/sssd.conf -F perm=wa -k T1078_Valid_Accounts
 
--w /usr/share/sssd/sssd.api.conf -p wa -k T1078_Valid_Accounts
--w /usr/share/sssd/sssd.api.d/sssd-ad.conf -p wa -k T1078_Valid_Accounts
--w /usr/share/sssd/sssd.api.d/sssd-simple.conf -p wa -k T1078_Valid_Accounts
--w /usr/share/sssd/sssd.api.d/sssd-proxy.conf -p wa -k T1078_Valid_Accounts
--w /usr/share/sssd/sssd.api.d/sssd-files.conf -p wa -k T1078_Valid_Accounts
--w /usr/share/sssd/sssd.api.d/sssd-ldap.conf -p wa -k T1078_Valid_Accounts
--w /usr/share/sssd/sssd.api.d/sssd-ipa.conf -p wa -k T1078_Valid_Accounts
--w /usr/share/sssd/sssd.api.d/sssd-krb5.conf -p wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/etc/openldap/ldap.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/openldap/ldap.conf -F perm=wa -k T1078_Valid_Accounts
 
--a always,exit -F path=/usr/libexec/sssd/p11_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/sssd/krb5_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/sssd/ldap_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/sssd/selinux_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/sssd/proxy_child -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.conf -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-ad.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-ad.conf -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-simple.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-simple.conf -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-proxy.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-proxy.conf -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-files.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-files.conf -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-ldap.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-ldap.conf -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-ipa.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-ipa.conf -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-krb5.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-krb5.conf -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/sssd/p11_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/libexec/sssd/p11_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/sssd/krb5_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/libexec/sssd/krb5_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/sssd/ldap_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/libexec/sssd/ldap_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/sssd/selinux_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/libexec/sssd/selinux_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/sssd/proxy_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/libexec/sssd/proxy_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### Xorg
 -a always,exit -F path=/bin/Xorg -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
@@ -1896,13 +1924,23 @@
 
 ### freedesktop
 #### https://freedesktop.org/
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf -F perm=wa -k freedesktop
 
--w /usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf -p wa -k freedesktop
--w /usr/share/dbus-1/system.d/org.freedesktop.login1.conf -p wa -k freedesktop
--w /usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf -p wa -k freedesktop
--w /usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -p wa -k freedesktop
--w /usr/share/dbus-1/system.d/org.freedesktop.network1.conf -p wa -k freedesktop
--w /usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -p wa -k freedesktop
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.login1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.login1.conf -F perm=wa -k freedesktop
+
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf -F perm=wa -k freedesktop
+
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -F perm=wa -k freedesktop
+
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.network1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.network1.conf -F perm=wa -k freedesktop
+
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -F perm=wa -k freedesktop
 
 ### vte-2.91
 -a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
