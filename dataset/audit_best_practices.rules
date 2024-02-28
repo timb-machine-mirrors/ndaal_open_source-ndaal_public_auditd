@@ -1947,12 +1947,15 @@
 -a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### kde4
--a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/kde4/kdesud -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/kde4/kdesud -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### setfiles
--a always,exit -F path=/usr/bin/setfiles -F perm=x -F auid>=500 -F auid!=-1 -F key=-F T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/setfiles -F perm=x -F auid>=500 -F auid!=-1 -F key=-F T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/bin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-F T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-F T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-F T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-F T1078_Valid_Accounts
 
 ### spice-gtk
 -a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
