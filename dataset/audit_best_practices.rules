@@ -22,12 +22,12 @@
 #     https://github.com/Neo23x0/auditd
 # Best Practice Auditd Configuration by ndaal
 #     https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/tree/main/ndaal
-
+#
 # Audit does not provide additional security to your system; rather, it can
 # be used to discover violations of security policies used on your system.
 # These violations can further be prevented by additional security measures
 # such as SELinux.
-
+#
 # Linux Audit
 # The Linux Audit system provides a way to track security-relevant 
 # information on your system. Based on pre-configured rules, Audit 
@@ -35,10 +35,10 @@
 # are happening on your system as possible. This information is crucial for 
 # mission-critical environments to determine the violator of the security 
 # policy and the actions they performed.
-
+#
 # The following list summarizes some of the information that Audit is 
 # capable of recording in its log files:
-
+#
 # - Date and time, type, and outcome of an event.
 # - Sensitivity labels of subjects and objects.
 # - Association of an event with the identity of the user who triggered the
@@ -51,11 +51,11 @@
 # - Attempts to import or export information into or from the system.
 # - Include or exclude events based on user identity, subject and object 
 #   labels, and other attributes.
- 
+#
 # The use of the Audit system is also a requirement for a number of 
 # security-related certifications. Audit is designed to meet or exceed 
 # the requirements of the following certifications or compliance guides:
-
+#
 # - Controlled Access Protection Profile (CAPP)
 # - Labeled Security Protection Profile (LSPP)
 # - Rule Set Base Access Control (RSBAC)
@@ -63,33 +63,33 @@
 # - Federal Information Security Management Act (FISMA)
 # - Payment Card Industry — Data Security Standard (PCI-DSS)
 # - Security Technical Implementation Guides (STIG)
-
+#
 # Audit has also been:
-
+#
 # - Evaluated by National Information Assurance Partnership (NIAP) and 
 #   Best Security Industries (BSI).
 # - Certified to LSPP/CAPP/RSBAC/EAL4+ on Red Hat Enterprise Linux 5.
 # - Certified to Operating System Protection Profile / Evaluation 
 #   Assurance Level 4+ (OSPP/EAL4+) on Red Hat Enterprise Linux 6.
-
+#
 # SUSE
 # https://documentation.suse.com/sles/15-SP5/html/SLES-all/cha-audit-comp.html
-
+#
 # USAGE
 # =====
-
+#
 # See the man pages for audit, auditctl, audit.rules, ausearch, and aureport.
-
+#
 # DISCUSSION
 # ==========
 ## Original lkml thread(s): 
 ## - https://marc.info/?t=107815888100001&r=1&w=2
 ## - https://marc.info/?t=107901570800002&r=1&w=2
-
+#
 # There is a linux audit mail list where any question whether kernel design,
 # setup and configuration, or usage can be discussed:
 # http://www.redhat.com/mailman/listinfo/linux-audit
-
+#
 # https://github.com/Neo23x0/auditd/issues/98
 ## 
 ## sed -i'' 's/\/opt\/filebeat/\/usr\/bin\/filebeat/g' /etc/auditbeat/audit.rules.d/audit.rules
@@ -109,14 +109,14 @@
 ## sed -i'' 's/\ \/sbin\/ip6tables/\ \/usr\/sbin\/ip6tables/g' /etc/auditbeat/audit.rules.d/audit.rules
 ## sed -i'' 's/\ \/sbin\/ifconfig/\ \/usr\/sbin\/ifconfig/g' /etc/auditbeat/audit.rules.d/audit.rules
 ## sed -i'' 's/\ \/sbin\/xtables-nft-multi/\ \/usr\/sbin\/xtables-nft-multi/g' /etc/auditbeat/audit.rules.d/audit.rules
-
+#
 ## for E in $(grep '/bin/\|/sbin/' ./audit.rules | grep -o '\/.*/[[:alnum:]]*'); do
 ## if [ ! -e $E ] && [ -e /usr$E ]; then echo "Diff $E"; fi
 ## if [ -e $E ] && [ ! -e /usr$E ]; then echo "Norm $E"; fi
 ## if [ ! -e $E ] && [ ! -e /usr$E ]; then echo "Nope $E"; fi
 ## if [ -e $E ] && [ -e /usr$E ]; then echo "Both $E"; fi; 
 ## done
-
+#
 # b32 vs b32, b64
 # At a minimum, the audit system should collect file permission changes for all users and root. 
 # Note that the "-F arch=b32" lines should be present even on a 64 bit system. These commands identify 
@@ -128,7 +128,7 @@
 ## 
 ## https://www.stigviewer.com/stig/oracle_linux_6/2021-12-03/finding/V-208899
 ## If the system is 64-bit and does not return a rule for both "b32" and "b64" architectures, this is a finding.
-
+#
 # Remove any existing rules
 -D
 
@@ -170,8 +170,8 @@
 #-a never,user -F subj_type=crond_t
 
 ## https://chrony-project.org/
-
--w /etc/chrony/chrony.conf -p wa -k T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 
 ### This prevents chrony from overwhelming the logs
 -a never,exit -F arch=x86_64 -S adjtimex -F auid=-1 -F uid=chrony -F subj_type=chronyd_t
@@ -268,8 +268,8 @@
 ## Auditd configuration
 ### Modifications to audit configuration that occur while the audit collection functions are operating
 
--a always,exit -F arch=b32 -F dir=/etc/audit/auditd.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/etc/audit/auditd.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/audit/auditd.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/auditd.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F dir=/etc/audit/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/etc/audit/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
@@ -277,14 +277,14 @@
 -a always,exit -F arch=b32 -F dir=/etc/audit/plugins.d/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/etc/audit/plugins.d/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/etc/audit/plugins.d/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/etc/audit/plugins.d/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/audit/plugins.d/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/plugins.d/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/etc/audit/plugins.d/af_unix.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/etc/audit/plugins.d/af_unix.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/audit/plugins.d/af_unix.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/plugins.d/af_unix.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/etc/libaudit.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/etc/libaudit.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/libaudit.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/libaudit.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F dir=/etc/audisp/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/etc/audisp/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
@@ -294,30 +294,30 @@
 
 ## Monitor for use of audit management tools
 ### auditd
--a always,exit -F arch=b32 -F dir=/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log 
--a always,exit -F arch=b64 -F dir=/usr/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/usr/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log 
+-a always,exit -F arch=b64 -F path=/usr/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### auditctl
--a always,exit -F arch=b32 -F dir=/sbin/auditctl -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/sbin/auditctl -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/auditctl -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/auditctl -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/auditctl -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/usr/sbin/auditctl -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/usr/sbin/auditctl -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/auditctl -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### augenrules
--a always,exit -F arch=b32 -F dir=/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/usr/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/usr/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ## auditbeat
 ### https://www.elastic.co/guide/en/beats/auditbeat/index.html
--a always,exit -F arch=b32 -F dir=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log 
+-a always,exit -F arch=b32 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log 
 
 -a always,exit -F arch=b32 -F dir=/etc/beat/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/etc/beat/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
@@ -3559,8 +3559,11 @@
 ## dig
 ### T1018_Remote_System_Discovery
 ### https://github.com/polarityio/dig
--w /usr/bin/dig -p x -k T1018_Remote_System_Discovery
--w /usr/sbin/dig -p x -k T1018_Remote_System_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/dig -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/dig -F perm=x -F key=T1018_Remote_System_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dig -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/dig -F perm=x -F key=T1018_Remote_System_Discovery
 
 -a always,exit -F arch=b32 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
@@ -3779,28 +3782,29 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/tree -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/tree -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/bin/tree -F perm=x -F key=T1083_File_and_Directory_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/tree -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/tree -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/tree -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ### find
 -a always,exit -F arch=b32 -F path=/usr/bin/find -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/find -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/bin/find -F perm=x -F key=T1083_File_and_Directory_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/find -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/find -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/find -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ### locate
 -a always,exit -F arch=b32 -F path=/usr/bin/locate -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/locate -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/bin/locate -F perm=x -F key=T1083_File_and_Directory_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/locate -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/locate -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/locate -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ### pwd
 -a always,exit -F arch=b32 -F path=/usr/bin/pwd -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/pwd -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-## T1135 Network Share Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/pwd -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/pwd -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## T1135 Network Share Discovery
 
