@@ -582,8 +582,11 @@
 ## Keep an eye on podman
 ### https://github.com/containers/podman
 ### https://podman.io/
--w /usr/bin/podman -k podman
--w /usr/sbin/podman -k podman
+-a always,exit -F arch=b32 -F path=/usr/bin/podman -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/bin/podman -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/podman -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/sbin/podman -F perm=wa -F key=podman
 
 -w /etc/containers/registries.conf -p wa -k podman
 -w /etc/containers/storage.conf -p wa -k podman
@@ -610,7 +613,12 @@
 
 ### podman on SUSE SLES
 #### https://documentation.suse.com/en-us/sle-containers/all/html/SLE-container-guide/cha-podman-overview.html
--w /usr/bin/podman -p wa -k podman
+-a always,exit -F arch=b32 -F path=/usr/bin/podman -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/bin/podman -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/podman -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/sbin/podman -F perm=wa -F key=podman
+
 -w /usr/lib/systemd/system/podman-auto-update.service -p wa -k podman
 -w /usr/lib/systemd/system/podman-auto-update.timer -p wa -k podman
 -w /usr/lib/systemd/system/podman-restart.service -p wa -k podman
@@ -626,7 +634,12 @@
 
 ### podman on Red Hat RHEL
 #### https://www.redhat.com/en/blog/working-linux-containers-rhel-8-podman-image-builder-and-web-console
--w /usr/bin/podman -p wa -k podman
+-a always,exit -F arch=b32 -F path=/usr/bin/podman -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/bin/podman -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/podman -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/sbin/podman -F perm=wa -F key=podman
+
 -w /usr/lib/systemd/system/io.podman.service -p wa -k podman
 -w /usr/lib/systemd/system/io.podman.socket -p wa -k podman
 -w /usr/lib/systemd/user/io.podman.service -p wa -k podman
@@ -671,22 +684,43 @@
 
 ### qemu
 #### https://gitlab.com/qemu-project/qemu
--w /usr/bin/qemu-img -p x -k qemu-img
--w /usr/bin/qemu-kvm -p x -k qemu-kvm
--w /usr/bin/qemu -p x -k qemu
--w /usr/bin/qemu-system-x86_64 -p x -k qemu-system-x86_64
+-a always,exit -F arch=b32 -F path=/usr/bin/qemu-img -F perm=x -F key=qemu-img
+-a always,exit -F arch=b64 -F path=/usr/bin/qemu-img -F perm=x -F key=qemu-img
 
--a always,exit -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=qemu-bridge-helper
+-a always,exit -F arch=b32 -F path=/usr/bin/qemu-kvm -F perm=x -F key=qemu-kvm
+-a always,exit -F arch=b64 -F path=/usr/bin/qemu-kvm -F perm=x -F key=qemu-kvm
+
+-a always,exit -F arch=b32 -F path=/usr/bin/qemu -F perm=x -F key=qemu
+-a always,exit -F arch=b64 -F path=/usr/bin/qemu -F perm=x -F key=qemu
+
+-a always,exit -F arch=b32 -F path=/usr/bin/qemu-system-x86_64 -F perm=x -F key=qemu-system-x86_64
+-a always,exit -F arch=b64 -F path=/usr/bin/qemu-system-x86_64 -F perm=x -F key=qemu-system-x86_64
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=qemu-bridge-helper
+-a always,exit -F arch=b64 -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=qemu-bridge-helper
 
 #### qemu on macOS
 ##### https://wiki.qemu.org/Hosts/Mac
--w /usr/local/bin/qemu-edid -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/qemu-img -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/qemu-io -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/qemu-nbd -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/qemu-storage-daemon -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/qemu-system-x86_64 -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/qemu-system-arm -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-edid -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-edid -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-io -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-io -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-nbd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-nbd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-storage-daemon -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-storage-daemon -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-system-x86_64 -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-system-x86_64 -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-system-arm -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-system-arm -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 ### UTM 
 #### https://mac.getutm.app/
@@ -5371,8 +5405,8 @@
 # -a always,exit -F arch=b64 -S execve -F key=T1059_CommandLine_Interface
 
 ## alternative 
-# -a always,exit -F arch=b64 -F euid>=500 -S execve -F key=T1059_CommandLine_Interface
 # -a always,exit -F arch=b32 -F euid>=500 -S execve -F key=T1059_CommandLine_Interface
+# -a always,exit -F arch=b64 -F euid>=500 -S execve -F key=T1059_CommandLine_Interface
 
 # Kill Process
 ## Note: bash (and many other shells) has a built-in “kill” command which doesn’t 
