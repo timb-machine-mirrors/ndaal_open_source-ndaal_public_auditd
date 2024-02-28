@@ -3045,7 +3045,7 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/pip -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/local/bin/pip -F perm=x -F key=T1072_Third_Party_Software
 
--a always,exit -F arch=b32 -F pathr=/usr/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
 
 ### macOS
@@ -3073,7 +3073,7 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/python2 -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/sbin/python2 -F perm=x -F key=T1072_Third_Party_Software
 
--a always,exit -F arch=b32 -F pathr=/usr/bin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/bin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
@@ -3149,8 +3149,8 @@
 -a always,exit -F arch=b32 -F dir=/etc/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F dir=/etc/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
 
--a always,exit -F arch=b32 -F path=/usr/share/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/share/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/usr/share/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F dir=/usr/share/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
 
 ## brew on macOS (brew installs)
 ### T1072 third party software
@@ -3431,9 +3431,11 @@
 ## -a always,exit -F arch=b64 -S accept,connect -F key=external-access
 
 ## T1057 Process Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/ps -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ps -F perm=x -k T1057_Process_Discovery
 
--w /usr/bin/ps -p x -k T1057_Process_Discovery
--w /usr/bin/top -p x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/top -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/top -F perm=x -k T1057_Process_Discovery    
 
 ### atop
 #### T1057_Process_Discovery
