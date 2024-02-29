@@ -634,13 +634,13 @@
 
 ### macOS
 -w /usr/local/bin/podman -p x -k podman
--w /usr/lib/systemd/system/podman-auto-update.service -k podman
--w /usr/lib/systemd/system/podman-auto-update.timer -k podman
--w /usr/lib/systemd/system/podman-restart.service -k podman
--w /usr/lib/systemd/system/podman.service -k podman
--w /usr/lib/systemd/system/podman.socket -k podman
--w /usr/lib/systemd/user/podman.service -k podman
--w /usr/lib/systemd/user/podman.socket -k podman
+-w /usr/lib/systemd/system/podman-auto-update.service -p wa -k podman
+-w /usr/lib/systemd/system/podman-auto-update.timer -p wa -k podman
+-w /usr/lib/systemd/system/podman-restart.service -p wa -k podman
+-w /usr/lib/systemd/system/podman.service -p wa -k podman
+-w /usr/lib/systemd/system/podman.socket -p wa -k podman
+-w /usr/lib/systemd/user/podman.service -p wa -k podman
+-w /usr/lib/systemd/user/podman.socket -p wa -k podman
 -w /usr/share/containers/mounts.conf -p wa -k podman
 
 
