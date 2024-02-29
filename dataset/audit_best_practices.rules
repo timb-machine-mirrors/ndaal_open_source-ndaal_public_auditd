@@ -1416,23 +1416,26 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/groupadd -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/sbin/groupadd -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/sbin/groupmod -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/sbin/groupmod -F perm=x -F key=T1078_Valid_Accounts
-
 -a always,exit -F arch=b32 -F path=/usr/sbin/addgroup -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/sbin/addgroup -F perm=x -F key=T1078_Valid_Accounts
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/useradd -F perm=x -F key=T1136_Create_Account_Domain_Account
 -a always,exit -F arch=b64 -F path=/usr/sbin/useradd -F perm=x -F key=T1136_Create_Account_Domain_Account
 
--a always,exit -F arch=b32 -F path=/usr/sbin/userdel -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/sbin/userdel -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/sbin/adduser -F perm=x -F key=T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b64 -F path=/usr/sbin/adduser -F perm=x -F key=T1136_Create_Account_Domain_Account
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/groupmod -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/groupmod -F perm=x -F key=T1078_Valid_Accounts
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/usermod -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/sbin/usermod -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/sbin/adduser -F perm=x -F key=T1136_Create_Account_Domain_Account
--a always,exit -F arch=b64 -F path=/usr/sbin/adduser -F perm=x -F key=T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b32 -F path=/usr/sbin/userdel -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/userdel -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/deluser -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/deluser -F perm=x -F key=T1078_Valid_Accounts
 
 ## T1136 Create Account Domain Account
 
@@ -1441,6 +1444,12 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/realm -F perm=x -F key=T1136_Create_Account_Domain_Account
 -a always,exit -F arch=b64 -F path=/usr/sbin/realm -F perm=x -F key=T1136_Create_Account_Domain_Account
+
+-a always,exit -F arch=b32 -F path=/usr/bin/adcli -F perm=x -F key=T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b64 -F path=/usr/bin/adcli -F perm=x -F key=T1136_Create_Account_Domain_Account
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/adcli -F perm=x -F key=T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b64 -F path=/usr/sbin/adcli -F perm=x -F key=T1136_Create_Account_Domain_Account
 
 ## Login configuration and information
 ### -w /etc/login.defs -p wa -k login
@@ -1948,6 +1957,15 @@
 
 -a always,exit -F arch=b32 -F path=/etc/sssd/sssd.conf -F perm=wa -k T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/etc/sssd/sssd.conf -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/etc/krb5.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/krb5.conf -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F dir=/etc/krb5.conf.d/ -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F dir=/etc/krb5.conf.d/ -F perm=wa -k T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/etc/krb5.keytab -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/krb5.keytab -F perm=wa -k T1078_Valid_Accounts
 
 -a always,exit -F arch=b32 -F path=/etc/openldap/ldap.conf -F perm=wa -k T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/etc/openldap/ldap.conf -F perm=wa -k T1078_Valid_Accounts
