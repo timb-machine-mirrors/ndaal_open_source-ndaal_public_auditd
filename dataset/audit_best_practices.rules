@@ -2262,11 +2262,11 @@
 # Special Rules
 
 ## AWS specific rules
--w /usr/bin/aws -p wx -k T1087_Account_Discovery
--w /usr/sbin/aws -p wx -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/aws -F perm=wax -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/aws -F perm=wax -F key=T1087_Account_Discovery
 
--w /opt/aws/bin -p wx -k T1087_Account_Discovery
--w /opt/aws/sbin -p wx -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/aws -F perm=wax -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/aws -F perm=wax -F key=T1087_Account_Discovery
 
 ## Reconnaissance
 
@@ -2277,14 +2277,47 @@
 ### -w /etc/issue -p r -k recon
 ### -w /etc/hostname -p r -k recon
 
--w /usr/bin/getent -p x -k T1087_Account_Discovery
--w /usr/bin/who -p x -k T1087_Account_Discovery
--w /usr/bin/whoami -p x -k T1087_Account_Discovery
--w /usr/bin/id -p x -k T1087_Account_Discovery
--w /usr/bin/groups -p x -k T1087_Account_Discovery
--w /usr/bin/users -p x -k T1087_Account_Discovery
--w /usr/bin/ldapsearch -p x -k T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/getent -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/getent -F perm=x -F key=T1087_Account_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/getent -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/getent -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/who -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/who -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/who -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/who -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/whoami -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/whoami -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/whoami -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/whoami -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/id -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/id -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/id -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/id -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/groups -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/groups -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/groups -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/groups -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/users -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/users -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/users -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/users -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
 
 ## Suspicious activity
 ### -w /usr/bin/wget -p x -k susp_activity
@@ -3169,6 +3202,9 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/pip -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/bin/pip -F perm=x -F key=T1072_Third_Party_Software
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/pip -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/pip -F perm=x -F key=T1072_Third_Party_Software
+
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/pip -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/local/bin/pip -F perm=x -F key=T1072_Third_Party_Software
@@ -3176,12 +3212,18 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/pip3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/pip3 -F perm=x -F key=T1072_Third_Party_Software
+
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/local/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
 
 -a always,exit -F arch=b32 -F path=/usr/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pipx -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/pipx -F perm=x -F key=T1072_Third_Party_Software
 
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
@@ -3588,42 +3630,65 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/ps -F perm=x -k T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/ps -F perm=x -k T1057_Process_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/ps -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ps -F perm=x -k T1057_Process_Discovery
+
 -a always,exit -F arch=b32 -F path=/usr/bin/top -F perm=x -k T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/top -F perm=x -k T1057_Process_Discovery    
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/top -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/top -F perm=x -k T1057_Process_Discovery   
 
 ### atop
 #### T1057_Process_Discovery
 #### https://www.atoptool.nl
 #### https://github.com/Atoptool/atop
 
--w /usr/bin/atop -p x -k T1057_Process_Discovery
--w /usr/sbin/atop -p x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/atop -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/atop -F perm=x -k T1057_Process_Discovery  
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/atop -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/atop -F perm=x -k T1057_Process_Discovery 
 
 ### htop
 #### T1057_Process_Discovery
 #### https://htop.dev
 #### https://github.com/htop-dev/htop/
 
--w /usr/bin/htop -p x -k T1057_Process_Discovery
--w /usr/local/bin/htop -p x -k T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/htop -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/htop -F perm=x -k T1057_Process_Discovery  
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/htop -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/htop -F perm=x -k T1057_Process_Discovery  
 
 ### iftop
 #### T1057_Process_Discovery
 #### https://github.com/soarpenguin/iftop
--w /usr/sbin/iftop -p x -k T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/iftop -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/iftop -F perm=x -k T1057_Process_Discovery 
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/iftop -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/iftop -F perm=x -k T1057_Process_Discovery 
 
 ### lsof
 #### T1057_Process_Discovery
 #### https://github.com/lsof-org/lsof
--w /usr/bin/lsof -p x -k T1057_Process_Discovery
--w /usr/sbin/lsof -p x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/lsof -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/lsof -F perm=x -F key=T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/lsof -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/lsof -F perm=x -F key=T1057_Process_Discovery
 
 ### pgrep
 #### T1057_Process_Discovery
--w /usr/bin/pgrep -p x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/pgrep -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/pgrep -F perm=x -F key=T1057_Process_Discovery
 
 ### macOS
--w /usr/local/bin/pgrep -p x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pgrep -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pgrep -F perm=x -F key=T1057_Process_Discovery 
 
 ### pidof
 #### T1057_Process_Discovery
