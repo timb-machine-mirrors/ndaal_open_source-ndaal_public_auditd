@@ -3203,6 +3203,22 @@
 -a always,exit -F arch=b32 -F dir=/var/opt/BESClient/ -F perm=wa -F key=soft_besclient
 -a always,exit -F arch=b64 -F dir=/var/opt/BESClient/ -F perm=wa -F key=soft_besclient
 
+## Ansible
+### T1017_Application_Deployment_Software
+### https://docs.ansible.com/ansible/latest/reference_appendices/config.html
+-a always,exit -F arch=b32 -F path=/etc/ansible/ansible.cfg -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/etc/ansible/ansible.cfg -F perm=wa -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F dir=/etc/ansible/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F dir=/etc/ansible/ -F perm=wa -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1072_Third_Party_Software
+
+### Ansible AWX 
+-a always,exit -F arch=b32 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1072_Third_Party_Software
+
 ## CHEF
 ### T1017_Application_Deployment_Software
 ### https://www.chef.io/chef/
