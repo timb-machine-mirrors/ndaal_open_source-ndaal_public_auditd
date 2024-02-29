@@ -441,11 +441,24 @@
 
 # Keep an eye on Docker
 
+-a always,exit -F arch=b32 -F dir=/etc/docker/ -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F dir=/etc/docker/ -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/etc/default/docker -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/default/docker -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/etc/docker/daemon.json -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/docker/daemon.json -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/docker -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/init.d/docker -F perm=wa -F key=docker
+
 -a always,exit -F arch=b32 -F path=/usr/bin/docker -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/bin/docker -F perm=x -F key=docker
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/docker -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/docker -F perm=x -F key=docker
+
 ## macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/docker -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/local/bin/docker -F perm=x -F key=docker
@@ -456,8 +469,19 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/docker-init -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/docker-init -F perm=x -F key=docker
 
+## macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/docker-init -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/local/bin/docker-init -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-proxy -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-proxy -F perm=x -F key=docker
+
 -a always,exit -F arch=b32 -F path=/usr/sbin/docker-proxy -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/docker-proxy -F perm=x -F key=docker
+
+## macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/docker-proxy -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/local/bin/docker-proxy -F perm=x -F key=docker
 
 -a always,exit -F arch=b32 -F path=/usr/bin/dockerd -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/bin/dockerd -F perm=x -F key=docker
@@ -465,14 +489,22 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/dockerd -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/dockerd -F perm=x -F key=docker
 
+## macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/dockerd -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/local/bin/dockerd -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ovrouter -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/ovrouter -F perm=x -F key=docker
+
 -a always,exit -F arch=b32 -F path=/usr/sbin/ovrouter -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/ovrouter -F perm=x -F key=docker
 
+## macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ovrouter -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ovrouter -F perm=x -F key=docker
+
 -a always,exit -F arch=b32 -F path=/var/lib/docker -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/var/lib/docker -F perm=x -F key=docker
-
--a always,exit -F arch=b32 -F path=/etc/docker/ -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F path=/etc/docker/ -F perm=wa -F key=docker
 
 -a always,exit -F arch=b32 -F path=/lib/systemd/system/docker.service -F perm=wa -F key=docker
 -a always,exit -F arch=b64 -F path=/lib/systemd/system/docker.service -F perm=wa -F key=docker
@@ -486,20 +518,15 @@
 -a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F path=/etc/default/docker -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F path=/etc/default/docker -F perm=wa -F key=docker
-
--a always,exit -F arch=b32 -F path=/etc/docker/daemon.json -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F path=/etc/docker/daemon.json -F perm=wa -F key=docker
-
--a always,exit -F arch=b32 -F path=/etc/init.d/docker -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F path=/etc/init.d/docker -F perm=wa -F key=docker
-
 -a always,exit -F arch=b32 -F path=/usr/bin/docker-containerd -F perm=wa -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/bin/docker-containerd -F perm=wa -F key=docker
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
+
+## macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/docker-containerd -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/local/bin/docker-containerd -F perm=x -F key=docker
 
 -a always,exit -F arch=b32 -F path=/usr/bin/docker-runc -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/bin/docker-runc -F perm=x -F key=docker
@@ -507,39 +534,9 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/docker-runc -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/docker-runc -F perm=x -F key=docker
 
--w /usr/bin/docker -p wa -k docker
--w /usr/sbin/docker -p wa -k docker
 ## macOS
--w /usr/local/bin/docker -p wa -k docker
-
--w /usr/bin/docker-init -p wa -k docker
--w /usr/sbin/docker-init -p wa -k docker
-
--w /usr/sbin/docker-proxy -p wa -k docker
-
--w /usr/bin/dockerd -p wa -k docker
--w /usr/sbin/dockerd -p wa -k docker
-
--w /usr/sbin/ovrouter -p wa -k docker
-
--w /var/lib/docker -p wa -k docker
--w /etc/docker -p wa -k docker
-
--w /lib/systemd/system/docker.service -p wa -k docker
--w /usr/lib/systemd/system/docker.service -p wa -k docker
-
--w /lib/systemd/system/docker.socket -p wa -k docker
--w /usr/lib/systemd/system/docker.socket -p wa -k docker
-
--w /etc/default/docker -p wa -k docker
--w /etc/docker/daemon.json -p wa -k docker
--w /etc/init.d/docker -p wa -k docker
-
--w /usr/bin/docker-containerd -p wa -k docker
--w /usr/sbin/docker-containerd -p wa -k docker
-
--w /usr/bin/docker-runc -p wa -k docker
--w /usr/sbin/docker-runc -p wa -k docker
+-a always,exit -F arch=b32 -F path=/usr/local/bin/docker-runc -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/local/bin/docker-runc -F perm=x -F key=docker
 
 ## The current rule:
 ## -w /var/lib/docker -p wa -k docker
@@ -550,74 +547,110 @@
 ## https://github.com/Neo23x0/auditd/pull/95
 -w /var/lib/docker -p wa -p wa -k docker
 
--w /etc/docker -p wa -k docker
--w /etc/sysconfig/docker -p wa -k docker
--w /etc/sysconfig/docker-storage -p wa -k docker
+-a always,exit -F arch=b32 -F dir=/etc/docker/ -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F dir=/etc/docker/ -F perm=wa -F key=docker
 
--w /lib/systemd/system/docker.service -p wa -k docker
--w /usr/lib/systemd/system/docker.service -p wa -k docker
+-a always,exit -F arch=b32 -F path=/etc/sysconfig/docker -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/docker -F perm=wa -F key=docker
 
--w /lib/systemd/system/docker.socket -p wa -k docker
--w /usr/lib/systemd/system/docker.socket -p wa -k docker
+-a always,exit -F arch=b32 -F path=/etc/sysconfig/docker-storage -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/docker-storage -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/docker.service -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/docker.service -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/docker.service -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/docker.service -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
 
 ## CoreOS
 ### https://support.coreos.com/hc/en-us/articles/115005437348-Enabling-auditd
--w /run/torcx/bin/docker -p x -p wa -k docker
-
+-a always,exit -F arch=b32 -F path=/run/torcx/bin/docker -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/run/torcx/bin/docker -F perm=x -F key=docker
 
 ## docker-compose
--w /usr/bin/docker-compose -p wa -k docker-compose
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-runc -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-runc -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-compose -F perm=x -F key=docker-compose
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-compose -F perm=x -F key=docker-compose
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-compose -F perm=x -F key=docker-compose
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-compose -F perm=x -F key=docker-compose
 
 ## docker-registry
--w /etc/docker/registry/config.yml -p wa -k docker
+-a always,exit -F arch=b32 -F path=/etc/docker/registry/config.yml -F perm=wa -F key=docker-registry
+-a always,exit -F arch=b64 -F path=/etc/docker/registry/config.yml -F perm=wa -F key=docker-registry
 
--w /lib/systemd/system/docker-registry.service -p wa -k docker-registry
--w /usr/lib/systemd/system/docker-registry.service -p wa -k docker-registry
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/docker-registry.service -F perm=wa -F key=docker-registry
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/docker-registry.service -F perm=wa -F key=docker-registry
 
--w /etc/init.d/docker-registry -p wa -k docker-registry
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/docker-registry.service -F perm=wa -F key=docker-registry
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/docker-registry.service -F perm=wa -F key=docker-registry
 
--w /usr/bin/docker-registry -p wa -k docker-registry
--w /usr/sbin/docker-registry -p wa -k docker-registry
+-a always,exit -F arch=b32 -F path=/etc/init.d/docker-registry -F perm=wa -F key=docker-registry
+-a always,exit -F arch=b64 -F path=/etc/init.d/docker-registry -F perm=wa -F key=docker-registry
+
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-registry -F perm=x -F key=docker-registry
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-registry -F perm=x -F key=docker-registry
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-registry -F perm=x -F key=docker-registry
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-registry -F perm=x -F key=docker-registry
 
 ## Keep an eye on podman
 ### https://github.com/containers/podman
 ### https://podman.io/
--a always,exit -F arch=b32 -F path=/usr/bin/podman -F perm=wa -F key=podman
--a always,exit -F arch=b64 -F path=/usr/bin/podman -F perm=wa -F key=podman
+-a always,exit -F arch=b32 -F path=/usr/bin/podman -F perm=x -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/bin/podman -F perm=x -F key=podman
 
--a always,exit -F arch=b32 -F path=/usr/sbin/podman -F perm=wa -F key=podman
--a always,exit -F arch=b64 -F path=/usr/sbin/podman -F perm=wa -F key=podman
+-a always,exit -F arch=b32 -F path=/usr/sbin/podman -F perm=x -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/sbin/podman -F perm=x -F key=podman
 
--w /etc/containers/registries.conf -p wa -k podman
--w /etc/containers/storage.conf -p wa -k podman
--w /etc/containers/mounts.conf -p wa -k podman
--w /etc/containers/libpod.conf -p wa -k podman
+-a always,exit -F arch=b32 -F path=/etc/containers/registries.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/containers/registries.conf -F perm=wa -F key=podman
 
--w /etc/cni/net.d/87-podman-bridge.conflist -p wa -k podman
+-a always,exit -F arch=b32 -F path=/etc/containers/storage.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/containers/storage.conf -F perm=wa -F key=podman
 
--w /usr/lib/tmpfiles.d/podman-docker.conf -p wa -k podman
+-a always,exit -F arch=b32 -F path=/etc/containers/mounts.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/containers/mounts.conf -F perm=wa -F key=podman
 
--w /usr/share/containers/mounts.conf -p wa -k podman
+-a always,exit -F arch=b32 -F path=/etc/containers/libpod.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/containers/libpod.conf -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/etc/cni/net.d/87-podman-bridge.conflist -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/cni/net.d/87-podman-bridge.conflist -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/tmpfiles.d/podman-docker.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/tmpfiles.d/podman-docker.conf -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
 
 ### macOS
-#-w /usr/local/bin/podman -p x -k podman
-#-w /usr/lib/systemd/system/podman-auto-update.service -k podman
-#-w /usr/lib/systemd/system/podman-auto-update.timer -k podman
-#-w /usr/lib/systemd/system/podman-restart.service -k podman
-#-w /usr/lib/systemd/system/podman.service -k podman
-#-w /usr/lib/systemd/system/podman.socket -k podman
-#-w /usr/lib/systemd/user/podman.service -k podman
-#-w /usr/lib/systemd/user/podman.socket -k podman
-#-w /usr/share/containers/mounts.conf -p wa -k podman
+-w /usr/local/bin/podman -p x -k podman
+-w /usr/lib/systemd/system/podman-auto-update.service -k podman
+-w /usr/lib/systemd/system/podman-auto-update.timer -k podman
+-w /usr/lib/systemd/system/podman-restart.service -k podman
+-w /usr/lib/systemd/system/podman.service -k podman
+-w /usr/lib/systemd/system/podman.socket -k podman
+-w /usr/lib/systemd/user/podman.service -k podman
+-w /usr/lib/systemd/user/podman.socket -k podman
+-w /usr/share/containers/mounts.conf -p wa -k podman
 
 
 ### podman on SUSE SLES
 #### https://documentation.suse.com/en-us/sle-containers/all/html/SLE-container-guide/cha-podman-overview.html
--a always,exit -F arch=b32 -F path=/usr/bin/podman -F perm=wa -F key=podman
--a always,exit -F arch=b64 -F path=/usr/bin/podman -F perm=wa -F key=podman
+-a always,exit -F arch=b32 -F path=/usr/bin/podman -F perm=x -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/bin/podman -F perm=x -F key=podman
 
--a always,exit -F arch=b32 -F path=/usr/sbin/podman -F perm=wa -F key=podman
--a always,exit -F arch=b64 -F path=/usr/sbin/podman -F perm=wa -F key=podman
+-a always,exit -F arch=b32 -F path=/usr/sbin/podman -F perm=x -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/sbin/podman -F perm=x -F key=podman
 
 -w /usr/lib/systemd/system/podman-auto-update.service -p wa -k podman
 -w /usr/lib/systemd/system/podman-auto-update.timer -p wa -k podman
