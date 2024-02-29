@@ -641,7 +641,9 @@
 -w /usr/lib/systemd/system/podman.socket -p wa -k podman
 -w /usr/lib/systemd/user/podman.service -p wa -k podman
 -w /usr/lib/systemd/user/podman.socket -p wa -k podman
--w /usr/share/containers/mounts.conf -p wa -k podman
+
+-a always,exit -F arch=b32 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
 
 
 ### podman on SUSE SLES
@@ -847,28 +849,69 @@
 ### VMware Fusion on macOS
 #### https://docs.vmware.com/en/VMware-Fusion/index.html
 
--w /usr/local/bin/vmware-aewp -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-rawdiskAuthTool -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-vmdkserver -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-authd -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-rawdiskCreator -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-vmx -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-cloneBootCamp -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-remotemks -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-vmx-debug -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-id -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-usbarbitrator -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-vmx-stats -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-ntfs -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmrun -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/local/bin/vmware-vdiskmanager -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-aewp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-aewp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
--w /Library/Application Support/VMware/VMware Fusion/AdminWritable/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /Library/Application Support/VMware/VMware Fusion/Shared/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-rawdiskAuthTool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-rawdiskAuthTool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmdkserver -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmdkserver -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-authd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-authd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-rawdiskCreator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-rawdiskCreator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmx -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmx -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-cloneBootCamp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-cloneBootCamp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-remotemks -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-remotemks -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmx-debug -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmx-debug -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-id -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-id -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-usbarbitrator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-usbarbitrator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmx-stats -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmx-stats -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-ntfs -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-ntfs -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmrun -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmrun -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vdiskmanager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vdiskmanager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/Library/Application -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/Library/Application -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/Library/Application -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/Library/Application -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware/VMware Fusion/AdminWritable/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware/VMware Fusion/AdminWritable/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware/VMware Fusion/Shared/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware/VMware Fusion/Shared/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 #### Tools images ("/Library/Application Support/VMware Fusion/isoimages/")
--w /Library/Application Support/VMware Fusion/isoimages/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /Library/Application Support/VMware/VMware Fusion/isoimages/ -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 #### https://communities.vmware.com/t5/VMware-Fusion-Documents/A-Beginner-s-Guide-to-VMware-Fusion/ta-p/2797381
 #### Fusion UI log ("/Users/yourusername/Library/Logs/VMware Fusion/vmware-vmfusion.log")
