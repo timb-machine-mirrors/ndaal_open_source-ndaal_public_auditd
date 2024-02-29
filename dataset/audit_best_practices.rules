@@ -3215,6 +3215,16 @@
 -a always,exit -F arch=b32 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1072_Third_Party_Software
 
+-a always,exit -F arch=b32 -F path=/usr/bin/ansible -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/ansible -F perm=x -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ansible -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/ansible -F perm=x -F key=T1072_Third_Party_Software
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ansible -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ansible -F perm=x -F key=T1072_Third_Party_Software
+
 ### Ansible AWX 
 -a always,exit -F arch=b32 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1072_Third_Party_Software
