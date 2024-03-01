@@ -1929,7 +1929,8 @@
 
 ## Pre-OS Boot
 ### https://attack.mitre.org/techniques/T1542/003/
--w /boot/grub2/grub.cfg -p wa -k T1542.003_Pre-OS_Boot_Bootkit
+-a always,exit -F arch=b32 -F path=/boot/grub2/grub.cfg -F perm=wa -F key=T1542.003_Pre-OS_Boot_Bootkit
+-a always,exit -F arch=b64 -F path=/boot/grub2/grub.cfg -F perm=wa -F key=T1542.003_Pre-OS_Boot_Bootkit
 
 ## Privileged Command Execution Related Events
 
@@ -1972,7 +1973,6 @@
 -a always,exit -F path=/bin/fusermount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 -a always,exit -F path=/usr/bin/fusermount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
-
 ### NFS mount
 -a always,exit -F path=/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
@@ -1986,7 +1986,7 @@
 -a always,exit -F path=/usr/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### wall
--a always,exit -F path=/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/wall -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 -a always,exit -F path=/usr/sbin/wall -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### netreport
@@ -2010,47 +2010,47 @@
 ### System Security Services Daemon (SSSD)
 #### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system-level_authentication_guide/configuring_services
 #### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/configuring_authentication_and_authorization_in_rhel/index
--a always,exit -F arch=b32 -F path=/etc/nsswitch.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/etc/nsswitch.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/etc/nsswitch.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/nsswitch.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/etc/sssd/sssd.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/etc/sssd/sssd.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/etc/sssd/sssd.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/sssd/sssd.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/etc/krb5.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/etc/krb5.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/etc/krb5.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/krb5.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F dir=/etc/krb5.conf.d/ -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F dir=/etc/krb5.conf.d/ -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F dir=/etc/krb5.conf.d/ -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F dir=/etc/krb5.conf.d/ -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/etc/krb5.keytab -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/etc/krb5.keytab -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/etc/krb5.keytab -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/krb5.keytab -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/etc/openldap/ldap.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/etc/openldap/ldap.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/etc/openldap/ldap.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/openldap/ldap.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-ad.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-ad.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-ad.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-ad.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-simple.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-simple.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-simple.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-simple.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-proxy.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-proxy.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-proxy.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-proxy.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-files.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-files.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-files.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-files.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-ldap.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-ldap.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-ldap.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-ldap.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-ipa.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-ipa.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-ipa.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-ipa.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-krb5.conf -F perm=wa -k T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-krb5.conf -F perm=wa -k T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-krb5.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-krb5.conf -F perm=wa -F key=T1078_Valid_Accounts
 
 -a always,exit -F arch=b32 -F path=/usr/libexec/sssd/p11_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/libexec/sssd/p11_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
@@ -2105,28 +2105,28 @@
 -a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 -a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
--w /usr/share/dbus-1/session.conf -p wa -k T1078_Valid_Accounts
--w /usr/share/dbus-1/system.conf -p wa -k T1078_Valid_Accounts
+-w /usr/share/dbus-1/session.conf -p wa -F key=T1078_Valid_Accounts
+-w /usr/share/dbus-1/system.conf -p wa -F key=T1078_Valid_Accounts
 
 ### freedesktop
 #### https://freedesktop.org/
--a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf -F perm=wa -k freedesktop
--a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf -F perm=wa -F key=freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf -F perm=wa -F key=freedesktop
 
--a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.login1.conf -F perm=wa -k freedesktop
--a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.login1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.login1.conf -F perm=wa -F key=freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.login1.conf -F perm=wa -F key=freedesktop
 
--a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf -F perm=wa -k freedesktop
--a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf -F perm=wa -F key=freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf -F perm=wa -F key=freedesktop
 
--a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -F perm=wa -k freedesktop
--a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -F perm=wa -F key=freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.locale1.conf -F perm=wa -F key=freedesktop
 
--a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.network1.conf -F perm=wa -k freedesktop
--a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.network1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.network1.conf -F perm=wa -F key=freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.network1.conf -F perm=wa -F key=freedesktop
 
--a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -F perm=wa -k freedesktop
--a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -F perm=wa -k freedesktop
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -F perm=wa -F key=freedesktop
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -F perm=wa -F key=freedesktop
 
 ### vte-2.91
 -a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
@@ -2194,51 +2194,49 @@
 
 ## Session initiation information
 ### T1108_Redundant_Access
-### -w /var/run/utmp -p wa -k session
-### -w /var/log/btmp -p wa -k session
-### -w /var/log/wtmp -p wa -k session
+### -w /var/run/utmp -p wa -F key=session
+### -w /var/log/btmp -p wa -F key=session
+### -w /var/log/wtmp -p wa -F key=session
 
 ### Manual editing of these files may indicate nefarious activity, such as an attacker attempting 
 ### to remove evidence of an intrusion.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_session_events
-# -w /var/run/utmp -p wa -k T1108_Redundant_Access
-# -w /var/log/wtmp -p wa -k T1108_Redundant_Access
-# -w /var/log/btmp -p wa -k T1108_Redundant_Access
-
 -a always,exit -F arch=b32 -F path=/var/run/utmp -F perm=wa -F key=T1108_Redundant_Access
 -a always,exit -F arch=b64 -F path=/var/run/utmp -F perm=wa -F key=T1108_Redundant_Access
+
 -a always,exit -F arch=b32 -F path=/var/log/btmp -F perm=wa -F key=T1108_Redundant_Access
 -a always,exit -F arch=b64 -F path=/var/log/btmp -F perm=wa -F key=T1108_Redundant_Access
+
 -a always,exit -F arch=b32 -F path=/var/log/wtmp -F perm=wa -F key=T1108_Redundant_Access
 -a always,exit -F arch=b64 -F path=/var/log/wtmp -F perm=wa -F key=T1108_Redundant_Access
 
 ## Discretionary Access Control (DAC) modifications
-### -a always,exit -F arch=b32 -S chmod -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S chown -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S fchmod -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S fchmodat -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S fchown -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S fchownat -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S fremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S fsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S lchown -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S lremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S lsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S removexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b32 -S setxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S chmod -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S chown -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S fchmod -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S fchmodat -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S fchown -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S fchownat -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S fremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S fsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S lchown -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S lremovexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S lsetxattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S removexattr -F auid>=1000 -F auid!=-1 -k perm_mod
-### -a always,exit -F arch=b64 -S setxattr -F auid>=1000 -F auid!=-1 -k perm_mod
+### -a always,exit -F arch=b32 -S chmod -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S chown -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S fchmod -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S fchown -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S fsetxattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S lchown -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S lremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S lsetxattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S removexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b32 -S setxattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S chmod -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S chown -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S fchmod -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S fchown -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S fsetxattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S lchown -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S lremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S lsetxattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S removexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
+### -a always,exit -F arch=b64 -S setxattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
 
 -a always,exit -F dir=/home/ -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
 
@@ -2328,12 +2326,12 @@
 
 ## Reconnaissance
 
-### -w /usr/bin/whoami -p x -k recon
-### -w /usr/bin/id -p x -k recon
-### -w /bin/hostname -p x -k recon
-### -w /bin/uname -p x -k recon
-### -w /etc/issue -p r -k recon
-### -w /etc/hostname -p r -k recon
+### -w /usr/bin/whoami -p x -F key=recon
+### -w /usr/bin/id -p x -F key=recon
+### -w /bin/hostname -p x -F key=recon
+### -w /bin/uname -p x -F key=recon
+### -w /etc/issue -p r -F key=recon
+### -w /etc/hostname -p r -F key=recon
 
 -a always,exit -F arch=b32 -F path=/usr/bin/getent -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/getent -F perm=x -F key=T1087_Account_Discovery
@@ -2485,8 +2483,8 @@
 -a always,exit -F arch=b64 -F path=/usr/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
 
 # Double placeholder
-# -w /usr/bin/ssh -p x -k T1219_Remote_Access_Tools
-# -w /usr/local/bin/ssh -p x -k T1219_Remote_Access_Tools
+# -w /usr/bin/ssh -p x -F key=T1219_Remote_Access_Tools
+# -w /usr/local/bin/ssh -p x -F key=T1219_Remote_Access_Tools
 
 -a always,exit -F arch=b32 -F path=/usr/bin/scp -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/scp -F perm=x -F key=T1219_Remote_Access_Tools
@@ -2515,7 +2513,7 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## Double
-# -w /usr/bin/wireshark -p x -k T1049_System_Network_Connections_Discovery
+# -w /usr/bin/wireshark -p x -F key=T1049_System_Network_Connections_Discovery
 
 ## tshark
 -a always,exit -F arch=b32 -F path=/usr/bin/tshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
@@ -2645,8 +2643,8 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/tcpdump -F perm=x -F key=sbin_susp
 
 ## double
-#-w /usr/sbin/traceroute -p x -k sbin_susp
--w /usr/sbin/ufw -p x -k sbin_susp
+#-w /usr/sbin/traceroute -p x -F key=sbin_susp
+-w /usr/sbin/ufw -p x -F key=sbin_susp
 
 ## pfctl
 -a always,exit -F arch=b32 -F path=/usr/bin/pfctl -F perm=x -F key=T1518_Software_Discovery
@@ -3029,14 +3027,14 @@
 
 ## Shell/profile configurations
 ### https://github.com/bfuzzy/auditd-attack/blob/master/auditd-attack.rules
-### -w /etc/profile.d/ -p wa -k shell_profiles
-### -w /etc/profile -p wa -k shell_profiles
-### -w /etc/shells -p wa -k shell_profiles
-### -w /etc/bashrc -p wa -k shell_profiles
-### -w /etc/csh.cshrc -p wa -k shell_profiles
-### -w /etc/csh.login -p wa -k shell_profiles
-### -w /etc/fish/ -p wa -k shell_profiles
-### -w /etc/zsh/ -p wa -k shell_profiles
+### -w /etc/profile.d/ -p wa -F key=shell_profiles
+### -w /etc/profile -p wa -F key=shell_profiles
+### -w /etc/shells -p wa -F key=shell_profiles
+### -w /etc/bashrc -p wa -F key=shell_profiles
+### -w /etc/csh.cshrc -p wa -F key=shell_profiles
+### -w /etc/csh.login -p wa -F key=shell_profiles
+### -w /etc/fish/ -p wa -F key=shell_profiles
+### -w /etc/zsh/ -p wa -F key=shell_profiles
 
 -a always,exit -F arch=b32 -F path=/etc/profile -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 -a always,exit -F arch=b64 -F path=/etc/profile -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
@@ -3130,8 +3128,8 @@
 
 ## RPM (Redhat/CentOS)
 ### T1072 third party software
-### -w /usr/bin/rpm -p x -k software_mgmt
-### -w /usr/bin/yum -p x -k software_mgmt
+### -w /usr/bin/rpm -p x -F key=software_mgmt
+### -w /usr/bin/yum -p x -F key=software_mgmt
 
 ### rpm
 -a always,exit -F arch=b32 -F path=/usr/bin/rpm -F perm=x -F key=T1072_Third_Party_Software
@@ -3160,7 +3158,7 @@
 ### T1072 third party software
 ### https://github.com/rpm-software-management/dnf
 ### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/managing_software_with_the_dnf_tool/assembly_configuring-yum_managing-software-with-the-dnf-tool
-### -w /usr/bin/dnf -p x -k software_mgmt
+### -w /usr/bin/dnf -p x -F key=software_mgmt
 
 -a always,exit -F arch=b32 -F path=/etc/dnf/dnf.conf -F perm=wa -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/etc/dnf/dnf.conf -F perm=wa -F key=T1072_Third_Party_Software
@@ -3183,10 +3181,10 @@
 ## YAST/Zypper/RPM (SuSE)
 ### T1072 third party software
 ### https://documentation.suse.com/smart/systems-management/html/concept-zypper/index.html
-### -w /sbin/yast -p x -k software_mgmt
-### -w /sbin/yast2 -p x -k software_mgmt
-### -w /bin/rpm -p x -k software_mgmt
-### -w /usr/bin/zypper -k software_mgmt
+### -w /sbin/yast -p x -F key=software_mgmt
+### -w /sbin/yast2 -p x -F key=software_mgmt
+### -w /bin/rpm -p x -F key=software_mgmt
+### -w /usr/bin/zypper -F key=software_mgmt
 
 ### https://www.suse.com/support/kb/doc/?id=000019262
 -a always,exit -F arch=b32 -F path=/etc/zypp/zypp.conf -F perm=wa -F key=T1072_Third_Party_Software
@@ -3254,8 +3252,8 @@
 
 ## PIP(3) (Python installs)
 ### T1072 third party software
-### -w /usr/bin/pip -p x -k software_mgmt
-### -w /usr/bin/pip3 -p x -k software_mgmt
+### -w /usr/bin/pip -p x -F key=software_mgmt
+### -w /usr/bin/pip3 -p x -F key=software_mgmt
 
 -a always,exit -F arch=b32 -F path=/usr/bin/pip -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/bin/pip -F perm=x -F key=T1072_Third_Party_Software
@@ -3594,8 +3592,8 @@
 -a always,exit -F arch=b64 -F euid=0 -S execve -F key=T1169_Sudo
 
 ## File Deletion Events by User
-### -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -k delete
-### -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -k delete
+### -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -F key=delete
+### -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -F key=delete
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_privileged_commands
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_file_deletion_events_rename
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_file_deletion_events_unlinkat
@@ -3685,28 +3683,28 @@
 ## -a always,exit -F arch=b64 -S accept,connect -F key=external-access
 
 ## T1057 Process Discovery
--a always,exit -F arch=b32 -F path=/usr/bin/ps -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/ps -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/ps -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ps -F perm=x -F key=T1057_Process_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ps -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/sbin/ps -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/ps -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ps -F perm=x -F key=T1057_Process_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/bin/top -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/top -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/top -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/top -F perm=x -F key=T1057_Process_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/top -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/sbin/top -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/top -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/top -F perm=x -F key=T1057_Process_Discovery
 
 ### atop
 #### T1057_Process_Discovery
 #### https://www.atoptool.nl
 #### https://github.com/Atoptool/atop
 
--a always,exit -F arch=b32 -F path=/usr/bin/atop -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/atop -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/atop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/atop -F perm=x -F key=T1057_Process_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/atop -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/sbin/atop -F perm=x -k T1057_Process_Discovery 
+-a always,exit -F arch=b32 -F path=/usr/sbin/atop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/atop -F perm=x -F key=T1057_Process_Discovery 
 
 ### htop
 #### T1057_Process_Discovery
@@ -3714,21 +3712,21 @@
 #### https://github.com/htop-dev/htop/
 
 
--a always,exit -F arch=b32 -F path=/usr/bin/htop -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/htop -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/htop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/htop -F perm=x -F key=T1057_Process_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/htop -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/sbin/htop -F perm=x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/htop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/htop -F perm=x -F key=T1057_Process_Discovery
 
 ### iftop
 #### T1057_Process_Discovery
 #### https://github.com/soarpenguin/iftop
 
--a always,exit -F arch=b32 -F path=/usr/bin/iftop -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/iftop -F perm=x -k T1057_Process_Discovery 
+-a always,exit -F arch=b32 -F path=/usr/bin/iftop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/iftop -F perm=x -F key=T1057_Process_Discovery 
 
--a always,exit -F arch=b32 -F path=/usr/sbin/iftop -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/sbin/iftop -F perm=x -k T1057_Process_Discovery 
+-a always,exit -F arch=b32 -F path=/usr/sbin/iftop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/iftop -F perm=x -F key=T1057_Process_Discovery 
 
 ### lsof
 #### T1057_Process_Discovery
@@ -3784,9 +3782,9 @@
 ### The network environment should not be modified by anything other than administrator action. 
 ### Any change to network parameters should be audited.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_networkconfig_modification
-# -w /etc/hosts.allow -p wa -k T1016_System_Network_Configuration_Discovery
-# -w /etc/hosts.deny -p wa -k T1016_System_Network_Configuration_Discovery
-# -w /etc/hosts -p wa -k T1016_System_Network_Configuration_Discovery
+# -w /etc/hosts.allow -p wa -F key=T1016_System_Network_Configuration_Discovery
+# -w /etc/hosts.deny -p wa -F key=T1016_System_Network_Configuration_Discovery
+# -w /etc/hosts -p wa -F key=T1016_System_Network_Configuration_Discovery
 
 -a always,exit -F arch=b32 -F path=/etc/hosts -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/etc/hosts -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
@@ -4168,7 +4166,7 @@
 ### uname
 -a always,exit -F arch=b32 -F path=/usr/bin/uname -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/uname -F perm=x -F key=T1082_System_Information_Discovery
--w /usr/sbin/uname -p x -k T1082_System_Information_Discovery
+-w /usr/sbin/uname -p x -F key=T1082_System_Information_Discovery
 # Original line commented out
 -a always,exit -F arch=b32 -F path=/usr/sbin/uname -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/uname -F perm=x -F key=T1082_System_Information_Discovery
@@ -4176,7 +4174,7 @@
 ### lscpu
 -a always,exit -F arch=b32 -F path=/usr/bin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
--w /usr/sbin/lscpu -p x -k T1082_System_Information_Discovery
+-w /usr/sbin/lscpu -p x -F key=T1082_System_Information_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
@@ -5389,7 +5387,7 @@
 
 ## T1068 Exploitation For Privilege Escalation
 
--w /usr/bin/ -p wa -k T1068_Exploitation_For_Privilege_Escalation
+-w /usr/bin/ -p wa -F key=T1068_Exploitation_For_Privilege_Escalation
 
 ## Anonymous File Creation
 ### These rules watch the use of memfd_create 
@@ -5404,81 +5402,81 @@
 ## https://github.com/quantum-sec/auditd-config/blob/master/config/quantum_auditd.rules
 
 ## rsyslog
--a always,exit -F arch=b32 -F path=/etc/rsyslog.conf -F perm=wa -k rsyslog_config_change
--a always,exit -F arch=b64 -F path=/etc/rsyslog.conf -F perm=wa -k rsyslog_config_change
+-a always,exit -F arch=b32 -F path=/etc/rsyslog.conf -F perm=wa -F key=rsyslog_config_change
+-a always,exit -F arch=b64 -F path=/etc/rsyslog.conf -F perm=wa -F key=rsyslog_config_change
 
--a always,exit -F arch=b32 -F dir=/etc/rsyslog.d/ -F perm=wa -k rsyslog_dir_change
--a always,exit -F arch=b64 -F dir=/etc/rsyslog.d/ -F perm=wa -k rsyslog_dir_change
+-a always,exit -F arch=b32 -F dir=/etc/rsyslog.d/ -F perm=wa -F key=rsyslog_dir_change
+-a always,exit -F arch=b64 -F dir=/etc/rsyslog.d/ -F perm=wa -F key=rsyslog_dir_change
 
 ## syslog-ng
--a always,exit -F arch=b32 -F path=/etc/syslog-ng.conf -F perm=wa -k syslog-ng_config_change
--a always,exit -F arch=b64 -F path=/etc/syslog-ng.conf -F perm=wa -k syslog-ng_config_change
+-a always,exit -F arch=b32 -F path=/etc/syslog-ng.conf -F perm=wa -F key=syslog-ng_config_change
+-a always,exit -F arch=b64 -F path=/etc/syslog-ng.conf -F perm=wa -F key=syslog-ng_config_change
 
--a always,exit -F arch=b32 -F dir=/etc/syslog-ng/ -F perm=wa -k syslog-ng_dir_change
--a always,exit -F arch=b64 -F dir=/etc/syslog-ng/ -F perm=wa -k syslog-ng_dir_change
+-a always,exit -F arch=b32 -F dir=/etc/syslog-ng/ -F perm=wa -F key=syslog-ng_dir_change
+-a always,exit -F arch=b64 -F dir=/etc/syslog-ng/ -F perm=wa -F key=syslog-ng_dir_change
 
 ## syslog
--a always,exit -F arch=b32 -F path=/etc/syslog.conf -F perm=wa -k syslog_config_change
--a always,exit -F arch=b64 -F path=/etc/syslog.conf -F perm=wa -k syslog_config_change
+-a always,exit -F arch=b32 -F path=/etc/syslog.conf -F perm=wa -F key=syslog_config_change
+-a always,exit -F arch=b64 -F path=/etc/syslog.conf -F perm=wa -F key=syslog_config_change
 
--a always,exit -F arch=b32 -F dir=/etc/syslog/ -F perm=wa -k syslog_dir_change
--a always,exit -F arch=b64 -F dir=/etc/syslog/ -F perm=wa -k syslog_dir_change
+-a always,exit -F arch=b32 -F dir=/etc/syslog/ -F perm=wa -F key=syslog_dir_change
+-a always,exit -F arch=b64 -F dir=/etc/syslog/ -F perm=wa -F key=syslog_dir_change
 
 ## fluentd
--a always,exit -F arch=b32 -F path=/etc/fluent/fluent.conf -F perm=wa -k fluentd_config_change
--a always,exit -F arch=b64 -F path=/etc/fluent/fluent.conf -F perm=wa -k fluentd_config_change
+-a always,exit -F arch=b32 -F path=/etc/fluent/fluent.conf -F perm=wa -F key=fluentd_config_change
+-a always,exit -F arch=b64 -F path=/etc/fluent/fluent.conf -F perm=wa -F key=fluentd_config_change
 
--a always,exit -F arch=b32 -F dir=/etc/fluent/ -F perm=wa -k fluentd_dir_change
--a always,exit -F arch=b64 -F dir=/etc/fluent/ -F perm=wa -k fluentd_dir_change
+-a always,exit -F arch=b32 -F dir=/etc/fluent/ -F perm=wa -F key=fluentd_dir_change
+-a always,exit -F arch=b64 -F dir=/etc/fluent/ -F perm=wa -F key=fluentd_dir_change
 
 ## td-agent
--a always,exit -F arch=b32 -F path=/etc/td-agent/td-agent.conf -F perm=wa -k fluentd_config_change
--a always,exit -F arch=b64 -F path=/etc/td-agent/td-agent.conf -F perm=wa -k fluentd_config_change
+-a always,exit -F arch=b32 -F path=/etc/td-agent/td-agent.conf -F perm=wa -F key=fluentd_config_change
+-a always,exit -F arch=b64 -F path=/etc/td-agent/td-agent.conf -F perm=wa -F key=fluentd_config_change
 
--a always,exit -F arch=b32 -F dir=/etc/td-agent/ -F perm=wa -k fluentd_dir_change
--a always,exit -F arch=b64 -F dir=/etc/td-agent/ -F perm=wa -k fluentd_dir_change
+-a always,exit -F arch=b32 -F dir=/etc/td-agent/ -F perm=wa -F key=fluentd_dir_change
+-a always,exit -F arch=b64 -F dir=/etc/td-agent/ -F perm=wa -F key=fluentd_dir_change
 
 
 ## fluent-bit
--a always,exit -F arch=b32 -F path=/etc/td-agent-bit/td-agent-bit.conf -F perm=wa -k fluentbit_dir_change
--a always,exit -F arch=b64 -F path=/etc/td-agent-bit/td-agent-bit.conf -F perm=wa -k fluentbit_dir_change
+-a always,exit -F arch=b32 -F path=/etc/td-agent-bit/td-agent-bit.conf -F perm=wa -F key=fluentbit_dir_change
+-a always,exit -F arch=b64 -F path=/etc/td-agent-bit/td-agent-bit.conf -F perm=wa -F key=fluentbit_dir_change
 
--a always,exit -F arch=b32 -F dir=/etc/td-agent-bit/ -F perm=wa -k fluentbit_dir_change
--a always,exit -F arch=b64 -F dir=/etc/td-agent-bit/ -F perm=wa -k fluentbit_dir_change
+-a always,exit -F arch=b32 -F dir=/etc/td-agent-bit/ -F perm=wa -F key=fluentbit_dir_change
+-a always,exit -F arch=b64 -F dir=/etc/td-agent-bit/ -F perm=wa -F key=fluentbit_dir_change
 
 ## Filebeat
--a always,exit -F arch=b32 -F dir=/etc/filebeat/ -F perm=wa -k filebeat_dir_change
--a always,exit -F arch=b64 -F dir=/etc/filebeat/ -F perm=wa -k filebeat_dir_change
+-a always,exit -F arch=b32 -F dir=/etc/filebeat/ -F perm=wa -F key=filebeat_dir_change
+-a always,exit -F arch=b64 -F dir=/etc/filebeat/ -F perm=wa -F key=filebeat_dir_change
 
--a always,exit -F arch=b32 -F path=/usr/share/filebeat/bin -F perm=wa -k filebeat_dir_change
--a always,exit -F arch=b64 -F path=/usr/share/filebeat/bin -F perm=wa -k filebeat_dir_change
+-a always,exit -F arch=b32 -F path=/usr/share/filebeat/bin -F perm=wa -F key=filebeat_dir_change
+-a always,exit -F arch=b64 -F path=/usr/share/filebeat/bin -F perm=wa -F key=filebeat_dir_change
 
--a always,exit -F arch=b32 -F path=/usr/share/filebeat -F perm=wa -k filebeat_dir_change
--a always,exit -F arch=b64 -F path=/usr/share/filebeat -F perm=wa -k filebeat_dir_change
+-a always,exit -F arch=b32 -F path=/usr/share/filebeat -F perm=wa -F key=filebeat_dir_change
+-a always,exit -F arch=b64 -F path=/usr/share/filebeat -F perm=wa -F key=filebeat_dir_change
 
 ## oms-agent
--a always,exit -F arch=b32 -F dir=/etc/opt/microsoft/omsagent/ -F perm=wa -k oms-agent_dir_change
--a always,exit -F arch=b64 -F dir=/etc/opt/microsoft/omsagent/ -F perm=wa -k oms-agent_dir_change
+-a always,exit -F arch=b32 -F dir=/etc/opt/microsoft/omsagent/ -F perm=wa -F key=oms-agent_dir_change
+-a always,exit -F arch=b64 -F dir=/etc/opt/microsoft/omsagent/ -F perm=wa -F key=oms-agent_dir_change
 
--a always,exit -F arch=b32 -F path=/etc/opt/microsoft/omsagent/bin -F perm=wa -k oms-agent_bin_change
--a always,exit -F arch=b64 -F path=/etc/opt/microsoft/omsagent/bin -F perm=wa -k oms-agent_bin_change
+-a always,exit -F arch=b32 -F path=/etc/opt/microsoft/omsagent/bin -F perm=wa -F key=oms-agent_bin_change
+-a always,exit -F arch=b64 -F path=/etc/opt/microsoft/omsagent/bin -F perm=wa -F key=oms-agent_bin_change
 
 -a always,exit -F arch=b32 -F dir=/etc/opt/microsoft/omsagent/ -F perm=
 -a always,exit -F arch=b64 -F dir=/etc/opt/microsoft/omsagent/ -F perm=
 
--a always,exit -F arch=b32 -F path=/opt/microsoft/omsagent/bin/omsadmin.sh -F perm=x -k oms_admin_execution
--a always,exit -F arch=b64 -F path=/opt/microsoft/omsagent/bin/omsadmin.sh -F perm=x -k oms_admin_execution
+-a always,exit -F arch=b32 -F path=/opt/microsoft/omsagent/bin/omsadmin.sh -F perm=x -F key=oms_admin_execution
+-a always,exit -F arch=b64 -F path=/opt/microsoft/omsagent/bin/omsadmin.sh -F perm=x -F key=oms_admin_execution
 
 ### Uncomment below after configuring the workspace id for the oms-agent config
 ### Uncomment the syslog rule associated with the oms-agent configuration
--a always,exit -F arch=b32 -F path=/etc/opt/microsoft/omsagent/<workspace -F perm=wa -k oms-agent_config_change
--a always,exit -F arch=b64 -F path=/etc/opt/microsoft/omsagent/<workspace -F perm=wa -k oms-agent_config_change
+-a always,exit -F arch=b32 -F path=/etc/opt/microsoft/omsagent/<workspace -F perm=wa -F key=oms-agent_config_change
+-a always,exit -F arch=b64 -F path=/etc/opt/microsoft/omsagent/<workspace -F perm=wa -F key=oms-agent_config_change
 
--a always,exit -F arch=b32 -F path=/etc/syslog-ng/security-config-omsagent.conf -F perm=wa -k oms-agent_bin_change
--a always,exit -F arch=b64 -F path=/etc/syslog-ng/security-config-omsagent.conf -F perm=wa -k oms-agent_bin_change
+-a always,exit -F arch=b32 -F path=/etc/syslog-ng/security-config-omsagent.conf -F perm=wa -F key=oms-agent_bin_change
+-a always,exit -F arch=b64 -F path=/etc/syslog-ng/security-config-omsagent.conf -F perm=wa -F key=oms-agent_bin_change
 
--a always,exit -F arch=b32 -F path=/etc/rsyslog.d/security-config-omsagent.conf -F perm=wa -k oms-agent_bin_change
--a always,exit -F arch=b64 -F path=/etc/rsyslog.d/security-config-omsagent.conf -F perm=wa -k oms-agent_bin_change
+-a always,exit -F arch=b32 -F path=/etc/rsyslog.d/security-config-omsagent.conf -F perm=wa -F key=oms-agent_bin_change
+-a always,exit -F arch=b64 -F path=/etc/rsyslog.d/security-config-omsagent.conf -F perm=wa -F key=oms-agent_bin_change
 
 # cfg2html
 ## https://github.com/cfg2html/cfg2html
@@ -6021,6 +6019,8 @@
 -a always,exit -F arch=b64 -F dir=/etc/chromium-browser/ -F perm=wa -F path=chrome-policy
 
 ### firefox
+
+
 -w /usr/lib64/firefox/distribution/policies.json -p wa -k firefox-policy
 -w /usr/lib64/firefox/defaults/pref/autoconfig.js -p wa -k firefox-policy
 -w /usr/lib64/firefox/firefox.cfg -p wa -k firefox-policy
