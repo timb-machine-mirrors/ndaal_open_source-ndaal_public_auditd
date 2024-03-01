@@ -349,7 +349,7 @@
 ### PCI-DSS
 ### 10.2.5.a Use of I&A mechanisms is logged. Pam naturally handles this.
 ### you can find the events with:
-###   ausearch --start today -m user_auth,user_chauthtok -i
+### ausearch --start today -m user_auth,user_chauthtok -i
 
 ### aureport
 ### PCI-DSS
@@ -1086,7 +1086,7 @@
 -a always,exit -F arch=b32 -F dir=/usr/local/var/homebrew/linked/filebeat-full/bin/ -F perm=x -F key=filebeat 
 -a always,exit -F arch=b64 -F dir=/usr/local/var/homebrew/linked/filebeat-full/bin/ -F perm=x -F key=filebeat
 
--a always,exit -F arch=b32 -F dir=/usr/local/etc/filebeat/ -F perm=wa -F key=filebeat  
+-a always,exit -F arch=b32 -F dir=/usr/local/etc/filebeat/ -F perm=wa -F key=filebeat
 -a always,exit -F arch=b64 -F dir=/usr/local/etc/filebeat/ -F perm=wa -F key=filebeat
 
 ## More information on how to filter events
@@ -1286,8 +1286,8 @@
 -a always,exit -F arch=b32 -F path=/var/spool/cron/root -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 -a always,exit -F arch=b64 -F path=/var/spool/cron/root -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/var/spool/cron/crontabs/  -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/var/spool/cron/crontabs/  -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/var/spool/cron/crontabs/ -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/var/spool/cron/crontabs/ -F key=T1053.003_Scheduled Task_Job_Cron
 
 -a always,exit -F arch=b32 -F path=/etc/at.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 -a always,exit -F arch=b64 -F path=/etc/at.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
@@ -3041,8 +3041,8 @@
 -a always,exit -F arch=b32 -F path=/etc/profile -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 -a always,exit -F arch=b64 -F path=/etc/profile -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 
--a always,exit -F arch=b32 -F path=/etc/shells  -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
--a always,exit -F arch=b64 -F path=/etc/shells  -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
+-a always,exit -F arch=b32 -F path=/etc/shells -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
+-a always,exit -F arch=b64 -F path=/etc/shells -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 
 -a always,exit -F arch=b32 -F path=/etc/bashrc -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 -a always,exit -F arch=b64 -F path=/etc/bashrc -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
@@ -3692,10 +3692,10 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/ps -F perm=x -k T1057_Process_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/bin/top -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/top -F perm=x -k T1057_Process_Discovery    
+-a always,exit -F arch=b64 -F path=/usr/bin/top -F perm=x -k T1057_Process_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/top -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/sbin/top -F perm=x -k T1057_Process_Discovery   
+-a always,exit -F arch=b64 -F path=/usr/sbin/top -F perm=x -k T1057_Process_Discovery
 
 ### atop
 #### T1057_Process_Discovery
@@ -3703,7 +3703,7 @@
 #### https://github.com/Atoptool/atop
 
 -a always,exit -F arch=b32 -F path=/usr/bin/atop -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/atop -F perm=x -k T1057_Process_Discovery  
+-a always,exit -F arch=b64 -F path=/usr/bin/atop -F perm=x -k T1057_Process_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/atop -F perm=x -k T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/atop -F perm=x -k T1057_Process_Discovery 
@@ -3715,10 +3715,10 @@
 
 
 -a always,exit -F arch=b32 -F path=/usr/bin/htop -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/htop -F perm=x -k T1057_Process_Discovery  
+-a always,exit -F arch=b64 -F path=/usr/bin/htop -F perm=x -k T1057_Process_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/htop -F perm=x -k T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/sbin/htop -F perm=x -k T1057_Process_Discovery  
+-a always,exit -F arch=b64 -F path=/usr/sbin/htop -F perm=x -k T1057_Process_Discovery
 
 ### iftop
 #### T1057_Process_Discovery
@@ -4102,7 +4102,7 @@
 ### A configuration file that defines and configures static 
 ### file system mounts, including options for each mount point.
 -a always,exit -F arch=b32 -F path=/etc/fstab -F perm=wa -F key=T1135_Network_Share_Discovery
--a always,exit -F arch=b64 -F path=/etc/fstab -F perm=wa -F key=T1135_Network_Share_Discovery   
+-a always,exit -F arch=b64 -F path=/etc/fstab -F perm=wa -F key=T1135_Network_Share_Discovery
 
 ### A file that lists currently mounted file systems, the information 
 ### about the device, mount point, and file system type.
@@ -5893,17 +5893,17 @@
 ##| --------------------------------------------------------------------------------
 ##| MISC OS:
 ##|
-##|  init_module - Initialize a loadable module entry
+##| init_module - Initialize a loadable module entry
 ##|		-EPERM The user must have administrator module modification capabilities.
-##|  delete_module - Delete a loadable module
+##| delete_module - Delete a loadable module
 ##|		-EPERM The user must have administrator module modification capabilities.
-##|  pivot_root - change the root file system
-##|  		-EPERM  The calling process does not have the CAP_SYS_ADMIN capability.
-##|  mount: -EACCES A  component  of  a  dir was not searchable; 
-##|  mknod: -EPERM  mode requested creation of something other than a regular file, FIFO (named pipe), or Unix domain socket
+##| pivot_root - change the root file system
+##| 	   -EPERM The calling process does not have the CAP_SYS_ADMIN capability.
+##| mount: -EACCES A component of a dir was not searchable; 
+##| mknod: -EPERM mode requested creation of something other than a regular file, FIFO (named pipe), or Unix domain socket
 ##|
 ##| --------------------------------------------------------------------------------
--a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EPERM   -F key=SYS_OS_ERR
+-a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EPERM -F key=SYS_OS_ERR
 #-a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EACCESS -k SYS_OS_ERR
 -a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F key=SYS_OS
 
