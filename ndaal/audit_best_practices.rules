@@ -397,23 +397,18 @@
 
 # journald
 ## https://www.man7.org/linux/man-pages/man5/journald.conf.5.html
-# -w /etc/systemd/journald.conf -p wa -k journald
 -a always,exit -F arch=b32 -F path=/etc/systemd/journald.conf -F perm=wa -F key=journald
 -a always,exit -F arch=b64 -F path=/etc/systemd/journald.conf -F perm=wa -F key=journald
 
-# -w /etc/systemd/journald.conf.d/ -p wa -k journald
 -a always,exit -F arch=b32 -F dir=/etc/systemd/journald.conf.d/ -F perm=wa -F key=journald
 -a always,exit -F arch=b64 -F dir=/etc/systemd/journald.conf.d/ -F perm=wa -F key=journald
 
-# -w /var/log/journal/ -p wa -k journald
 -a always,exit -F arch=b32 -F dir=/var/log/journal/ -F perm=wa -F key=journald
 -a always,exit -F arch=b64 -F dir=/var/log/journal/ -F perm=wa -F key=journald
 
-# -w /run/log/journal/ -p wa -k journald
 -a always,exit -F arch=b32 -F dir=/run/log/journal/ -F perm=wa -F key=journald
 -a always,exit -F arch=b64 -F dir=/run/log/journal/ -F perm=wa -F key=journald
 
-# -w /usr/lib/systemd/journald.conf.d/ -p wa -k journald
 -a always,exit -F arch=b32 -F dir=/usr/lib/systemd/journald.conf.d/ -F perm=wa -F key=journald
 -a always,exit -F arch=b64 -F dir=/usr/lib/systemd/journald.conf.d/ -F perm=wa -F key=journald
 
@@ -539,13 +534,15 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/docker-runc -F perm=x -F key=docker
 
 ## The current rule:
-## -w /var/lib/docker -p wa -k docker
+## -a always,exit -F arch=b32 -F dir=/var/lib/docker/ -F perm=wa -F key=docker
+## -a always,exit -F arch=b64 -F dir=/var/lib/docker/ -F perm=wa -F key=docker
 ## will create a lot of logs on hosts running docker because 
 ## the watched dir includes the docker volumes so that actions 
 ## inside any container running on the hosts will trigger 
 ## the rule.
 ## https://github.com/Neo23x0/auditd/pull/95
--w /var/lib/docker -p wa -p wa -k docker
+# -a always,exit -F arch=b32 -F dir=/var/lib/docker/ -F perm=wa -F key=docker
+# -a always,exit -F arch=b64 -F dir=/var/lib/docker/ -F perm=wa -F key=docker
 
 -a always,exit -F arch=b32 -F dir=/etc/docker/ -F perm=wa -F key=docker
 -a always,exit -F arch=b64 -F dir=/etc/docker/ -F perm=wa -F key=docker
@@ -633,18 +630,38 @@
 -a always,exit -F arch=b64 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
 
 ### macOS
--w /usr/local/bin/podman -p x -k podman
--w /usr/lib/systemd/system/podman-auto-update.service -p wa -k podman
--w /usr/lib/systemd/system/podman-auto-update.timer -p wa -k podman
--w /usr/lib/systemd/system/podman-restart.service -p wa -k podman
--w /usr/lib/systemd/system/podman.service -p wa -k podman
--w /usr/lib/systemd/system/podman.socket -p wa -k podman
--w /usr/lib/systemd/user/podman.service -p wa -k podman
--w /usr/lib/systemd/user/podman.socket -p wa -k podman
+-a always,exit -F arch=b32 -F path=/usr/local/bin/podman -F perm=x -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/local/bin/podman -F perm=x -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/podman-auto-update.service -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/podman-auto-update.service -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/podman-auto-update.timer -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/podman-auto-update.timer -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/podman-restart.service -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/podman-restart.service -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/podman.service -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/podman.service -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/podman.socket -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/podman.socket -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/user/podman.service -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/user/podman.service -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/user/podman.socket -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/user/podman.socket -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/share/containers/registries.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/share/containers/registries.conf -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/share/containers/storage.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/share/containers/storage.conf -F perm=wa -F key=podman
 
 -a always,exit -F arch=b32 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
 -a always,exit -F arch=b64 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
-
 
 ### podman on SUSE SLES
 #### https://documentation.suse.com/en-us/sle-containers/all/html/SLE-container-guide/cha-podman-overview.html
@@ -654,18 +671,38 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/podman -F perm=x -F key=podman
 -a always,exit -F arch=b64 -F path=/usr/sbin/podman -F perm=x -F key=podman
 
--w /usr/lib/systemd/system/podman-auto-update.service -p wa -k podman
--w /usr/lib/systemd/system/podman-auto-update.timer -p wa -k podman
--w /usr/lib/systemd/system/podman-restart.service -p wa -k podman
--w /usr/lib/systemd/system/podman.service -p wa -k podman
--w /usr/lib/systemd/system/podman.socket -p wa -k podman
--w /usr/lib/systemd/user/podman.service -p wa -k podman
--w /usr/lib/systemd/user/podman.socket -p wa -k podman
--w /usr/share/containers/mounts.conf -p wa -k podman
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/podman-auto-update.service -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/podman-auto-update.service -F perm=wa -F key=podman
 
--w /etc/containers/registries.conf -p wa -k podman
--w /etc/containers/storage.conf -p wa -k podman
--w /etc/containers/mounts.conf -p wa -k podman
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/podman-auto-update.timer -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/podman-auto-update.timer -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/podman-restart.service -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/podman-restart.service -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/podman.service -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/podman.service -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/podman.socket -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/podman.socket -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/user/podman.service -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/user/podman.service -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/user/podman.socket -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/user/podman.socket -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/etc/containers/registries.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/containers/registries.conf -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/etc/containers/storage.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/containers/storage.conf -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/etc/containers/mounts.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/containers/mounts.conf -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
 
 ### podman on Red Hat RHEL
 #### https://www.redhat.com/en/blog/working-linux-containers-rhel-8-podman-image-builder-and-web-console
@@ -675,22 +712,43 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/podman -F perm=wa -F key=podman
 -a always,exit -F arch=b64 -F path=/usr/sbin/podman -F perm=wa -F key=podman
 
--w /usr/lib/systemd/system/io.podman.service -p wa -k podman
--w /usr/lib/systemd/system/io.podman.socket -p wa -k podman
--w /usr/lib/systemd/user/io.podman.service -p wa -k podman
--w /usr/lib/systemd/user/io.podman.socket -p wa -k podman
--w /usr/share/containers/mounts.conf -p wa -k podman
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/io.podman.service -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/io.podman.service -F perm=wa -F key=podman
 
--w /etc/containers/registries.conf -p wa -k podman
--w /etc/containers/storage.conf -p wa -k podman
--w /etc/containers/mounts.conf -p wa -k podman
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/io.podman.socket -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/io.podman.socket -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/user/io.podman.service -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/user/io.podman.service -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/user/io.podman.socket -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/user/io.podman.socket -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/etc/containers/registries.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/containers/registries.conf -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/etc/containers/storage.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/containers/storage.conf -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/etc/containers/mounts.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/etc/containers/mounts.conf -F perm=wa -F key=podman
+
+-a always,exit -F arch=b32 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
+-a always,exit -F arch=b64 -F path=/usr/share/containers/mounts.conf -F perm=wa -F key=podman
 
 ### CRI-O
 #### https://github.com/cri-o
--w /etc/containers/registries.conf -p wa -k CRI-O
--w /etc/crio/crio.conf.d/ -p wa -k CRI-O
--w /etc/crio/crio.conf.d/01-log-level.conf -p wa -k CRI-O
--w /usr/local/bin/crio -p x -k CRI-O
+-a always,exit -F arch=b32 -F path=/etc/containers/registries.conf -F perm=wa -F key=CRI-O
+-a always,exit -F arch=b64 -F path=/etc/containers/registries.conf -F perm=wa -F key=CRI-O
+
+-a always,exit -F arch=b32 -F path=/etc/crio/crio.conf.d/01-log-level.conf -F perm=wa -F key=CRI-O
+-a always,exit -F arch=b64 -F path=/etc/crio/crio.conf.d/01-log-level.conf -F perm=wa -F key=CRI-O
+
+-a always,exit -F arch=b32 -F dir=/etc/crio/crio.conf.d/ -F perm=wa -F key=CRI-O
+-a always,exit -F arch=b64 -F dir=/etc/crio/crio.conf.d/ -F perm=wa -F key=CRI-O
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/crio -F perm=x -F key=CRI-O
+-a always,exit -F arch=b64 -F path=/usr/local/bin/crio -F perm=x -F key=CRI-O
 
 ## lxc
 -a always,exit -F arch=b32 -F -F path=/etc/lxc/default.conf perm=wa -F key=lxc
@@ -5723,57 +5781,57 @@
 -a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Integrator/data/ -F perm=wa -F key=Axway_B2Bi_Logs
 
 # Changes to binaries (common locations, catching the rest)
--a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/bin/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/local/bin/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/bin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/bin/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/sbin/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/local/sbin/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/sbin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/sbin/ -F perm=wa -F path=binaries
 
 # Changes to libraries (common locations)
--a always,exit -F arch=b32 -F dir=/lib/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/lib/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/lib/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/lib/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/lib32/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/lib32/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/lib32/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/lib32/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/lib64/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/lib64/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/lib64/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/lib64/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/lib/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/lib/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/lib/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/lib32/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/lib32/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/lib32/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/lib32/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/lib64/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/lib64/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/lib64/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/lib/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/local/lib/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/lib32/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/local/lib32/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/lib32/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/lib32/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/lib64/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/local/lib64/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/lib64/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/lib64/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/libexec/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/libexec/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/libexec/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/libexec/ -F perm=wa -F path=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/libexec/ -F perm=wa -k binaries
--a always,exit -F arch=b64 -F dir=/usr/local/libexec/ -F perm=wa -k binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/libexec/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/libexec/ -F perm=wa -F path=binaries
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
@@ -5904,12 +5962,17 @@
 ### It logs every instance a process attempts to write to the directories/files, or modify their attributes.
 ### To enable them, uncomment the lines of the policy files you have on your system.
 
--w /etc/opt/chrome/ -p wa -k chrome-policy
+### chrome/chromium
+-a always,exit -F arch=b32 -F dir=/etc/opt/chrome/ -F perm=wa -F path=chrome-policy
+-a always,exit -F arch=b64 -F dir=/etc/opt/chrome/ -F perm=wa -F path=chrome-policy
 
--w /etc/chromium/ -p wa -k chromium-policy
+-a always,exit -F arch=b32 -F dir=/etc/chromium/ -F perm=wa -F path=chrome-policy
+-a always,exit -F arch=b64 -F dir=/etc/chromium/ -F perm=wa -F path=chrome-policy
 
--w /etc/chromium-browser/ -p wa -k chromium-policy
+-a always,exit -F arch=b32 -F dir=/etc/chromium-browser/ -F perm=wa -F path=chrome-policy
+-a always,exit -F arch=b64 -F dir=/etc/chromium-browser/ -F perm=wa -F path=chrome-policy
 
+### firefox
 -w /usr/lib64/firefox/distribution/policies.json -p wa -k firefox-policy
 -w /usr/lib64/firefox/defaults/pref/autoconfig.js -p wa -k firefox-policy
 -w /usr/lib64/firefox/firefox.cfg -p wa -k firefox-policy
