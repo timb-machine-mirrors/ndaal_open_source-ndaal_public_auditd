@@ -389,11 +389,16 @@
 
 # logrotate
 ## https://github.com/logrotate/logrotate
--a always,exit -F arch=b32 -F path=/etc/logrotate.conf -F perm=x -F key=T1053_Scheduled Task_Job
--a always,exit -F arch=b64 -F path=/etc/logrotate.conf -F perm=x -F key=T1053_Scheduled Task_Job
+-a always,exit -F arch=b32 -F path=/etc/logrotate.conf -F perm=wa -F key=T1053_Scheduled Task_Job
+-a always,exit -F arch=b64 -F path=/etc/logrotate.conf -F perm=wa -F key=T1053_Scheduled Task_Job
+
+-a always,exit -F arch=b32 -F path=/etc/logrotate.d/syslog -F perm=wa -F key=T1053_Scheduled Task_Job
+-a always,exit -F arch=b64 -F path=/etc/logrotate.d/syslog -F perm=wa -F key=T1053_Scheduled Task_Job
 
 -a always,exit -F arch=b32 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled Task_Job
 -a always,exit -F arch=b64 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled Task_Job
+
+/etc/logrotate.d/syslog
 
 # journald
 ## https://www.man7.org/linux/man-pages/man5/journald.conf.5.html
@@ -973,17 +978,17 @@
 
 #### https://communities.vmware.com/t5/VMware-Fusion-Documents/A-Beginner-s-Guide-to-VMware-Fusion/ta-p/2797381
 #### Fusion UI log ("/Users/yourusername/Library/Logs/VMware Fusion/vmware-vmfusion.log")
-# -w /Users/yourusername/Library/Logs/VMware Fusion -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+# -w /Users/yourusername/Library/Logs/VMware Fusion -p x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 #### Just as the vmware-vmx process creates vmware.log, the Fusion UI process creates this log. 
 #### Like vmware.log, this is a rotating log.
 #### You shouldn't normally have to deal with these, Fusion should automatically take care 
 #### of connecting them to the guest when you choose Virtual Machine > Install VMware Tools.
 #### User-wide configuration, essentially .vmx defaults. Individual .vmx files override this. 
 #### ("/Users/yourusername/Library/Preferences/VMware Fusion/config")
-# -w /Users/yourusername/Library/Preferences/VMware -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+# -w /Users/yourusername/Library/Preferences/VMware -p x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 #### User-wide preferences, mostly UI controls. Individual .vmx settings do not override this because 
 #### these settings do not apply to individual VMs. ("/Users/yourusername/Library/Preferences/VMware Fusion/preferences")
-# -w /Users/yourusername/Library/Preferences/VMware Fusion/preferences -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+# -w /Users/yourusername/Library/Preferences/VMware Fusion/preferences -p x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 #### Note the difference between the config and preferences files is mostly by convention, 
 #### it's possible (but bad practice) to mix entries between them. This doesn't always work, though.
 
@@ -1420,7 +1425,7 @@
 ### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 ### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_usergroup_modification_opasswd
-### -w /etc/security/opasswd -p wa -k audit_rules_usergroup_modification
+### -w /etc/security/opasswd -p wa -F key=audit_rules_usergroup_modification
 -a always,exit -F arch=b32 -F path=/etc/security/opasswd -F perm=wa -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/etc/security/opasswd -F perm=wa -F key=T1087_Account_Discovery 
 
@@ -1458,18 +1463,18 @@
 -a always,exit -F arch=b64 -F dir=/home/ -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
 
 ## Passwd
-## -w /usr/bin/passwd -p x -k passwd_modification
+## -w /usr/bin/passwd -p x -F key=passwd_modification
 -a always,exit -F arch=b32 -F path=/usr/bin/passwd -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/bin/passwd -F perm=x -F key=T1078_Valid_Accounts
 
 ## Tools to change group identifiers
-### -w /usr/sbin/groupadd -p x -k group_modification
-### -w /usr/sbin/groupmod -p x -k group_modification
-### -w /usr/sbin/addgroup -p x -k group_modification
-### -w /usr/sbin/useradd -p x -k user_modification
-### -w /usr/sbin/userdel -p x -k user_modification
-### -w /usr/sbin/usermod -p x -k user_modification
-### -w /usr/sbin/adduser -p x -k user_modification
+### -w /usr/sbin/groupadd -p x -F key=group_modification
+### -w /usr/sbin/groupmod -p x -F key=group_modification
+### -w /usr/sbin/addgroup -p x -F key=group_modification
+### -w /usr/sbin/useradd -p x -F key=user_modification
+### -w /usr/sbin/userdel -p x -F key=user_modification
+### -w /usr/sbin/usermod -p x -F key=user_modification
+### -w /usr/sbin/adduser -p x -F key=user_modification
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/groupadd -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/sbin/groupadd -F perm=x -F key=T1078_Valid_Accounts
@@ -1510,11 +1515,11 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/adcli -F perm=x -F key=T1136_Create_Account_Domain_Account
 
 ## Login configuration and information
-### -w /etc/login.defs -p wa -k login
-### -w /etc/securetty -p wa -k login
-### -w /var/log/faillog -p wa -k login
-### -w /var/log/lastlog -p wa -k login
-### -w /var/log/tallylog -p wa -k login
+### -w /etc/login.defs -p wa -F key=login
+### -w /etc/securetty -p wa -F key=login
+### -w /var/log/faillog -p wa -F key=login
+### -w /var/log/lastlog -p wa -F key=login
+### -w /var/log/tallylog -p wa -F key=login
 
 -a always,exit -F arch=b32 -F path=/etc/login.defs -F perm=wa -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/etc/login.defs -F perm=wa -F key=T1082_System_Information_Discovery
@@ -1641,8 +1646,8 @@
 ### The network environment should not be modified by anything other than administrator action. 
 ### Any change to network parameters should be audited.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_networkconfig_modification
-# -w /etc/issue -p wa -k etcissue
-# -w /etc/issue.net -p wa -k etcissue
+# -w /etc/issue -p wa -F key=etcissue
+# -w /etc/issue.net -p wa -F key=etcissue
 
 -a always,exit -F arch=b32 -F path=/etc/issue -F perm=wa -F key=etcissue
 -a always,exit -F arch=b64 -F path=/etc/issue -F perm=wa -F key=etcissue
@@ -1651,9 +1656,9 @@
 -a always,exit -F arch=b64 -F path=/etc/issue.net -F perm=wa -F key=etcissue
 
 ## System startup scripts
-### -w /etc/inittab -p wa -k init
-### -w /etc/init.d/ -p wa -k init
-### -w /etc/init/ -p wa -k init
+### -w /etc/inittab -p wa -F key=init
+### -w /etc/init.d/ -p wa -F key=init
+### -w /etc/init/ -p wa -F key=init
 
 -a always,exit -F arch=b32 -F path=/etc/inittab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 -a always,exit -F arch=b64 -F path=/etc/inittab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
@@ -1667,8 +1672,8 @@
 ## Library search paths
 ### https://www.man7.org/linux/man-pages/man8/ld.so.8.html
 
-# -w /etc/ld.so.conf -p wa -k libpath
-# -w /etc/ld.so.conf.d/ -p wa -k libpath
+# -w /etc/ld.so.conf -p wa -F key=libpath
+# -w /etc/ld.so.conf.d/ -p wa -F key=libpath
 
 -a always,exit -F arch=b32 -F path=/etc/ld.so.conf -F perm=wa -F key=T1055_Process_Injection
 -a always,exit -F arch=b64 -F path=/etc/ld.so.conf -F perm=wa -F key=T1055_Process_Injection
@@ -1684,8 +1689,9 @@
 
 ## Systemwide library preloads (LD_PRELOAD)
 
-# -w /etc/ld.so.preload -p wa -k systemwide_preloads
--w /etc/ld.so.preload -k T1574_Hijack_Execution_Flow
+# -w /etc/ld.so.preload -p wa -F key=systemwide_preloads
+-a always,exit -F arch=b32 -F path=/etc/ld.so.preload -F perm=wa -F key=T1574_Hijack_Execution_Flow
+-a always,exit -F arch=b64 -F path=/etc/ld.so.preload -F perm=wa -F key=T1574_Hijack_Execution_Flow
 
 ## Pam configuration
 ### T1556 Modify Authentication Process
@@ -1723,47 +1729,47 @@
 -a always,exit -F arch=b64 -F dir=/etc/pam.d/ -F perm=wa -F key=T1201_Password_Policy_Discovery
 
 ### others
--a always,exit -F arch=b32 -F path=/etc/security/sepermit.conf -F perm=wa -k T1071_Standard_Application_Layer_Protocol
--a always,exit -F arch=b64 -F path=/etc/security/sepermit.conf -F perm=wa -k T1071_Standard_Application_Layer_Protocol
+-a always,exit -F arch=b32 -F path=/etc/security/sepermit.conf -F perm=wa -F key=T1071_Standard_Application_Layer_Protocol
+-a always,exit -F arch=b64 -F path=/etc/security/sepermit.conf -F perm=wa -F key=T1071_Standard_Application_Layer_Protocol
 
--a always,exit -F arch=b32 -F path=/etc/security/time.conf -F perm=wa -k T1071_Standard_Application_Layer_Protocol
--a always,exit -F arch=b64 -F path=/etc/security/time.conf -F perm=wa -k T1071_Standard_Application_Layer_Protocol
+-a always,exit -F arch=b32 -F path=/etc/security/time.conf -F perm=wa -F key=T1071_Standard_Application_Layer_Protocol
+-a always,exit -F arch=b64 -F path=/etc/security/time.conf -F perm=wa -F key=T1071_Standard_Application_Layer_Protocol
 
--a always,exit -F arch=b32 -F path=/etc/security/access.conf -F perm=wa -k T1556_Modify_Authentication_Process
--a always,exit -F arch=b64 -F path=/etc/security/access.conf -F perm=wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/etc/security/access.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/access.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 
--a always,exit -F arch=b32 -F path=/etc/security/group.conf -F perm=wa -k T1556_Modify_Authentication_Process
--a always,exit -F arch=b64 -F path=/etc/security/group.conf -F perm=wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/etc/security/group.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/group.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 
--a always,exit -F arch=b32 -F path=/etc/security/user.conf -F perm=wa -k T1556_Modify_Authentication_Process
--a always,exit -F arch=b64 -F path=/etc/security/user.conf -F perm=wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/etc/security/user.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/user.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 
--a always,exit -F arch=b32 -F path=/etc/security/faillock.conf -F perm=wa -k T1556_Modify_Authentication_Process
--a always,exit -F arch=b64 -F path=/etc/security/faillock.conf -F perm=wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/etc/security/faillock.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/faillock.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 
--a always,exit -F arch=b32 -F path=/etc/security/pwquality.conf -F perm=wa -k T1556_Modify_Authentication_Process
--a always,exit -F arch=b64 -F path=/etc/security/pwquality.conf -F perm=wa -k T1556_Modify_Authentication_Process
+-a always,exit -F arch=b32 -F path=/etc/security/pwquality.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
+-a always,exit -F arch=b64 -F path=/etc/security/pwquality.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 
 ## Mail configuration
--a always,exit -F arch=b32 -F path=/etc/aliases -F perm=wa -k mail
--a always,exit -F arch=b64 -F path=/etc/aliases -F perm=wa -k mail
+-a always,exit -F arch=b32 -F path=/etc/aliases -F perm=wa -F key=mail
+-a always,exit -F arch=b64 -F path=/etc/aliases -F perm=wa -F key=mail
 
 ### https://www.postfix.org/
--a always,exit -F arch=b32 -F dir=/etc/postfix/ -F perm=wa -k mail
--a always,exit -F arch=b64 -F dir=/etc/postfix/ -F perm=wa -k mail
+-a always,exit -F arch=b32 -F dir=/etc/postfix/ -F perm=wa -F key=mail
+-a always,exit -F arch=b64 -F dir=/etc/postfix/ -F perm=wa -F key=mail
 
 ### https://www.exim.org/
--a always,exit -F arch=b32 -F path=/etc/smtpd/smtpd.conf -F perm=wa -k mail
--a always,exit -F arch=b64 -F path=/etc/smtpd/smtpd.conf -F perm=wa -k mail
+-a always,exit -F arch=b32 -F path=/etc/smtpd/smtpd.conf -F perm=wa -F key=mail
+-a always,exit -F arch=b64 -F path=/etc/smtpd/smtpd.conf -F perm=wa -F key=mail
 
--a always,exit -F arch=b32 -F dir=/etc/exim4/ -F perm=wa -k mail
--a always,exit -F arch=b64 -F dir=/etc/exim4/ -F perm=wa -k mail
+-a always,exit -F arch=b32 -F dir=/etc/exim4/ -F perm=wa -F key=mail
+-a always,exit -F arch=b64 -F dir=/etc/exim4/ -F perm=wa -F key=mail
 
 
 ## SSH configuration
 ### OpenSSH
-### -w /etc/ssh/sshd_config -k sshd
-### -w /etc/ssh/sshd_config.d -k sshd
+### -w /etc/ssh/sshd_config -F key=sshd
+### -w /etc/ssh/sshd_config.d -F key=sshd
 -a always,exit -F arch=b32 -F path=/usr/sbin/sshd -F perm=x -F key=T1021_Remote_Services
 -a always,exit -F arch=b64 -F path=/usr/sbin/sshd -F perm=x -F key=T1021_Remote_Services
 
@@ -1802,8 +1808,8 @@
 
 # Systemd
 ## T1543 Create or Modify System Process
-## -w /bin/systemctl -p x -k systemd
-## -w /etc/systemd/ -p wa -k systemd
+## -w /bin/systemctl -p x -F key=systemd
+## -w /etc/systemd/ -p wa -F key=systemd
 
 -a always,exit -F arch=b32 -F path=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b64 -F path=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
@@ -1840,6 +1846,8 @@
 ### The system's mandatory access policy (SELinux) should not be arbitrarily changed by anything 
 ### other than administrator action. All changes to MAC policy should be audited.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_mac_modification
+-a always,exit -F arch=b32 -F path=/etc/selinux/targeted/setrans.conf -F perm=wa -F key=MAC-policy
+-a always,exit -F arch=b64 -F path=/etc/selinux/targeted/setrans.conf -F perm=wa -F key=MAC-policy
 
 -a always,exit -F arch=b32 -F dir=/etc/selinux/ -F perm=wa -F key=MAC-policy
 -a always,exit -F arch=b64 -F dir=/etc/selinux/ -F perm=wa -F key=MAC-policy
@@ -1874,23 +1882,23 @@
 -a always,exit -F arch=b64 -S open -F dir=/srv/ -F success=0 -F key=unauthedfileaccess
 
 ## Process ID change (switching accounts) applications
-### -w /bin/su -p x -k priv_esc
-### -w /usr/bin/sudo -p x -k priv_esc
-### -w /etc/sudoers -p rw -k priv_esc
-### -w /etc/sudoers.d -p rw -k priv_esc
+### -w /bin/su -p x -F key=priv_esc
+### -w /usr/bin/sudo -p x -F key=priv_esc
+### -w /etc/sudoers -p rw -F key=priv_esc
+### -w /etc/sudoers.d -p rw -F key=priv_esc
 
--a always,exit -F arch=b32 -F path=/bin/su -F perm=x -k T1169_Sudo
--a always,exit -F arch=b64 -F path=/bin/su -F perm=x -k T1169_Sudo
+-a always,exit -F arch=b32 -F path=/bin/su -F perm=x -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F path=/bin/su -F perm=x -F key=T1169_Sudo
 
--a always,exit -F arch=b32 -F path=/usr/bin/su -F perm=x -k T1169_Sudo
--a always,exit -F arch=b64 -F path=/usr/bin/su -F perm=x -k T1169_Sudo
+-a always,exit -F arch=b32 -F path=/usr/bin/su -F perm=x -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F path=/usr/bin/su -F perm=x -F key=T1169_Sudo
 
 ### sudo
--a always,exit -F arch=b32 -F path=/bin/sudo -F perm=x -k T1169_Sudo
--a always,exit -F arch=b64 -F path=/bin/sudo -F perm=x -k T1169_Sudo
+-a always,exit -F arch=b32 -F path=/bin/sudo -F perm=x -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F path=/bin/sudo -F perm=x -F key=T1169_Sudo
 
--a always,exit -F arch=b32 -F path=/usr/bin/sudo -F perm=x -k T1169_Sudo
--a always,exit -F arch=b64 -F path=/usr/bin/sudo -F perm=x -k T1169_Sudo
+-a always,exit -F arch=b32 -F path=/usr/bin/sudo -F perm=x -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F path=/usr/bin/sudo -F perm=x -F key=T1169_Sudo
 
 ### sudoers
 #### double
@@ -1900,32 +1908,32 @@
 ## Power state
 
 ### shutdown
--a always,exit -F arch=b32 -F path=/sbin/shutdown -F perm=x -k power
--a always,exit -F arch=b64 -F path=/sbin/shutdown -F perm=x -k power
+-a always,exit -F arch=b32 -F path=/sbin/shutdown -F perm=x -F key=power
+-a always,exit -F arch=b64 -F path=/sbin/shutdown -F perm=x -F key=power
 
--a always,exit -F arch=b32 -F path=/usr/sbin/shutdown -F perm=x -k power
--a always,exit -F arch=b64 -F path=/usr/sbin/shutdown -F perm=x -k power
+-a always,exit -F arch=b32 -F path=/usr/sbin/shutdown -F perm=x -F key=power
+-a always,exit -F arch=b64 -F path=/usr/sbin/shutdown -F perm=x -F key=power
 
 ### poweroff
--a always,exit -F arch=b32 -F path=/sbin/poweroff -F perm=x -k power
--a always,exit -F arch=b64 -F path=/sbin/poweroff -F perm=x -k power
+-a always,exit -F arch=b32 -F path=/sbin/poweroff -F perm=x -F key=power
+-a always,exit -F arch=b64 -F path=/sbin/poweroff -F perm=x -F key=power
 
--a always,exit -F arch=b32 -F path=/usr/sbin/poweroff -F perm=x -k power
--a always,exit -F arch=b64 -F path=/usr/sbin/poweroff -F perm=x -k power
+-a always,exit -F arch=b32 -F path=/usr/sbin/poweroff -F perm=x -F key=power
+-a always,exit -F arch=b64 -F path=/usr/sbin/poweroff -F perm=x -F key=power
 
 ### reboot
--a always,exit -F arch=b32 -F path=/sbin/reboot -F perm=x -k power
--a always,exit -F arch=b64 -F path=/sbin/reboot -F perm=x -k power
+-a always,exit -F arch=b32 -F path=/sbin/reboot -F perm=x -F key=power
+-a always,exit -F arch=b64 -F path=/sbin/reboot -F perm=x -F key=power
 
--a always,exit -F arch=b32 -F path=/usr/sbin/reboot -F perm=x -k power
--a always,exit -F arch=b64 -F path=/usr/sbin/reboot -F perm=x -k power
+-a always,exit -F arch=b32 -F path=/usr/sbin/reboot -F perm=x -F key=power
+-a always,exit -F arch=b64 -F path=/usr/sbin/reboot -F perm=x -F key=power
 
 ### halt
--a always,exit -F arch=b32 -F path=/sbin/halt -F perm=x -k power
--a always,exit -F arch=b64 -F path=/sbin/halt -F perm=x -k power
+-a always,exit -F arch=b32 -F path=/sbin/halt -F perm=x -F key=power
+-a always,exit -F arch=b64 -F path=/sbin/halt -F perm=x -F key=power
 
--a always,exit -F arch=b32 -F path=/usr/sbin/halt -F perm=x -k power
--a always,exit -F arch=b64 -F path=/usr/sbin/halt -F perm=x -k power
+-a always,exit -F arch=b32 -F path=/usr/sbin/halt -F perm=x -F key=power
+-a always,exit -F arch=b64 -F path=/usr/sbin/halt -F perm=x -F key=power
 
 ## Pre-OS Boot
 ### https://attack.mitre.org/techniques/T1542/003/
@@ -2376,23 +2384,23 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
 
 ## Suspicious activity
-### -w /usr/bin/wget -p x -k susp_activity
-### -w /usr/bin/curl -p x -k susp_activity
-### -w /usr/bin/base64 -p x -k susp_activity
-### -w /bin/nc -p x -k susp_activity
-### -w /bin/netcat -p x -k susp_activity
-### -w /usr/bin/ncat -p x -k susp_activity
-### -w /usr/bin/ssh -p x -k susp_activity
-### -w /usr/bin/scp -p x -k susp_activity
-### -w /usr/bin/sftp -p x -k susp_activity
-### -w /usr/bin/ftp -p x -k susp_activity
-### -w /usr/bin/socat -p x -k susp_activity
-### -w /usr/bin/wireshark -p x -k susp_activity
-### -w /usr/bin/tshark -p x -k susp_activity
-### -w /usr/bin/rawshark -p x -k susp_activity
-### -w /usr/bin/rdesktop -p x -k susp_activity
-### -w /usr/bin/nmap -p x -k susp_activity
-### -w /usr/bin/systemd-detect-virt -p x -k susp_activity
+### -w /usr/bin/wget -p x -F key=susp_activity
+### -w /usr/bin/curl -p x -F key=susp_activity
+### -w /usr/bin/base64 -p x -F key=susp_activity
+### -w /bin/nc -p x -F key=susp_activity
+### -w /bin/netcat -p x -F key=susp_activity
+### -w /usr/bin/ncat -p x -F key=susp_activity
+### -w /usr/bin/ssh -p x -F key=susp_activity
+### -w /usr/bin/scp -p x -F key=susp_activity
+### -w /usr/bin/sftp -p x -F key=susp_activity
+### -w /usr/bin/ftp -p x -F key=susp_activity
+### -w /usr/bin/socat -p x -F key=susp_activity
+### -w /usr/bin/wireshark -p x -F key=susp_activity
+### -w /usr/bin/tshark -p x -F key=susp_activity
+### -w /usr/bin/rawshark -p x -F key=susp_activity
+### -w /usr/bin/rdesktop -p x -F key=susp_activity
+### -w /usr/bin/nmap -p x -F key=susp_activity
+### -w /usr/bin/systemd-detect-virt -p x -F key=susp_activity
 
 ### wget
 -a always,exit -F arch=b32 -F path=/usr/bin/wget -F perm=x -F key=T1219_Remote_Access_Tools
@@ -5514,6 +5522,33 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/inxi -F perm=x -F key=inxi
 -a always,exit -F arch=b64 -F path=/usr/local/bin/inxi -F perm=x -F key=inxi
 
+# cramfs
+-a always,exit -F arch=b32 -F path=/etc/modprobe.d/cramfs.conf -F perm=wa -F key=cramfs
+-a always,exit -F arch=b64 -F path=/etc/modprobe.d/cramfs.conf -F perm=wa -F key=cramfs
+
+# freevxfs
+-a always,exit -F arch=b32 -F path=/etc/modprobe.d/freevxfs.conf -F perm=wa -F key=freevxfs
+-a always,exit -F arch=b64 -F path=/etc/modprobe.d/freevxfs.conf -F perm=wa -F key=freevxfs
+
+# hfs
+-a always,exit -F arch=b32 -F path=/etc/modprobe.d/hfs.conf -F perm=wa -F key=hfs
+-a always,exit -F arch=b64 -F path=/etc/modprobe.d/hfs.conf -F perm=wa -F key=hfs
+
+# hfsplus
+-a always,exit -F arch=b32 -F path=/etc/modprobe.d/hfsplus.conf -F perm=wa -F key=hfs
+-a always,exit -F arch=b64 -F path=/etc/modprobe.d/hfsplus.conf -F perm=wa -F key=hfs
+
+# jffs2
+-a always,exit -F arch=b32 -F path=/etc/modprobe.d/jffs2.conf -F perm=wa -F key=jffs2
+-a always,exit -F arch=b64 -F path=/etc/modprobe.d/jffs2.conf -F perm=wa -F key=jffs2
+
+# squashfs
+-a always,exit -F arch=b32 -F path=/etc/modprobe.d/squashfs.conf -F perm=wa -F key=squashfs
+-a always,exit -F arch=b64 -F path=/etc/modprobe.d/squashfs.conf -F perm=wa -F key=squashfs
+
+# udf
+-a always,exit -F arch=b32 -F path=/etc/modprobe.d/udf.conf -F perm=wa -F key=udf
+-a always,exit -F arch=b64 -F path=/etc/modprobe.d/udf.conf -F perm=wa -F key=udf
 
 # IBM TSM - IBM Spectrum Protect
 ## https://technote101.com/ibm-spectrum-protect-tsm/how-to-install-tsm-server-ibm-spectrum-protect-on-linux/
@@ -5902,7 +5937,7 @@
 ##|
 ##| --------------------------------------------------------------------------------
 -a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EPERM -F key=SYS_OS_ERR
-#-a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EACCESS -k SYS_OS_ERR
+#-a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EACCESS -F key=SYS_OS_ERR
 -a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F key=SYS_OS
 
 # socketcall system call
@@ -6019,19 +6054,32 @@
 -a always,exit -F arch=b64 -F dir=/etc/chromium-browser/ -F perm=wa -F path=chrome-policy
 
 ### firefox
+-a always,exit -F arch=b32 -F path=/usr/lib64/firefox/distribution/policies.json -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib64/firefox/distribution/policies.json -F perm=wa -F path=firefox-policy
 
+-a always,exit -F arch=b32 -F path=/usr/lib64/firefox/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib64/firefox/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
 
--w /usr/lib64/firefox/distribution/policies.json -p wa -k firefox-policy
--w /usr/lib64/firefox/defaults/pref/autoconfig.js -p wa -k firefox-policy
--w /usr/lib64/firefox/firefox.cfg -p wa -k firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib64/firefox/firefox.cfg -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib64/firefox/firefox.cfg -F perm=wa -F path=firefox-policy
 
--w /usr/lib/firefox/distribution/policies.json -p wa -k firefox-policy
--w /usr/lib/firefox/defaults/pref/autoconfig.js -p wa -k firefox-policy
--w /usr/lib/firefox/firefox.cfg -p wa -k firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox/distribution/policies.json -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox/distribution/policies.json -F perm=wa -F path=firefox-policy
 
--w /usr/lib/firefox-esr/distribution/policies.json -p wa -k firefox-policy
--w /usr/lib/firefox-esr/defaults/pref/autoconfig.js -p wa -k firefox-policy
--w /usr/lib/firefox-esr/firefox-esr.cfg -p wa -k firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
+
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox/firefox.cfg -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox/firefox.cfg -F perm=wa -F path=firefox-policy
+
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox-esr/distribution/policies.json -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox-esr/distribution/policies.json -F perm=wa -F path=firefox-policy
+
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox-esr/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox-esr/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
+
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox-esr/firefox-esr.cfg -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox-esr/firefox-esr.cfg -F perm=wa -F path=firefox-policy
 
 # IO_URING RULES
 ## Io_uring rules do not take an arch field. It is implicit in the specification of the filter. The following example rule watches for file opens through the io_uring subsystem:
