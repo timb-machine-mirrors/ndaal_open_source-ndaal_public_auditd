@@ -5722,11 +5722,11 @@
 -a always,exit -F arch=b32 -F path=/usr/lib/tmpfiles.d/tomcat9.conf -F perm=wa -F key=tomcat
 -a always,exit -F arch=b64 -F path=/usr/lib/tmpfiles.d/tomcat9.conf -F perm=wa -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-start.sh -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-start.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b32 -F path=/usr/libexec/tomcat9/tomcat-start.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/libexec/tomcat9/tomcat-start.sh -F perm=wa -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b32 -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -F perm=wa -F key=tomcat
 
 -a always,exit -F arch=b32 -F path=/var/lib/tomcat9/conf -F perm=wa -F key=tomcat
 -a always,exit -F arch=b64 -F path=/var/lib/tomcat9/conf -F perm=wa -F key=tomcat
@@ -5747,11 +5747,11 @@
 -a always,exit -F arch=b32 -F path=/usr/lib/tmpfiles.d/tomcat10.conf -F perm=wa -F key=tomcat
 -a always,exit -F arch=b64 -F path=/usr/lib/tmpfiles.d/tomcat10.conf -F perm=wa -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-start.sh -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-start.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b32 -F path=/usr/libexec/tomcat10/tomcat-start.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/libexec/tomcat10/tomcat-start.sh -F perm=wa -F key=tomcat
 
--a always,exit -F arch=b32 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F perm=x -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b32 -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -F perm=wa -F key=tomcat
 
 -a always,exit -F arch=b32 -F path=/var/lib/tomcat10/conf -F perm=wa -F key=tomcat
 -a always,exit -F arch=b64 -F path=/var/lib/tomcat10/conf -F perm=wa -F key=tomcat
@@ -5861,57 +5861,57 @@
 -a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Integrator/data/ -F perm=wa -F key=Axway_B2Bi_Logs
 
 # Changes to binaries (common locations, catching the rest)
--a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/bin/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/bin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/bin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/sbin/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/sbin/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/sbin/ -F perm=wa -F key=binaries
 
 # Changes to libraries (common locations)
--a always,exit -F arch=b32 -F dir=/lib/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/lib/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/lib/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/lib/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/lib32/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/lib32/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/lib32/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/lib32/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/lib64/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/lib64/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/lib64/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/lib64/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/lib/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/lib/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/lib/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/lib32/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/lib32/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/lib32/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/lib32/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/lib64/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/lib64/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/lib64/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/lib/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/lib/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/lib32/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/lib32/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/lib32/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/lib32/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/lib64/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/lib64/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/lib64/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/lib64/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/libexec/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/libexec/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/libexec/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/libexec/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/libexec/ -F perm=wa -F path=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/libexec/ -F perm=wa -F path=binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
@@ -6043,42 +6043,42 @@
 ### To enable them, uncomment the lines of the policy files you have on your system.
 
 ### chrome/chromium
--a always,exit -F arch=b32 -F dir=/etc/opt/chrome/ -F perm=wa -F path=chrome-policy
--a always,exit -F arch=b64 -F dir=/etc/opt/chrome/ -F perm=wa -F path=chrome-policy
+-a always,exit -F arch=b32 -F dir=/etc/opt/chrome/ -F perm=wa -F key=chrome-policy
+-a always,exit -F arch=b64 -F dir=/etc/opt/chrome/ -F perm=wa -F key=chrome-policy
 
--a always,exit -F arch=b32 -F dir=/etc/chromium/ -F perm=wa -F path=chrome-policy
--a always,exit -F arch=b64 -F dir=/etc/chromium/ -F perm=wa -F path=chrome-policy
+-a always,exit -F arch=b32 -F dir=/etc/chromium/ -F perm=wa -F key=chrome-policy
+-a always,exit -F arch=b64 -F dir=/etc/chromium/ -F perm=wa -F key=chrome-policy
 
--a always,exit -F arch=b32 -F dir=/etc/chromium-browser/ -F perm=wa -F path=chrome-policy
--a always,exit -F arch=b64 -F dir=/etc/chromium-browser/ -F perm=wa -F path=chrome-policy
+-a always,exit -F arch=b32 -F dir=/etc/chromium-browser/ -F perm=wa -F key=chrome-policy
+-a always,exit -F arch=b64 -F dir=/etc/chromium-browser/ -F perm=wa -F key=chrome-policy
 
 ### firefox
--a always,exit -F arch=b32 -F path=/usr/lib64/firefox/distribution/policies.json -F perm=wa -F path=firefox-policy
--a always,exit -F arch=b64 -F path=/usr/lib64/firefox/distribution/policies.json -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib64/firefox/distribution/policies.json -F perm=wa -F key=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib64/firefox/distribution/policies.json -F perm=wa -F key=firefox-policy
 
--a always,exit -F arch=b32 -F path=/usr/lib64/firefox/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
--a always,exit -F arch=b64 -F path=/usr/lib64/firefox/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib64/firefox/defaults/pref/autoconfig.js -F perm=wa -F key=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib64/firefox/defaults/pref/autoconfig.js -F perm=wa -F key=firefox-policy
 
--a always,exit -F arch=b32 -F path=/usr/lib64/firefox/firefox.cfg -F perm=wa -F path=firefox-policy
--a always,exit -F arch=b64 -F path=/usr/lib64/firefox/firefox.cfg -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib64/firefox/firefox.cfg -F perm=wa -F key=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib64/firefox/firefox.cfg -F perm=wa -F key=firefox-policy
 
--a always,exit -F arch=b32 -F path=/usr/lib/firefox/distribution/policies.json -F perm=wa -F path=firefox-policy
--a always,exit -F arch=b64 -F path=/usr/lib/firefox/distribution/policies.json -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox/distribution/policies.json -F perm=wa -F key=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox/distribution/policies.json -F perm=wa -F key=firefox-policy
 
--a always,exit -F arch=b32 -F path=/usr/lib/firefox/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
--a always,exit -F arch=b64 -F path=/usr/lib/firefox/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox/defaults/pref/autoconfig.js -F perm=wa -F key=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox/defaults/pref/autoconfig.js -F perm=wa -F key=firefox-policy
 
--a always,exit -F arch=b32 -F path=/usr/lib/firefox/firefox.cfg -F perm=wa -F path=firefox-policy
--a always,exit -F arch=b64 -F path=/usr/lib/firefox/firefox.cfg -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox/firefox.cfg -F perm=wa -F key=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox/firefox.cfg -F perm=wa -F key=firefox-policy
 
--a always,exit -F arch=b32 -F path=/usr/lib/firefox-esr/distribution/policies.json -F perm=wa -F path=firefox-policy
--a always,exit -F arch=b64 -F path=/usr/lib/firefox-esr/distribution/policies.json -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox-esr/distribution/policies.json -F perm=wa -F key=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox-esr/distribution/policies.json -F perm=wa -F key=firefox-policy
 
--a always,exit -F arch=b32 -F path=/usr/lib/firefox-esr/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
--a always,exit -F arch=b64 -F path=/usr/lib/firefox-esr/defaults/pref/autoconfig.js -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox-esr/defaults/pref/autoconfig.js -F perm=wa -F key=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox-esr/defaults/pref/autoconfig.js -F perm=wa -F key=firefox-policy
 
--a always,exit -F arch=b32 -F path=/usr/lib/firefox-esr/firefox-esr.cfg -F perm=wa -F path=firefox-policy
--a always,exit -F arch=b64 -F path=/usr/lib/firefox-esr/firefox-esr.cfg -F perm=wa -F path=firefox-policy
+-a always,exit -F arch=b32 -F path=/usr/lib/firefox-esr/firefox-esr.cfg -F perm=wa -F key=firefox-policy
+-a always,exit -F arch=b64 -F path=/usr/lib/firefox-esr/firefox-esr.cfg -F perm=wa -F key=firefox-policy
 
 # IO_URING RULES
 ## Io_uring rules do not take an arch field. It is implicit in the specification of the filter. The following example rule watches for file opens through the io_uring subsystem:
