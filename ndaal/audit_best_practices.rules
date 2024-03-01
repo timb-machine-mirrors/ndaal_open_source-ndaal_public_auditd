@@ -4174,15 +4174,13 @@
 ### uname
 -a always,exit -F arch=b32 -F path=/usr/bin/uname -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/uname -F perm=x -F key=T1082_System_Information_Discovery
--w /usr/sbin/uname -p x -F key=T1082_System_Information_Discovery
-# Original line commented out
+
 -a always,exit -F arch=b32 -F path=/usr/sbin/uname -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/uname -F perm=x -F key=T1082_System_Information_Discovery
 
 ### lscpu
 -a always,exit -F arch=b32 -F path=/usr/bin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
--w /usr/sbin/lscpu -p x -F key=T1082_System_Information_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
@@ -5775,6 +5773,7 @@
 # Solr
 -a always,exit -F arch=b32 -F path=/etc/default/solr.in.sh -F perm=wa -F key=solr
 -a always,exit -F arch=b64 -F path=/etc/default/solr.in.sh -F perm=wa -F key=solr
+
 -a always,exit -F arch=b32 -F path=/opt/solr/server/solr/solr.xml -F perm=wa -F key=solr
 -a always,exit -F arch=b64 -F path=/opt/solr/server/solr/solr.xml -F perm=wa -F key=solr
 
