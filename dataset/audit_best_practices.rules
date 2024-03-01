@@ -4043,61 +4043,296 @@
 
 ### A configuration file that defines and configures static 
 ### file system mounts, including options for each mount point.
--w /etc/fstab -p wa -k T1135_Network_Share_Discovery
+-a always,exit -F arch=b32 -F path=/etc/fstab -F perm=wa -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b64 -F path=/etc/fstab -F perm=wa -F key=T1135_Network_Share_Discovery   
+
 ### A file that lists currently mounted file systems, the information 
 ### about the device, mount point, and file system type.
--w /etc/mtab -p wa -k T1135_Network_Share_Discovery
+-a always,exit -F arch=b32 -F path=/etc/mtab -F perm=wa -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b64 -F path=/etc/mtab -F perm=wa -F key=T1135_Network_Share_Discovery
 ### The configuration file for the mtools package, used for accessing 
 ### and managing MS-DOS (FAT) file systems, specifying settings 
 ### for tools like mcopy and mdir.
--w /etc/mtools.conf -p wa -k T1135_Network_Share_Discovery
+-a always,exit -F arch=b32 -F path=/etc/mtools.conf -F perm=wa -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b64 -F path=/etc/mtools.conf -F perm=wa -F key=T1135_Network_Share_Discovery
 
 ## T1497 Sandbox Evasion System Checks
+### dmidecode
+-a always,exit -F arch=b32 -F path=/usr/bin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/bin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
--w /usr/bin/dmidecode -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/sbin/dmidecode -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/sbin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
--w /usr/bin/facter -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/sbin/facter -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+### facter
+-a always,exit -F arch=b32 -F path=/usr/bin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/bin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
--w /usr/bin/lshw -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/sbin/lshw -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/sbin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
--w /usr/bin/dmesg -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/sbin/dmesg -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+### lshw
+-a always,exit -F arch=b32 -F path=/usr/bin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/bin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
--w /usr/bin/hostnamectl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/sbin/hostnamectl -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/sbin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
--w /usr/bin/systemd-detect-virt -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/sbin/systemd-detect-virt -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+### dmesg
+-a always,exit -F arch=b32 -F path=/usr/bin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/bin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
--w /usr/bin/imvirt -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
--w /usr/sbin/imvirt -p x -k T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/sbin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+### hostnamectl
+-a always,exit -F arch=b32 -F path=/usr/bin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/bin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/sbin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+### systemd-detect-virt
+-a always,exit -F arch=b32 -F path=/usr/bin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/bin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/sbin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+### imvirt
+-a always,exit -F arch=b32 -F path=/usr/bin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/bin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b64 -F path=/usr/sbin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
 ## T1082 System Information Discovery
-
--w /usr/bin/uname -p x -k T1082_System_Information_Discovery
+### uname
+-a always,exit -F arch=b32 -F path=/usr/bin/uname -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/uname -F perm=x -F key=T1082_System_Information_Discovery
 -w /usr/sbin/uname -p x -k T1082_System_Information_Discovery
+# Original line commented out
+-a always,exit -F arch=b32 -F path=/usr/sbin/uname -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/uname -F perm=x -F key=T1082_System_Information_Discovery
 
--w /usr/bin/lscpu -p x -k T1082_System_Information_Discovery
+### lscpu
+-a always,exit -F arch=b32 -F path=/usr/bin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
 -w /usr/sbin/lscpu -p x -k T1082_System_Information_Discovery
 
--w /usr/bin/lsblk -p x -k T1082_System_Information_Discovery
--w /usr/sbin/lsblk -p x -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
 
--w /usr/bin/fdisk -p x -k T1082_System_Information_Discovery
--w /usr/sbin/fdisk -p x -k T1082_System_Information_Discovery
+### lsblk
+-a always,exit -F arch=b32 -F path=/usr/bin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
 
--w /usr/bin/lsb_release -p x -k T1082_System_Information_Discovery
--w /usr/sbin/lsb_release -p x -k T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
 
--w /etc/os-release -p r -k T1082_System_Information_Discovery
+### fdisk
+-a always,exit -F arch=b32 -F path=/usr/bin/fdisk -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/fdisk -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/fdisk -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/fdisk -F perm=x -F key=T1082_System_Information_Discovery
+
+### lsb_release
+-a always,exit -F arch=b32 -F path=/usr/bin/lsb_release -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/lsb_release -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/lsb_release -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/lsb_release -F perm=x -F key=T1082_System_Information_Discovery
+
+### os-release
+-a always,exit -F arch=b32 -F path=/etc/os-release -F perm=r -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/etc/os-release -F perm=r -F key=T1082_System_Information_Discovery
 
 -a always,exit -F arch=b32 -F path=/etc/hostname -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/etc/hostname -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1082_System_Information_Discovery
 
 ## T1040 Network Sniffing
+### bettercap
+-a always,exit -F arch=b32 -F path=/usr/bin/bettercap -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/bettercap -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/bettercap -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/bettercap -F perm=x -F key=T1040_Network_Sniffing
+
+### dsniff
+-a always,exit -F arch=b32 -F path=/usr/bin/dsniff -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/dsniff -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dsniff -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/dsniff -F perm=x -F key=T1040_Network_Sniffing
+
+### eigrp-tools
+-a always,exit -F arch=b32 -F path=/usr/bin/eigrp-tools -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/eigrp-tools -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/eigrp-tools -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/eigrp-tools -F perm=x -F key=T1040_Network_Sniffing
+
+### ettercap
+-a always,exit -F arch=b32 -F path=/usr/bin/ettercap -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/ettercap -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ettercap -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/ettercap -F perm=x -F key=T1040_Network_Sniffing
+
+### httpsniff
+-a always,exit -F arch=b32 -F path=/usr/bin/httpsniff -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/httpsniff -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/httpsniff -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/httpsniff -F perm=x -F key=T1040_Network_Sniffing
+
+### netsniff-ng
+-a always,exit -F arch=b32 -F path=/usr/bin/netsniff-ng -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/netsniff-ng -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/netsniff-ng -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/netsniff-ng -F perm=x -F key=T1040_Network_Sniffing
+
+### sslsniff
+-a always,exit -F arch=b32 -F path=/usr/bin/sslsniff -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/sslsniff -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/sslsniff -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/sslsniff -F perm=x -F key=T1040_Network_Sniffing
+
+### ssldump
+-a always,exit -F arch=b32 -F path=/usr/bin/ssldump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/ssldump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ssldump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/ssldump -F perm=x -F key=T1040_Network_Sniffing
+
+### tcpick
+-a always,exit -F arch=b32 -F path=/usr/bin/tcpick -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/tcpick -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/tcpick -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/tcpick -F perm=x -F key=T1040_Network_Sniffing
+
+### wireshark
+-a always,exit -F arch=b32 -F path=/usr/bin/wireshark-cli -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/wireshark-cli -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/wireshark-cli -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/wireshark-cli -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/bin/wireshark-qt -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/wireshark-qt -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/wireshark-qt -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/wireshark-qt -F perm=x -F key=T1040_Network_Sniffing
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/Cellar/wireshark/ -F perm=wa -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/local/Cellar/wireshark/ -F perm=wa -F key=T1040_Network_Sniffing
+
+### udpdump
+-a always,exit -F arch=b32 -F path=/usr/bin/udpdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/udpdump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/udpdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/udpdump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/udpdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/local/bin/udpdump -F perm=x -F key=T1040_Network_Sniffing
+
+### sshdump
+-a always,exit -F arch=b32 -F path=/usr/bin/sshdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/sshdump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/sshdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/sshdump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/sshdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/local/bin/sshdump -F perm=x -F key=T1040_Network_Sniffing
+
+### randpktdump
+-a always,exit -F arch=b32 -F path=/usr/bin/randpktdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/randpktdump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/randpktdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/randpktdump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/randpktdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/local/bin/randpktdump -F perm=x -F key=T1040_Network_Sniffing
+
+### ciscodump
+-a always,exit -F arch=b32 -F path=/usr/bin/ciscodump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/ciscodump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ciscodump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/ciscodump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ciscodump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ciscodump -F perm=x -F key=T1040_Network_Sniffing
+
+### androiddump
+-a always,exit -F arch=b32 -F path=/usr/bin/androiddump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/androiddump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/androiddump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/androiddump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/androiddump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/local/bin/androiddump -F perm=x -F key=T1040_Network_Sniffing
+
+### wifi-monitor
+-a always,exit -F arch=b32 -F path=/usr/bin/wifi-monitor -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/wifi-monitor -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/wifi-monitor -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/wifi-monitor -F perm=x -F key=T1040_Network_Sniffing
+
+### tcpdump
+-a always,exit -F arch=b32 -F path=/usr/bin/tcpdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/bin/tcpdump -F perm=x -F key=T1040_Network_Sniffing
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/tcpdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/sbin/tcpdump -F perm=x -F key=T1040_Network_Sniffing
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/tcpdump -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/local/bin/tcpdump -F perm=x -F key=T1040_Network_Sniffing
+
+## T1005_Data_From_Local_System
+### cp
+-a always,exit -F arch=b32 -F path=/usr/bin/cp -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/bin/cp -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/cp -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/sbin/cp -F perm=x -F key=T1005_Data_From_Local_System
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/cp -F perm=x -F key=T1040_Network_Sniffing
+-a always,exit -F arch=b64 -F path=/usr/local/bin/cp -F perm=x -F key=T1040_Network_Sniffing
+
+### dd
+-a always,exit -F arch=b32 -F path=/usr/bin/dd -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/bin/dd -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dd -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/sbin/dd -F perm=x -F key=T1005_Data_From_Local_System
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/dd -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/bin/dd -F perm=x -F key=T1005_Data_From_Local_System
+
+### mv
+-a always,exit -F arch=b32 -F path=/usr/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/mv -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/sbin/mv -F perm=x -F key=T1005_Data_From_Local_System
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
 
 ### bettercap
 -w /usr/bin/bettercap -p x -k T1040_Network_Sniffing
