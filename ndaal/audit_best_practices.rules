@@ -3686,29 +3686,39 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/pgrep -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/pgrep -F perm=x -F key=T1057_Process_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/pgrep -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/pgrep -F perm=x -F key=T1057_Process_Discovery
+
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/pgrep -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/local/bin/pgrep -F perm=x -F key=T1057_Process_Discovery 
 
 ### pidof
 #### T1057_Process_Discovery
--w /usr/bin/pidof -p x -k T1057_Process_Discovery
--w /usr/sbin/pidof -p x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/pidof -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/pidof -F perm=x -F key=T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pidof -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/pidof -F perm=x -F key=T1057_Process_Discovery
 
 ### macOS
--w /usr/local/bin/pidof -p x -k T1057_Process_Discovery
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pidof -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pidof -F perm=x -F key=T1057_Process_Discovery
+
 
 ## T1016 System Network Configuration Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/route -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/route -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
-# -w /usr/sbin/route -p x -k T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b32 -F path=/usr/sbin/route -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/route -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
-# -w /usr/sbin/ifconfig -p x -k T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
 -a always,exit -F arch=b32 -F path=/usr/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
-# -w /etc/resolv.conf -p wa -k T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b32 -F path=/etc/resolv.conf -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/etc/resolv.conf -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 
@@ -3731,15 +3741,28 @@
 
 ## T1049 System Network Connections Discover
 
--w /usr/bin/netstat -p x -k T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
 
 ## T1018 Remote system Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/arp -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/arp -F perm=x -F key=T1018_Remote_System_Discovery
 
--w /usr/bin/arp -p x -k T1018_Remote_System_Discovery
--w /usr/sbin/arp -p x -k T1018_Remote_System_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/arp -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/arp -F perm=x -F key=T1018_Remote_System_Discovery
 
--w /usr/bin/nslookup -p x -k T1018_Remote_System_Discovery
--w /usr/sbin/nslookup -p x -k T1018_Remote_System_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
 
 ## dig
 ### T1018_Remote_System_Discovery
@@ -3818,11 +3841,11 @@
 
 ## ripgrep-all
 ### https://github.com/phiresky/ripgrep-all
--a always,exit -F arch=b32 -F path=/usr/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/rga -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/bin/rga -F perm=x -F key=T1081_Credentials_In_Files
 
--a always,exit -F arch=b32 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/rga -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b64 -F path=/usr/sbin/rga -F perm=x -F key=T1081_Credentials_In_Files
 
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/rga -F perm=x -F key=T1081_Credentials_In_Files
