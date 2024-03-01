@@ -4334,108 +4334,76 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
 -a always,exit -F arch=b64 -F path=/usr/local/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
 
-### bettercap
--w /usr/bin/bettercap -p x -k T1040_Network_Sniffing
--w /usr/sbin/bettercap -p x -k T1040_Network_Sniffing
-
-### dsniff
--w /usr/bin/dsniff -p x -k T1040_Network_Sniffing
--w /usr/sbin/dsniff -p x -k T1040_Network_Sniffing
-
-### eigrp-tools
--w /usr/bin/eigrp-tools -p x -k T1040_Network_Sniffing
--w /usr/sbin/eigrp-tools -p x -k T1040_Network_Sniffing
-
-### ettercap
--w /usr/bin/ettercap -p x -k T1040_Network_Sniffing
--w /usr/sbin/ettercap -p x -k T1040_Network_Sniffing
-
-### httpsniff
--w /usr/bin/httpsniff -p x -k T1040_Network_Sniffing
--w /usr/sbin/httpsniff -p x -k T1040_Network_Sniffing
-
-### netsniff-ng
--w /usr/bin/netsniff-ng -p x -k T1040_Network_Sniffing
--w /usr/sbin/netsniff-ng -p x -k T1040_Network_Sniffing
-
-### sslsniff
--w /usr/bin/sslsniff -p x -k T1040_Network_Sniffing
--w /usr/sbin/sslsniff -p x -k T1040_Network_Sniffing
-
-### ssldump
--w /usr/bin/ssldump -p x -k T1040_Network_Sniffing
--w /usr/sbin/ssldump -p x -k T1040_Network_Sniffing
-
-### tcpick
--w /usr/bin/tcpick -p x -k T1040_Network_Sniffing
--w /usr/sbin/tcpick -p x -k T1040_Network_Sniffing
-
-### wireshark
--w /usr/bin/wireshark-cli -p x -k T1040_Network_Sniffing
--w /usr/sbin/wireshark-cli -p x -k T1040_Network_Sniffing
--w /usr/bin/wireshark-qt -p x -k T1040_Network_Sniffing
--w /usr/sbin/wireshark-qt -p x -k T1040_Network_Sniffing
-
-#### macOS
--w /usr/local/Cellar/wireshark/ -p wa -k T1040_Network_Sniffing
--w /usr/local/bin/udpdump -p x -k T1040_Network_Sniffing
--w /usr/local/bin/sshdump -p x -k T1040_Network_Sniffing
--w /usr/local/bin/randpktdump -p x -k T1040_Network_Sniffing
--w /usr/local/bin/ciscodump -p x -k T1040_Network_Sniffing
--w /usr/local/bin/androiddump -p x -k T1040_Network_Sniffing
-
-### wifi-monitor
--w /usr/bin/wifi-monitor -p x -k T1040_Network_Sniffing
--w /usr/sbin/wifi-monitor -p x -k T1040_Network_Sniffing
-
-### tcpdump
--w /usr/bin/tcpdump -p x -k T1040_Network_Sniffing
--w /usr/sbin/tcpdump -p x -k T1040_Network_Sniffing
-
-#### macOS
--w /usr/sbin/tcpdump -p x -k T1040_Network_Sniffing
-
-## T1005_Data_From_Local_System
-
--w /usr/bin/cp -p x -k T1005_Data_From_Local_System
--w /usr/bin/dd -p x -k T1005_Data_From_Local_System
--w /usr/bin/mv -p x -k T1005_Data_From_Local_System
-
 ## T1105 remote file copy
 
 ### ftp
--w /usr/bin/ftp -p x -k T1105_Remote_File_Copy
--w /usr/sbin/ftp -p x -k T1105_Remote_File_Copy
+-a always,exit -F arch=b32 -F path=/usr/bin/ftp -F perm=x -F key=T1105_Remote_File_Copy
+-a always,exit -F arch=b64 -F path=/usr/bin/ftp -F perm=x -F key=T1105_Remote_File_Copy
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ftp -F perm=x -F key=T1105_Remote_File_Copy
+-a always,exit -F arch=b64 -F path=/usr/sbin/ftp -F perm=x -F key=T1105_Remote_File_Copy
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ftp -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ftp -F perm=x -F key=T1005_Data_From_Local_System
 
 ### sftp
--w /usr/bin/sftp -p x -k T1105_Remote_File_Copy
--w /usr/sbin/sftp -p x -k T1105_Remote_File_Copy
+-a always,exit -F arch=b32 -F path=/usr/bin/sftp -F perm=x -F key=T1105_Remote_File_Copy
+-a always,exit -F arch=b64 -F path=/usr/bin/sftp -F perm=x -F key=T1105_Remote_File_Copy
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/sftp -F perm=x -F key=T1105_Remote_File_Copy
+-a always,exit -F arch=b64 -F path=/usr/sbin/sftp -F perm=x -F key=T1105_Remote_File_Copy
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/sftp -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/bin/sftp -F perm=x -F key=T1005_Data_From_Local_System
 
 ### scp
--w /usr/bin/scp -p x -k T1105_Remote_File_Copy
--w /usr/sbin/scp -p x -k T1105_Remote_File_Copy
+-a always,exit -F arch=b32 -F path=/usr/bin/scp -F perm=x -F key=T1105_Remote_File_Copy
+-a always,exit -F arch=b64 -F path=/usr/bin/scp -F perm=x -F key=T1105_Remote_File_Copy
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/scp -F perm=x -F key=T1105_Remote_File_Copy
+-a always,exit -F arch=b64 -F path=/usr/sbin/scp -F perm=x -F key=T1105_Remote_File_Copy
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/scp -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/bin/scp -F perm=x -F key=T1005_Data_From_Local_System
 
 ### rsync
--w /usr/bin/rsync -p x -k T1105_Remote_File_Copy
--w /usr/sbin/rsync -p x -k T1105_Remote_File_Copy
+-a always,exit -F arch=b32 -F path=/usr/bin/rsync -F perm=x -F key=T1105_Remote_File_Copy
+-a always,exit -F arch=b64 -F path=/usr/bin/rsync -F perm=x -F key=T1105_Remote_File_Copy
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/rsync -F perm=x -F key=T1105_Remote_File_Copy
+-a always,exit -F arch=b64 -F path=/usr/sbin/rsync -F perm=x -F key=T1105_Remote_File_Copy
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rsync -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rsync -F perm=x -F key=T1005_Data_From_Local_System
 
 ## T1133_External_Remote_Services
--w /usr/sbin/sshd -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/sshd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/sshd -F perm=x -F key=T1133_External_Remote_Services
 
--w /usr/sbin/ftpd -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/ftpd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ftpd -F perm=x -F key=T1133_External_Remote_Services
 
 ### vsftpd
--w /etc/vsftpd.ftpusers -p wa -k T1133_External_Remote_Services
--w /etc/vsftpd.conf -p wa -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/vsftpd.conf -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/vsftpd.conf -F perm=wa -F key=T1133_External_Remote_Services
 
--w /usr/sbin/vsftpd -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/vsftpd.ftpusers -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/vsftpd.ftpusers -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/vsftpd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/vsftpd -F perm=x -F key=T1133_External_Remote_Services
 
 ### proftpd
 #### T1133_External_Remote_Services
--w /usr/sbin/proftpd -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/proftpd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/proftpd -F perm=x -F key=T1133_External_Remote_Services
 
--a always,exit -F arch=b32 -F dir=/etc/proftpd/ -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1133_External_Remote_Services
--a always,exit -F arch=b64 -F dir=/etc/proftpd/ -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1133_External_Remote_Services
 
 ### atftpd
 #### https://sourceforge.net/projects/atftp/
@@ -4443,17 +4411,29 @@
 #### atftp is a client/server implementation of the TFTP protocol that implements RFCs 1350, 2090, 2347, 2348, 2349 and 7440. 
 #### The server is multi-threaded and the client presents a friendly interface using libreadline.
 #### T1133_External_Remote_Services
--w /usr/bin/atftpd -p x -k T1133_External_Remote_Services
--w /usr/sbin/atftpd -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/bin/atftpd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/atftpd -F perm=x -F key=T1133_External_Remote_Services
 
--w /usr/bin/in.tftpd -p x -k T1133_External_Remote_Services
--w /usr/sbin/in.tftpd -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/atftpd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/atftpd -F perm=x -F key=T1133_External_Remote_Services
 
--w /lib/systemd/system/atftpd.service -k T1133_External_Remote_Services
--w /usr/lib/systemd/system/atftpd.service -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/bin/in.tftpd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/in.tftpd -F perm=x -F key=T1133_External_Remote_Services
 
--w /lib/systemd/system/atftpd.socket -k T1133_External_Remote_Services
--w /usr/lib/systemd/system/atftpd.socket -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/in.tftpd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/in.tftpd -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/atftpd.service -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/atftpd.service -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/atftpd.service -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/atftpd.service -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/atftpd.socket -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/atftpd.socket -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/atftpd.socket -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/atftpd.socket -F perm=wa -F key=T1133_External_Remote_Services
 
 ### uftp
 #### https://sourceforge.net/projects/uftp-multicast/
@@ -4463,52 +4443,111 @@
 #### more firewalls (NAT traversal) and without full end-to-end multicast capability 
 #### (multicast tunneling) through the use of a UFTP proxy server.
 #### T1133_External_Remote_Services
--w /usr/bin/uftp -p x -k T1133_External_Remote_Services
--w /usr/sbin/uftp -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/bin/uftp -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/uftp -F perm=x -F key=T1133_External_Remote_Services
 
--w /lib/systemd/system/uftp.service -k T1133_External_Remote_Services
--w /usr/lib/systemd/system/uftp.service -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/uftp -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/uftp -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/uftp.service -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/uftp.service -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/uftp.service -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/uftp.service -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/uftp.socket -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/uftp.socket -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/uftp.socket -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/uftp.socket -F perm=wa -F key=T1133_External_Remote_Services
 
 ### ncftp
 #### https://www.ncftp.com
 #### T1133_External_Remote_Services
--w /usr/bin/ncftp3 -p x -k T1133_External_Remote_Services
--w /usr/sbin/ncftp3 -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/bin/ncftp3 -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ncftp3 -F perm=x -F key=T1133_External_Remote_Services
 
--w /usr/bin/ncftpbatch -p x -k T1133_External_Remote_Services
--w /usr/sbin/ncftpbatch -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/ncftp3 -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ncftp3 -F perm=x -F key=T1133_External_Remote_Services
 
--w /usr/bin/ncftpbookmarks -p x -k T1133_External_Remote_Services
--w /usr/sbin/ncftpbookmarks -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/bin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
 
--w /usr/bin/ncftpbatch -p x -k T1133_External_Remote_Services
--w /usr/sbin/ncftpbatch -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
 
--w /usr/bin/ncftpget -p x -k T1133_External_Remote_Services
--w /usr/sbin/ncftpget -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/bin/ncftpbookmarks -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ncftpbookmarks -F perm=x -F key=T1133_External_Remote_Services
 
--w /usr/bin/ncftpls -p x -k T1133_External_Remote_Services
--w /usr/sbin/ncftpls -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/ncftpbookmarks -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ncftpbookmarks -F perm=x -F key=T1133_External_Remote_Services
 
--w /usr/bin/ncftpput -p x -k T1133_External_Remote_Services
--w /usr/sbin/ncftpput -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/bin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
 
--w /usr/bin/ncftpspooler -p x -k T1133_External_Remote_Services
--w /usr/sbin/ncftpspooler -p x -k T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/sbin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ncftpget -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ncftpget -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ncftpget -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ncftpget -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ncftpls -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ncftpls -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ncftpls -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ncftpls -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ncftpput -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ncftpput -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ncftpput -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ncftpput -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ncftpspooler -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ncftpspooler -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ncftpspooler -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ncftpspooler -F perm=x -F key=T1133_External_Remote_Services
 
 ## T1219 Remote Access Tools
+## nc
+-a always,exit -F arch=b32 -F path=/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
 
--w /bin/nc -p x -k T1219_Remote_Access_Tools
--w /bin/netcat -p x -k T1219_Remote_Access_Tools
--w /usr/bin/ncat -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+
+### netcat
+-a always,exit -F arch=b32 -F path=/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/sbin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/sbin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
+
+### ncat
+-a always,exit -F arch=b32 -F path=/usr/bin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## ssh
--w /usr/bin/ssh -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
 
 ### macOS
--w /usr/local/bin/ssh -p x -k T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
 
--w /usr/bin/socat -p x -k T1219_Remote_Access_Tools
+### socat
+-a always,exit -F arch=b32 -F path=/usr/bin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## rdesktop
 -w /usr/bin/rdesktop -p x -k T1219_Remote_Access_Tools
