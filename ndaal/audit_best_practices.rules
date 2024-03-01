@@ -5564,19 +5564,67 @@
 -a always,exit -F arch=b64 -F path=/opt/jenkins/home/secrets/master.key -F perm=wa -F key=jenkins 
 
 # initramfs-tools
--w /etc/initramfs-tools/initramfs.conf -p wa -k initramfs-tools
--w /etc/initramfs-tools/update-initramfs.conf -p wa -k initramfs-tools
+-a always,exit -F arch=b32 -F path=/etc/initramfs-tools/initramfs.conf -F perm=wa -F key=initramfs-tools
+-a always,exit -F arch=b64 -F path=/etc/initramfs-tools/initramfs.conf -F perm=wa -F key=initramfs-tools
+
+-a always,exit -F arch=b32 -F path=/etc/initramfs-tools/update-initramfs.conf -F perm=wa -F key=initramfs-tools
+-a always,exit -F arch=b64 -F path=/etc/initramfs-tools/update-initramfs.conf -F perm=wa -F key=initramfs-tools
 
 # apparmor
--w /etc/apparmor.d/ -p wa -k T1055_Process_Injection
--w /etc/apparmor/parser.conf -p wa -k T1055_Process_Injection
--w /usr/bin/aa-enabled -p x -k T1055_Process_Injection
--w /usr/bin/aa-exec -p x -k T1055_Process_Injection
--w /usr/sbin/aa-remove-unknown -p x -k T1055_Process_Injection
--w /usr/sbin/aa-status -p x -k T1055_Process_Injection
--w /usr/sbin/aa-teardown -p x -k T1055_Process_Injection
--w /usr/sbin/apparmor_status -p x -k T1055_Process_Injection
--w /sbin/apparmor_parser -p x -k T1055_Process_Injection
+-a always,exit -F arch=b32 -F path=/etc/apparmor/parser.conf -F perm=wa -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/etc/apparmor/parser.conf -F perm=wa -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F dir=/etc/apparmor.d/ -F perm=wa -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F dir=/etc/apparmor.d/ -F perm=wa -F T1055_Process_Injection
+
+## aa-enabled
+-a always,exit -F arch=b32 -F path=/usr/bin/aa-enabled -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/aa-enabled -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aa-enabled -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/aa-enabled -F perm=x -F key=T1055_Process_Injection
+
+## aa-exec
+-a always,exit -F arch=b32 -F path=/usr/bin/aa-exec -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/aa-exec -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aa-exec -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/aa-exec -F perm=x -F key=T1055_Process_Injection
+
+## aa-remove-unknown
+-a always,exit -F arch=b32 -F path=/usr/bin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
+
+## aa-status
+-a always,exit -F arch=b32 -F path=/usr/bin/aa-status -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/aa-status -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aa-status -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/aa-status -F perm=x -F key=T1055_Process_Injection
+
+## aa-teardown
+-a always,exit -F arch=b32 -F path=/usr/bin/aa-teardown -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/aa-teardown -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aa-teardown -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/aa-teardown -F perm=x -F key=T1055_Process_Injection
+
+## apparmor_status
+-a always,exit -F arch=b32 -F path=/usr/bin/apparmor_status -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/apparmor_status -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apparmor_status -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/apparmor_status -F perm=x -F key=T1055_Process_Injection
+
+## apparmor_parser
+-a always,exit -F arch=b32 -F path=/bin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/bin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/sbin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/sbin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
 
 # lighttpd
 -a always,exit -F arch=b32 -F path=/etc/lighttpd/lighttpd.conf -F perm=wa -F key=lighttpd
