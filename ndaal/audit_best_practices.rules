@@ -418,6 +418,7 @@
 -a always,exit -F arch=b64 -F dir=/usr/lib/systemd/journald.conf.d/ -F perm=wa -F key=journald
 
 # logwatch
+## T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b32 -F dir=/usr/share/logwatch/default.conf/ -F perm=wa -F key=logwatch
 -a always,exit -F arch=b64 -F dir=/usr/share/logwatch/default.conf/ -F perm=wa -F key=logwatch
 
@@ -756,7 +757,7 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/crio -F perm=x -F key=CRI-O
 
 ## lxc
--a always,exit -F arch=b32 -F -F path=/etc/lxc/default.conf perm=wa -F key=lxc
+-a always,exit -F arch=b32 -F path=/etc/lxc/default.conf perm=wa -F key=lxc
 -a always,exit -F arch=b64 -F path=/etc/lxc/default.conf perm=wa -F key=lxc
 
 -a always,exit -F arch=b32 -F path=/etc/lxc/ perm=wa -F key=lxc
@@ -2113,8 +2114,11 @@
 -a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 -a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
--w /usr/share/dbus-1/session.conf -p wa -F key=T1078_Valid_Accounts
--w /usr/share/dbus-1/system.conf -p wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/session.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/session.conf -F perm=wa -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/share/dbus-1/system.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.conf -F perm=wa -F key=T1078_Valid_Accounts
 
 ### freedesktop
 #### https://freedesktop.org/
@@ -2418,10 +2422,8 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/curl -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/sbin/curl -F perm=x -F key=T1219_Remote_Access_Tools
-#### macOS
--a always,exit -F arch=b32 -F path=/usr/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
--a always,exit -F arch=b64 -F path=/usr/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
 
+#### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/opt/curl/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/opt/curl/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
 
@@ -2432,8 +2434,10 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/base64 -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/sbin/base64 -F perm=x -F key=T1140_Deobfuscate
 
--a always,exit -F arch=b32 -F path=/usr/sbin/base64 -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/sbin/base64 -F perm=x -F key=T1140_Deobfuscate
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/base64 -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F path=/usr/local/bin/base64 -F perm=x -F key=T1140_Deobfuscate
+
 #### macOS
 -a always,exit -F arch=b32 -F path=/usr/bin/base64 -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/bin/base64 -F perm=x -F key=T1140_Deobfuscate
@@ -2489,6 +2493,10 @@
 
 -a always,exit -F arch=b32 -F path=/usr/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
 
 # Double placeholder
 # -w /usr/bin/ssh -p x -F key=T1219_Remote_Access_Tools
@@ -3387,7 +3395,7 @@
 -a always,exit -F arch=b64 -F dir=/usr/share/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
 
 ## brew on macOS (brew installs)
-### T1072 third party software
+### T1072_Third_Party_Software
 ### https://brew.sh
 
 -a always,exit -F arch=b32 -F path=/usr/local/bin/brew -F perm=x -F key=T1072_Third_Party_Software
@@ -3396,6 +3404,7 @@
 # Special Software
 
 ## IBM Bigfix BESClient
+### T1017_Application_Deployment_Software
 
 -a always,exit -F arch=b32 -S open -F dir=/opt/BESClient/ -F success=0 -F key=soft_besclient
 -a always,exit -F arch=b64 -S open -F dir=/opt/BESClient/ -F success=0 -F key=soft_besclient
@@ -3406,28 +3415,28 @@
 ## Ansible
 ### T1017_Application_Deployment_Software
 ### https://docs.ansible.com/ansible/latest/reference_appendices/config.html
--a always,exit -F arch=b32 -F path=/etc/ansible/ansible.cfg -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/etc/ansible/ansible.cfg -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/etc/ansible/ansible.cfg -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b64 -F path=/etc/ansible/ansible.cfg -F perm=wa -F key=T1017_Application_Deployment_Software
 
--a always,exit -F arch=b32 -F dir=/etc/ansible/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F dir=/etc/ansible/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/etc/ansible/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b64 -F dir=/etc/ansible/ -F perm=wa -F key=T1017_Application_Deployment_Software
 
--a always,exit -F arch=b32 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b64 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1017_Application_Deployment_Software
 
--a always,exit -F arch=b32 -F path=/usr/bin/ansible -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/ansible -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b64 -F path=/usr/bin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ansible -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/ansible -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b64 -F path=/usr/sbin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ansible -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/local/bin/ansible -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
 
 ### Ansible AWX 
--a always,exit -F arch=b32 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b64 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1017_Application_Deployment_Software
 
 ## CHEF
 ### T1017_Application_Deployment_Software
@@ -3474,6 +3483,7 @@
 -a always,exit -F arch=b64 -F dir=/etc/otter/ -F perm=wa -F key=T1017_Application_Deployment_Software
 
 ## Go
+### T1072_Third_Party_Software
 -a always,exit -F arch=b32 -F path=/usr/bin/go -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/bin/go -F perm=x -F key=T1072_Third_Party_Software
 
@@ -3485,6 +3495,7 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/go -F perm=x -F key=T1072_Third_Party_Software
 
 ## Nim
+### T1072_Third_Party_Software
 -a always,exit -F arch=b32 -F path=/usr/bin/nim -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/bin/nim -F perm=x -F key=T1072_Third_Party_Software
 
@@ -3496,6 +3507,7 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/nim -F perm=x -F key=T1072_Third_Party_Software
 
 ## Ruby
+### T1072_Third_Party_Software
 -a always,exit -F arch=b32 -F path=/usr/bin/ruby -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/bin/ruby -F perm=x -F key=T1072_Third_Party_Software
 
@@ -3600,6 +3612,7 @@
 -a always,exit -F arch=b64 -F euid=0 -S execve -F key=T1169_Sudo
 
 ## File Deletion Events by User
+### T1070.004_Indicator_Removal_File_Deletion
 ### -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -F key=delete
 ### -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -F key=delete
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_privileged_commands
@@ -3691,12 +3704,14 @@
 ## -a always,exit -F arch=b64 -S accept,connect -F key=external-access
 
 ## T1057 Process Discovery
+### ps
 -a always,exit -F arch=b32 -F path=/usr/bin/ps -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/ps -F perm=x -F key=T1057_Process_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/ps -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/ps -F perm=x -F key=T1057_Process_Discovery
 
+### top
 -a always,exit -F arch=b32 -F path=/usr/bin/top -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/top -F perm=x -F key=T1057_Process_Discovery
 
@@ -3770,19 +3785,22 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/pidof -F perm=x -F key=T1057_Process_Discovery
 
 
-## T1016 System Network Configuration Discovery
+## T1016_System_Network_Configuration_Discovery
+### route
 -a always,exit -F arch=b32 -F path=/usr/bin/route -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/route -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/route -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/route -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
+### ifconfig
 -a always,exit -F arch=b32 -F path=/usr/bin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
+### resolv.conf
 -a always,exit -F arch=b32 -F path=/etc/resolv.conf -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/etc/resolv.conf -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 
@@ -3803,7 +3821,7 @@
 -a always,exit -F arch=b32 -F path=/etc/hosts.deny -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/etc/hosts.deny -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 
-## T1049 System Network Connections Discover
+## T1049_System_Network_Connections_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/bin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
@@ -3815,13 +3833,15 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
 
-## T1018 Remote system Discovery
+## T1018_Remote_System_Discovery
+### arp
 -a always,exit -F arch=b32 -F path=/usr/bin/arp -F perm=x -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/arp -F perm=x -F key=T1018_Remote_System_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/arp -F perm=x -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/arp -F perm=x -F key=T1018_Remote_System_Discovery
 
+### nslookup
 -a always,exit -F arch=b32 -F path=/usr/bin/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
 
