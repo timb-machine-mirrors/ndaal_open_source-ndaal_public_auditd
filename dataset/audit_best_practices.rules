@@ -795,8 +795,8 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/qemu-system-x86_64 -F perm=x -F key=qemu-system-x86_64
 -a always,exit -F arch=b64 -F path=/usr/bin/qemu-system-x86_64 -F perm=x -F key=qemu-system-x86_64
 
--a always,exit -F arch=b32 -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=qemu-bridge-helper
--a always,exit -F arch=b64 -F path=/usr/libexec/qemu-bridge-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=qemu-bridge-helper
+-a always,exit -F arch=b32 -F path=/usr/libexec/qemu-bridge-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=qemu-bridge-helper
+-a always,exit -F arch=b64 -F path=/usr/libexec/qemu-bridge-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=qemu-bridge-helper
 
 #### qemu on macOS
 ##### https://wiki.qemu.org/Hosts/Mac
@@ -1052,14 +1052,14 @@
 ## VMware tools
 ## enable it if you are using a VMware environment
 ## https://kb.vmware.com/s/article/1014294
-#-a exit,never -F arch=b32 -S fork -F success=0 -F path=/usr/lib/vmware-tools -F subj_type=initrc_t -F exit=-2
-#-a exit,never -F arch=b64 -S fork -F success=0 -F path=/usr/lib/vmware-tools -F subj_type=initrc_t -F exit=-2
+#-a exit,never -F arch=b32 -F path=/usr/lib/vmware-tools -S fork -F success=0 -F subj_type=initrc_t -F exit=-2
+#-a exit,never -F arch=b64 -F path=/usr/lib/vmware-tools -S fork -F success=0 -F subj_type=initrc_t -F exit=-2
 
-#-a exit,never -F arch=b32 -S all -F exe=/usr/bin/vmtoolsd
-#-a exit,never -F arch=b64 -S all -F exe=/usr/bin/vmtoolsd
+#-a exit,never -F arch=b32 -F exe=/usr/bin/vmtoolsd -S all -F key=VMware_tools
+#-a exit,never -F arch=b64 -F exe=/usr/bin/vmtoolsd -S all -F key=VMware_tools
 
-#-a exit,never -F arch=b32 -S fork -F success=0 -F dir=/etc/vmware-tools/ -F subj_type=initrc_t -F exit=-2
-#-a exit,never -F arch=b64 -S fork -F success=0 -F dir=/etc/vmware-tools/ -F subj_type=initrc_t -F exit=-2
+#-a exit,never -F arch=b32 -F dir=/etc/vmware-tools/ -S fork -F success=0 -F subj_type=initrc_t -F exit=-2 -F key=VMware_tools
+#-a exit,never -F arch=b64 -F dir=/etc/vmware-tools/ -S fork -F success=0 -F subj_type=initrc_t -F exit=-2 -F key=VMware_tools
 
 ## High Volume Event Filter (especially on Linux Workstations)
 
@@ -1086,8 +1086,8 @@
 
 ### macOS
 #### https://www.elastic.co/guide/en/beats/filebeat/7.17/directory-layout.html
--a always,exit -F arch=b32 -F dir=/usr/local/var/homebrew/linked/filebeat-full -F perm=x -F key=filebeat
--a always,exit -F arch=b64 -F dir=/usr/local/var/homebrew/linked/filebeat-full -F perm=x -F key=filebeat
+-a always,exit -F arch=b32 -F dir=/usr/local/var/homebrew/linked/filebeat-full/ -F perm=x -F key=filebeat
+-a always,exit -F arch=b64 -F dir=/usr/local/var/homebrew/linked/filebeat-full/ -F perm=x -F key=filebeat
 
 -a always,exit -F arch=b32 -F dir=/usr/local/var/homebrew/linked/filebeat-full/bin/ -F perm=x -F key=filebeat 
 -a always,exit -F arch=b64 -F dir=/usr/local/var/homebrew/linked/filebeat-full/bin/ -F perm=x -F key=filebeat
@@ -1134,14 +1134,14 @@
 
 ## Ensure auditd Collects Information on Kernel Module Loading and Unloading
 
--a always,exit -F perm=x -F auid!=-1 -F path=/sbin/insmod -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/insmod -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F path=/sbin/insmod  -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F path=/usr/sbin/insmod -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
 
--a always,exit -F perm=x -F auid!=-1 -F path=/sbin/modprobe -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/modprobe -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F path=/sbin/modprobe  -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F path=/usr/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
 
--a always,exit -F perm=x -F auid!=-1 -F path=/sbin/rmmod -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F perm=x -F auid!=-1 -F path=/usr/sbin/rmmod -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F path=/sbin/rmmod  -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F path=/usr/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
 
 -a always,exit -F arch=b32 -S finit_module -S init_module -S delete_module -F auid!=-1 -F key=T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -S finit_module -S init_module -S delete_module -F auid!=-1 -F key=T1215_Kernel_Modules_and_Extensions
@@ -1182,7 +1182,7 @@
 ## Mount operations (only attributable)
 
 -a always,exit -F arch=b32 -S mount -S umount -S umount2 -F auid!=-1 -F key=mount
--a always,exit -F arch=b64 -S mount -S umount2 -F auid!=-1 -F key=mount
+-a always,exit -F arch=b64 -S mount -S umount -S umount2 -F auid!=-1 -F key=mount
 
 ## Change swap (only attributable)
 
@@ -2077,8 +2077,8 @@
 -a always,exit -F arch=b64 -F path=/usr/libexec/sssd/proxy_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### Xorg
--a always,exit -F path=/bin/Xorg -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/Xorg -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/Xorg -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/Xorg -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### chfn
 -a always,exit -F path=/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
@@ -2831,6 +2831,7 @@
 
 -a always,exit -F arch=b32 -F path=/usr/bin/dash -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/bin/dash -F perm=x -F key=susp_shell
+
 #### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/dash -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/local/bin/dash -F perm=x -F key=susp_shell
@@ -3722,7 +3723,6 @@
 #### T1057_Process_Discovery
 #### https://www.atoptool.nl
 #### https://github.com/Atoptool/atop
-
 -a always,exit -F arch=b32 -F path=/usr/bin/atop -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/atop -F perm=x -F key=T1057_Process_Discovery
 
@@ -3733,8 +3733,6 @@
 #### T1057_Process_Discovery
 #### https://htop.dev
 #### https://github.com/htop-dev/htop/
-
-
 -a always,exit -F arch=b32 -F path=/usr/bin/htop -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/htop -F perm=x -F key=T1057_Process_Discovery
 
@@ -3744,7 +3742,6 @@
 ### iftop
 #### T1057_Process_Discovery
 #### https://github.com/soarpenguin/iftop
-
 -a always,exit -F arch=b32 -F path=/usr/bin/iftop -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/iftop -F perm=x -F key=T1057_Process_Discovery 
 
