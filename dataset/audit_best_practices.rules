@@ -5576,22 +5576,45 @@
 
 # osquery
 ## https://github.com/osquery/osquery
+-a always,exit -F arch=b32 -F dir=/etc/init.d/osqueryd/ -F perm=wa -F key=osquery
+-a always,exit -F arch=b64 -F dir=/etc/init.d/osqueryd/ -F perm=wa -F key=osquery
 
--w /etc/init.d/osqueryd -p wa -k osquery
--w /etc/osquery/ -p wa -k osquery
--w /etc/sysconfig/osqueryd -p wa -k osquery
--w /opt/osquery/bin/osqueryctl -p x -k osquery
--w /opt/osquery/bin/osqueryd -p x -k osquery
--w /usr/local/bin/osqueryi -p x -k osquery
--w /opt/osquery/bin/osqueryctl -p x -k osquery
--w /usr/lib/systemd/system/osqueryd.service -p wa -k osquery
--w /opt/osquery/share/osquery/certs/certs.pem -p wra -k osquery
--w /opt/osquery/share/osquery/lenses/ -p wa -k osquery
--w /opt/osquery/share/osquery/packs/ -p wa -k osquery
--w /opt/osquery/share/osquery/osquery.example.conf -p wa -k osquery
+-a always,exit -F arch=b32 -F dir=/etc/osquery/ -F perm=wa -F key=osquery
+-a always,exit -F arch=b64 -F dir=/etc/osquery/ -F perm=wa -F key=osquery
+
+-a always,exit -F arch=b32 -F path=/etc/sysconfig/osqueryd -F perm=wa -F key=osquery
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/osqueryd -F perm=wa -F key=osquery
+
+-a always,exit -F arch=b32 -F path=/opt/osquery/bin/osqueryctl -F perm=x -F key=osquery
+-a always,exit -F arch=b64 -F path=/opt/osquery/bin/osqueryctl -F perm=x -F key=osquery
+
+-a always,exit -F arch=b32 -F path=/opt/osquery/bin/osqueryd -F perm=x -F key=osquery
+-a always,exit -F arch=b64 -F path=/opt/osquery/bin/osqueryd -F perm=x -F key=osquery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/osqueryi -F perm=x -F key=osquery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/osqueryi -F perm=x -F key=osquery
+
+-a always,exit -F arch=b32 -F path=/opt/osquery/bin/osqueryctl -F perm=x -F key=osquery
+-a always,exit -F arch=b64 -F path=/opt/osquery/bin/osqueryctl -F perm=x -F key=osquery
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/osqueryd.service -F perm=wa -F key=osquery
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/osqueryd.service -F perm=wa -F key=osquery
+
+-a always,exit -F arch=b32 -F path=/opt/osquery/share/osquery/certs/certs.pem -F perm=wa -F key=osquery
+-a always,exit -F arch=b64 -F path=/opt/osquery/share/osquery/certs/certs.pem -F perm=wa -F key=osquery
+
+-a always,exit -F arch=b32 -F dir=/opt/osquery/share/osquery/lenses/ -F perm=wa -F key=osquery
+-a always,exit -F arch=b64 -F dir=/opt/osquery/share/osquery/lenses/ -F perm=wa -F key=osquery
+
+-a always,exit -F arch=b32 -F dir=/opt/osquery/share/osquery/packs/ -F perm=wa -F key=osquery
+-a always,exit -F arch=b64 -F dir=/opt/osquery/share/osquery/packs/ -F perm=wa -F key=osquery
+
+-a always,exit -F arch=b32 -F path=/opt/osquery/share/osquery/osquery.example.conf -F perm=wa -F key=osquery
+-a always,exit -F arch=b64 -F path=/opt/osquery/share/osquery/osquery.example.conf -F perm=wa -F key=osquery
+
 # noisy
-# -w /var/log/osquery/ -p wa -k osquery
--w /var/osquery/ -p wa -k osquery
+-a always,exit -F arch=b32 -F dir=/var/osquery/ -F perm=wa -F key=osquery
+-a always,exit -F arch=b64 -F dir=/var/osquery/ -F perm=wa -F key=osquery
 
 # Jenkins
 ## https://www.jenkins.io/
@@ -5974,9 +5997,9 @@
 ## socketcall system calls. For these platforms, comment the rule and add the 
 ## plain system call rules with a filter on PF_INET6.
 
-# -a entry,always -S socketcall -F a0=1 -F a1=10 -F key=T1043_Commonly_Used_Port
+# -a always,entry -S socketcall -F a0=1 -F a1=10 -F key=T1043_Commonly_Used_Port
 ## Use this line on x86_64, ia64 instead
-# -a entry,always -S socket -F a0=10 -F key=T1043_Commonly_Used_Port
+# -a always,entry -S socket -F a0=10 -F key=T1043_Commonly_Used_Port
 
 ## Audit the socketcall system call. The filter flag is set to filter for 
 ## a0=5 as the first argument to socketcall, which translates to the accept 
@@ -5985,9 +6008,9 @@
 ## For these platforms, comment the rule and add the plain system call rule 
 ## without argument filtering.
 
-# -a entry,always -S socketcall -F a0=5 -F key=T1043_Commonly_Used_Port
+# -a always,entry -S socketcall -F a0=5 -F key=T1043_Commonly_Used_Port
 ## Use this line on x86_64, ia64 instead
-# -a entry, always -S accept -F key=T1043_Commonly_Used_Port
+# -a always,entry -S accept -F key=T1043_Commonly_Used_Port
 
 # ipc system call
 # /usr/include/linux/ipc.h
