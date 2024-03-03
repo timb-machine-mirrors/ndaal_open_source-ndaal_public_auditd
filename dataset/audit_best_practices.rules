@@ -1942,32 +1942,6 @@
 -a always,exit -F arch=b32 -F dir=/usr/share/selinux/ -F perm=wa -F key=MAC-policy
 -a always,exit -F arch=b64 -F dir=/usr/share/selinux/ -F perm=wa -F key=MAC-policy
 
-## Critical elements access failures
-
--a always,exit -F arch=b32 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
-
--a always,exit -F arch=b32 -S open -F dir=/bin -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/bin -F success=0 -F key=unauthedfileaccess
-
--a always,exit -F arch=b32 -S open -F dir=/sbin -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/sbin -F success=0 -F key=unauthedfileaccess
-
--a always,exit -F arch=b32 -S open -F dir=/usr/bin/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/usr/bin/ -F success=0 -F key=unauthedfileaccess
-
--a always,exit -F arch=b32 -S open -F dir=/usr/sbin/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/usr/sbin/ -F success=0 -F key=unauthedfileaccess
-
--a always,exit -F arch=b32 -S open -F dir=/var/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/var/ -F success=0 -F key=unauthedfileaccess
-
--a always,exit -F arch=b32 -S open -F dir=/home/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/home/ -F success=0 -F key=unauthedfileaccess
-
--a always,exit -F arch=b32 -S open -F dir=/srv/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/srv/ -F success=0 -F key=unauthedfileaccess
-
 ## Process ID change (switching accounts) applications
 ### -w /bin/su -p x -F key=priv_esc
 ### -w /usr/bin/sudo -p x -F key=priv_esc
@@ -6005,40 +5979,6 @@
 -a always,exit -F arch=b32 -F dir=/usr/local/sbin/ -F perm=wa -F key=binaries
 -a always,exit -F arch=b64 -F dir=/usr/local/sbin/ -F perm=wa -F key=binaries
 
-# Changes to libraries (common locations)
--a always,exit -F arch=b32 -F dir=/lib/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/lib/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/lib32/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/lib32/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/lib64/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/lib64/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/lib/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/lib/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/lib32/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/lib32/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/lib64/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/lib64/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/local/lib/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/lib/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/local/lib32/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/lib32/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/local/lib64/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/lib64/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/libexec/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/libexec/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
-
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
 
@@ -6210,6 +6150,125 @@
 ## Io_uring rules do not take an arch field. It is implicit in the specification of the filter. The following example rule watches for file opens through the io_uring subsystem:
 
 -a always,io_uring -S openat,openat2 -F key=access
+
+
+## Critical elements access failures
+
+-a always,exit -F arch=b32 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
+
+-a always,exit -F arch=b32 -S open -F dir=/bin -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/bin -F success=0 -F key=unauthedfileaccess
+
+-a always,exit -F arch=b32 -S open -F dir=/sbin -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/sbin -F success=0 -F key=unauthedfileaccess
+
+-a always,exit -F arch=b32 -S open -F dir=/usr/bin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/bin/ -F success=0 -F key=unauthedfileaccess
+
+-a always,exit -F arch=b32 -S open -F dir=/usr/sbin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/sbin/ -F success=0 -F key=unauthedfileaccess
+
+-a always,exit -F arch=b32 -S open -F dir=/var/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/var/ -F success=0 -F key=unauthedfileaccess
+
+-a always,exit -F arch=b32 -S open -F dir=/home/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/home/ -F success=0 -F key=unauthedfileaccess
+
+-a always,exit -F arch=b32 -S open -F dir=/srv/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/srv/ -F success=0 -F key=unauthedfileaccess
+
+# Linux Distro specific
+## NixOS
+-a always,exit -F arch=b32 -F path=/etc/nix/nix.conf -F perm=wa -F key=NixOS
+-a always,exit -F arch=b64 -F path=/etc/nix/nix.conf -F perm=wa -F key=NixOS
+
+# filesystem
+
+## GoboLinux:
+### Depot
+### Mount
+### System
+### Files
+### Programs
+### Users
+-a always,exit -F arch=b32 -F dir=/System/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/System/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/Programs/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/Programs/ -F perm=wa -F key=binaries
+
+# Changes to programs (common locations)
+-a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/local/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/share/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/share/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/srv/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/srv/ -F perm=wa -F key=binaries
+
+## /etc/opt	Configuration files for add-on packages stored in /opt.
+-a always,exit -F arch=b32 -F dir=/etc/opt/ -F perm=wa -F key=configuration
+-a always,exit -F arch=b64 -F dir=/etc/opt/ -F perm=wa -F key=configuration
+
+## /etc/sgml	Configuration files, such as catalogs, for software that processes SGML.
+-a always,exit -F arch=b32 -F dir=/etc/sgml/ -F perm=wa -F key=configuration
+-a always,exit -F arch=b64 -F dir=/etc/sgml/ -F perm=wa -F key=configuration
+
+## /etc/X11	Configuration files for the X Window System, version 11.
+-a always,exit -F arch=b32 -F dir=/etc/X11/ -F perm=wa -F key=configuration
+-a always,exit -F arch=b64 -F dir=/etc/X11/ -F perm=wa -F key=configuration
+
+## /etc/xml	Configuration files, such as catalogs, for software that processes XML.
+-a always,exit -F arch=b32 -F dir=/etc/xml/ -F perm=wa -F key=configuration
+-a always,exit -F arch=b64 -F dir=/etc/xml/ -F perm=wa -F key=configuration
+
+# Changes to libraries (common locations)
+-a always,exit -F arch=b32 -F dir=/lib/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/lib/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/lib32/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/lib32/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/lib64/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/lib64/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/lib/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/lib32/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/lib32/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/lib64/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib32/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/lib32/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib64/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/lib64/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/libexec/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/libexec/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
 
 # Log all commands (Noisy)
 
