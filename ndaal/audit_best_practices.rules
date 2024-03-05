@@ -259,6 +259,7 @@
 -a always,exit -F arch=b64 -F dir=/var/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log 
 
 ## Indicator Removal
+### T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
 -a always,exit -F arch=b32 -F dir=/var/log/secure/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
 -a always,exit -F arch=b64 -F dir=/var/log/secure/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
 
@@ -293,6 +294,7 @@
 -a always,exit -F arch=b64 -F dir=/etc/sysconfig/auditd/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 ## Monitor for use of audit management tools
+### T1005_Data_From_Local_System_Audit_Log
 ### auditd
 -a always,exit -F arch=b32 -F path=/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
@@ -1526,11 +1528,11 @@
 -a always,exit -F arch=b32 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
 -a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
 
-## T1548 Abuse Elevation Control Mechanism
+## T1548_Abuse_Elevation_Control_Mechanism
 -a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
 -a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
 
-## T1169 Sudo
+## T1169_Sudo
 
 ### Ensure auditd Collects System Administrator Actions
 #### The actions taken by system administrators should be audited to keep a record of what was executed 
@@ -1554,6 +1556,7 @@
 -a always,exit -F arch=b64 -F path=/usr/bin/passwd -F perm=x -F key=T1078_Valid_Accounts
 
 ## Tools to change group identifiers
+### T1078_Valid_Accounts
 ### -w /usr/sbin/groupadd -p x -F key=group_modification
 ### -w /usr/sbin/groupmod -p x -F key=group_modification
 ### -w /usr/sbin/addgroup -p x -F key=group_modification
@@ -1587,7 +1590,6 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/deluser -F perm=x -F key=T1078_Valid_Accounts
 
 ## T1136_Create_Account_Domain_Account
-
 -a always,exit -F arch=b32 -F path=/usr/bin/realm -F perm=x -F key=T1136_Create_Account_Domain_Account
 -a always,exit -F arch=b64 -F path=/usr/bin/realm -F perm=x -F key=T1136_Create_Account_Domain_Account
 
@@ -1938,6 +1940,7 @@
 -a always,exit -F arch=b64 -F dir=/usr/share/selinux/ -F perm=wa -F key=MAC-policy
 
 ## Process ID change (switching accounts) applications
+### T1169_Sudo
 ### -w /bin/su -p x -F key=priv_esc
 ### -w /usr/bin/sudo -p x -F key=priv_esc
 ### -w /etc/sudoers -p rw -F key=priv_esc
@@ -1955,11 +1958,6 @@
 
 -a always,exit -F arch=b32 -F path=/usr/bin/sudo -F perm=x -F key=T1169_Sudo
 -a always,exit -F arch=b64 -F path=/usr/bin/sudo -F perm=x -F key=T1169_Sudo
-
-### sudoers
-#### double
-#### -w /etc/sudoers -p rw
-#### -w /etc/sudoers.d -p rw
 
 ## Power state
 
@@ -3198,7 +3196,7 @@
 # Software Management
 
 ## RPM (Redhat/CentOS)
-### T1072 third party software
+### T1072_Third_Party_Software
 ### -w /usr/bin/rpm -p x -F key=software_mgmt
 ### -w /usr/bin/yum -p x -F key=software_mgmt
 
@@ -3226,7 +3224,7 @@
 -a always,exit -F arch=b64 -F path=/etc/yum.conf -F perm=wa -F key=T1072_Third_Party_Software
 
 ## DNF (Fedora/RedHat 8/CentOS 8)
-### T1072 third party software
+### T1072_Third_Party_Software
 ### https://github.com/rpm-software-management/dnf
 ### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/managing_software_with_the_dnf_tool/assembly_configuring-yum_managing-software-with-the-dnf-tool
 ### -w /usr/bin/dnf -p x -F key=software_mgmt
@@ -3250,7 +3248,7 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/dnf-3 -F perm=x -F key=T1072_Third_Party_Software
 
 ## YAST/Zypper/RPM (SuSE)
-### T1072 third party software
+### T1072_Third_Party_Software
 ### https://documentation.suse.com/smart/systems-management/html/concept-zypper/index.html
 ### -w /sbin/yast -p x -F key=software_mgmt
 ### -w /sbin/yast2 -p x -F key=software_mgmt
@@ -3277,7 +3275,7 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/zypper -F perm=x -F key=T1072_Third_Party_Software
 
 ## DPKG / APT-GET (Debian/Ubuntu)
-### T1072 third party software
+### T1072_Third_Party_Software
 -a always,exit -F arch=b32 -F path=/etc/apt/listchanges.conf -F perm=wa -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/etc/apt/listchanges.conf -F perm=wa -F key=T1072_Third_Party_Software
 
@@ -3313,7 +3311,7 @@
 
 ## Pacman (Arch Linux)
 ### https://wiki.archlinux.org/title/Pacman
-### T1072 third party software
+### T1072_Third_Party_Software
 
 -a always,exit -F arch=b32 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Third_Party_Software
@@ -3322,7 +3320,7 @@
 -a always,exit -F arch=b64 -F dir=/etc/pacman.d/ -F perm=wa -F key=T1072_Third_Party_Software
 
 ## PIP(3) (Python installs)
-### T1072 third party software
+### T1072_Third_Party_Software
 ### -w /usr/bin/pip -p x -F key=software_mgmt
 ### -w /usr/bin/pip3 -p x -F key=software_mgmt
 
@@ -3357,7 +3355,7 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
 
 ## Python
-### T1072 third party software
+### T1072_Third_Party_Software
 -a always,exit -F arch=b32 -F path=/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
 
@@ -3390,7 +3388,7 @@
 -a always,exit -F arch=b64 -F path=/opt/rh/rh-python36/root/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
 
 ## npm
-### T1072 third party software
+### T1072_Third_Party_Software
 ### https://www.npmjs.com
 ### https://docs.npmjs.com/cli/v6/commands/npm-audit
 
@@ -3401,7 +3399,7 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/npm -F perm=x -F key=T1072_Third_Party_Software
 
 ## Comprehensive Perl Archive Network (CPAN) (CPAN installs)
-### T1072 third party software
+### T1072_Third_Party_Software
 ### https://www.cpan.org
 
 -a always,exit -F arch=b32 -F path=/usr/bin/cpan -F perm=x -F key=T1072_Third_Party_Software
@@ -3411,7 +3409,7 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/cpan -F perm=x -F key=T1072_Third_Party_Software
 
 ## Ruby (RubyGems installs)
-### T1072 third party software
+### T1072_Third_Party_Software
 ### https://rubygems.org
 
 -a always,exit -F arch=b32 -F path=/usr/bin/gem -F perm=x -F key=T1072_Third_Party_Software
@@ -3421,7 +3419,7 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/gem -F perm=x -F key=T1072_Third_Party_Software
 
 ## LuaRocks (Lua installs)
-### T1072 third party software
+### T1072_Third_Party_Software
 ### https://luarocks.org
 
 -a always,exit -F arch=b32 -F path=/usr/bin/luarocks -F perm=x -F key=T1072_Third_Party_Software
@@ -3431,7 +3429,7 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/luarocks -F perm=x -F key=T1072_Third_Party_Software
 
 ## X Binary Package System (XBPS installs)
-### T1072 third party software
+### T1072_Third_Party_Software
 ### https://github.com/void-linux/xbps
 ### Repositories can be declared in a configuration file of the configuration or system configuration directories:
 ### <sysconfdir>/xbps.d - The configuration directory (set to /etc/xbps.d)
@@ -3756,7 +3754,7 @@
 
 ## -a always,exit -F arch=b64 -S accept,connect -F key=external-access
 
-## T1057 Process Discovery
+## T1057_Process_Discovery
 ### ps
 -a always,exit -F arch=b32 -F path=/usr/bin/ps -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/ps -F perm=x -F key=T1057_Process_Discovery
@@ -6244,7 +6242,6 @@
 -a always,exit -F arch=b64 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
 
 # Log all commands (Noisy)
-
 # -a always,exit -F arch=b32 -S execve -F key=T1059_CommandLine_Interface
 # -a always,exit -F arch=b64 -S execve -F key=T1059_CommandLine_Interface
 
