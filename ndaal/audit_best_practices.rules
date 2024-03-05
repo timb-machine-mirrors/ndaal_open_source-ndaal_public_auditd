@@ -371,14 +371,15 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/usr/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
-### aulastlogin
+### aulastlog
+### https://linux.die.net/man/8/aulastlog
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
--a always,exit -F arch=b32 -F path=/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F path=/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/sbin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/sbin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F path=/usr/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F path=/usr/sbin/aulastlogin -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/usr/sbin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/sbin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### auvirt
 ### PCI-DSS
