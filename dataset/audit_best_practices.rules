@@ -3306,8 +3306,8 @@
 -a always,exit -F arch=b64 -F path=/usr/bin/snap -F perm=x -F key=T1072_Third_Party_Software
 
 ## Pacman (Arch Linux)
-### https://wiki.archlinux.org/title/Pacman
 ### T1072_Third_Party_Software
+### https://wiki.archlinux.org/title/Pacman
 
 -a always,exit -F arch=b32 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Third_Party_Software
@@ -3588,6 +3588,7 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/update-ca-certificates -F perm=x -F key=update-ca-certificates
 
 # openssl
+## T1140_Deobfuscate
 ## https://www.openssl.org
 -a always,exit -F arch=b32 -F path=/usr/bin/openssl -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/bin/openssl -F perm=x -F key=T1140_Deobfuscate
@@ -3612,6 +3613,7 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/openssl -F perm=x -F key=T1140_Deobfuscate
 
 # LibreSSL
+## T1140_Deobfuscate
 ## https://www.libressl.org/
 
 ## macOS
@@ -3623,6 +3625,7 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/openssl -F perm=x -F key=T1140_Deobfuscate
 
 # wolfssl
+## T1140_Deobfuscate
 ## https://github.com/wolfSSL
 
 -a always,exit -F arch=b32 -F path=/usr/bin/wolfssl -F perm=x -F key=T1140_Deobfuscate
