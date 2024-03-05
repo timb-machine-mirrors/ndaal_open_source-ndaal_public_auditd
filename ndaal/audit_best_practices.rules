@@ -1729,7 +1729,6 @@
 -a always,exit -F arch=b32 -F path=/etc/sysconfig/network-scripts/ifcfg-device -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/etc/sysconfig/network-scripts/ifcfg-device -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 
-
 ### Changes to issue
 ### The network environment should not be modified by anything other than administrator action. 
 ### Any change to network parameters should be audited.
@@ -1747,7 +1746,6 @@
 ### -w /etc/inittab -p wa -F key=init
 ### -w /etc/init.d/ -p wa -F key=init
 ### -w /etc/init/ -p wa -F key=init
-
 -a always,exit -F arch=b32 -F path=/etc/inittab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 -a always,exit -F arch=b64 -F path=/etc/inittab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
@@ -1759,7 +1757,6 @@
 
 ## Library search paths
 ### https://www.man7.org/linux/man-pages/man8/ld.so.8.html
-
 # -w /etc/ld.so.conf -p wa -F key=libpath
 # -w /etc/ld.so.conf.d/ -p wa -F key=libpath
 
@@ -1776,13 +1773,12 @@
 -a always,exit -F arch=b64 -F path=/etc/ld.so.conf.d/x86_64-linux-gnu.conf -F perm=wa -F key=T1055_Process_Injection
 
 ## Systemwide library preloads (LD_PRELOAD)
-
 # -w /etc/ld.so.preload -p wa -F key=systemwide_preloads
 -a always,exit -F arch=b32 -F path=/etc/ld.so.preload -F perm=wa -F key=T1574_Hijack_Execution_Flow
 -a always,exit -F arch=b64 -F path=/etc/ld.so.preload -F perm=wa -F key=T1574_Hijack_Execution_Flow
 
 ## Pam configuration
-### T1556 Modify Authentication Process
+### T1556_Modify_Authentication_Process
 -a always,exit -F arch=b32 -F path=/etc/pam.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 -a always,exit -F arch=b64 -F path=/etc/pam.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 
@@ -1795,7 +1791,7 @@
 -a always,exit -F arch=b32 -F dir=/etc/security/limits.d/ -F perm=wa -F key=T1556_Modify_Authentication_Process
 -a always,exit -F arch=b64 -F dir=/etc/security/limits.d/ -F perm=wa -F key=T1556_Modify_Authentication_Process
 
-#### namespace
+### namespace
 -a always,exit -F arch=b32 -F path=/etc/security/namespace.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 -a always,exit -F arch=b64 -F path=/etc/security/namespace.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 
@@ -1945,7 +1941,6 @@
 ### -w /usr/bin/sudo -p x -F key=priv_esc
 ### -w /etc/sudoers -p rw -F key=priv_esc
 ### -w /etc/sudoers.d -p rw -F key=priv_esc
-
 -a always,exit -F arch=b32 -F path=/bin/su -F perm=x -F key=T1169_Sudo
 -a always,exit -F arch=b64 -F path=/bin/su -F perm=x -F key=T1169_Sudo
 
@@ -2070,6 +2065,7 @@
 -a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### System Security Services Daemon (SSSD)
+#### T1078_Valid_Accounts
 #### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system-level_authentication_guide/configuring_services
 #### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html-single/configuring_authentication_and_authorization_in_rhel/index
 -a always,exit -F arch=b32 -F path=/etc/nsswitch.conf -F perm=wa -F key=T1078_Valid_Accounts
