@@ -2718,9 +2718,12 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/tcpdump -F perm=x -F key=sbin_susp
 -a always,exit -F arch=b64 -F path=/usr/sbin/tcpdump -F perm=x -F key=sbin_susp
 
-## double
-#-w /usr/sbin/traceroute -p x -F key=sbin_susp
--w /usr/sbin/ufw -p x -F key=sbin_susp
+### ufw
+-a always,exit -F arch=b32 -F path=/usr/bin/ufw -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/bin/ufw -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ufw -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/sbin/ufw -F perm=x -F key=sbin_susp
 
 ## pfctl
 -a always,exit -F arch=b32 -F path=/usr/bin/pfctl -F perm=x -F key=T1518_Software_Discovery
@@ -3684,7 +3687,6 @@
 -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -F key=T1107_File_Deletion
 -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -F key=T1107_File_Deletion
 
-
 -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid=0 -F key=T1070.004_Indicator_Removal_File_Deletion
 -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid=0 -F key=T1070.004_Indicator_Removal_File_Deletion
 
@@ -3699,7 +3701,6 @@
 
 -a always,exit -F arch=b32 -S execve -S execveat -F exe=/usr/bin/dd -F key=T1070.004_Indicator_Removal_File_Deletion
 -a always,exit -F arch=b64 -S execve -S execveat -F exe=/usr/bin/dd -F key=T1070.004_Indicator_Removal_File_Deletion
-
 
 ## File Access
 ### Unauthorized Access (unsuccessful)
@@ -5468,10 +5469,6 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/cabextract -F perm=x -F key=T1002_Data_Compressed
 -a always,exit -F arch=b64 -F path=/usr/local/bin/cabextract -F perm=x -F key=T1002_Data_Compressed
 
-## T1068 Exploitation For Privilege Escalation
-
--w /usr/bin/ -p wa -F key=T1068_Exploitation_For_Privilege_Escalation
-
 ## Anonymous File Creation
 ### These rules watch the use of memfd_create 
 ### "memfd_create" creates anonymous file and returns a file descriptor to access it
@@ -5960,25 +5957,6 @@
 -a always,exit -F arch=b32 -F dir=/opt/axway/b2bi/Integrator/data/ -F perm=wa -F key=Axway_B2Bi_Logs
 -a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Integrator/data/ -F perm=wa -F key=Axway_B2Bi_Logs
 
-# Changes to binaries (common locations, catching the rest)
--a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/local/bin/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/bin/ -F perm=wa -F key=binaries
-
--a always,exit -F arch=b32 -F dir=/usr/local/sbin/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/usr/local/sbin/ -F perm=wa -F key=binaries
-
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
 
@@ -6151,7 +6129,6 @@
 
 -a always,io_uring -S openat,openat2 -F key=access
 
-
 ## Critical elements access failures
 
 -a always,exit -F arch=b32 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
@@ -6235,6 +6212,27 @@
 ## /etc/xml	Configuration files, such as catalogs, for software that processes XML.
 -a always,exit -F arch=b32 -F dir=/etc/xml/ -F perm=wa -F key=configuration
 -a always,exit -F arch=b64 -F dir=/etc/xml/ -F perm=wa -F key=configuration
+
+# Changes to binaries (common locations, catching the rest)
+## T1068_Exploitation_for_Privilege_Escalation
+
+-a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+
+-a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+
+-a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+
+-a always,exit -F arch=b32 -F dir=/usr/local/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b64 -F dir=/usr/local/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+
+-a always,exit -F arch=b32 -F dir=/usr/local/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b64 -F dir=/usr/local/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
 
 # Changes to libraries (common locations)
 -a always,exit -F arch=b32 -F dir=/lib/ -F perm=wa -F key=binaries
