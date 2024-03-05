@@ -1527,7 +1527,6 @@
 -a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
 
 ## T1548 Abuse Elevation Control Mechanism
-
 -a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
 -a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
 
@@ -1587,7 +1586,7 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/deluser -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/sbin/deluser -F perm=x -F key=T1078_Valid_Accounts
 
-## T1136 Create Account Domain Account
+## T1136_Create_Account_Domain_Account
 
 -a always,exit -F arch=b32 -F path=/usr/bin/realm -F perm=x -F key=T1136_Create_Account_Domain_Account
 -a always,exit -F arch=b64 -F path=/usr/bin/realm -F perm=x -F key=T1136_Create_Account_Domain_Account
@@ -1667,7 +1666,7 @@
 -a always,exit -F arch=b32 -F dir=/etc/NetworkManager/ -F perm=wa -F key=network_modifications
 -a always,exit -F arch=b64 -F dir=/etc/NetworkManager/ -F perm=wa -F key=network_modifications
 
-## T1016 System Network Configuration Discovery
+## T1016_System_Network_Configuration_Discovery
 
 ### ip
 -a always,exit -F arch=b32 -F path=/bin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
@@ -1851,7 +1850,6 @@
 
 -a always,exit -F arch=b32 -F dir=/etc/exim4/ -F perm=wa -F key=mail
 -a always,exit -F arch=b64 -F dir=/etc/exim4/ -F perm=wa -F key=mail
-
 
 ## SSH configuration
 ### OpenSSH
@@ -2529,7 +2527,6 @@
 #### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
-
 
 ### ncat
 -a always,exit -F arch=b32 -F path=/bin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
@@ -4653,20 +4650,6 @@
 
 -a always,exit -F arch=b32 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
-
-### netcat
--a always,exit -F arch=b32 -F path=/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
--a always,exit -F arch=b64 -F path=/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
-
--a always,exit -F arch=b32 -F path=/sbin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
--a always,exit -F arch=b64 -F path=/sbin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
-
-### ncat
--a always,exit -F arch=b32 -F path=/usr/bin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
--a always,exit -F arch=b64 -F path=/usr/bin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
-
--a always,exit -F arch=b32 -F path=/usr/sbin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
--a always,exit -F arch=b64 -F path=/usr/sbin/ncat -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## ssh
 -a always,exit -F arch=b32 -F path=/usr/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
