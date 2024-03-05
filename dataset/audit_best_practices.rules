@@ -4564,13 +4564,13 @@
 -a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/atftpd.socket -F perm=wa -F key=T1133_External_Remote_Services
 
 ### uftp
+#### #### T1133_External_Remote_Services
 #### https://sourceforge.net/projects/uftp-multicast/
 #### UFTP is an encrypted multicast file transfer program, designed to securely, reliably, 
 #### and efficiently transfer files to multiple receivers simultaneously.
 #### FTP also has the capability to communicate over disjoint networks separated by one or 
 #### more firewalls (NAT traversal) and without full end-to-end multicast capability 
 #### (multicast tunneling) through the use of a UFTP proxy server.
-#### T1133_External_Remote_Services
 -a always,exit -F arch=b32 -F path=/usr/bin/uftp -F perm=x -F key=T1133_External_Remote_Services
 -a always,exit -F arch=b64 -F path=/usr/bin/uftp -F perm=x -F key=T1133_External_Remote_Services
 
@@ -4590,8 +4590,8 @@
 -a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/uftp.socket -F perm=wa -F key=T1133_External_Remote_Services
 
 ### ncftp
-#### https://www.ncftp.com
 #### T1133_External_Remote_Services
+#### https://www.ncftp.com
 -a always,exit -F arch=b32 -F path=/usr/bin/ncftp3 -F perm=x -F key=T1133_External_Remote_Services
 -a always,exit -F arch=b64 -F path=/usr/bin/ncftp3 -F perm=x -F key=T1133_External_Remote_Services
 
