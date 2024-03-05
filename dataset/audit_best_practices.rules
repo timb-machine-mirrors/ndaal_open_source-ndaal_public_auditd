@@ -1138,8 +1138,8 @@
 ## VMware tools
 ## enable it if you are using a VMware environment
 ## https://kb.vmware.com/s/article/1014294
-#-a exit,never -F arch=b32 -F path=/usr/lib/vmware-tools -S fork -F success=0 -F subj_type=initrc_t -F exit=-2
-#-a exit,never -F arch=b64 -F path=/usr/lib/vmware-tools -S fork -F success=0 -F subj_type=initrc_t -F exit=-2
+#-a exit,never -F arch=b32 -F path=/usr/lib/vmware-tools -S fork -F success=0 -F subj_type=initrc_t -F exit=-2 -F key=VMware_tools
+#-a exit,never -F arch=b64 -F path=/usr/lib/vmware-tools -S fork -F success=0 -F subj_type=initrc_t -F exit=-2 -F key=VMware_tools
 
 #-a exit,never -F arch=b32 -F exe=/usr/bin/vmtoolsd -S all -F key=VMware_tools
 #-a exit,never -F arch=b64 -F exe=/usr/bin/vmtoolsd -S all -F key=VMware_tools
@@ -1894,10 +1894,7 @@
 -a always,exit -F arch=b64 -F dir=/etc/dropbear/ -F perm=wa -F key=T1021_Remote_Services
 
 # Systemd
-## T1543 Create or Modify System Process
-## -w /bin/systemctl -p x -F key=systemd
-## -w /etc/systemd/ -p wa -F key=systemd
-
+## T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b32 -F path=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
 -a always,exit -F arch=b64 -F path=/bin/systemctl -F perm=x -F key=T1543_Create_or_Modify_System_Process
 
@@ -2587,9 +2584,6 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
-
-## Double
-# -w /usr/bin/wireshark -p x -F key=T1049_System_Network_Connections_Discovery
 
 ## tshark
 -a always,exit -F arch=b32 -F path=/usr/bin/tshark -F perm=x -F key=T1049_System_Network_Connections_Discovery
@@ -3921,7 +3915,7 @@
 -a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
 
-## T1081 Credentials In Files
+## T1081_Credentials_In_Files
 
 ## grep
 -a always,exit -F arch=b32 -F path=/usr/bin/grep -F perm=x -F key=T1081_Credentials_In_Files
@@ -4198,7 +4192,7 @@
 -a always,exit -F arch=b32 -F path=/etc/mtools.conf -F perm=wa -F key=T1135_Network_Share_Discovery
 -a always,exit -F arch=b64 -F path=/etc/mtools.conf -F perm=wa -F key=T1135_Network_Share_Discovery
 
-## T1497 Sandbox Evasion System Checks
+## T1497_Virtualization_Sandbox_Evasion_System_Checks
 ### dmidecode
 -a always,exit -F arch=b32 -F path=/usr/bin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 -a always,exit -F arch=b64 -F path=/usr/bin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
@@ -4474,7 +4468,7 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
 -a always,exit -F arch=b64 -F path=/usr/local/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
 
-## T1105 remote file copy
+## T1105_Remote_File_Copy
 
 ### ftp
 -a always,exit -F arch=b32 -F path=/usr/bin/ftp -F perm=x -F key=T1105_Remote_File_Copy
@@ -4652,7 +4646,7 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/ncftpspooler -F perm=x -F key=T1133_External_Remote_Services
 -a always,exit -F arch=b64 -F path=/usr/sbin/ncftpspooler -F perm=x -F key=T1133_External_Remote_Services
 
-## T1219 Remote Access Tools
+## T1219_Remote_Access_Tools
 ## nc
 -a always,exit -F arch=b32 -F path=/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
@@ -4749,8 +4743,7 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/vncviewer -F perm=x -F key=T1219_Remote_Access_Tools
 
 
-## T1002 Data Compressed
-
+## T1002_Data_Compressed
 ### https://infozip.sourceforge.net/Zip.html
 -a always,exit -F arch=b32 -F path=/usr/bin/zip -F perm=x -F key=T1002_Data_Compressed
 -a always,exit -F arch=b64 -F path=/usr/bin/zip -F perm=x -F key=T1002_Data_Compressed
@@ -5629,7 +5622,6 @@
 ## https://www.ibm.com/support/pages/troubleshoot-issues-ibm-spectrum-protect-environment-using-servermon-component
 -a always,exit -F arch=b32 -F dir=/opt/tivoli/ -F perm=wa -F key=IBM_Spectrum_Protect
 -a always,exit -F arch=b64 -F dir=/opt/tivoli/ -F perm=wa -F key=IBM_Spectrum_Protect 
-
 
 # osquery
 ## https://github.com/osquery/osquery
