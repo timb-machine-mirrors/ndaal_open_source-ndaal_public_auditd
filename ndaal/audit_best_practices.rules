@@ -4535,11 +4535,71 @@
 
 ### proftpd
 #### T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/etc/proftpd.conf -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/etc/proftpd.conf -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/local/etc/proftpd.conf -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/local/etc/proftpd.conf -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F dir=/etc/proftpd/ -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F dir=/etc/proftpd/ -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F dir=/usr/local/etc/proftpd/ -F perm=wa -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F dir=/usr/local/etc/proftpd/ -F perm=wa -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/proftpd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/proftpd -F perm=x -F key=T1133_External_Remote_Services
+
 -a always,exit -F arch=b32 -F path=/usr/sbin/proftpd -F perm=x -F key=T1133_External_Remote_Services
 -a always,exit -F arch=b64 -F path=/usr/sbin/proftpd -F perm=x -F key=T1133_External_Remote_Services
 
--a always,exit -F arch=b32 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1133_External_Remote_Services
--a always,exit -F arch=b64 -F path=/etc/proftpd -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b32 -F path=/usr/bin/ftpcount -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ftpcount -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ftpcount -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ftpcount -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ftpdctl -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ftpdctl -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ftpdctl -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ftpdctl -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ftptop -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ftptop -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ftptop -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ftptop -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ftpwho -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ftpwho -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ftpwho -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ftpwho -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/auth-otp -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/auth-otp -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/auth-otp -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/auth-otp -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ftpasswd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ftpasswd -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ftpasswd -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ftpasswd -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ftpmail -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/ftpmail -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ftpmail -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/ftpmail -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/bin/proftpd-gencert -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/bin/proftpd-gencert -F perm=x -F key=T1133_External_Remote_Services
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/proftpd-gencert -F perm=x -F key=T1133_External_Remote_Services
+-a always,exit -F arch=b64 -F path=/usr/sbin/proftpd-gencert -F perm=x -F key=T1133_External_Remote_Services
 
 ### atftpd
 #### https://sourceforge.net/projects/atftp/
