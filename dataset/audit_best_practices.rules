@@ -268,9 +268,14 @@
 
 ## Auditd configuration
 ### Modifications to audit configuration that occur while the audit collection functions are operating
-
 -a always,exit -F arch=b32 -F path=/etc/audit/auditd.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/etc/audit/auditd.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/etc/audit/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/etc/audit/audit.key -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/audit.key -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F dir=/etc/audit/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/etc/audit/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
