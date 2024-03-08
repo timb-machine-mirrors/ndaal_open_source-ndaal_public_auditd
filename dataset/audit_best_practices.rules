@@ -1120,6 +1120,10 @@
 -a always,exit -F arch=b32 -F path=/Library/Preferences/Parallels -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 -a always,exit -F arch=b64 -F path=/Library/Preferences/Parallels -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
 
+### Xen
+-a always,exit -F arch=b32 -F dir=/etc/xen/ -F perm=wa -F key=xen
+-a always,exit -F arch=b64 -F dir=/etc/xen/ -F perm=wa -F key=xen
+
 ## Splunk
 #### https://www.splunk.com/
 -a always,exit -F arch=b32 -F path=/usr/bin/splunk -F perm=x -F key=splunk
