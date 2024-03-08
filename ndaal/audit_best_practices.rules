@@ -316,21 +316,6 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/usr/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
-## auditbeat
-### https://www.elastic.co/guide/en/beats/auditbeat/index.html
--a always,exit -F arch=b32 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log 
-
--a always,exit -F arch=b32 -F dir=/etc/beat/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/etc/beat/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
-
--a always,exit -F arch=b32 -F dir=/usr/share/beats/config/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/usr/share/beats/config/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
-
-### lib64/ld-linux-x86-64.so.2
--a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F exe=/lib64/ld-linux-x86-64.so.2 -F key=T1005_Data_From_Local_System_Audit_Log
-
 ## Access to all audit trails
 ## PCI-DSS
 ## 10.2.3 Access to all audit trails.
@@ -390,6 +375,21 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/usr/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
+## auditbeat
+### https://www.elastic.co/guide/en/beats/auditbeat/index.html
+-a always,exit -F arch=b32 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log 
+
+-a always,exit -F arch=b32 -F dir=/etc/beat/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F dir=/etc/beat/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F dir=/usr/share/beats/config/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F dir=/usr/share/beats/config/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+
+### lib64/ld-linux-x86-64.so.2
+-a always,exit -F arch=b32 -F exe=/lib64/ld-linux-x86-64.so.2 -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F exe=/lib64/ld-linux-x86-64.so.2 -F key=T1005_Data_From_Local_System_Audit_Log
+
 # logrotate
 ## https://github.com/logrotate/logrotate
 -a always,exit -F arch=b32 -F path=/etc/logrotate.conf -F perm=wa -F key=T1053_Scheduled Task_Job
@@ -400,8 +400,6 @@
 
 -a always,exit -F arch=b32 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled Task_Job
 -a always,exit -F arch=b64 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled Task_Job
-
-/etc/logrotate.d/syslog
 
 # journald
 ## https://www.man7.org/linux/man-pages/man5/journald.conf.5.html
@@ -422,6 +420,15 @@
 
 # logwatch
 ## T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/logwatch/conf/logwatch.conf -F perm=wa -F key=logwatch
+-a always,exit -F arch=b64 -F path=/etc/logwatch/conf/logwatch.conf -F perm=wa -F key=logwatch
+
+-a always,exit -F arch=b32 -F dir=/etc/logwatch/conf/ -F perm=wa -F key=logwatch
+-a always,exit -F arch=b64 -F dir=/etc/logwatch/conf/ -F perm=wa -F key=logwatch
+
+-a always,exit -F arch=b32 -F path=/usr/share/logwatch/default.conf/logwatch.conf -F perm=wa -F key=logwatch
+-a always,exit -F arch=b64 -F path=/usr/share/logwatch/default.conf/logwatch.conf -F perm=wa -F key=logwatch
+
 -a always,exit -F arch=b32 -F dir=/usr/share/logwatch/default.conf/ -F perm=wa -F key=logwatch
 -a always,exit -F arch=b64 -F dir=/usr/share/logwatch/default.conf/ -F perm=wa -F key=logwatch
 
