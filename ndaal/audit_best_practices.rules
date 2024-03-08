@@ -5891,6 +5891,28 @@
 -a always,exit -F arch=b32 -F dir=/etc/ppp/ -F perm=wa -F key=ppp
 -a always,exit -F arch=b64 -F dir=/etc/ppp/ -F perm=wa -F key=ppp
 
+# haproxy
+-a always,exit -F arch=b32 -F path=/etc/haproxy/haproxy.cfg -F perm=wa -F key=haproxy
+-a always,exit -F arch=b64 -F path=/etc/haproxy/haproxy.cfg -F perm=wa -F key=haproxy
+
+-a always,exit -F arch=b32 -F dir=/etc/default/haproxy/ -F perm=wa -F key=haproxy
+-a always,exit -F arch=b64 -F dir=/etc/default/haproxy/ -F perm=wa -F key=haproxy
+
+-a always,exit -F arch=b32 -F path=/etc/rsyslog.d/49-haproxy.conf -F perm=wa -F key=haproxy
+-a always,exit -F arch=b64 -F path=/etc/rsyslog.d/49-haproxy.conf -F perm=wa -F key=haproxy
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/haproxy.service -F perm=wa -F key=haproxy
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/haproxy.service -F perm=wa -F key=haproxy
+
+-a always,exit -F arch=b32 -F path=/usr/bin/halog -F perm=x -F key=haproxy
+-a always,exit -F arch=b64 -F path=/usr/bin/halog -F perm=x -F key=haproxy
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/halog -F perm=x -F key=haproxy
+-a always,exit -F arch=b64 -F path=/usr/sbin/halog -F perm=x -F key=haproxy
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/haproxy -F perm=x -F key=haproxy
+-a always,exit -F arch=b64 -F path=/usr/sbin/haproxy -F perm=x -F key=haproxy
+
 # Axway
 ## https://www.axway.com
 ## Axway Secure Transport
