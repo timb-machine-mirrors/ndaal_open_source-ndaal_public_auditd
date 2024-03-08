@@ -5895,6 +5895,15 @@
 -a always,exit -F arch=b32 -F path=/etc/haproxy/haproxy.cfg -F perm=wa -F key=haproxy
 -a always,exit -F arch=b64 -F path=/etc/haproxy/haproxy.cfg -F perm=wa -F key=haproxy
 
+-a always,exit -F arch=b32 -F path=/etc/firewalld/services/haproxy-http.xml -F perm=wa -F key=haproxy
+-a always,exit -F arch=b64 -F path=/etc/firewalld/services/haproxy-http.xml -F perm=wa -F key=haproxy
+
+-a always,exit -F arch=b32 -F path=/etc/keepalived/keepalived.conf -F perm=wa -F key=haproxy
+-a always,exit -F arch=b64 -F path=/etc/keepalived/keepalived.conf -F perm=wa -F key=haproxy
+
+-a always,exit -F arch=b32 -F dir=/etc/keepalived/ -F perm=wa -F key=haproxy
+-a always,exit -F arch=b64 -F dir=/etc/keepalived/ -F perm=wa -F key=haproxy
+
 -a always,exit -F arch=b32 -F dir=/etc/default/haproxy/ -F perm=wa -F key=haproxy
 -a always,exit -F arch=b64 -F dir=/etc/default/haproxy/ -F perm=wa -F key=haproxy
 
