@@ -1388,8 +1388,8 @@
 -a always,exit -F arch=b32 -F path=/var/spool/cron/root -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 -a always,exit -F arch=b64 -F path=/var/spool/cron/root -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/var/spool/cron/crontabs/ -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/var/spool/cron/crontabs/ -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/var/spool/cron/crontabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/var/spool/cron/crontabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 
 -a always,exit -F arch=b32 -F path=/etc/at.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
 -a always,exit -F arch=b64 -F path=/etc/at.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
