@@ -5725,12 +5725,28 @@
 
 # Jenkins
 ## https://www.jenkins.io/
+## https://www.jenkins.io/blog/2022/03/25/systemd-migration/
 -a always,exit -F arch=b32 -F path=/etc/default/jenkins -F perm=wa -F key=jenkins
 -a always,exit -F arch=b64 -F path=/etc/default/jenkins -F perm=wa -F key=jenkins 
 
-### Red Hat specific^
+-a always,exit -F arch=b32 -F path=/etc/systemd/system/jenkins.service.d/override.conf -F perm=wa -F key=jenkins
+-a always,exit -F arch=b64 -F path=/etc/systemd/system/jenkins.service.d/override.conf -F perm=wa -F key=jenkins 
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/jenkins.service -F perm=wa -F key=jenkins
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/jenkins.service -F perm=wa -F key=jenkins 
+
+-a always,exit -F arch=b32 -F path=/usr/bin/java -F perm=x -F key=jenkins
+-a always,exit -F arch=b64 -F path=/usr/bin/java -F perm=x -F key=jenkins 
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/java -F perm=x -F key=jenkins
+-a always,exit -F arch=b64 -F path=/usr/sbin/java -F perm=x -F key=jenkins 
+
+### Red Hat, openSUSE specific
 -a always,exit -F arch=b32 -F path=/etc/sysconfig/jenkins -F perm=wa -F key=jenkins
 -a always,exit -F arch=b64 -F path=/etc/sysconfig/jenkins -F perm=wa -F key=jenkins 
+
+-a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/jenkins.service -F perm=wa -F key=jenkins
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/jenkins.service -F perm=wa -F key=jenkins 
 
 -a always,exit -F arch=b32 -F path=/opt/jenkins/config/jenkins.yaml -F perm=wa -F key=jenkins
 -a always,exit -F arch=b64 -F path=/opt/jenkins/config/jenkins.yaml -F perm=wa -F key=jenkins 
