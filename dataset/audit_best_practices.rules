@@ -5841,6 +5841,9 @@
 -a always,exit -F arch=b32 -F path=/etc/samba/smb.conf -F perm=wa -F key=samba
 -a always,exit -F arch=b64 -F path=/etc/samba/smb.conf -F perm=wa -F key=samba
 
+-a always,exit -F arch=b32 -F dir=/etc/samba/ -F perm=wa -F key=samba
+-a always,exit -F arch=b64 -F dir=/etc/samba/ -F perm=wa -F key=samba
+
 # apache2
 ## https://httpd.apache.org/docs/current/en/configuring.html
 -a always,exit -F arch=b32 -F path=/etc/apache2/apache2.conf -F perm=wa -F key=apache2
