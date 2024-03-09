@@ -5852,6 +5852,20 @@
 -a always,exit -F arch=b32 -F dir=/etc/apache2/ -F perm=wa -F key=apache2
 -a always,exit -F arch=b64 -F dir=/etc/apache2/ -F perm=wa -F key=apache2
 
+# Java
+-a always,exit -F arch=b32 -F dir=/etc/.java/ -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F dir=/etc/.java/ -F perm=wa -F key=java
+
+-a always,exit -F arch=b32 -F dir=/usr/jdk/ -F perm=x -F key=java
+-a always,exit -F arch=b64 -F dir=/usr/jdk/ -F perm=x -F key=java
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/jvm/ -F perm=x -F key=java
+-a always,exit -F arch=b64 -F dir=/usr/lib/jvm/ -F perm=x -F key=java
+
+## macOS
+-a always,exit -F arch=b32 -F dir=/Library/Java/JavaVirtualMachines/ -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F dir=/Library/Java/JavaVirtualMachines/ -F perm=wa -F key=java
+
 # tomcat
 -a always,exit -F arch=b32 -F dir=/usr/local/tomcat/conf/ -F perm=wa -F key=tomcat
 -a always,exit -F arch=b64 -F dir=/usr/local/tomcat/conf/ -F perm=wa -F key=tomcat
