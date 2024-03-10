@@ -1589,11 +1589,17 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/addgroup -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/sbin/addgroup -F perm=x -F key=T1078_Valid_Accounts
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/newgrp -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/newgrp -F perm=x -F key=T1078_Valid_Accounts
+
 -a always,exit -F arch=b32 -F path=/usr/sbin/useradd -F perm=x -F key=T1136_Create_Account_Domain_Account
 -a always,exit -F arch=b64 -F path=/usr/sbin/useradd -F perm=x -F key=T1136_Create_Account_Domain_Account
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/adduser -F perm=x -F key=T1136_Create_Account_Domain_Account
 -a always,exit -F arch=b64 -F path=/usr/sbin/adduser -F perm=x -F key=T1136_Create_Account_Domain_Account
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/newusers -F perm=x -F key=T1136_Create_Account_Domain_Account
+-a always,exit -F arch=b64 -F path=/usr/sbin/newusers -F perm=x -F key=T1136_Create_Account_Domain_Account
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/groupmod -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/sbin/groupmod -F perm=x -F key=T1078_Valid_Accounts
