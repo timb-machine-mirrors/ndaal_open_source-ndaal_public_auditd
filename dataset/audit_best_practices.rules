@@ -480,43 +480,47 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/docker -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/local/bin/docker -F perm=x -F key=docker
 
+## docker-init
 -a always,exit -F arch=b32 -F path=/usr/bin/docker-init -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/bin/docker-init -F perm=x -F key=docker
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/docker-init -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/docker-init -F perm=x -F key=docker
 
-## macOS
+### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/docker-init -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/local/bin/docker-init -F perm=x -F key=docker
 
+## docker-proxy
 -a always,exit -F arch=b32 -F path=/usr/bin/docker-proxy -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/bin/docker-proxy -F perm=x -F key=docker
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/docker-proxy -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/docker-proxy -F perm=x -F key=docker
 
-## macOS
+### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/docker-proxy -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/local/bin/docker-proxy -F perm=x -F key=docker
 
+## dockerd
 -a always,exit -F arch=b32 -F path=/usr/bin/dockerd -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/bin/dockerd -F perm=x -F key=docker
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/dockerd -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/dockerd -F perm=x -F key=docker
 
-## macOS
+### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/dockerd -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/local/bin/dockerd -F perm=x -F key=docker
 
+## ovrouter
 -a always,exit -F arch=b32 -F path=/usr/bin/ovrouter -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/bin/ovrouter -F perm=x -F key=docker
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/ovrouter -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/ovrouter -F perm=x -F key=docker
 
-## macOS
+### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/ovrouter -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/local/bin/ovrouter -F perm=x -F key=docker
 
@@ -535,23 +539,25 @@
 -a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
 
+## docker-containerd
 -a always,exit -F arch=b32 -F path=/usr/bin/docker-containerd -F perm=wa -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/bin/docker-containerd -F perm=wa -F key=docker
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
 
-## macOS
+### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/docker-containerd -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/local/bin/docker-containerd -F perm=x -F key=docker
 
+## docker-runc
 -a always,exit -F arch=b32 -F path=/usr/bin/docker-runc -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/bin/docker-runc -F perm=x -F key=docker
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/docker-runc -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/sbin/docker-runc -F perm=x -F key=docker
 
-## macOS
+### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/docker-runc -F perm=x -F key=docker
 -a always,exit -F arch=b64 -F path=/usr/local/bin/docker-runc -F perm=x -F key=docker
 
