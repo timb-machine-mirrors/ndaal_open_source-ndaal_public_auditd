@@ -779,11 +779,12 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/crio -F perm=x -F key=CRI-O
 
 ## lxc
+### https://www.man7.org/linux/man-pages/man5/lxc.conf.5.html
 -a always,exit -F arch=b32 -F path=/etc/lxc/default.conf perm=wa -F key=lxc
 -a always,exit -F arch=b64 -F path=/etc/lxc/default.conf perm=wa -F key=lxc
 
--a always,exit -F arch=b32 -F path=/etc/lxc/ perm=wa -F key=lxc
--a always,exit -F arch=b64 -F path=/etc/lxc/ perm=wa -F key=lxc
+-a always,exit -F arch=b32 -F dir=/etc/lxc/ perm=wa -F key=lxc
+-a always,exit -F arch=b64 -F dir=/etc/lxc/ perm=wa -F key=lxc
 
 -a always,exit -F arch=b32 -F path=/usr/bin/lxc-start perm=wa -F key=lxc
 -a always,exit -F arch=b64 -F path=/usr/bin/lxc-start perm=wa -F key=lxc
@@ -1272,11 +1273,11 @@
 -a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 
--a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/aliases.conf -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/aliases.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/aliases.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/aliases.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 
--a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/systemd.conf -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/systemd.conf -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/systemd.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/systemd.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
 
 ## KExec usage (all actions)
 
