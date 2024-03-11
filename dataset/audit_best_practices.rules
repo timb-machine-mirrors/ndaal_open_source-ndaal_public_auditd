@@ -1959,6 +1959,62 @@
 -a always,exit -F arch=b32 -F dir=/usr/share/selinux/ -F perm=wa -F key=MAC-policy
 -a always,exit -F arch=b64 -F dir=/usr/share/selinux/ -F perm=wa -F key=MAC-policy
 
+## apparmor
+-a always,exit -F arch=b32 -F path=/etc/apparmor/parser.conf -F perm=wa -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/etc/apparmor/parser.conf -F perm=wa -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F dir=/etc/apparmor.d/ -F perm=wa -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F dir=/etc/apparmor.d/ -F perm=wa -F T1055_Process_Injection
+
+### aa-enabled
+-a always,exit -F arch=b32 -F path=/usr/bin/aa-enabled -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/aa-enabled -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aa-enabled -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/aa-enabled -F perm=x -F key=T1055_Process_Injection
+
+### aa-exec
+-a always,exit -F arch=b32 -F path=/usr/bin/aa-exec -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/aa-exec -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aa-exec -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/aa-exec -F perm=x -F key=T1055_Process_Injection
+
+### aa-remove-unknown
+-a always,exit -F arch=b32 -F path=/usr/bin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
+
+### aa-status
+-a always,exit -F arch=b32 -F path=/usr/bin/aa-status -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/aa-status -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aa-status -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/aa-status -F perm=x -F key=T1055_Process_Injection
+
+### aa-teardown
+-a always,exit -F arch=b32 -F path=/usr/bin/aa-teardown -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/aa-teardown -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/aa-teardown -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/aa-teardown -F perm=x -F key=T1055_Process_Injection
+
+### apparmor_status
+-a always,exit -F arch=b32 -F path=/usr/bin/apparmor_status -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/bin/apparmor_status -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apparmor_status -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/usr/sbin/apparmor_status -F perm=x -F key=T1055_Process_Injection
+
+### apparmor_parser
+-a always,exit -F arch=b32 -F path=/bin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/bin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
+
+-a always,exit -F arch=b32 -F path=/sbin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
+-a always,exit -F arch=b64 -F path=/sbin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
+
 ## Process ID change (switching accounts) applications
 ### T1169_Sudo
 ### -w /bin/su -p x -F key=priv_esc
@@ -5566,15 +5622,14 @@
 -a always,exit -F arch=b32 -F dir=/etc/fluent/ -F perm=wa -F key=fluentd_dir_change
 -a always,exit -F arch=b64 -F dir=/etc/fluent/ -F perm=wa -F key=fluentd_dir_change
 
-## td-agent
+### td-agent
 -a always,exit -F arch=b32 -F path=/etc/td-agent/td-agent.conf -F perm=wa -F key=fluentd_config_change
 -a always,exit -F arch=b64 -F path=/etc/td-agent/td-agent.conf -F perm=wa -F key=fluentd_config_change
 
 -a always,exit -F arch=b32 -F dir=/etc/td-agent/ -F perm=wa -F key=fluentd_dir_change
 -a always,exit -F arch=b64 -F dir=/etc/td-agent/ -F perm=wa -F key=fluentd_dir_change
 
-
-## fluent-bit
+### fluent-bit
 -a always,exit -F arch=b32 -F path=/etc/td-agent-bit/td-agent-bit.conf -F perm=wa -F key=fluentbit_dir_change
 -a always,exit -F arch=b64 -F path=/etc/td-agent-bit/td-agent-bit.conf -F perm=wa -F key=fluentbit_dir_change
 
@@ -5585,11 +5640,11 @@
 -a always,exit -F arch=b32 -F dir=/etc/filebeat/ -F perm=wa -F key=filebeat_dir_change
 -a always,exit -F arch=b64 -F dir=/etc/filebeat/ -F perm=wa -F key=filebeat_dir_change
 
--a always,exit -F arch=b32 -F path=/usr/share/filebeat/bin -F perm=wa -F key=filebeat_dir_change
--a always,exit -F arch=b64 -F path=/usr/share/filebeat/bin -F perm=wa -F key=filebeat_dir_change
+-a always,exit -F arch=b32 -F dir=/usr/share/filebeat/bin/ -F perm=wa -F key=filebeat_dir_change
+-a always,exit -F arch=b64 -F dir=/usr/share/filebeat/bin/ -F perm=wa -F key=filebeat_dir_change
 
--a always,exit -F arch=b32 -F path=/usr/share/filebeat -F perm=wa -F key=filebeat_dir_change
--a always,exit -F arch=b64 -F path=/usr/share/filebeat -F perm=wa -F key=filebeat_dir_change
+-a always,exit -F arch=b32 -F dir=/usr/share/filebeat/ -F perm=wa -F key=filebeat_dir_change
+-a always,exit -F arch=b64 -F dir=/usr/share/filebeat/ -F perm=wa -F key=filebeat_dir_change
 
 ## oms-agent
 -a always,exit -F arch=b32 -F dir=/etc/opt/microsoft/omsagent/ -F perm=wa -F key=oms-agent_dir_change
@@ -5725,9 +5780,20 @@
 -a always,exit -F arch=b32 -F path=/opt/osquery/share/osquery/osquery.example.conf -F perm=wa -F key=osquery
 -a always,exit -F arch=b64 -F path=/opt/osquery/share/osquery/osquery.example.conf -F perm=wa -F key=osquery
 
-# noisy
+## osquery noisy
 -a always,exit -F arch=b32 -F dir=/var/osquery/ -F perm=wa -F key=osquery
 -a always,exit -F arch=b64 -F dir=/var/osquery/ -F perm=wa -F key=osquery
+
+# git
+-a always,exit -F arch=b32 -F path=/usr/bin/git -F perm=x -F key=git
+-a always,exit -F arch=b64 -F path=/usr/bin/git -F perm=x -F key=git 
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/git -F perm=x -F key=git
+-a always,exit -F arch=b64 -F path=/usr/sbin/git -F perm=x -F key=git 
+
+## macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/git -F perm=x -F key=git
+-a always,exit -F arch=b64 -F path=/usr/local/bin/git -F perm=x -F key=git 
 
 # Jenkins
 ## https://www.jenkins.io/
@@ -5769,62 +5835,6 @@
 
 -a always,exit -F arch=b32 -F path=/etc/initramfs-tools/update-initramfs.conf -F perm=wa -F key=initramfs-tools
 -a always,exit -F arch=b64 -F path=/etc/initramfs-tools/update-initramfs.conf -F perm=wa -F key=initramfs-tools
-
-# apparmor
--a always,exit -F arch=b32 -F path=/etc/apparmor/parser.conf -F perm=wa -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/etc/apparmor/parser.conf -F perm=wa -F key=T1055_Process_Injection
-
--a always,exit -F arch=b32 -F dir=/etc/apparmor.d/ -F perm=wa -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F dir=/etc/apparmor.d/ -F perm=wa -F T1055_Process_Injection
-
-## aa-enabled
--a always,exit -F arch=b32 -F path=/usr/bin/aa-enabled -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/bin/aa-enabled -F perm=x -F key=T1055_Process_Injection
-
--a always,exit -F arch=b32 -F path=/usr/sbin/aa-enabled -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/sbin/aa-enabled -F perm=x -F key=T1055_Process_Injection
-
-## aa-exec
--a always,exit -F arch=b32 -F path=/usr/bin/aa-exec -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/bin/aa-exec -F perm=x -F key=T1055_Process_Injection
-
--a always,exit -F arch=b32 -F path=/usr/sbin/aa-exec -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/sbin/aa-exec -F perm=x -F key=T1055_Process_Injection
-
-## aa-remove-unknown
--a always,exit -F arch=b32 -F path=/usr/bin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/bin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
-
--a always,exit -F arch=b32 -F path=/usr/sbin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/sbin/aa-remove-unknown -F perm=x -F key=T1055_Process_Injection
-
-## aa-status
--a always,exit -F arch=b32 -F path=/usr/bin/aa-status -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/bin/aa-status -F perm=x -F key=T1055_Process_Injection
-
--a always,exit -F arch=b32 -F path=/usr/sbin/aa-status -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/sbin/aa-status -F perm=x -F key=T1055_Process_Injection
-
-## aa-teardown
--a always,exit -F arch=b32 -F path=/usr/bin/aa-teardown -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/bin/aa-teardown -F perm=x -F key=T1055_Process_Injection
-
--a always,exit -F arch=b32 -F path=/usr/sbin/aa-teardown -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/sbin/aa-teardown -F perm=x -F key=T1055_Process_Injection
-
-## apparmor_status
--a always,exit -F arch=b32 -F path=/usr/bin/apparmor_status -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/bin/apparmor_status -F perm=x -F key=T1055_Process_Injection
-
--a always,exit -F arch=b32 -F path=/usr/sbin/apparmor_status -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/usr/sbin/apparmor_status -F perm=x -F key=T1055_Process_Injection
-
-## apparmor_parser
--a always,exit -F arch=b32 -F path=/bin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/bin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
-
--a always,exit -F arch=b32 -F path=/sbin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F path=/sbin/apparmor_parser -F perm=x -F key=T1055_Process_Injection
 
 # lighttpd
 -a always,exit -F arch=b32 -F path=/etc/lighttpd/lighttpd.conf -F perm=wa -F key=lighttpd
