@@ -3491,6 +3491,27 @@
 -a always,exit -F arch=b32 -F path=/opt/rh/rh-python36/root/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
 -a always,exit -F arch=b64 -F path=/opt/rh/rh-python36/root/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
 
+## conda
+### T1072_Third_Party_Software
+### https://docs.conda.io/projects/conda/en/latest/user-guide/configuration/use-condarc.html
+-a always,exit -F arch=b32 -F path=/etc/conda/.condarc -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/etc/conda/.condarc -F perm=wa -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/etc/conda/condarc -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/etc/conda/condarc -F perm=wa -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F dir=/etc/conda/condarc.d/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F dir=/etc/conda/condarc.d/ -F perm=wa -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/var/lib/conda/.condarc -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/var/lib/conda/.condarc -F perm=wa -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F path=/var/lib/conda/condarc -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F path=/var/lib/conda/condarc -F perm=wa -F key=T1072_Third_Party_Software
+
+-a always,exit -F arch=b32 -F dir=/var/lib/conda/condarc.d/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b64 -F dir=/var/lib/conda/condarc.d/ -F perm=wa -F key=T1072_Third_Party_Software
+
 ## npm
 ### T1072_Third_Party_Software
 ### https://www.npmjs.com
