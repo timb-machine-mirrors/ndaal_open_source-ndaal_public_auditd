@@ -1557,6 +1557,21 @@
 -a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
 -a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
 
+## /etc/rc.d/rc
+### A script that manages system runlevels and startup services.
+-a always,exit -F arch=b32 -F path=/etc/rc.d/rc -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F path=/etc/rc.d/rc -F perm=wa -F key=etcrc
+
+## /etc/rc.d/rc.sysinit
+### A script responsible for system initialization tasks at boot time, including hardware initialization and mounting filesystems.
+-a always,exit -F arch=b32 -F path=/etc/rc.d/rc.sysinit -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F path=/etc/rc.d/rc.sysinit -F perm=wa -F key=etcrc
+
+## /etc/rc.d/rcX.d/
+### A directory containing symbolic links to scripts that control services started or stopped at various runlevels (X represents the runlevel number).
+-a always,exit -F arch=b32 -F dir=/etc/rc.d/rcX.d/ -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F dir=/etc/rc.d/rcX.d/ -F perm=wa -F key=etcrc
+
 ## T1169_Sudo
 
 ### Ensure auditd Collects System Administrator Actions
@@ -2504,6 +2519,12 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/id -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/id -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/bin/uname -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/bin/uname -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/uname -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/uname -F perm=x -F key=T1087_Account_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/bin/groups -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/groups -F perm=x -F key=T1087_Account_Discovery
@@ -4260,18 +4281,18 @@
 
 ### A configuration file that defines and configures static 
 ### file system mounts, including options for each mount point.
--a always,exit -F arch=b32 -F path=/etc/fstab -F perm=wa -F key=T1135_Network_Share_Discovery
--a always,exit -F arch=b64 -F path=/etc/fstab -F perm=wa -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b32 -F path=/etc/fstab -F perm=wa -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/etc/fstab -F perm=wa -F key=T1083_File_and_Directory_Discovery
 
 ### A file that lists currently mounted file systems, the information 
 ### about the device, mount point, and file system type.
--a always,exit -F arch=b32 -F path=/etc/mtab -F perm=wa -F key=T1135_Network_Share_Discovery
--a always,exit -F arch=b64 -F path=/etc/mtab -F perm=wa -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b32 -F path=/etc/mtab -F perm=wa -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/etc/mtab -F perm=wa -F key=T1083_File_and_Directory_Discovery
 ### The configuration file for the mtools package, used for accessing 
 ### and managing MS-DOS (FAT) file systems, specifying settings 
 ### for tools like mcopy and mdir.
--a always,exit -F arch=b32 -F path=/etc/mtools.conf -F perm=wa -F key=T1135_Network_Share_Discovery
--a always,exit -F arch=b64 -F path=/etc/mtools.conf -F perm=wa -F key=T1135_Network_Share_Discovery
+-a always,exit -F arch=b32 -F path=/etc/mtools.conf -F perm=wa -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/etc/mtools.conf -F perm=wa -F key=T1083_File_and_Directory_Discovery
 
 ## T1497_Virtualization_Sandbox_Evasion_System_Checks
 ### dmidecode
