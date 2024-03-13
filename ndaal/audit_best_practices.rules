@@ -5941,6 +5941,16 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/openvpn -F perm=x -F key=openvpn
 -a always,exit -F arch=b64 -F path=/usr/sbin/openvpn -F perm=x -F key=openvpn
 
+# wireguard
+-a always,exit -F arch=b32 -F path=/etc/wireguard/wg0.conf -F perm=wa -F key=wireguard
+-a always,exit -F arch=b64 -F path=/etc/wireguard/wg0.conf -F perm=wa -F key=wireguard
+
+-a always,exit -F arch=b32 -F path=/etc/wireguard/wg-client.conf -F perm=wa -F key=wireguard
+-a always,exit -F arch=b64 -F path=/etc/wireguard/wg-client.conf -F perm=wa -F key=wireguard
+
+-a always,exit -F arch=b32 -F dir=/etc/wireguard/ -F perm=wa -F key=wireguard
+-a always,exit -F arch=b64 -F dir=/etc/wireguard/ -F perm=wa -F key=wireguard
+
 # nginx
 ## https://docs.nginx.com/nginx/admin-guide/basic-functionality/managing-configuration-files/
 -a always,exit -F arch=b32 -F path=/etc/nginx/nginx.conf -F perm=wa -F key=nginx
