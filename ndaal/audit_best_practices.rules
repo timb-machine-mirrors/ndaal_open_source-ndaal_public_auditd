@@ -5934,6 +5934,13 @@
 -a always,exit -F arch=b32 -F dir=/Library/Java/JavaVirtualMachines/ -F perm=wa -F key=java
 -a always,exit -F arch=b64 -F dir=/Library/Java/JavaVirtualMachines/ -F perm=wa -F key=java
 
+# openvpn
+-a always,exit -F arch=b32 -F dir=/etc/openvpn/ -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F dir=/etc/openvpn/ -F perm=wa -F key=openvpn
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/openvpn -F perm=x -F key=openvpn
+-a always,exit -F arch=b64 -F path=/usr/sbin/openvpn -F perm=x -F key=openvpn
+
 # nginx
 ## https://docs.nginx.com/nginx/admin-guide/basic-functionality/managing-configuration-files/
 -a always,exit -F arch=b32 -F path=/etc/nginx/nginx.conf -F perm=wa -F key=nginx
