@@ -5920,6 +5920,33 @@
 -a always,exit -F arch=b32 -F dir=/etc/apache2/ -F perm=wa -F key=apache2
 -a always,exit -F arch=b64 -F dir=/etc/apache2/ -F perm=wa -F key=apache2
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/a2disconf -F perm=x -F key=apache2
+-a always,exit -F arch=b64 -F path=/usr/sbin/a2disconf -F perm=x -F key=apache2
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/a2dismod -F perm=x -F key=apache2
+-a always,exit -F arch=b64 -F path=/usr/sbin/a2dismod -F perm=x -F key=apache2
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/a2dissite -F perm=x -F key=apache2
+-a always,exit -F arch=b64 -F path=/usr/sbin/a2dissite -F perm=x -F key=apache2
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/a2enconf -F perm=x -F key=apache2
+-a always,exit -F arch=b64 -F path=/usr/sbin/a2enconf -F perm=x -F key=apache2
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/a2enmod -F perm=x -F key=apache2
+-a always,exit -F arch=b64 -F path=/usr/sbin/a2enmod -F perm=x -F key=apache2
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/a2ensite -F perm=x -F key=apache2
+-a always,exit -F arch=b64 -F path=/usr/sbin/a2ensite -F perm=x -F key=apache2
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/a2query -F perm=x -F key=apache2
+-a always,exit -F arch=b64 -F path=/usr/sbin/a2query -F perm=x -F key=apache2
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apache2ctl -F perm=x -F key=apache2
+-a always,exit -F arch=b64 -F path=/usr/sbin/apache2ctl -F perm=x -F key=apache2
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apachectl -F perm=x -F key=apache2
+-a always,exit -F arch=b64 -F path=/usr/sbin/apachectl -F perm=x -F key=apache2
+
 # Java
 -a always,exit -F arch=b32 -F dir=/etc/.java/ -F perm=wa -F key=java
 -a always,exit -F arch=b64 -F dir=/etc/.java/ -F perm=wa -F key=java
