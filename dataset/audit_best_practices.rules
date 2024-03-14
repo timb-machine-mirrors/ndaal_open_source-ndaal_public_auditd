@@ -2117,8 +2117,12 @@
 -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -F key=T1166_Seuid_and_Setgid
 
 ### ping
--a always,exit -F path=/bin/ping -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/bin/ping6 -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/ping -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/ping6 -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+
+### fping
+-a always,exit -F path=/bin/fping -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/fping6 -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### umount
 -a always,exit -F path=/bin/umount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
