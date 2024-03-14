@@ -2125,50 +2125,50 @@
 -a always,exit -F path=/bin/fping6 -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### umount
--a always,exit -F path=/bin/umount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/umount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/umount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/umount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### mount
--a always,exit -F path=/bin/mount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/mount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/mount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/mount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### fusermount
--a always,exit -F path=/bin/fusermount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/fusermount -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/fusermount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/fusermount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### NFS mount
--a always,exit -F path=/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/mount.nfs -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/mount.nfs -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/mount.nfs -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### usernetctl
--a always,exit -F path=/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/usernetctl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/usernetctl -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/usernetctl -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### pwck
--a always,exit -F path=/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/pwck -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pwck -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/pwck -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### wall
--a always,exit -F path=/sbin/wall -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/wall -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/wall -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/wall -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### netreport
--a always,exit -F path=/sbin/netreport -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/netreport -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/netreport -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/netreport -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### postdrop
 #### V-72175 - All uses of the postdrop command must be audited.
--a always,exit -F path=/sbin/postdrop -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/postdrop -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/postdrop -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/postdrop -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### postqueue
 #### V-72177 - All uses of the postqueue command must be audited.
--a always,exit -F path=/sbin/postqueue -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/postqueue -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/postqueue -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/postqueue -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### polkit
--a always,exit -F path=/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/lib/polkit-1/polkit-agent-helper-1 -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### System Security Services Daemon (SSSD)
 #### T1078_Valid_Accounts
@@ -2236,38 +2236,38 @@
 -a always,exit -F path=/usr/bin/Xorg -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### chfn
--a always,exit -F path=/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chfn -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chfn -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### userhelper
 ### V-72157 - All uses of the userhelper command must be audited.
--a always,exit -F path=/sbin/userhelper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/userhelper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/userhelper -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/userhelper -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### staprun
--a always,exit -F path=/bin/staprun -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/staprun -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/staprun -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/staprun -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### gpasswd
 ### V-72153 - All uses of the gpasswd command must be audited.
--a always,exit -F path=/bin/gpasswd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/gpasswd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/gpasswd -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/gpasswd -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### chage
--a always,exit -F path=/bin/chage -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chage -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chage -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chage -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### chfn
--a always,exit -F path=/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chfn -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chfn -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chfn -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### chsh
--a always,exit -F path=/bin/chsh -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chsh -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chsh -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chsh -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### dbus
--a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
 
 -a always,exit -F arch=b32 -F path=/usr/share/dbus-1/session.conf -F perm=wa -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/share/dbus-1/session.conf -F perm=wa -F key=T1078_Valid_Accounts
@@ -2296,8 +2296,8 @@
 -a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -F perm=wa -F key=freedesktop
 
 ### vte-2.91
--a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 
 ### kde4
 -a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
@@ -2311,47 +2311,47 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-F T1078_Valid_Accounts
 
 ### spice-gtk
--a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 
--a always,exit -F path=/usr/sbin/userdel -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/userdel -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 # V-72159 - All uses of the su command must be audited.
--a always,exit -F path=/bin/su -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/bin/chgrp -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/su -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chgrp -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 # V-72185 - All uses of the pam_timestamp_check command must be audited.
--a always,exit -F path=/sbin/pam_timestamp_check -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pam_timestamp_check -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 # V-72151 - All uses of the unix_chkpwd command must be audited.
--a always,exit -F path=/sbin/unix_chkpwd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/suexec -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/newusers -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/groupdel -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/unix_chkpwd -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/suexec -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/usermod -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/newusers -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/groupdel -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 # V-72135 - All uses of the semanage command must be audited.
--a always,exit -F path=/usr/sbin/semanage -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/ccreds_validate -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/semanage -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/ccreds_validate -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 # V-72179 - All uses of the ssh-keysign command must be audited.
--a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rlogin -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rlogin -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 # V-72169 - All uses of the sudoedit command must be audited.
--a always,exit -F path=/usr/bin/sudoedit -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/at -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rsh -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/kgrantpty -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/crontab -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/sudoedit -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/at -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rsh -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/kgrantpty -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/crontab -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 # V-72161 - All uses of the sudo command must be audited.
--a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rcp -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/passwd -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/sudo -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rcp -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/passwd -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 
--a always,exit -F path=/usr/bin/getfacl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/getfacl -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/setfacl -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chacl -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 
--a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/newgrp -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/newrole -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/kpac_dhcp_helper -F perm=x -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chcon -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/newgrp -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/newrole -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/kpac_dhcp_helper -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
 # V-72137 - All uses of the setsebool command must be audited.
--a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=500 -F auid!=-1 -F key=V-72137
+-a always,exit -F path=/usr/sbin/setsebool -F auid>=500 -F auid!=-1 -F perm=x-F key=V-72137
 
 ## Media Export Related Events
 ### Ensure auditd Collects Information on Exporting to Media (successful)
