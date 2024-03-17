@@ -5982,6 +5982,16 @@
 -a always,exit -F arch=b32 -F dir=/etc/wireguard/ -F perm=wa -F key=wireguard
 -a always,exit -F arch=b64 -F dir=/etc/wireguard/ -F perm=wa -F key=wireguard
 
+# ipsec
+-a always,exit -F arch=b32 -F path=/etc/ipsec.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/ipsec.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F path=/etc/ipsec.d/certs -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/ipsec.d/certs -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/ipsec.d/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/ipsec.d/ -F perm=wa -F key=ipsec
+
 # nginx
 ## https://docs.nginx.com/nginx/admin-guide/basic-functionality/managing-configuration-files/
 -a always,exit -F arch=b32 -F path=/etc/nginx/nginx.conf -F perm=wa -F key=nginx
