@@ -3664,6 +3664,19 @@
 -a always,exit -F arch=b32 -F dir=/etc/otter/ -F perm=wa -F key=T1017_Application_Deployment_Software
 -a always,exit -F arch=b64 -F dir=/etc/otter/ -F perm=wa -F key=T1017_Application_Deployment_Software
 
+## Pulumi
+### T1017_Application_Deployment_Software
+### https://www.pulumi.com/docs/install/
+-a always,exit -F arch=b32 -F dir=/usr/bin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b64 -F dir=/usr/bin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b64 -F dir=/usr/sbin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
+
+#### macOS
+-a always,exit -F arch=b32 -F dir=/usr/local/bin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b64 -F dir=/usr/local/bin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
+
 ## Go
 ### T1072_Third_Party_Software
 -a always,exit -F arch=b32 -F path=/usr/bin/go -F perm=x -F key=T1072_Third_Party_Software
