@@ -823,26 +823,26 @@
 
 #### qemu on macOS
 ##### https://wiki.qemu.org/Hosts/Mac
--a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-edid -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-edid -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-edid -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-edid -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-io -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-io -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-io -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-io -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-nbd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-nbd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-nbd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-nbd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-storage-daemon -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-storage-daemon -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-storage-daemon -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-storage-daemon -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-system-x86_64 -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-system-x86_64 -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-system-x86_64 -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-system-x86_64 -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-system-arm -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-system-arm -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/qemu-system-arm -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/qemu-system-arm -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 ### UTM 
 #### https://mac.getutm.app/
@@ -859,274 +859,274 @@
 
 ### VirtualBox
 #### https://github.com/Virtualbox-OSE/Virtualbox
--a always,exit -F arch=b32 -F path=/etc/default/virtualbox -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/etc/default/virtualbox -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/etc/default/virtualbox -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/etc/default/virtualbox -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/etc/init.d/vboxdrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/etc/init.d/vboxdrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/etc/init.d/vboxdrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/etc/init.d/vboxdrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/etc/init.d/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/etc/init.d/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/etc/init.d/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/etc/init.d/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/virtualbox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/virt-manager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/virt-manager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/virt-manager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/virt-manager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/virt-manager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/virt-manager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/virt-manager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/virt-manager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/lib/udev/VBoxCreateUSBNode.sh -F perm=wax -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/lib/udev/VBoxCreateUSBNode.sh -F perm=wax -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/lib/udev/VBoxCreateUSBNode.sh -F perm=wax -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/lib/udev/VBoxCreateUSBNode.sh -F perm=wax -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/lib/udev/VBoxCreateUSBNode.sh -F perm=wax -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/lib/udev/VBoxCreateUSBNode.sh -F perm=wax -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/lib/udev/VBoxCreateUSBNode.sh -F perm=wax -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/lib/udev/VBoxCreateUSBNode.sh -F perm=wax -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/lib/udev/rules.d/60-virtualbox.rules -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/lib/udev/rules.d/60-virtualbox.rules -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/lib/udev/rules.d/60-virtualbox.rules -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/lib/udev/rules.d/60-virtualbox.rules -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/lib/udev/rules.d/60-virtualbox.rules -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/lib/udev/rules.d/60-virtualbox.rules -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/lib/udev/rules.d/60-virtualbox.rules -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/lib/udev/rules.d/60-virtualbox.rules -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/VBoxSDL -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/VBoxSDL -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/VBoxSDL -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/VBoxSDL -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/VBoxSDL -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/VBoxSDL -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/VBoxSDL -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/VBoxSDL -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/vboxballoonctrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/vboxballoonctrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/vboxballoonctrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/vboxballoonctrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/vboxballoonctrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/vboxballoonctrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/vboxballoonctrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/vboxballoonctrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/vboxheadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/vboxheadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/vboxheadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/vboxheadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/vboxheadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/vboxheadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/vboxheadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/vboxheadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/vboxmanage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/vboxmanage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/vboxmanage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/vboxmanage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/vboxmanage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/vboxmanage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/vboxmanage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/vboxmanage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/vboxsdl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/vboxsdl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/vboxsdl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/vboxsdl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/vboxsdl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/vboxsdl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/vboxsdl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/vboxsdl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/bin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/etc/init.d/vboxadd-service -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/etc/init.d/vboxadd-service -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/etc/init.d/vboxadd-service -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/etc/init.d/vboxadd-service -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 #### VirtualBox on macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/VirtualBox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VirtualBox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VirtualBox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VirtualBox -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VirtualBoxVM -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VirtualBoxVM -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VirtualBoxVM -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VirtualBoxVM -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxAudioTest -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxAudioTest -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxAudioTest -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxAudioTest -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxAutostart -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxAutostart -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxAutostart -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxAutostart -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxBugReport -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxBugReport -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxBugReport -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxBugReport -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxBalloonCtrl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxDTrace -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxDTrace -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxDTrace -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxDTrace -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxVRDP -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxVRDP -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxVRDP -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxVRDP -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxHeadless -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VBoxManage -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/VirtualBoxVM -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/VirtualBoxVM -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/VirtualBoxVM -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/VirtualBoxVM -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vboximg-mount -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vboxwebsrv -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vbox-img -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F dir=/Library/LaunchDaemons/org.virtualbox.startup.plist -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F dir=/Library/LaunchDaemons/org.virtualbox.startup.plist -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=/Library/LaunchDaemons/org.virtualbox.startup.plist -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F dir=/Library/LaunchDaemons/org.virtualbox.startup.plist -F perm=wa -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F dir=/Library/Application Support/VirtualBox/LaunchDaemons/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F dir=/Library/Application Support/VirtualBox/LaunchDaemons/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VirtualBox/LaunchDaemons/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VirtualBox/LaunchDaemons/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F dir=/Library/Application Support/VirtualBox/VBoxDrv.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F dir=/Library/Application Support/VirtualBox/VBoxDrv.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VirtualBox/VBoxDrv.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VirtualBox/VBoxDrv.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F dir=Library/Application Support/VirtualBox/VBoxUSB.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F dir=Library/Application Support/VirtualBox/VBoxUSB.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=Library/Application Support/VirtualBox/VBoxUSB.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F dir=Library/Application Support/VirtualBox/VBoxUSB.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F dir=/Library/Application Support/VirtualBox/VBoxNetFlt.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F dir=/Library/Application Support/VirtualBox/VBoxNetFlt.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VirtualBox/VBoxNetFlt.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VirtualBox/VBoxNetFlt.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F dir=/Library/Application Support/VirtualBox/VBoxNetAdp.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F dir=/Library/Application Support/VirtualBox/VBoxNetAdp.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VirtualBox/VBoxNetAdp.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VirtualBox/VBoxNetAdp.kext/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 ### VMware Fusion on macOS
 #### https://docs.vmware.com/en/VMware-Fusion/index.html
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-aewp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-aewp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-aewp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-aewp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-rawdiskAuthTool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-rawdiskAuthTool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-rawdiskAuthTool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-rawdiskAuthTool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmdkserver -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmdkserver -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmdkserver -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmdkserver -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-authd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-authd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-authd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-authd -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-rawdiskCreator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-rawdiskCreator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-rawdiskCreator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-rawdiskCreator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmx -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmx -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmx -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmx -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-cloneBootCamp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-cloneBootCamp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-cloneBootCamp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-cloneBootCamp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-remotemks -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-remotemks -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-remotemks -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-remotemks -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmx-debug -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmx-debug -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmx-debug -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmx-debug -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-id -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-id -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-id -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-id -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-usbarbitrator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-usbarbitrator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-usbarbitrator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-usbarbitrator -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmx-stats -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmx-stats -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vmx-stats -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vmx-stats -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-ntfs -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-ntfs -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-ntfs -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-ntfs -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmrun -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmrun -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmrun -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmrun -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vdiskmanager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vdiskmanager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vmware-vdiskmanager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vmware-vdiskmanager -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware/VMware Fusion/AdminWritable/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware/VMware Fusion/AdminWritable/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware/VMware Fusion/AdminWritable/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware/VMware Fusion/AdminWritable/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware/VMware Fusion/Shared/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware/VMware Fusion/Shared/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware/VMware Fusion/Shared/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware/VMware Fusion/Shared/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 #### Tools images ("/Library/Application Support/VMware Fusion/isoimages/")
--a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F dir=/Library/Application Support/VMware/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F dir=/Library/Application Support/VMware/VMware Fusion/isoimages/ -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 #### https://communities.vmware.com/t5/VMware-Fusion-Documents/A-Beginner-s-Guide-to-VMware-Fusion/ta-p/2797381
 #### Fusion UI log ("/Users/yourusername/Library/Logs/VMware Fusion/vmware-vmfusion.log")
-# -w /Users/yourusername/Library/Logs/VMware Fusion -p x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+# -w /Users/yourusername/Library/Logs/VMware Fusion -p x -F key=T1497_Virtualization_Sandbox_Evasion
 #### Just as the vmware-vmx process creates vmware.log, the Fusion UI process creates this log. 
 #### Like vmware.log, this is a rotating log.
 #### You shouldn't normally have to deal with these, Fusion should automatically take care 
 #### of connecting them to the guest when you choose Virtual Machine > Install VMware Tools.
 #### User-wide configuration, essentially .vmx defaults. Individual .vmx files override this. 
 #### ("/Users/yourusername/Library/Preferences/VMware Fusion/config")
-# -w /Users/yourusername/Library/Preferences/VMware -p x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+# -w /Users/yourusername/Library/Preferences/VMware -p x -F key=T1497_Virtualization_Sandbox_Evasion
 #### User-wide preferences, mostly UI controls. Individual .vmx settings do not override this because 
 #### these settings do not apply to individual VMs. ("/Users/yourusername/Library/Preferences/VMware Fusion/preferences")
-# -w /Users/yourusername/Library/Preferences/VMware Fusion/preferences -p x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+# -w /Users/yourusername/Library/Preferences/VMware Fusion/preferences -p x -F key=T1497_Virtualization_Sandbox_Evasion
 #### Note the difference between the config and preferences files is mostly by convention, 
 #### it's possible (but bad practice) to mix entries between them. This doesn't always work, though.
 
 ### Parallels Desktop on macOS
 #### https://www.parallels.com/products/desktop/
--a always,exit -F arch=b32 -F path=/usr/local/bin/prl_convert -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/prl_convert -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prl_convert -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prl_convert -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/prl_disk_tool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/prl_disk_tool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prl_disk_tool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prl_disk_tool -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/prl_perf_ctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/prl_perf_ctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prl_perf_ctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prl_perf_ctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/prlcore2dmp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/prlcore2dmp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prlcore2dmp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prlcore2dmp -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/prlctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/prlctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prlctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prlctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/prlexec -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/prlexec -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prlexec -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prlexec -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/prlsrvctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/local/bin/prlsrvctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/local/bin/prlsrvctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/local/bin/prlsrvctl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/Library/Preferences/Parallels -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/Library/Preferences/Parallels -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/Library/Preferences/Parallels -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/Library/Preferences/Parallels -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 ### Xen
 -a always,exit -F arch=b32 -F dir=/etc/xen/ -F perm=wa -F key=xen
@@ -4332,55 +4332,55 @@
 -a always,exit -F arch=b32 -F path=/etc/mtools.conf -F perm=wa -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/etc/mtools.conf -F perm=wa -F key=T1083_File_and_Directory_Discovery
 
-## T1497_Virtualization_Sandbox_Evasion_System_Checks
+## T1497_Virtualization_Sandbox_Evasion
 ### dmidecode
--a always,exit -F arch=b32 -F path=/usr/bin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/dmidecode -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 ### facter
--a always,exit -F arch=b32 -F path=/usr/bin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/facter -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 ### lshw
--a always,exit -F arch=b32 -F path=/usr/bin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/lshw -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 ### dmesg
--a always,exit -F arch=b32 -F path=/usr/bin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/dmesg -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 ### hostnamectl
--a always,exit -F arch=b32 -F path=/usr/bin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/hostnamectl -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 ### systemd-detect-virt
--a always,exit -F arch=b32 -F path=/usr/bin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/systemd-detect-virt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 ### imvirt
--a always,exit -F arch=b32 -F path=/usr/bin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/bin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/bin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/bin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
--a always,exit -F arch=b32 -F path=/usr/sbin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
--a always,exit -F arch=b64 -F path=/usr/sbin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion_System_Checks
+-a always,exit -F arch=b32 -F path=/usr/sbin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
+-a always,exit -F arch=b64 -F path=/usr/sbin/imvirt -F perm=x -F key=T1497_Virtualization_Sandbox_Evasion
 
 ## T1082 System Information Discovery
 ### uname
