@@ -4055,196 +4055,196 @@
 -a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
 
-## T1081_Credentials_In_Files
+## T1081_Unsecured_Credentials
 
 ## grep
--a always,exit -F arch=b32 -F path=/usr/bin/grep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/grep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/grep -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/grep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/grep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/grep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/grep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/grep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/grep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## egrep
--a always,exit -F arch=b32 -F path=/usr/bin/egrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/egrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/egrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/egrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/egrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/egrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## ugrep
 ### https://github.com/Genivia/ugrep
--a always,exit -F arch=b32 -F path=/usr/bin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/ugrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## bgrep
 ### https://github.com/tmbinc/bgrep
--a always,exit -F arch=b32 -F path=/usr/bin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/bgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## ripgrep
 ### https://github.com/BurntSushi/ripgrep
--a always,exit -F arch=b32 -F path=/usr/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/rg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/rg -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/rg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rg -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## ripgrep-all
 ### https://github.com/phiresky/ripgrep-all
--a always,exit -F arch=b32 -F path=/usr/bin/rga -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/rga -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/rga -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/rga -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/rga -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/rga -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/rga -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/rga -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/rga -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/rga -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rga -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rga -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## zgrep
--a always,exit -F arch=b32 -F path=/usr/bin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## cgrep
 ### https://github.com/awgn/cgrep
--a always,exit -F arch=b32 -F path=/usr/bin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## https://github.com/jpr5/ngrep
--a always,exit -F arch=b32 -F path=/usr/bin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## https://github.com/vrothberg/vgrep
--a always,exit -F arch=b32 -F path=/usr/bin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## https://github.com/gvansickle/ucg
--a always,exit -F arch=b32 -F path=/usr/bin/ucg -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/ucg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ucg -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/ucg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ucg -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/ucg -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## https://github.com/monochromegane/the_platinum_searcher
--a always,exit -F arch=b32 -F path=/usr/bin/pt -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/pt -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/pt -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/pt -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/pt -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/pt -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/pt -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/pt -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/pt -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/pt -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pt -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pt -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## https://github.com/ggreer/the_silver_searcher
--a always,exit -F arch=b32 -F path=/usr/bin/ag -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/ag -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/ag -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/ag -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ag -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/ag -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/ag -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/ag -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ag -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/ag -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ag -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ag -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## https://github.com/svent/sift
--a always,exit -F arch=b32 -F path=/usr/bin/sift -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/sift -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/sift -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/sift -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/sift -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/sift -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/sift -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/sift -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/sift -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/sift -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/sift -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/sift -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### https://github.com/beyondgrep/ack3
 ### https://beyondgrep.com
--a always,exit -F arch=b32 -F path=/usr/bin/ack -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/ack -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/ack -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/ack -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ack -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/ack -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/ack -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/ack -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ack -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/ack -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ack -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ack -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## semgrep
 ## https://github.com/returntocorp/semgrep
--a always,exit -F arch=b32 -F path=/usr/bin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/sbin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/sbin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/sbin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/bin/vi -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/vi -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/vi -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/vi -F perm=x -F key=T1081_Unsecured_Credentials
 
--a always,exit -F arch=b32 -F path=/usr/bin/vim -F perm=x -F key=T1081_Credentials_In_Files
--a always,exit -F arch=b64 -F path=/usr/bin/vim -F perm=x -F key=T1081_Credentials_In_Files
+-a always,exit -F arch=b32 -F path=/usr/bin/vim -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/vim -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## T1083 File And Directory Discovery
 
@@ -4929,724 +4929,724 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/vncviewer -F perm=x -F key=T1219_Remote_Access_Tools
 
 
-## T1002_Data_Compressed
+## TT1560_Archive_Collected_Data
 ### https://infozip.sourceforge.net/Zip.html
--a always,exit -F arch=b32 -F path=/usr/bin/zip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/zipcloak -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zipcloak -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zipcloak -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zipcloak -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zipcloak -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zipcloak -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zipcloak -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zipcloak -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/zipnote -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zipnote -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zipnote -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zipnote -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zipnote -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zipnote -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zipnote -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zipnote -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/zipsplit -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zipsplit -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zipsplit -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zipsplit -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zipsplit -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zipsplit -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zipsplit -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zipsplit -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/unzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/unzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/unzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/unzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/unzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/unzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/unzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/unzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## https://www.gnu.org/software/gzip/
--a always,exit -F arch=b32 -F path=/usr/bin/gzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/gzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/gzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/gzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/gzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/gzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/gzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/gzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/gzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/gzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/gzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/gzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## gunzip
--a always,exit -F arch=b32 -F path=/usr/bin/gunzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/gunzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/gunzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/gunzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/gunzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/gunzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/gunzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/gunzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/gunzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/gunzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/gunzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/gunzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## gzexe
--a always,exit -F arch=b32 -F path=/usr/bin/gzexe -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/gzexe -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/gzexe -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/gzexe -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/gzexe -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/gzexe -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/gzexe -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/gzexe -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/gzexe -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/gzexe -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/gzexe -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/gzexe -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## uncompress
--a always,exit -F arch=b32 -F path=/usr/bin/uncompress -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/uncompress -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/uncompress -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/uncompress -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/uncompress -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/uncompress -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/uncompress -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/uncompress -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/uncompress -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/uncompress -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/uncompress -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/uncompress -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## zcat
--a always,exit -F arch=b32 -F path=/usr/bin/zcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/zcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## zcmp
--a always,exit -F arch=b32 -F path=/usr/bin/zcmp -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zcmp -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zcmp -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zcmp -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zcmp -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zcmp -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zcmp -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zcmp -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zcmp -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/zcmp -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zcmp -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zcmp -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## zdiff
--a always,exit -F arch=b32 -F path=/usr/bin/zdiff -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zdiff -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zdiff -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zdiff -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zdiff -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zdiff -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zdiff -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zdiff -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zdiff -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/zdiff -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zdiff -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zdiff -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## zegrep
--a always,exit -F arch=b32 -F path=/usr/bin/zegrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zegrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zegrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zegrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zegrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zegrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zegrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zegrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zegrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/zegrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zegrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zegrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## zfgrep
--a always,exit -F arch=b32 -F path=/usr/bin/zfgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zfgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zfgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zfgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zfgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/zfgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## zforce
--a always,exit -F arch=b32 -F path=/usr/bin/zforce -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zforce -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zforce -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zforce -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zforce -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zforce -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zforce -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zforce -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zforce -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/zforce -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zforce -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zforce -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## zgrep
--a always,exit -F arch=b32 -F path=/usr/bin/zgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## zless
--a always,exit -F arch=b32 -F path=/usr/bin/zless -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zless -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zless -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zless -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zless -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zless -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zless -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zless -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zless -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/zless -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zless -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zless -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## zmore
--a always,exit -F arch=b32 -F path=/usr/bin/zmore -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zmore -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zmore -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zmore -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zmore -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/zmore -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/zmore -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zmore -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zmore -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/zmore -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zmore -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zmore -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## znew
--a always,exit -F arch=b32 -F path=/usr/bin/znew -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/znew -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/znew -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/znew -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/znew -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/znew -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/znew -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/znew -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/znew -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/znew -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/znew -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/znew -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## https://www.gnu.org/software/tar/
--a always,exit -F arch=b32 -F path=/usr/bin/tar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/tar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/tar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/tar -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/tar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/tar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/tar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/tar -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/tar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/tar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/tar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/tar -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## rmt
--a always,exit -F arch=b32 -F path=/usr/bin/rmt-tar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/rmt-tar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/rmt-tar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/rmt-tar -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/rmt-tar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/rmt-tar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/rmt-tar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/rmt-tar -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/rmt-tar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/rmt-tar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rmt-tar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rmt-tar -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## tarcat
--a always,exit -F arch=b32 -F path=/usr/bin/tarcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/tarcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/tarcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/tarcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/tarcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/tarcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/tarcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/tarcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/tarcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/tarcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/tarcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/tarcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/etc/rmt -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/etc/rmt -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/etc/rmt -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/etc/rmt -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/lib/mime/packages/tar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/lib/mime/packages/tar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/lib/mime/packages/tar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/lib/mime/packages/tar -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://sourceware.org/bzip2/
--a always,exit -F arch=b32 -F path=/usr/bin/bzip2 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/bzip2 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/bzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/bzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/bzip2 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/bzip2 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/bzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/bzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/bunzip2 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/bunzip2 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/bunzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/bunzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/bunzip2 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/bunzip2 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/bunzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/bunzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/bzcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/bzcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/bzcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/bzcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/bzcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/bzcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/bzcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/bzcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/bzip2recover -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/bzip2recover -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/bzip2recover -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/bzip2recover -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/bzip2recover -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/bzip2recover -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/bzip2recover -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/bzip2recover -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://p7zip.sourceforge.net/
--a always,exit -F arch=b32 -F path=/usr/bin/p7zip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/p7zip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/p7zip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/p7zip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/p7zip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/p7zip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/p7zip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/p7zip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/p7zip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/p7zip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/p7zip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/p7zip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/7zr -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/7zr -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/7zr -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/7zr -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/7zr -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/7zr -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/7zr -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/7zr -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/7zr -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/7zr -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/7zr -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/7zr -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/lib/p7zip/7zr -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/lib/p7zip/7zr -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/lib/p7zip/7zr -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/lib/p7zip/7zr -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://www.rkeene.org/oss/dact
--a always,exit -F arch=b32 -F path=/usr/bin/dact -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/dact -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/dact -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/dact -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/dact -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/dact -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/dact -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/dact -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/dact -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/dact -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/dact -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/dact -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://upx.github.io/
--a always,exit -F arch=b32 -F path=/usr/bin/upx-ucl -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/upx-ucl -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/upx-ucl -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/upx-ucl -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/upx-ucl -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/upx-ucl -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/upx-ucl -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/upx-ucl -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/upx-ucl -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/upx-ucl -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/upx-ucl -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/upx-ucl -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://github.com/ib/xarchiver
--a always,exit -F arch=b32 -F path=/usr/bin/xarchiver -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/xarchiver -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/xarchiver -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/xarchiver -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xarchiver -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/xarchiver -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/xarchiver -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/xarchiver -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/xarchiver -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/xarchiver -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xarchiver -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xarchiver -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/lib/mime/packages/xarchiver -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/lib/mime/packages/xarchiver -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/lib/mime/packages/xarchiver -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/lib/mime/packages/xarchiver -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://www.gnu.org/software/cpio/
--a always,exit -F arch=b32 -F path=/usr/bin/cpio -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/cpio -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/cpio -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/cpio -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/cpio -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/cpio -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/cpio -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/cpio -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/cpio -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/cpio -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/cpio -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/cpio -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/mt-gnu -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/mt-gnu -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/mt-gnu -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/mt-gnu -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/mt-gnu -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/mt-gnu -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/mt-gnu -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/mt-gnu -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/mt-gnu -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/mt-gnu -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/mt-gnu -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/mt-gnu -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ###
--a always,exit -F arch=b32 -F path=/usr/bin/7z -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/7z -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/7z -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/7z -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/7zz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/7zz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/7zz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/7zz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/7za -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/7za -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/7za -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/7za -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/7za -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/7za -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/7za -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/7za -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://www.nongnu.org/lzip/lzip.html
--a always,exit -F arch=b32 -F path=/usr/bin/lzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://github.com/ckolivas/lrzip
--a always,exit -F arch=b32 -F path=/usr/bin/lrzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lrzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lrzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lrzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lrzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lrzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lrzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lrzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/lrunzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lrunzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lrunzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lrunzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lrunzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lrunzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lrunzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lrunzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/lrzcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lrzcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lrzcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lrzcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lrzcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lrzcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lrzcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lrzcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/lrztar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lrztar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lrztar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lrztar -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lrztar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lrztar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lrztar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lrztar -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/lrzuntar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lrzuntar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lrzuntar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lrzuntar -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lrzuntar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lrzuntar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lrzuntar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lrzuntar -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/lrz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lrz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lrz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lrz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lrz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lrz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lrz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lrz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/lz4 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lz4 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lz4 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lz4 -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lz4 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lz4 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lz4 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lz4 -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://www.lzop.org/
--a always,exit -F arch=b32 -F path=/usr/bin/lzop -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lzop -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lzop -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lzop -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/lzop -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/lzop -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/lzop -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/lzop -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lzop -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lzop -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lzop -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lzop -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://rzip.samba.org/
--a always,exit -F arch=b32 -F path=/usr/bin/rzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/rzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/rzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/rzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/rzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/rzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/rzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/rzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/rzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/rzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/runzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/runzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/runzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/runzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/runzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/runzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/runzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/runzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/runzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/runzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/runzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/runzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://tukaani.org/xz/
--a always,exit -F arch=b32 -F path=/usr/bin/lzmainfo -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lzmainfo -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lzmainfo -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lzmainfo -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/lzmainfo -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/lzmainfo -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/lzmainfo -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/lzmainfo -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lzmainfo -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lzmainfo -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lzmainfo -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lzmainfo -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/unxz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/unxz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/unxz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/unxz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/unxz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/unxz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/unxz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/unxz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/unxz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/unxz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/unxz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/unxz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/xz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/xz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/xz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/xz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/xz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/xz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/xz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/xz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/xz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/xzcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/xzcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/xzcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/xzcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xzcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/xzcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/xzcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/xzcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/xzcat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/xzcat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xzcat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xzcat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/xzcmp -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/xzcmp -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/xzcmp -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/xzcmp -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xzcmp -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/xzcmp -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/xzcmp -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/xzcmp -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/xzcmp -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/xzcmp -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xzcmp -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xzcmp -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/xzdiff -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/xzdiff -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/xzdiff -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/xzdiff -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xzdiff -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/xzdiff -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/xzdiff -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/xzdiff -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/xzdiff -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/xzdiff -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xzdiff -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xzdiff -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/xzegrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/xzegrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/xzegrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/xzegrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xzegrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/xzegrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/xzegrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/xzegrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/xzegrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/xzegrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xzegrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xzegrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/xzfgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/xzfgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/xzfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/xzfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xzfgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/xzfgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/xzfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/xzfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/xzfgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/xzfgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xzfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xzfgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/xzgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/xzgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/xzgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/xzgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xzgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/xzgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/xzgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/xzgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/xzgrep -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/xzgrep -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xzgrep -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xzgrep -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/xzless -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/xzless -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/xzless -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/xzless -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xzless -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/xzless -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/xzless -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/xzless -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/xzless -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/xzless -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xzless -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xzless -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/xzmore -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/xzmore -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/xzmore -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/xzmore -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xzmore -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/xzmore -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/xzmore -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/xzmore -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/xzmore -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/xzmore -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xzmore -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xzmore -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://www.nongnu.org/lzip/plzip.html
--a always,exit -F arch=b32 -F path=/usr/bin/plzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/plzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/plzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/plzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/plzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/plzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/plzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/plzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/plzip -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/plzip -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/plzip -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/plzip -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### http://compression.ca/
--a always,exit -F arch=b32 -F path=/usr/bin/pbzip2 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/pbzip2 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/pbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/pbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/pbzip2 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/pbzip2 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/pbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/pbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/pbzip2 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/pbzip2 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/lbzip2 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/lbzip2 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/lbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/lbzip2 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/lbzip2 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/lbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/lbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/lbzip2 -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/lbzip2 -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lbzip2 -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://github.com/vasi/pixz/
--a always,exit -F arch=b32 -F path=/usr/bin/pixz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/pixz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/pixz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/pixz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/pixz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/pixz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pixz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pixz -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://github.com/madler/pigz
--a always,exit -F arch=b32 -F path=/usr/bin/pigz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/pigz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/pigz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/pigz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/pigz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/pigz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pigz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pigz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/unpigz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/unpigz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/unpigz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/unpigz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/unpigz -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/unpigz -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/unpigz -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/unpigz -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/zstd -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/zstd -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/zstd -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zstd -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/zstd -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/zstd -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zstd -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zstd -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://unarchiver.c3.cx/commandline
--a always,exit -F arch=b32 -F path=/usr/bin/unar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/unar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/unar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/unar -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/unar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/unar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/unar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/unar -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://www.cabextract.org.uk/
--a always,exit -F arch=b32 -F path=/usr/bin/cabextract -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/cabextract -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/cabextract -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/cabextract -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/cabextract -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/cabextract -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/cabextract -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/cabextract -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://github.com/google/brotli
--a always,exit -F arch=b32 -F path=/usr/bin/brotli -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/brotli -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/brotli -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/brotli -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/brotli -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/brotli -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/brotli -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/brotli -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://www.rarlab.com/
--a always,exit -F arch=b32 -F path=/usr/bin/rar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/rar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/rar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/rar -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/unrar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/unrar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/unrar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/unrar -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/rar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/rar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rar -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/unrar -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/unrar -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/unrar -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/unrar -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://www.nongnu.org/atool/
--a always,exit -F arch=b32 -F path=/usr/bin/atool -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/atool -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/atool -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/atool -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/atool -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/atool -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/atool -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/atool -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/atool -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/atool -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/atool -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/atool -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/apack -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/apack -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/apack -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/apack -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/apack -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/apack -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/apack -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/apack -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/apack -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/apack -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apack -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apack -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/aunpack -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/aunpack -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/aunpack -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/aunpack -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/aunpack -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/aunpack -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/aunpack -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/aunpack -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/aunpack -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/aunpack -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/aunpack -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/aunpack -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/acat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/acat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/acat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/acat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/acat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/acat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/acat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/acat -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/acat -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/acat -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/acat -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/acat -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://github.com/dtrx-py/dtrx
--a always,exit -F arch=b32 -F path=/usr/bin/dtrx -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/dtrx -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/dtrx -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/dtrx -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/dtrx -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/dtrx -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/dtrx -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/dtrx -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/dtrx -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/dtrx -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/dtrx -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/dtrx -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ### https://github.com/ani6al/arc
--a always,exit -F arch=b32 -F path=/usr/bin/arc -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/arc -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/arc -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/arc -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/arc -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/arc -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/arc -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/arc -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/arc -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/arc -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/arc -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/arc -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/marc -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/marc -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/marc -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/marc -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/marc -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/marc -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/marc -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/marc -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/marc -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/marc -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/marc -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/marc -F perm=x -F key=TT1560_Archive_Collected_Data
 
 # https://sourceforge.net/projects/arj/
--a always,exit -F arch=b32 -F path=/usr/bin/arj -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/arj -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/arj -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/arj -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/arj -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/arj -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/arj -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/arj -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/arj -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/arj -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/arj -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/arj -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/arj-register -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/arj-register -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/arj-register -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/arj-register -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/arj-register -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/arj-register -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/arj-register -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/arj-register -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/arj-register -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/arj-register -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/arj-register -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/arj-register -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/arjdisp -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/arjdisp -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/arjdisp -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/arjdisp -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/arjdisp -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/arjdisp -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/arjdisp -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/arjdisp -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/arjdisp -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/arjdisp -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/arjdisp -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/arjdisp -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/bin/rearj -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/rearj -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/rearj -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/rearj -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/rearj -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/rearj -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/rearj -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/rearj -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/rearj -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/rearj -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rearj -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rearj -F perm=x -F key=TT1560_Archive_Collected_Data
 
 # https://www.cabextract.org.uk/
--a always,exit -F arch=b32 -F path=/usr/bin/cabextract -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/bin/cabextract -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/bin/cabextract -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/cabextract -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/sbin/cabextract -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/sbin/cabextract -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/sbin/cabextract -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/cabextract -F perm=x -F key=TT1560_Archive_Collected_Data
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/cabextract -F perm=x -F key=T1002_Data_Compressed
--a always,exit -F arch=b64 -F path=/usr/local/bin/cabextract -F perm=x -F key=T1002_Data_Compressed
+-a always,exit -F arch=b32 -F path=/usr/local/bin/cabextract -F perm=x -F key=TT1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/cabextract -F perm=x -F key=TT1560_Archive_Collected_Data
 
 ## Anonymous File Creation
 ### These rules watch the use of memfd_create 
