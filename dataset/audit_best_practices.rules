@@ -1859,11 +1859,11 @@
 -a always,exit -F arch=b64 -F dir=/etc/pam.d/ -F perm=wa -F key=T1201_Password_Policy_Discovery
 
 ### others
--a always,exit -F arch=b32 -F path=/etc/security/sepermit.conf -F perm=wa -F key=T1071_Standard_Application_Layer_Protocol
--a always,exit -F arch=b64 -F path=/etc/security/sepermit.conf -F perm=wa -F key=T1071_Standard_Application_Layer_Protocol
+-a always,exit -F arch=b32 -F path=/etc/security/sepermit.conf -F perm=wa -F key=T1071_Application_Layer_Protocol
+-a always,exit -F arch=b64 -F path=/etc/security/sepermit.conf -F perm=wa -F key=T1071_Application_Layer_Protocol
 
--a always,exit -F arch=b32 -F path=/etc/security/time.conf -F perm=wa -F key=T1071_Standard_Application_Layer_Protocol
--a always,exit -F arch=b64 -F path=/etc/security/time.conf -F perm=wa -F key=T1071_Standard_Application_Layer_Protocol
+-a always,exit -F arch=b32 -F path=/etc/security/time.conf -F perm=wa -F key=T1071_Application_Layer_Protocol
+-a always,exit -F arch=b64 -F path=/etc/security/time.conf -F perm=wa -F key=T1071_Application_Layer_Protocol
 
 -a always,exit -F arch=b32 -F path=/etc/security/access.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
 -a always,exit -F arch=b64 -F path=/etc/security/access.conf -F perm=wa -F key=T1556_Modify_Authentication_Process
@@ -1950,23 +1950,23 @@
 -a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
 ## https://systemd.network/systemd.generator.html
--a always,exit -F arch=b32 -F dir=/etc/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/etc/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/etc/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/etc/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
--a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
--a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
--a always,exit -F arch=b32 -F dir=/etc/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/etc/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/etc/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/etc/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
--a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/user-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
--a always,exit -F arch=b32 -F dir=/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
--a always,exit -F arch=b64 -F dir=/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process_Systemd_Generator
+-a always,exit -F arch=b32 -F dir=/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
+-a always,exit -F arch=b64 -F dir=/lib/systemd/system-generators/ -F perm=wa -F key=T1543_Create_or_Modify_System_Process
 
 ## SELinux events that modify the system's Mandatory Access Controls (MAC)
 ### The system's mandatory access policy (SELinux) should not be arbitrarily changed by anything 
