@@ -3304,59 +3304,59 @@
 # Software Management
 
 ## RPM (Redhat/CentOS)
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### -w /usr/bin/rpm -p x -F key=software_mgmt
 ### -w /usr/bin/yum -p x -F key=software_mgmt
 
 ### rpm
--a always,exit -F arch=b32 -F path=/usr/bin/rpm -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/rpm -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/rpm -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/rpm -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/rpm -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/rpm -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpm -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpm -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/etc/rpmrc -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/etc/rpmrc -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/etc/rpmrc -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/rpmrc -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/lib/rpm/rpmrc -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/lib/rpm/rpmrc -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/lib/rpm/rpmrc -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/lib/rpm/rpmrc -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ### yum
--a always,exit -F arch=b32 -F path=/usr/bin/yum -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/yum -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/yum -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/yum -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/yum -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/yum -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/yum -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/yum -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/etc/yum.conf -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/etc/yum.conf -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/etc/yum.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/yum.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## DNF (Fedora/RedHat 8/CentOS 8)
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### https://github.com/rpm-software-management/dnf
 ### https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/managing_software_with_the_dnf_tool/assembly_configuring-yum_managing-software-with-the-dnf-tool
 ### -w /usr/bin/dnf -p x -F key=software_mgmt
 
--a always,exit -F arch=b32 -F path=/etc/dnf/dnf.conf -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/etc/dnf/dnf.conf -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/etc/dnf/dnf.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/dnf/dnf.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/etc/dnf/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F dir=/etc/dnf/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/etc/dnf/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/dnf/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/dnf -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/dnf -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/dnf -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/dnf -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/dnf -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/dnf -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/dnf -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/dnf -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/dnf-3 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/dnf-3 -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/dnf-3 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/dnf-3 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/dnf-3 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/dnf-3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/dnf-3 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/dnf-3 -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## YAST/Zypper/RPM (SuSE)
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### https://documentation.suse.com/smart/systems-management/html/concept-zypper/index.html
 ### -w /sbin/yast -p x -F key=software_mgmt
 ### -w /sbin/yast2 -p x -F key=software_mgmt
@@ -3364,224 +3364,224 @@
 ### -w /usr/bin/zypper -F key=software_mgmt
 
 ### https://www.suse.com/support/kb/doc/?id=000019262
--a always,exit -F arch=b32 -F path=/etc/zypp/zypp.conf -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/etc/zypp/zypp.conf -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/etc/zypp/zypp.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/zypp/zypp.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/etc/zypp/credentials.d/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F dir=/etc/zypp/credentials.d/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/etc/zypp/credentials.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/zypp/credentials.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/sbin/yast -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/sbin/yast -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/sbin/yast -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/sbin/yast -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/sbin/yast2 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/sbin/yast2 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/sbin/yast2 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/sbin/yast2 -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/zypper -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/zypper -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/zypper -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/zypper -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zypper -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/zypper -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/zypper -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/zypper -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## DPKG / APT-GET (Debian/Ubuntu)
-### T1072_Third_Party_Software
--a always,exit -F arch=b32 -F path=/etc/apt/listchanges.conf -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/etc/apt/listchanges.conf -F perm=wa -F key=T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F path=/etc/apt/listchanges.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/apt/listchanges.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/dpkg -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/dpkg -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/dpkg -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/dpkg -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/apt -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/apt -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/apt -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/apt-add-repository -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/apt-add-repository -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-add-repository -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-add-repository -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/apt-config -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/apt-config -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-config -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-config -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/apt-get -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/apt-get -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/apt-key -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/apt-key -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-key -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-key -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/aptitude -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/aptitude -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/aptitude -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/aptitude -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/wajig -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/wajig -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/wajig -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/wajig -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/snap -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/snap -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## Pacman (Arch Linux)
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### https://wiki.archlinux.org/title/Pacman
 
--a always,exit -F arch=b32 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/etc/pacman.d/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F dir=/etc/pacman.d/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/etc/pacman.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/pacman.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## PIP(3) (Python installs)
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### -w /usr/bin/pip -p x -F key=software_mgmt
 ### -w /usr/bin/pip3 -p x -F key=software_mgmt
 
--a always,exit -F arch=b32 -F path=/usr/bin/pip -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/pip -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/pip -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/pip -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/pip -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/pip -F perm=x -F key=T1072_Third_Party_Software
-
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/pip -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/local/bin/pip -F perm=x -F key=T1072_Third_Party_Software
-
--a always,exit -F arch=b32 -F path=/usr/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
-
--a always,exit -F arch=b32 -F path=/usr/sbin/pip3 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/pip3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/pip -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/pip -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/local/bin/pip3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pip -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pip -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/pip3 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/pip3 -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/pipx -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/pipx -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/pip3 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/pip3 -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/local/bin/pipx -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pip3 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pip3 -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/bin/pipx -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/pipx -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pipx -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/pipx -F perm=x -F key=T1072_Software_Deployment_Tools
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pipx -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pipx -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## Python
-### T1072_Third_Party_Software
--a always,exit -F arch=b32 -F path=/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F path=/usr/bin/python -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/python -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/python -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/python -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/python -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/python -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/python2 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/python2 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/python2 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/python2 -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/python2 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/python2 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/python2 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/python2 -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/python2.7 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/python2.7 -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/python2.7 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/python2.7 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/python2.7 -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/python3 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/python3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/python3 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/python3 -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/python3 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/python3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/python3 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/python3 -F perm=x -F key=T1072_Software_Deployment_Tools
 
 #### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/python3 -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/local/bin/python3 -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/python3 -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/python3 -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/opt/rh/rh-python36/root/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/opt/rh/rh-python36/root/usr/bin/python -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/opt/rh/rh-python36/root/usr/bin/python -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/opt/rh/rh-python36/root/usr/bin/python -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## conda
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### https://docs.conda.io/projects/conda/en/latest/user-guide/configuration/use-condarc.html
--a always,exit -F arch=b32 -F path=/etc/conda/.condarc -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/etc/conda/.condarc -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/etc/conda/.condarc -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/conda/.condarc -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/etc/conda/condarc -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/etc/conda/condarc -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/etc/conda/condarc -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/conda/condarc -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/etc/conda/condarc.d/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F dir=/etc/conda/condarc.d/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/etc/conda/condarc.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/conda/condarc.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/var/lib/conda/.condarc -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/var/lib/conda/.condarc -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/var/lib/conda/.condarc -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/var/lib/conda/.condarc -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/var/lib/conda/condarc -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/var/lib/conda/condarc -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/var/lib/conda/condarc -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/var/lib/conda/condarc -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/var/lib/conda/condarc.d/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F dir=/var/lib/conda/condarc.d/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/var/lib/conda/condarc.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/var/lib/conda/condarc.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## npm
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### https://www.npmjs.com
 ### https://docs.npmjs.com/cli/v6/commands/npm-audit
 
--a always,exit -F arch=b32 -F path=/usr/bin/npm -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/npm -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/npm -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/npm -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/npm -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/npm -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/npm -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/npm -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## Comprehensive Perl Archive Network (CPAN) (CPAN installs)
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### https://www.cpan.org
 
--a always,exit -F arch=b32 -F path=/usr/bin/cpan -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/cpan -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/cpan -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/cpan -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/cpan -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/cpan -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/cpan -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/cpan -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## Ruby (RubyGems installs)
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### https://rubygems.org
 
--a always,exit -F arch=b32 -F path=/usr/bin/gem -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/gem -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/gem -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/gem -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/gem -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/gem -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/gem -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/gem -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## LuaRocks (Lua installs)
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### https://luarocks.org
 
--a always,exit -F arch=b32 -F path=/usr/bin/luarocks -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/luarocks -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/luarocks -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/luarocks -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/luarocks -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/luarocks -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/luarocks -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/luarocks -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## X Binary Package System (XBPS installs)
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### https://github.com/void-linux/xbps
 ### Repositories can be declared in a configuration file of the configuration or system configuration directories:
 ### <sysconfdir>/xbps.d - The configuration directory (set to /etc/xbps.d)
 ### <sharedir>/xbps.d - The system directory (set to /usr/share/xbps.d)
 
--a always,exit -F arch=b32 -F path=/usr/bin/xbps -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/xbps -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/xbps -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/xbps -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xbps -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/xbps -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/xbps -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/xbps -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/etc/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F dir=/etc/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/etc/xbps.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/xbps.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/usr/share/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F dir=/usr/share/xbps.d/ -F perm=wa -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F dir=/usr/share/xbps.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/usr/share/xbps.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## brew on macOS (brew installs)
-### T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
 ### https://brew.sh
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/brew -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/local/bin/brew -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/brew -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/brew -F perm=x -F key=T1072_Software_Deployment_Tools
 
 # Special Software
 
@@ -3678,40 +3678,40 @@
 -a always,exit -F arch=b64 -F dir=/usr/local/bin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
 
 ## Go
-### T1072_Third_Party_Software
--a always,exit -F arch=b32 -F path=/usr/bin/go -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/go -F perm=x -F key=T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F path=/usr/bin/go -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/go -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/go -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/go -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/go -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/go -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/go -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/local/bin/go -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/go -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/go -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## Nim
-### T1072_Third_Party_Software
--a always,exit -F arch=b32 -F path=/usr/bin/nim -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/nim -F perm=x -F key=T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F path=/usr/bin/nim -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/nim -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/nim -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/nim -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/nim -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/nim -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/nim -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/local/bin/nim -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/nim -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/nim -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## Ruby
-### T1072_Third_Party_Software
--a always,exit -F arch=b32 -F path=/usr/bin/ruby -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/bin/ruby -F perm=x -F key=T1072_Third_Party_Software
+### T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F path=/usr/bin/ruby -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/ruby -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ruby -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/ruby -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/ruby -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/ruby -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ruby -F perm=x -F key=T1072_Third_Party_Software
--a always,exit -F arch=b64 -F path=/usr/local/bin/ruby -F perm=x -F key=T1072_Third_Party_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ruby -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ruby -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## Kubelet
 -a always,exit -F arch=b32 -F path=/usr/bin/kubelet -F key=kubelet

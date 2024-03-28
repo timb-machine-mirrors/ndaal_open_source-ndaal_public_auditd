@@ -217,7 +217,7 @@ Function_Git_Push_Repos () {
     echo " "
     git add --verbose -A || true
     git commit -m "update auditd" || true
-    git push origin HEAD:master || true
+    git push origin HEAD:main || true
     git push --verbose --force || true
 }
 
