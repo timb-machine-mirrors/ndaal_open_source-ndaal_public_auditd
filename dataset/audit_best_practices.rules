@@ -6470,11 +6470,11 @@
 -a always,exit -F arch=b32 -F dir=/srv/ -F perm=wa -F key=binaries
 -a always,exit -F arch=b64 -F dir=/srv/ -F perm=wa -F key=binaries
 
-## /etc/opt	Configuration files for add-on packages stored in /opt.
+## /etc/opt Configuration files for add-on packages stored in /opt.
 -a always,exit -F arch=b32 -F dir=/etc/opt/ -F perm=wa -F key=configuration
 -a always,exit -F arch=b64 -F dir=/etc/opt/ -F perm=wa -F key=configuration
 
-## /etc/sgml	Configuration files, such as catalogs, for software that processes SGML.
+## /etc/sgml Configuration files, such as catalogs, for software that processes SGML.
 -a always,exit -F arch=b32 -F dir=/etc/sgml/ -F perm=wa -F key=configuration
 -a always,exit -F arch=b64 -F dir=/etc/sgml/ -F perm=wa -F key=configuration
 
