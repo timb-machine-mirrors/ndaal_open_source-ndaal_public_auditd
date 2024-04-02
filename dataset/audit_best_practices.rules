@@ -1247,37 +1247,37 @@
 
 ## Ensure auditd Collects Information on Kernel Module Loading and Unloading
 
--a always,exit -F path=/sbin/insmod -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F path=/usr/sbin/insmod -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F path=/sbin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F path=/usr/sbin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F path=/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F path=/usr/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F path=/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F path=/usr/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F path=/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F path=/usr/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F path=/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F path=/usr/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F arch=b32 -S finit_module -S init_module -S delete_module -F auid!=-1 -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -S finit_module -S init_module -S delete_module -F auid!=-1 -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -S finit_module -S init_module -S delete_module -F auid!=-1 -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -S finit_module -S init_module -S delete_module -F auid!=-1 -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
 ## Modprobe configuration
 
--a always,exit -F arch=b32 -F path=/etc/modprobe.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F path=/etc/modprobe.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/etc/modprobe.conf -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/etc/modprobe.conf -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F arch=b32 -F dir=/etc/modprobe.d/ -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F dir=/etc/modprobe.d/ -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F dir=/etc/modprobe.d/ -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F dir=/etc/modprobe.d/ -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F arch=b32 -F dir=/usr/lib/modprobe.d/ -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F dir=/usr/lib/modprobe.d/ -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F dir=/usr/lib/modprobe.d/ -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F dir=/usr/lib/modprobe.d/ -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/fbdev-blacklist.conf -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/aliases.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/aliases.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/aliases.conf -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/aliases.conf -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/systemd.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
--a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/systemd.conf -F perm=wa -F key=T1215_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/usr/lib/modprobe.d/systemd.conf -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/lib/modprobe.d/systemd.conf -F perm=wa -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
 ## KExec usage (all actions)
 
