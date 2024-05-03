@@ -4150,7 +4150,8 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
 -a always,exit -F arch=b64 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
-## https://github.com/jpr5/ngrep
+## ngrep
+### https://github.com/jpr5/ngrep
 -a always,exit -F arch=b32 -F path=/usr/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
 -a always,exit -F arch=b64 -F path=/usr/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
 
@@ -4161,7 +4162,8 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
 -a always,exit -F arch=b64 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
 
-## https://github.com/vrothberg/vgrep
+## vgrep
+### https://github.com/vrothberg/vgrep
 -a always,exit -F arch=b32 -F path=/usr/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
 -a always,exit -F arch=b64 -F path=/usr/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
@@ -4171,6 +4173,18 @@
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
 -a always,exit -F arch=b64 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+## hypergrep
+### https://github.com/p-ranav/hypergrep
+-a always,exit -F arch=b32 -F path=/usr/bin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## https://github.com/gvansickle/ucg
 -a always,exit -F arch=b32 -F path=/usr/bin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
