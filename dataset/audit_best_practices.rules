@@ -1147,9 +1147,10 @@
 ## Ignore SELinux AVC records
 ## https://github.com/Neo23x0/auditd/issues/10
 
--a always,exclude -F msgtype=AVC
+#-a always,exclude -F msgtype=AVC
 
 ## Ignore current working directory records
+## https://github.com/Neo23x0/auditd/pull/144
 
 -a always,exclude -F msgtype=CWD
 
