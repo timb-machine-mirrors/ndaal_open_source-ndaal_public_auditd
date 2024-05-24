@@ -3289,6 +3289,7 @@
 
 ## Privilege Abuse
 ### The purpose of this rule is to detect when an admin may be abusing power by looking in user's home dir.
+### https://github.com/Neo23x0/auditd/issues/143
 
 -a always,exit -F dir=/home/ -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=power_abuse
 
