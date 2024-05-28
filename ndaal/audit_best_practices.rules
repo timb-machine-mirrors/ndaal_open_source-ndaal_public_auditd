@@ -6242,6 +6242,9 @@
 -a always,exit -F arch=b32 -F dir=/etc/eperi/milter/ -F perm=wa -F key=eperi
 -a always,exit -F arch=b64 -F dir=/etc/eperi/milter/ -F perm=wa -F key=eperi
 
+-a always,exit -F arch=b32 -F path=/opt/eperi/milter/java/jre/bin/keytool -F perm=x -F key=eperi
+-a always,exit -F arch=b64 -F path=/opt/eperi/milter/java/jre/bin/keytool -F perm=x -F key=eperi
+
 ## eperi postfix
 -a always,exit -F arch=b32 -F dir=/etc/postfix/ -F perm=wa -F key=eperi
 -a always,exit -F arch=b64 -F dir=/etc/postfix/ -F perm=wa -F key=eperi
