@@ -6207,36 +6207,17 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/haproxy -F perm=x -F key=haproxy
 -a always,exit -F arch=b64 -F path=/usr/sbin/haproxy -F perm=x -F key=haproxy
 
-# Axway
-## https://www.axway.com
-## Axway Secure Transport
-### https://www.axway.com/en/products/managed-file-transfer/securetransport
--a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
--a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
-
--a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
--a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
-
--a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/var/logs/admin/ -F perm=wa -F key=Axway_Secure_Transport_Logs
--a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/var/logs/admin/ -F perm=wa -F key=Axway_Secure_Transport_Logs
-
--a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/var/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
--a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/var/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
-
--a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
--a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
-
 # eperi components
+## eperi
+-a always,exit -F arch=b32 -F dir=/etc/eperi/ -F perm=wa -F key=eperi
+-a always,exit -F arch=b64 -F dir=/etc/eperi/ -F perm=wa -F key=eperi
+
 ## eperi gateway
 -a always,exit -F arch=b32 -F dir=/opt/eperi/gateway/ -F perm=x -F key=eperi
 -a always,exit -F arch=b64 -F dir=/opt/eperi/gateway/ -F perm=x -F key=eperi
 
 -a always,exit -F arch=b32 -F dir=/home/eperi/ -F perm=x -F key=eperi
 -a always,exit -F arch=b64 -F dir=/home/eperi/ -F perm=x -F key=eperi
-
-## eperi
--a always,exit -F arch=b32 -F dir=/etc/eperi/ -F perm=wa -F key=eperi
--a always,exit -F arch=b64 -F dir=/etc/eperi/ -F perm=wa -F key=eperi
 
 ## eperi milter
 -a always,exit -F arch=b32 -F dir=/etc/eperi/milter/ -F perm=wa -F key=eperi
@@ -6272,6 +6253,25 @@
 ### Galera WSREP API provider library path
 -a always,exit -F arch=b32 -F path=/usr/lib/galera/libgalera_smm.so -F perm=x -F key=mysql
 -a always,exit -F arch=b64 -F path=/usr/lib/galera/libgalera_smm.so -F perm=x -F key=mysql
+
+# Axway
+## https://www.axway.com
+## Axway Secure Transport
+### https://www.axway.com/en/products/managed-file-transfer/securetransport
+-a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
+-a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
+-a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/conf/ -F perm=wa -F key=Axway_Secure_Transport_Configuration
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/var/logs/admin/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+-a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/var/logs/admin/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/var/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+-a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/var/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+
+-a always,exit -F arch=b32 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
+-a always,exit -F arch=b64 -F dir=/opt/axway/st/SecureTransport/tomcat/admin/logs/ -F perm=wa -F key=Axway_Secure_Transport_Logs
 
 ## Axway B2Bi
 ### https://www.axway.com/de/products/b2b-integration
