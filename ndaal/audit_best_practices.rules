@@ -6282,6 +6282,18 @@
 -a always,exit -F arch=b32 -F dir=/usr/bin/pveupgrade/ -F perm=x -F key=pve
 -a always,exit -F arch=b64 -F dir=/usr/bin/pveupgrade/ -F perm=x -F key=pve
 
+# Ceph Storage
+-a always,exit -F arch=b32 -F dir=/etc/ceph/ -F perm=wa -F key=Ceph
+-a always,exit -F arch=b64 -F dir=/etc/ceph/ -F perm=wa -F key=Ceph
+
+## On FreeBSD systems only, /usr/local/etc/ceph/$cluster.conf
+## https://docs.ceph.com/en/latest/rados/configuration/ceph-conf/
+-a always,exit -F arch=b32 -F dir=/usr/local/etc/ceph/ -F perm=wa -F key=Ceph
+-a always,exit -F arch=b64 -F dir=/usr/local/etc/ceph/ -F perm=wa -F key=Ceph
+
+-a always,exit -F arch=b32 -F dir=/var/log/ceph/ -F perm=wa -F key=Ceph
+-a always,exit -F arch=b64 -F dir=/var/log/ceph/ -F perm=wa -F key=Ceph
+
 # Axway
 ## https://www.axway.com
 ## Axway Secure Transport
