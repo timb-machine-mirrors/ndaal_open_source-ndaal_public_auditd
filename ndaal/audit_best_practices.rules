@@ -6276,6 +6276,12 @@
 -a always,exit -F arch=b32 -F path=/usr/lib/sysctl.d/pve-firewall.conf -F perm=wa -F key=pve
 -a always,exit -F arch=b64 -F path=/usr/lib/sysctl.d/pve-firewall.conf -F perm=wa -F key=pve
 
+-a always,exit -F arch=b32 -F dir=/usr/bin/pveupdate/ -F perm=x -F key=pve
+-a always,exit -F arch=b64 -F dir=/usr/bin/pveupdate/ -F perm=x -F key=pve
+
+-a always,exit -F arch=b32 -F dir=/usr/bin/pveupgrade/ -F perm=x -F key=pve
+-a always,exit -F arch=b64 -F dir=/usr/bin/pveupgrade/ -F perm=x -F key=pve
+
 # Axway
 ## https://www.axway.com
 ## Axway Secure Transport
