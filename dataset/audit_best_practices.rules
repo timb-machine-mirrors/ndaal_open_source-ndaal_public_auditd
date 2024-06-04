@@ -6254,6 +6254,28 @@
 -a always,exit -F arch=b32 -F path=/usr/lib/galera/libgalera_smm.so -F perm=x -F key=mysql
 -a always,exit -F arch=b64 -F path=/usr/lib/galera/libgalera_smm.so -F perm=x -F key=mysql
 
+# Proxmox VE
+-a always,exit -F arch=b32 -F path=/etc/default/pveproxy -F perm=wa -F key=pve
+-a always,exit -F arch=b64 -F path=/etc/default/pveproxy -F perm=wa -F key=pve
+
+-a always,exit -F arch=b32 -F path=/etc/sysctl.conf -F perm=wa -F key=pve
+-a always,exit -F arch=b64 -F path=/etc/sysctl.conf -F perm=wa -F key=pve
+
+-a always,exit -F arch=b32 -F path=/etc/sysctl.d/pve.conf -F perm=wa -F key=pve
+-a always,exit -F arch=b64 -F path=/etc/sysctl.d/pve.conf -F perm=wa -F key=pve
+
+-a always,exit -F arch=b32 -F path=/usr/lib/sysctl.d/10-pve-ct-inotify-limits.conf -F perm=wa -F key=pve
+-a always,exit -F arch=b64 -F path=/usr/lib/sysctl.d/10-pve-ct-inotify-limits.conf -F perm=wa -F key=pve
+
+-a always,exit -F arch=b32 -F path=/usr/lib/sysctl.d/50-pid-max.conf -F perm=wa -F key=pve
+-a always,exit -F arch=b64 -F path=/usr/lib/sysctl.d/50-pid-max.conf -F perm=wa -F key=pve
+
+-a always,exit -F arch=b32 -F path=/usr/lib/sysctl.d/protect-links.conf -F perm=wa -F key=pve
+-a always,exit -F arch=b64 -F path=/usr/lib/sysctl.d/protect-links.conf -F perm=wa -F key=pve
+
+-a always,exit -F arch=b32 -F path=/usr/lib/sysctl.d/pve-firewall.conf -F perm=wa -F key=pve
+-a always,exit -F arch=b64 -F path=/usr/lib/sysctl.d/pve-firewall.conf -F perm=wa -F key=pve
+
 # Axway
 ## https://www.axway.com
 ## Axway Secure Transport
