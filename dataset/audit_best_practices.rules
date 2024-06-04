@@ -6255,6 +6255,9 @@
 -a always,exit -F arch=b64 -F path=/usr/lib/galera/libgalera_smm.so -F perm=x -F key=mysql
 
 # Proxmox VE
+-a always,exit -F arch=b32 -F dir=/etc/pve/ -F perm=wa -F key=pve
+-a always,exit -F arch=b64 -F dir=/etc/pve/ -F perm=wa -F key=pve
+
 -a always,exit -F arch=b32 -F path=/etc/default/pveproxy -F perm=wa -F key=pve
 -a always,exit -F arch=b64 -F path=/etc/default/pveproxy -F perm=wa -F key=pve
 
@@ -6281,6 +6284,10 @@
 
 -a always,exit -F arch=b32 -F dir=/usr/bin/pveupgrade/ -F perm=x -F key=pve
 -a always,exit -F arch=b64 -F dir=/usr/bin/pveupgrade/ -F perm=x -F key=pve
+
+## ZFS
+-a always,exit -F arch=b32 -F path=/etc/pve/storage.cfg -F perm=wa -F key=pve
+-a always,exit -F arch=b64 -F path=/etc/pve/storage.cfg -F perm=wa -F key=pve
 
 # Ceph Storage
 -a always,exit -F arch=b32 -F dir=/etc/ceph/ -F perm=wa -F key=Ceph
