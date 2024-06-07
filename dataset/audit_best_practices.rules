@@ -6340,6 +6340,12 @@
 -a always,exit -F arch=b32 -F dir=/opt/axway/b2bi/Integrator/data/ -F perm=wa -F key=Axway_B2Bi_Logs
 -a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Integrator/data/ -F perm=wa -F key=Axway_B2Bi_Logs
 
+# RustDesk
+## hbbs - RustDesk ID/Rendezvous server
+## hbbr - RustDesk Relay server
+-a always,exit -F arch=b32 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
+-a always,exit -F arch=b64 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
+
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
 
