@@ -540,11 +540,23 @@
 -a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/docker.socket -F perm=wa -F key=docker
 
 ## docker-containerd
--a always,exit -F arch=b32 -F path=/usr/bin/docker-containerd -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F path=/usr/bin/docker-containerd -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/etc/containerd/config.toml -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/etc/containerd/config.toml -F perm=wa -F key=docker
 
--a always,exit -F arch=b32 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
--a always,exit -F arch=b64 -F path=/usr/sbin/docker-containerd -F perm=wa -F key=docker
+-a always,exit -F arch=b32 -F path=/var/lib/containerd/io.containerd.metadata.v1.bolt/meta.db -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/var/lib/containerd/io.containerd.metadata.v1.bolt/meta.db -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/metadata.db -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F path=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/metadata.db -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F dir=/var/run/containerd/io.containerd.runtime.v2.task/ -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F dir=/var/run/containerd/io.containerd.runtime.v2.task/ -F perm=wa -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/bin/docker-containerd -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/bin/docker-containerd -F perm=x -F key=docker
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/docker-containerd -F perm=x -F key=docker
+-a always,exit -F arch=b64 -F path=/usr/sbin/docker-containerd -F perm=x -F key=docker
 
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/docker-containerd -F perm=x -F key=docker
