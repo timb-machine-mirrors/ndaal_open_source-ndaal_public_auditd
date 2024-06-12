@@ -584,6 +584,9 @@
 # -a always,exit -F arch=b32 -F dir=/var/lib/docker/ -F perm=wa -F key=docker
 # -a always,exit -F arch=b64 -F dir=/var/lib/docker/ -F perm=wa -F key=docker
 
+-a always,exit -F arch=b32 -F dir=/var/lib/docker/containers/ -F perm=wa -F key=docker
+-a always,exit -F arch=b64 -F dir=/var/lib/docker/containers/ -F perm=wa -F key=docker
+
 -a always,exit -F arch=b32 -F dir=/etc/docker/ -F perm=wa -F key=docker
 -a always,exit -F arch=b64 -F dir=/etc/docker/ -F perm=wa -F key=docker
 
