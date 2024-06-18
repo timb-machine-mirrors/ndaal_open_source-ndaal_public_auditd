@@ -3277,6 +3277,11 @@
 -a always,exit -F arch=b32 -F path=/etc/zprofile -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 -a always,exit -F arch=b64 -F path=/etc/zprofile -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 
+# Web Server Activity
+## Change the number "33" to the ID of your WebServer user. Default: www-data:x:33:33
+-a always,exit -F arch=b32 -S execve -F euid=33 -F key=detect_execve_www
+-a always,exit -F arch=b64 -S execve -F euid=33 -F key=detect_execve_www
+
 ## Injection
 ### These rules watch for code injection by the ptrace facility.
 ### This could indicate someone trying to do something bad or just debugging
@@ -6242,6 +6247,12 @@
 -a always,exit -F arch=b64 -F path=/opt/eperi/milter/java/jre/bin/keytool -F perm=x -F key=eperi
 
 ## eperi postfix
+-a always,exit -F arch=b32 -F path=/etc/postfix/master.cf -F perm=wa -F key=eperi
+-a always,exit -F arch=b64 -F path=/etc/postfix/master.cf -F perm=wa -F key=eperi
+
+-a always,exit -F arch=b32 -F path=/etc/postfix/main.cf -F perm=wa -F key=eperi
+-a always,exit -F arch=b64 -F path=/etc/postfix/main.cf -F perm=wa -F key=eperi
+
 -a always,exit -F arch=b32 -F dir=/etc/postfix/ -F perm=wa -F key=eperi
 -a always,exit -F arch=b64 -F dir=/etc/postfix/ -F perm=wa -F key=eperi
 
@@ -6253,6 +6264,31 @@
 
 -a always,exit -F arch=b32 -F path=/etc/postfix/user_map.db -F perm=x -F key=eperi
 -a always,exit -F arch=b64 -F path=/etc/postfix/user_map.db -F perm=x -F key=eperi
+
+### eperi dkim
+-a always,exit -F arch=b32 -F path=/etc/opendkim.conf -F perm=wa -F key=dkim
+-a always,exit -F arch=b64 -F path=/etc/opendkim.conf -F perm=wa -F key=dkim
+
+-a always,exit -F arch=b32 -F path=/etc/default/opendkim -F perm=wa -F key=dkim
+-a always,exit -F arch=b64 -F path=/etc/default/opendkim -F perm=wa -F key=dkim
+
+-a always,exit -F arch=b32 -F dir=/etc/opendkim/ -F perm=wa -F key=dkim
+-a always,exit -F arch=b64 -F dir=/etc/opendkim/ -F perm=wa -F key=dkim
+
+-a always,exit -F arch=b32 -F path=/etc/opendkim/TrustedHosts -F perm=wa -F key=dkim
+-a always,exit -F arch=b64 -F path=/etc/opendkim/TrustedHosts -F perm=wa -F key=dkim
+
+-a always,exit -F arch=b32 -F path=/etc/opendkim/KeyTable -F perm=wa -F key=dkim
+-a always,exit -F arch=b64 -F path=/etc/opendkim/KeyTable -F perm=wa -F key=dkim
+
+-a always,exit -F arch=b32 -F path=/etc/opendkim/SigningTable -F perm=wa -F key=dkim
+-a always,exit -F arch=b64 -F path=/etc/opendkim/SigningTable -F perm=wa -F key=dkim
+
+-a always,exit -F arch=b32 -F dir=/etc/opendkim/keys/ -F perm=wa -F key=dkim
+-a always,exit -F arch=b64 -F dir=/etc/opendkim/keys/ -F perm=wa -F key=dkim
+
+-a always,exit -F arch=b32 -F dir=/etc/dkimkeys/ -F perm=wa -F key=dkim
+-a always,exit -F arch=b64 -F dir=/etc/dkimkeys/ -F perm=wa -F key=dkim
 
 ## eperi mariadb
 -a always,exit -F arch=b32 -F dir=/etc/mysql/conf.d/ -F perm=wa -F key=mysql
