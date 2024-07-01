@@ -6227,6 +6227,67 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/haproxy -F perm=x -F key=haproxy
 -a always,exit -F arch=b64 -F path=/usr/sbin/haproxy -F perm=x -F key=haproxy
 
+# pacemaker
+## pacemaker-common
+-a always,exit -F arch=b32 -F path=/etc/sysconfig/pacemaker -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/pacemaker -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F path=/etc/default/pacemaker -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/default/pacemaker -F perm=wa -F key=pacemaker
+
+## pacemaker corosync
+-a always,exit -F arch=b32 -F path=/etc/corosync/corosync.conf -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/corosync/corosync.conf -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F path=/etc/default/corosync -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/default/corosync -F perm=wa -F key=pacemaker
+
+## pacemaker cluster manager
+-a always,exit -F arch=b32 -F path=/etc/crm/crm.conf -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/crm/crm.conf -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F path=/etc/crm/profiles.yml -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/crm/profiles.yml -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F dir=/etc/crm/ -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F dir=/etc/crm/ -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/crm/ -F perm=x -F key=pacemaker
+-a always,exit -F arch=b64 -F dir=/usr/sbin/crm/ -F perm=x -F key=pacemaker
+
+-a always,exit -F arch=b32 -F dir=/usr/share/crmsh/scripts/ -F perm=x -F key=pacemaker
+-a always,exit -F arch=b64 -F dir=/usr/share/crmsh/scripts/ -F perm=x -F key=pacemaker
+
+## pacemaker pcs
+-a always,exit -F arch=b32 -F path=/etc/default/pcsd -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/default/pcsd -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F path=/etc/pam.d/pcsd -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/pam.d/pcsd -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/pcs/ -F perm=x -F key=pacemaker
+-a always,exit -F arch=b64 -F dir=/usr/sbin/pcs/ -F perm=x -F key=pacemaker
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/pcsd/ -F perm=x -F key=pacemaker
+-a always,exit -F arch=b64 -F dir=/usr/sbin/pcsd/ -F perm=x -F key=pacemaker
+
+# mysql
+-a always,exit -F arch=b32 -F path=/etc/my.cnf -F perm=wa -F key=mysql
+-a always,exit -F arch=b64 -F path=/etc/my.cnf -F perm=wa -F key=mysql
+
+-a always,exit -F arch=b32 -F path=/etc/mysql/my.cnf -F perm=wa -F key=mysql
+-a always,exit -F arch=b64 -F path=/etc/mysql/my.cnf -F perm=wa -F key=mysql
+
+-a always,exit -F arch=b32 -F dir=/etc/mysql/ -F perm=wa -F key=mysql
+-a always,exit -F arch=b64 -F dir=/etc/mysql/ -F perm=wa -F key=mysql
+
+# PostgreSQL
+-a always,exit -F arch=b32 -F dir=/etc/postgresql/ -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F dir=/etc/postgresql/ -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/var/lib/pgsql/data/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/var/lib/pgsql/data/postgresql.conf -F perm=wa -F key=postgresql
+
 # eperi components
 ## eperi
 -a always,exit -F arch=b32 -F dir=/etc/eperi/ -F perm=wa -F key=eperi
