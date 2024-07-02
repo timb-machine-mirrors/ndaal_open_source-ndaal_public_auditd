@@ -6212,6 +6212,9 @@
 -a always,exit -F arch=b32 -F dir=/etc/default/haproxy/ -F perm=wa -F key=haproxy
 -a always,exit -F arch=b64 -F dir=/etc/default/haproxy/ -F perm=wa -F key=haproxy
 
+-a always,exit -F arch=b32 -F dir=/etc/haproxy/ -F perm=wa -F key=haproxy
+-a always,exit -F arch=b64 -F dir=/etc/haproxy/ -F perm=wa -F key=haproxy
+
 -a always,exit -F arch=b32 -F path=/etc/rsyslog.d/49-haproxy.conf -F perm=wa -F key=haproxy
 -a always,exit -F arch=b64 -F path=/etc/rsyslog.d/49-haproxy.conf -F perm=wa -F key=haproxy
 
@@ -6287,6 +6290,25 @@
 
 -a always,exit -F arch=b32 -F path=/var/lib/pgsql/data/postgresql.conf -F perm=wa -F key=postgresql
 -a always,exit -F arch=b64 -F path=/var/lib/pgsql/data/postgresql.conf -F perm=wa -F key=postgresql
+
+# coredns
+-a always,exit -F arch=b32 -F path=/etc/coredns/Corefile -F perm=wa -F key=coredns
+-a always,exit -F arch=b64 -F path=/etc/coredns/Corefile -F perm=wa -F key=coredns
+
+-a always,exit -F arch=b32 -F path=/etc/coredns/ca.pem -F perm=wa -F key=coredns
+-a always,exit -F arch=b64 -F path=/etc/coredns/ca.pem -F perm=wa -F key=coredns
+
+-a always,exit -F arch=b32 -F dir=/etc/coredns/ -F perm=wa -F key=coredns
+-a always,exit -F arch=b64 -F dir=/etc/coredns/ -F perm=wa -F key=coredns
+
+-a always,exit -F arch=b32 -F path=/etc/systemd/system/coredns.service -F perm=wa -F key=coredns
+-a always,exit -F arch=b64 -F path=/etc/systemd/system/coredns.service -F perm=wa -F key=coredns
+
+-a always,exit -F arch=b32 -F path=/etc/resolved.conf -F perm=wa -F key=dns
+-a always,exit -F arch=b64 -F path=/etc/resolved.conf -F perm=wa -F key=dns
+
+-a always,exit -F arch=b32 -F path=/etc/systemd/resolved.conf -F perm=wa -F key=dns
+-a always,exit -F arch=b64 -F path=/etc/systemd/resolved.conf -F perm=wa -F key=dns
 
 # eperi components
 ## eperi
