@@ -6388,6 +6388,11 @@
 -a always,exit -F arch=b32 -F path=/usr/lib/galera/libgalera_smm.so -F perm=x -F key=mysql
 -a always,exit -F arch=b64 -F path=/usr/lib/galera/libgalera_smm.so -F perm=x -F key=mysql
 
+# kanidm
+## https://kanidm.com/
+-a always,exit -F arch=b32 -F dir=/etc/kanidm/ -F perm=wa -F key=kanidm
+-a always,exit -F arch=b64 -F dir=/etc/kanidm/ -F perm=wa -F key=kanidm
+
 # Proxmox VE
 -a always,exit -F arch=b32 -F dir=/etc/pve/ -F perm=wa -F key=pve
 -a always,exit -F arch=b64 -F dir=/etc/pve/ -F perm=wa -F key=pve
