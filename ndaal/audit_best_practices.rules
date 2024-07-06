@@ -6002,6 +6002,21 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/apachectl -F perm=x -F key=apache2
 
 # Java
+-a always,exit -F arch=b32 -F path=/etc/java/java.conf -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F path=/etc/java/java.conf -F perm=wa -F key=java
+
+-a always,exit -F arch=b32 -F path=/etc/java/javac.conf -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F path=/etc/java/javac.conf -F perm=wa -F key=java
+
+-a always,exit -F arch=b32 -F dir=/etc/java/ -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F dir=/etc/java/ -F perm=wa -F key=java
+
+-a always,exit -F arch=b32 -F path=/etc/.java/java.conf -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F path=/etc/.java/java.conf -F perm=wa -F key=java
+
+-a always,exit -F arch=b32 -F path=/etc/.java/javac.conf -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F path=/etc/.java/javac.conf -F perm=wa -F key=java
+
 -a always,exit -F arch=b32 -F dir=/etc/.java/ -F perm=wa -F key=java
 -a always,exit -F arch=b64 -F dir=/etc/.java/ -F perm=wa -F key=java
 
@@ -6016,8 +6031,43 @@
 -a always,exit -F arch=b64 -F dir=/Library/Java/JavaVirtualMachines/ -F perm=wa -F key=java
 
 # openvpn
+-a always,exit -F arch=b32 -F path=/etc/openvpn/openvpn.conf -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/openvpn.conf -F perm=wa -F key=openvpn
+
+-a always,exit -F arch=b32 -F path=/etc/openvpn/server.conf -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/server.conf -F perm=wa -F key=openvpn
+
+-a always,exit -F arch=b32 -F path=/etc/openvpn/client.conf -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/client.conf -F perm=wa -F key=openvpn
+
+## This file contains the Certificate Authority (CA) certificate.
+-a always,exit -F arch=b32 -F path=/etc/openvpn/ca.crt -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/ca.crt -F perm=wa -F key=openvpn
+
+## This file contains the server certificate.
+-a always,exit -F arch=b32 -F path=/etc/openvpn/server.crt -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/server.crt -F perm=wa -F key=openvpn
+
+## This file contains the server private key.
+-a always,exit -F arch=b32 -F path=/etc/openvpn/server.key -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/server.key -F perm=wa -F key=openvpn
+
+## This file contains the client certificate.
+-a always,exit -F arch=b32 -F path=/etc/openvpn/client.crt -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/client.crt -F perm=wa -F key=openvpn
+
+## This file contains the client private key.
+-a always,exit -F arch=b32 -F path=/etc/openvpn/client.key -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/client.key -F perm=wa -F key=openvpn
+
 -a always,exit -F arch=b32 -F dir=/etc/openvpn/ -F perm=wa -F key=openvpn
 -a always,exit -F arch=b64 -F dir=/etc/openvpn/ -F perm=wa -F key=openvpn
+
+-a always,exit -F arch=b32 -F dir=/etc/openvpn/easy-rsa/ -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F dir=/etc/openvpn/easy-rsa/ -F perm=wa -F key=openvpn
+
+-a always,exit -F arch=b32 -F dir=/etc/openvpn/easy-rsa/keys/ -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F dir=/etc/openvpn/easy-rsa/keys/ -F perm=wa -F key=openvpn
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/openvpn -F perm=x -F key=openvpn
 -a always,exit -F arch=b64 -F path=/usr/sbin/openvpn -F perm=x -F key=openvpn
@@ -6025,6 +6075,12 @@
 # wireguard
 -a always,exit -F arch=b32 -F path=/etc/wireguard/wg0.conf -F perm=wa -F key=wireguard
 -a always,exit -F arch=b64 -F path=/etc/wireguard/wg0.conf -F perm=wa -F key=wireguard
+
+-a always,exit -F arch=b32 -F path=/etc/wireguard/wg1.conf -F perm=wa -F key=wireguard
+-a always,exit -F arch=b64 -F path=/etc/wireguard/wg1.conf -F perm=wa -F key=wireguard
+
+-a always,exit -F arch=b32 -F path=/etc/wireguard/wg2.conf -F perm=wa -F key=wireguard
+-a always,exit -F arch=b64 -F path=/etc/wireguard/wg2.conf -F perm=wa -F key=wireguard
 
 -a always,exit -F arch=b32 -F path=/etc/wireguard/wg-client.conf -F perm=wa -F key=wireguard
 -a always,exit -F arch=b64 -F path=/etc/wireguard/wg-client.conf -F perm=wa -F key=wireguard
