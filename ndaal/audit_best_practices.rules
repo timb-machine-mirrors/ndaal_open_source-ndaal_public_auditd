@@ -5948,11 +5948,65 @@
 
 # nagios
 ## https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/3/en/configmain.html
+-a always,exit -F arch=b32 -F path=/etc/nagios/nagios.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/nagios.cfg -F perm=wa -F key=nagios
+
+-a always,exit -F arch=b32 -F path=/etc/nagios/cgi.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/cgi.cfg -F perm=wa -F key=nagios
+
+-a always,exit -F arch=b32 -F dir=/etc/nagios/ -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F dir=/etc/nagios/ -F perm=wa -F key=nagios
+
 -a always,exit -F arch=b32 -F dir=/usr/local/nagios/etc/ -F perm=wa -F key=nagios
 -a always,exit -F arch=b64 -F dir=/usr/local/nagios/etc/ -F perm=wa -F key=nagios
 
+## nagios Plugin configuration files:
+-a always,exit -F arch=b32 -F dir=/etc/nagios/plugins/ -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F dir=/etc/nagios/plugins/ -F perm=wa -F key=nagios
+
+-a always,exit -F arch=b32 -F dir=/etc/nagios/plugins/config/ -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F dir=/etc/nagios/plugins/config/ -F perm=wa -F key=nagios
+
+## nagios Object configuration files:
+### This file contains the configuration settings for Nagios commands.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/commands.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/commands.cfg -F perm=wa -F key=nagios
+
+### This file contains the configuration settings for Nagios contacts.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/contacts.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/contacts.cfg -F perm=wa -F key=nagios
+
+### This file contains the configuration settings for Nagios host groups.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/hostgroups.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/hostgroups.cfg -F perm=wa -F key=nagios
+
+### This file contains the configuration settings for Nagios hosts.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/hosts.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/hosts.cfg -F perm=wa -F key=nagios
+
+### This file contains the configuration settings for Nagios services.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/services.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/services.cfg -F perm=wa -F key=nagios
+
+### This file contains the configuration settings for Nagios time periods.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/timeperiods.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/timeperiods.cfg -F perm=wa -F key=nagios
+
+### This directory contains configuration files for Nagios objects, such as hosts, services, contacts, and commands.
+-a always,exit -F arch=b32 -F dir=/etc/nagios/objects/ -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F dir=/etc/nagios/objects/ -F perm=wa -F key=nagios
+
 # checkmk
 ## https://docs.checkmk.com/latest/en/cmc_files.html
+-a always,exit -F arch=b32 -F path=/etc/checkmk/main.mk -F perm=wa -F key=checkmk
+-a always,exit -F arch=b64 -F path=/etc/checkmk/main.mk -F perm=wa -F key=checkmk
+
+-a always,exit -F arch=b32 -F path=/etc/checkmk/multisite.mk -F perm=wa -F key=checkmk
+-a always,exit -F arch=b64 -F path=/etc/checkmk/multisite.mk -F perm=wa -F key=checkmk
+
+-a always,exit -F arch=b32 -F dir=/etc/checkmk/ -F perm=wa -F key=checkmk
+-a always,exit -F arch=b64 -F dir=/etc/checkmk/ -F perm=wa -F key=checkmk 
+
 -a always,exit -F arch=b32 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk
 -a always,exit -F arch=b64 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk 
 
