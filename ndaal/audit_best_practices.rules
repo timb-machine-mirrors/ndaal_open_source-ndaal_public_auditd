@@ -6032,15 +6032,60 @@
 -a always,exit -F arch=b32 -F dir=/etc/wireguard/ -F perm=wa -F key=wireguard
 -a always,exit -F arch=b64 -F dir=/etc/wireguard/ -F perm=wa -F key=wireguard
 
-# ipsec
+# IPsec (Internet Protocol Security)
 -a always,exit -F arch=b32 -F path=/etc/ipsec.conf -F perm=wa -F key=ipsec
 -a always,exit -F arch=b64 -F path=/etc/ipsec.conf -F perm=wa -F key=ipsec
 
--a always,exit -F arch=b32 -F path=/etc/ipsec.d/certs -F perm=wa -F key=ipsec
--a always,exit -F arch=b64 -F path=/etc/ipsec.d/certs -F perm=wa -F key=ipsec
+-a always,exit -F arch=b32 -F path=/etc/ipsec.secrets -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/ipsec.secrets -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/ipsec.d/certs/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/ipsec.d/certs/ -F perm=wa -F key=ipsec
 
 -a always,exit -F arch=b32 -F dir=/etc/ipsec.d/ -F perm=wa -F key=ipsec
 -a always,exit -F arch=b64 -F dir=/etc/ipsec.d/ -F perm=wa -F key=ipsec
+
+## StrongSwan
+-a always,exit -F arch=b32 -F path=/etc/strongswan/strongswan.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/strongswan/strongswan.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/strongswan/strongswan.d/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/strongswan/strongswan.d/ -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/strongswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/strongswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/strongswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/strongswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
+
+## Openswan
+-a always,exit -F arch=b32 -F path=/etc/openswan/openswan.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/openswan/openswan.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F path=/etc/openswan/ipsec.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/openswan/ipsec.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/openswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/openswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/openswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/openswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
+
+## Libreswan (a fork of Openswan)
+-a always,exit -F arch=b32 -F path=/etc/libreswan/libreswan.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/libreswan/libreswan.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F path=/etc/libreswan/ipsec.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/libreswan/ipsec.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/libreswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/libreswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/libreswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/libreswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
 
 # nginx
 ## https://docs.nginx.com/nginx/admin-guide/basic-functionality/managing-configuration-files/
