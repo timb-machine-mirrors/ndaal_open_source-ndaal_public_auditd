@@ -251,7 +251,7 @@
 ### 10.5.5 Use file-integrity monitoring or change-detection software on logs
 ### -a always,exit -F dir=/var/log/audit/ -F perm=wa -F key=10.5.5-modification-audit
 
--a always,exit -F arch=b32 -F dir=/var/log/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F dir=/var/log/audit/ -F perm= wra-F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/var/log/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
 
 #### macOS
@@ -6385,6 +6385,21 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/haproxy -F perm=x -F key=haproxy
 -a always,exit -F arch=b64 -F path=/usr/sbin/haproxy -F perm=x -F key=haproxy
+
+# OpenXPKI
+## https://github.com/openxpki/openxpki-config/tree/community
+-a always,exit -F arch=b32 -F path=/etc/sysconfig/pacemaker -F perm=wa -F key=openxpki
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/pacemaker -F perm=wa -F key=openxpki
+
+
+-a always,exit -F arch=b32 -F dir=/etc/openxpki/local/ -F perm=wra -F key=openxpki
+-a always,exit -F arch=b64 -F dir=/etc/openxpki/local/ -F perm=wra -F key=openxpki
+
+-a always,exit -F arch=b32 -F dir=/etc/openxpki/ -F perm=wa -F key=openxpki
+-a always,exit -F arch=b64 -F dir=/etc/openxpki/ -F perm=wa -F key=openxpki
+
+-a always,exit -F arch=b32 -F path=/home/pkiadm/userdb.yaml  -F perm=wa -F key=openxpki
+-a always,exit -F arch=b64 -F path=/home/pkiadm/userdb.yaml  -F perm=wa -F key=openxpki
 
 # pacemaker
 ## pacemaker-common
