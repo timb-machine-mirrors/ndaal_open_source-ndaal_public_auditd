@@ -251,7 +251,7 @@
 ### 10.5.5 Use file-integrity monitoring or change-detection software on logs
 ### -a always,exit -F dir=/var/log/audit/ -F perm=wa -F key=10.5.5-modification-audit
 
--a always,exit -F arch=b32 -F dir=/var/log/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F dir=/var/log/audit/ -F perm= wra-F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/var/log/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
 
 #### macOS
@@ -1191,6 +1191,7 @@
 #-a exit,never -F arch=b64 -F dir=/etc/vmware-tools/ -S fork -F success=0 -F subj_type=initrc_t -F exit=-2 -F key=VMware_tools
 
 ## High Volume Event Filter (especially on Linux Workstations)
+### https://github.com/bfuzzy1/auditd-attack/blob/master/auditd-attack/auditd-attack.rules
 
 -a never,exit -F arch=b32 -F dir=/dev/shm/ -F key=sharedmemaccess
 -a never,exit -F arch=b64 -F dir=/dev/shm/ -F key=sharedmemaccess
@@ -5947,11 +5948,65 @@
 
 # nagios
 ## https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/3/en/configmain.html
+-a always,exit -F arch=b32 -F path=/etc/nagios/nagios.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/nagios.cfg -F perm=wa -F key=nagios
+
+-a always,exit -F arch=b32 -F path=/etc/nagios/cgi.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/cgi.cfg -F perm=wa -F key=nagios
+
+-a always,exit -F arch=b32 -F dir=/etc/nagios/ -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F dir=/etc/nagios/ -F perm=wa -F key=nagios
+
 -a always,exit -F arch=b32 -F dir=/usr/local/nagios/etc/ -F perm=wa -F key=nagios
 -a always,exit -F arch=b64 -F dir=/usr/local/nagios/etc/ -F perm=wa -F key=nagios
 
+## nagios Plugin configuration files:
+-a always,exit -F arch=b32 -F dir=/etc/nagios/plugins/ -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F dir=/etc/nagios/plugins/ -F perm=wa -F key=nagios
+
+-a always,exit -F arch=b32 -F dir=/etc/nagios/plugins/config/ -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F dir=/etc/nagios/plugins/config/ -F perm=wa -F key=nagios
+
+## nagios Object configuration files:
+### This file contains the configuration settings for Nagios commands.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/commands.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/commands.cfg -F perm=wa -F key=nagios
+
+### This file contains the configuration settings for Nagios contacts.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/contacts.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/contacts.cfg -F perm=wa -F key=nagios
+
+### This file contains the configuration settings for Nagios host groups.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/hostgroups.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/hostgroups.cfg -F perm=wa -F key=nagios
+
+### This file contains the configuration settings for Nagios hosts.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/hosts.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/hosts.cfg -F perm=wa -F key=nagios
+
+### This file contains the configuration settings for Nagios services.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/services.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/services.cfg -F perm=wa -F key=nagios
+
+### This file contains the configuration settings for Nagios time periods.
+-a always,exit -F arch=b32 -F path=/etc/nagios/objects/timeperiods.cfg -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F path=/etc/nagios/objects/timeperiods.cfg -F perm=wa -F key=nagios
+
+### This directory contains configuration files for Nagios objects, such as hosts, services, contacts, and commands.
+-a always,exit -F arch=b32 -F dir=/etc/nagios/objects/ -F perm=wa -F key=nagios
+-a always,exit -F arch=b64 -F dir=/etc/nagios/objects/ -F perm=wa -F key=nagios
+
 # checkmk
 ## https://docs.checkmk.com/latest/en/cmc_files.html
+-a always,exit -F arch=b32 -F path=/etc/checkmk/main.mk -F perm=wa -F key=checkmk
+-a always,exit -F arch=b64 -F path=/etc/checkmk/main.mk -F perm=wa -F key=checkmk
+
+-a always,exit -F arch=b32 -F path=/etc/checkmk/multisite.mk -F perm=wa -F key=checkmk
+-a always,exit -F arch=b64 -F path=/etc/checkmk/multisite.mk -F perm=wa -F key=checkmk
+
+-a always,exit -F arch=b32 -F dir=/etc/checkmk/ -F perm=wa -F key=checkmk
+-a always,exit -F arch=b64 -F dir=/etc/checkmk/ -F perm=wa -F key=checkmk 
+
 -a always,exit -F arch=b32 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk
 -a always,exit -F arch=b64 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk 
 
@@ -6001,6 +6056,21 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/apachectl -F perm=x -F key=apache2
 
 # Java
+-a always,exit -F arch=b32 -F path=/etc/java/java.conf -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F path=/etc/java/java.conf -F perm=wa -F key=java
+
+-a always,exit -F arch=b32 -F path=/etc/java/javac.conf -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F path=/etc/java/javac.conf -F perm=wa -F key=java
+
+-a always,exit -F arch=b32 -F dir=/etc/java/ -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F dir=/etc/java/ -F perm=wa -F key=java
+
+-a always,exit -F arch=b32 -F path=/etc/.java/java.conf -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F path=/etc/.java/java.conf -F perm=wa -F key=java
+
+-a always,exit -F arch=b32 -F path=/etc/.java/javac.conf -F perm=wa -F key=java
+-a always,exit -F arch=b64 -F path=/etc/.java/javac.conf -F perm=wa -F key=java
+
 -a always,exit -F arch=b32 -F dir=/etc/.java/ -F perm=wa -F key=java
 -a always,exit -F arch=b64 -F dir=/etc/.java/ -F perm=wa -F key=java
 
@@ -6015,8 +6085,43 @@
 -a always,exit -F arch=b64 -F dir=/Library/Java/JavaVirtualMachines/ -F perm=wa -F key=java
 
 # openvpn
+-a always,exit -F arch=b32 -F path=/etc/openvpn/openvpn.conf -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/openvpn.conf -F perm=wa -F key=openvpn
+
+-a always,exit -F arch=b32 -F path=/etc/openvpn/server.conf -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/server.conf -F perm=wa -F key=openvpn
+
+-a always,exit -F arch=b32 -F path=/etc/openvpn/client.conf -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/client.conf -F perm=wa -F key=openvpn
+
+## This file contains the Certificate Authority (CA) certificate.
+-a always,exit -F arch=b32 -F path=/etc/openvpn/ca.crt -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/ca.crt -F perm=wa -F key=openvpn
+
+## This file contains the server certificate.
+-a always,exit -F arch=b32 -F path=/etc/openvpn/server.crt -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/server.crt -F perm=wa -F key=openvpn
+
+## This file contains the server private key.
+-a always,exit -F arch=b32 -F path=/etc/openvpn/server.key -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/server.key -F perm=wa -F key=openvpn
+
+## This file contains the client certificate.
+-a always,exit -F arch=b32 -F path=/etc/openvpn/client.crt -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/client.crt -F perm=wa -F key=openvpn
+
+## This file contains the client private key.
+-a always,exit -F arch=b32 -F path=/etc/openvpn/client.key -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F path=/etc/openvpn/client.key -F perm=wa -F key=openvpn
+
 -a always,exit -F arch=b32 -F dir=/etc/openvpn/ -F perm=wa -F key=openvpn
 -a always,exit -F arch=b64 -F dir=/etc/openvpn/ -F perm=wa -F key=openvpn
+
+-a always,exit -F arch=b32 -F dir=/etc/openvpn/easy-rsa/ -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F dir=/etc/openvpn/easy-rsa/ -F perm=wa -F key=openvpn
+
+-a always,exit -F arch=b32 -F dir=/etc/openvpn/easy-rsa/keys/ -F perm=wa -F key=openvpn
+-a always,exit -F arch=b64 -F dir=/etc/openvpn/easy-rsa/keys/ -F perm=wa -F key=openvpn
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/openvpn -F perm=x -F key=openvpn
 -a always,exit -F arch=b64 -F path=/usr/sbin/openvpn -F perm=x -F key=openvpn
@@ -6025,21 +6130,72 @@
 -a always,exit -F arch=b32 -F path=/etc/wireguard/wg0.conf -F perm=wa -F key=wireguard
 -a always,exit -F arch=b64 -F path=/etc/wireguard/wg0.conf -F perm=wa -F key=wireguard
 
+-a always,exit -F arch=b32 -F path=/etc/wireguard/wg1.conf -F perm=wa -F key=wireguard
+-a always,exit -F arch=b64 -F path=/etc/wireguard/wg1.conf -F perm=wa -F key=wireguard
+
+-a always,exit -F arch=b32 -F path=/etc/wireguard/wg2.conf -F perm=wa -F key=wireguard
+-a always,exit -F arch=b64 -F path=/etc/wireguard/wg2.conf -F perm=wa -F key=wireguard
+
 -a always,exit -F arch=b32 -F path=/etc/wireguard/wg-client.conf -F perm=wa -F key=wireguard
 -a always,exit -F arch=b64 -F path=/etc/wireguard/wg-client.conf -F perm=wa -F key=wireguard
 
 -a always,exit -F arch=b32 -F dir=/etc/wireguard/ -F perm=wa -F key=wireguard
 -a always,exit -F arch=b64 -F dir=/etc/wireguard/ -F perm=wa -F key=wireguard
 
-# ipsec
+# IPsec (Internet Protocol Security)
 -a always,exit -F arch=b32 -F path=/etc/ipsec.conf -F perm=wa -F key=ipsec
 -a always,exit -F arch=b64 -F path=/etc/ipsec.conf -F perm=wa -F key=ipsec
 
--a always,exit -F arch=b32 -F path=/etc/ipsec.d/certs -F perm=wa -F key=ipsec
--a always,exit -F arch=b64 -F path=/etc/ipsec.d/certs -F perm=wa -F key=ipsec
+-a always,exit -F arch=b32 -F path=/etc/ipsec.secrets -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/ipsec.secrets -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/ipsec.d/certs/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/ipsec.d/certs/ -F perm=wa -F key=ipsec
 
 -a always,exit -F arch=b32 -F dir=/etc/ipsec.d/ -F perm=wa -F key=ipsec
 -a always,exit -F arch=b64 -F dir=/etc/ipsec.d/ -F perm=wa -F key=ipsec
+
+## StrongSwan
+-a always,exit -F arch=b32 -F path=/etc/strongswan/strongswan.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/strongswan/strongswan.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/strongswan/strongswan.d/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/strongswan/strongswan.d/ -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/strongswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/strongswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/strongswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/strongswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
+
+## Openswan
+-a always,exit -F arch=b32 -F path=/etc/openswan/openswan.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/openswan/openswan.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F path=/etc/openswan/ipsec.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/openswan/ipsec.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/openswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/openswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/openswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/openswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
+
+## Libreswan (a fork of Openswan)
+-a always,exit -F arch=b32 -F path=/etc/libreswan/libreswan.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/libreswan/libreswan.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F path=/etc/libreswan/ipsec.conf -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F path=/etc/libreswan/ipsec.conf -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/libreswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/libreswan/ipsec.d/cacerts/ -F perm=wa -F key=ipsec
+
+-a always,exit -F arch=b32 -F dir=/etc/libreswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
+-a always,exit -F arch=b64 -F dir=/etc/libreswan/ipsec.d/certs/ -F perm=wa -F key=ipsec
 
 # nginx
 ## https://docs.nginx.com/nginx/admin-guide/basic-functionality/managing-configuration-files/
@@ -6212,6 +6368,9 @@
 -a always,exit -F arch=b32 -F dir=/etc/default/haproxy/ -F perm=wa -F key=haproxy
 -a always,exit -F arch=b64 -F dir=/etc/default/haproxy/ -F perm=wa -F key=haproxy
 
+-a always,exit -F arch=b32 -F dir=/etc/haproxy/ -F perm=wa -F key=haproxy
+-a always,exit -F arch=b64 -F dir=/etc/haproxy/ -F perm=wa -F key=haproxy
+
 -a always,exit -F arch=b32 -F path=/etc/rsyslog.d/49-haproxy.conf -F perm=wa -F key=haproxy
 -a always,exit -F arch=b64 -F path=/etc/rsyslog.d/49-haproxy.conf -F perm=wa -F key=haproxy
 
@@ -6226,6 +6385,101 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/haproxy -F perm=x -F key=haproxy
 -a always,exit -F arch=b64 -F path=/usr/sbin/haproxy -F perm=x -F key=haproxy
+
+# OpenXPKI
+## https://github.com/openxpki/openxpki-config/tree/community
+-a always,exit -F arch=b32 -F path=/etc/sysconfig/pacemaker -F perm=wa -F key=openxpki
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/pacemaker -F perm=wa -F key=openxpki
+
+
+-a always,exit -F arch=b32 -F dir=/etc/openxpki/local/ -F perm=wra -F key=openxpki
+-a always,exit -F arch=b64 -F dir=/etc/openxpki/local/ -F perm=wra -F key=openxpki
+
+-a always,exit -F arch=b32 -F dir=/etc/openxpki/ -F perm=wa -F key=openxpki
+-a always,exit -F arch=b64 -F dir=/etc/openxpki/ -F perm=wa -F key=openxpki
+
+-a always,exit -F arch=b32 -F path=/home/pkiadm/userdb.yaml  -F perm=wa -F key=openxpki
+-a always,exit -F arch=b64 -F path=/home/pkiadm/userdb.yaml  -F perm=wa -F key=openxpki
+
+# pacemaker
+## pacemaker-common
+-a always,exit -F arch=b32 -F path=/etc/sysconfig/pacemaker -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/pacemaker -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F path=/etc/default/pacemaker -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/default/pacemaker -F perm=wa -F key=pacemaker
+
+## pacemaker corosync
+-a always,exit -F arch=b32 -F path=/etc/corosync/corosync.conf -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/corosync/corosync.conf -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F path=/etc/default/corosync -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/default/corosync -F perm=wa -F key=pacemaker
+
+## pacemaker cluster manager
+-a always,exit -F arch=b32 -F path=/etc/crm/crm.conf -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/crm/crm.conf -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F path=/etc/crm/profiles.yml -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/crm/profiles.yml -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F dir=/etc/crm/ -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F dir=/etc/crm/ -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/crm/ -F perm=x -F key=pacemaker
+-a always,exit -F arch=b64 -F dir=/usr/sbin/crm/ -F perm=x -F key=pacemaker
+
+-a always,exit -F arch=b32 -F dir=/usr/share/crmsh/scripts/ -F perm=x -F key=pacemaker
+-a always,exit -F arch=b64 -F dir=/usr/share/crmsh/scripts/ -F perm=x -F key=pacemaker
+
+## pacemaker pcs
+-a always,exit -F arch=b32 -F path=/etc/default/pcsd -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/default/pcsd -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F path=/etc/pam.d/pcsd -F perm=wa -F key=pacemaker
+-a always,exit -F arch=b64 -F path=/etc/pam.d/pcsd -F perm=wa -F key=pacemaker
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/pcs/ -F perm=x -F key=pacemaker
+-a always,exit -F arch=b64 -F dir=/usr/sbin/pcs/ -F perm=x -F key=pacemaker
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/pcsd/ -F perm=x -F key=pacemaker
+-a always,exit -F arch=b64 -F dir=/usr/sbin/pcsd/ -F perm=x -F key=pacemaker
+
+# mysql
+-a always,exit -F arch=b32 -F path=/etc/my.cnf -F perm=wa -F key=mysql
+-a always,exit -F arch=b64 -F path=/etc/my.cnf -F perm=wa -F key=mysql
+
+-a always,exit -F arch=b32 -F path=/etc/mysql/my.cnf -F perm=wa -F key=mysql
+-a always,exit -F arch=b64 -F path=/etc/mysql/my.cnf -F perm=wa -F key=mysql
+
+-a always,exit -F arch=b32 -F dir=/etc/mysql/ -F perm=wa -F key=mysql
+-a always,exit -F arch=b64 -F dir=/etc/mysql/ -F perm=wa -F key=mysql
+
+# PostgreSQL
+-a always,exit -F arch=b32 -F dir=/etc/postgresql/ -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F dir=/etc/postgresql/ -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/var/lib/pgsql/data/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/var/lib/pgsql/data/postgresql.conf -F perm=wa -F key=postgresql
+
+# coredns
+-a always,exit -F arch=b32 -F path=/etc/coredns/Corefile -F perm=wa -F key=coredns
+-a always,exit -F arch=b64 -F path=/etc/coredns/Corefile -F perm=wa -F key=coredns
+
+-a always,exit -F arch=b32 -F path=/etc/coredns/ca.pem -F perm=wa -F key=coredns
+-a always,exit -F arch=b64 -F path=/etc/coredns/ca.pem -F perm=wa -F key=coredns
+
+-a always,exit -F arch=b32 -F dir=/etc/coredns/ -F perm=wa -F key=coredns
+-a always,exit -F arch=b64 -F dir=/etc/coredns/ -F perm=wa -F key=coredns
+
+-a always,exit -F arch=b32 -F path=/etc/systemd/system/coredns.service -F perm=wa -F key=coredns
+-a always,exit -F arch=b64 -F path=/etc/systemd/system/coredns.service -F perm=wa -F key=coredns
+
+-a always,exit -F arch=b32 -F path=/etc/resolved.conf -F perm=wa -F key=dns
+-a always,exit -F arch=b64 -F path=/etc/resolved.conf -F perm=wa -F key=dns
+
+-a always,exit -F arch=b32 -F path=/etc/systemd/resolved.conf -F perm=wa -F key=dns
+-a always,exit -F arch=b64 -F path=/etc/systemd/resolved.conf -F perm=wa -F key=dns
 
 # eperi components
 ## eperi
@@ -6304,6 +6558,23 @@
 ### Galera WSREP API provider library path
 -a always,exit -F arch=b32 -F path=/usr/lib/galera/libgalera_smm.so -F perm=x -F key=mysql
 -a always,exit -F arch=b64 -F path=/usr/lib/galera/libgalera_smm.so -F perm=x -F key=mysql
+
+# kanidm
+## https://kanidm.com/
+-a always,exit -F arch=b32 -F dir=/etc/kanidm/ -F perm=wa -F key=kanidm
+-a always,exit -F arch=b64 -F dir=/etc/kanidm/ -F perm=wa -F key=kanidm
+
+-a always,exit -F arch=b32 -F dir=/usr/bin/kanidmd/ -F perm=x -F key=kanidm
+-a always,exit -F arch=b64 -F dir=/usr/bin/kanidmd/ -F perm=x -F key=kanidm
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/kanidmd/ -F perm=x -F key=kanidm
+-a always,exit -F arch=b64 -F dir=/usr/sbin/kanidmd/ -F perm=x -F key=kanidm
+
+-a always,exit -F arch=b32 -F dir=/usr/bin/kanidm-ipa-sync/ -F perm=x -F key=kanidm
+-a always,exit -F arch=b64 -F dir=/usr/bin/kanidm-ipa-sync/ -F perm=x -F key=kanidm
+
+-a always,exit -F arch=b32 -F dir=/usr/sbin/kanidm-ipa-sync/ -F perm=x -F key=kanidm
+-a always,exit -F arch=b64 -F dir=/usr/sbin/kanidm-ipa-sync/ -F perm=x -F key=kanidm
 
 # Proxmox VE
 -a always,exit -F arch=b32 -F dir=/etc/pve/ -F perm=wa -F key=pve
@@ -6396,6 +6667,50 @@
 ## hbbr - RustDesk Relay server
 -a always,exit -F arch=b32 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
 -a always,exit -F arch=b64 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
+
+# Monitor network access
+-a always,exit -F proto=udp -k network_access_udp
+-a always,exit -F proto=tcp -k network_access_tcp
+
+-a always,exit -F socket=udp -F sport=443 -k quic_traffic
+
+# Monitor SCTP (Stream Control Transmission Protocol) traffic
+## https://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol
+-a always,exit -F proto=sctp -k sctp_traffic
+
+# Monitor DCCP (Datagram Congestion Control Protocol) traffic
+## https://en.wikipedia.org/wiki/Datagram_Congestion_Control_Protocol
+-a always,exit -F proto=dccp -k dccp_traffic
+
+# Monitor UDPLite (Lightweight User Datagram Protocol-Lite) traffic
+## https://en.wikipedia.org/wiki/UDP-Lite
+-a always,exit -F proto=udplite -k udplite_traffic
+
+# Monitor RSVP (Resource Reservation Protocol) traffic
+## 
+## Auditing RSVP traffic Unfortunately, the auditd kernel module doesn't 
+## natively support RSVP protocol filtering. RSVP is a control protocol 
+## that uses IP protocol number 46, but auditd doesn't provide a specific 
+## filter for it.
+##
+## Workaround using IP protocol number One possible workaround is to use 
+## the proto filter with the IP protocol number 46, which corresponds 
+## to RSVP:
+
+# -a always,exit -F proto=46 -k rsvp_traffic
+
+## This rule captures traffic with IP protocol number 46, which should 
+## include RSVP traffic. However, keep in mind that this filter might 
+## not be as specific as you'd like, as it could also capture other traffic 
+## that uses the same protocol number.
+##
+## Using ip filter with protocol option Another approach is to use the 
+## ip filter with the protocol option, like this:
+
+-a always,exit -F ip.proto=46 -k rsvp_traffic
+
+## This rule is more specific than the previous one, as it explicitly 
+## filters on the IP protocol number 46.
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
