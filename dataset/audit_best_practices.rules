@@ -6394,6 +6394,9 @@
 -a always,exit -F arch=b32 -F dir=/etc/openxpki/local/ -F perm=wra -F key=openxpki
 -a always,exit -F arch=b64 -F dir=/etc/openxpki/local/ -F perm=wra -F key=openxpki
 
+-a always,exit -F arch=b32 -F dir=/etc/openxpki/tls/private/ -F perm=wra -F key=openxpki
+-a always,exit -F arch=b64 -F dir=/etc/openxpki/tls/private/ -F perm=wra -F key=openxpki
+
 -a always,exit -F arch=b32 -F dir=/etc/openxpki/ -F perm=wa -F key=openxpki
 -a always,exit -F arch=b64 -F dir=/etc/openxpki/ -F perm=wa -F key=openxpki
 
