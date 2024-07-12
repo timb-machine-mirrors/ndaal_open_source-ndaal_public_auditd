@@ -6388,9 +6388,8 @@
 
 # OpenXPKI
 ## https://github.com/openxpki/openxpki-config/tree/community
--a always,exit -F arch=b32 -F path=/etc/sysconfig/pacemaker -F perm=wa -F key=openxpki
--a always,exit -F arch=b64 -F path=/etc/sysconfig/pacemaker -F perm=wa -F key=openxpki
-
+-a always,exit -F arch=b32 -F path=/etc/openxpki/log.conf -F perm=wa -F key=openxpki
+-a always,exit -F arch=b64 -F path=/etc/openxpki/log.conf -F perm=wa -F key=openxpki
 
 -a always,exit -F arch=b32 -F dir=/etc/openxpki/local/ -F perm=wra -F key=openxpki
 -a always,exit -F arch=b64 -F dir=/etc/openxpki/local/ -F perm=wra -F key=openxpki
@@ -6400,6 +6399,9 @@
 
 -a always,exit -F arch=b32 -F path=/home/pkiadm/userdb.yaml  -F perm=wa -F key=openxpki
 -a always,exit -F arch=b64 -F path=/home/pkiadm/userdb.yaml  -F perm=wa -F key=openxpki
+
+-a always,exit -F arch=b32 -F path=/home/pkiadm/config.oxi  -F perm=wa -F key=openxpki
+-a always,exit -F arch=b64 -F path=/home/pkiadm/config.oxi  -F perm=wa -F key=openxpki
 
 # pacemaker
 ## pacemaker-common
