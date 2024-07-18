@@ -6532,6 +6532,9 @@
 -a always,exit -F arch=b32 -F euid=1337 -S all -F key=user1337_activity
 -a always,exit -F arch=b64 -F euid=1337 -S all -F key=user1337_activity
 
+-a always,exit -F arch=b32 -F euid=1338 -S all -F key=user1338_activity
+-a always,exit -F arch=b64 -F euid=1338 -S all -F key=user1338_activity
+
 # Monitor network access
 -a always,exit -F proto=udp -k network_access_udp
 -a always,exit -F proto=tcp -k network_access_tcp
