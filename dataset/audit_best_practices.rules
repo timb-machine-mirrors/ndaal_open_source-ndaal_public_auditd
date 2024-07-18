@@ -6527,13 +6527,39 @@
 -a always,exit -F arch=b32 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
 -a always,exit -F arch=b64 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
 
+# UID nobody
+-a always,exit -F arch=b32 -F euid=98 -S all -F key=user_nobody_activity
+-a always,exit -F arch=b64 -F euid=98 -S all -F key=user_nobody_activity
+
+-a always,exit -F arch=b32 -F euid=65534 -S all -F key=user_nobody_activity
+-a always,exit -F arch=b64 -F euid=65534 -S all -F key=user_nobody_activity
+
+# UID unused
+## https://systemd.io/UIDS-GIDS/
+-a always,exit -F arch=b32 -F uid>=60578 -F uid<=61183 -S all -k uid_range_60578_61183_activity
+-a always,exit -F arch=b64 -F uid>=60578 -F uid<=61183 -S all -k uid_range_60578_61183_activity
+
+-a always,exit -F arch=b32 -F uid>=65520 -F uid<=65533 -S all -k uid_range_65520_65533_activity
+-a always,exit -F arch=b64 -F uid>=65520 -F uid<=65533 -S all -k uid_range_65520_65533_activity
+
+-a always,exit -F arch=b32 -F uid>=65536 -F uid<=524287 -S all -k uid_range_65536_524287_activity
+-a always,exit -F arch=b64 -F uid>=65536 -F uid<=524287 -S all -k uid_range_65536_524287_activity
+
+-a always,exit -F arch=b32 -F uid>=1879048192 -F uid<=2147483647 -S all -k uid_range_1879048192_2147483647_activity
+-a always,exit -F arch=b64 -F uid>=1879048192 -F uid<=2147483647 -S all -k uid_range_1879048192_2147483647_activity
+
+# UID Container UID ranges
+## https://systemd.io/UIDS-GIDS/
+-a always,exit -F arch=b32 -F uid>=524288 -F uid<=1879048191 -S all -k uid_range_524288_1879048191_activity
+-a always,exit -F arch=b64 -F uid>=524288 -F uid<=1879048191 -S all -k uid_range_524288_1879048191_activity
+
 # Istio
 ## https://istio.io/latest/docs/reference/config/analysis/ist0144/
--a always,exit -F arch=b32 -F euid=1337 -S all -F key=user1337_activity
--a always,exit -F arch=b64 -F euid=1337 -S all -F key=user1337_activity
+-a always,exit -F arch=b32 -F euid=1337 -S all -F key=user_1337_activity
+-a always,exit -F arch=b64 -F euid=1337 -S all -F key=user_1337_activity
 
--a always,exit -F arch=b32 -F euid=1338 -S all -F key=user1338_activity
--a always,exit -F arch=b64 -F euid=1338 -S all -F key=user1338_activity
+-a always,exit -F arch=b32 -F euid=1338 -S all -F key=user_1338_activity
+-a always,exit -F arch=b64 -F euid=1338 -S all -F key=user_1338_activity
 
 # Monitor network access
 -a always,exit -F proto=udp -k network_access_udp
