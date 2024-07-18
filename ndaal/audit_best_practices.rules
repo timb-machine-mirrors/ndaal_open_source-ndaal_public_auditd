@@ -6527,6 +6527,11 @@
 -a always,exit -F arch=b32 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
 -a always,exit -F arch=b64 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
 
+# Istio
+## https://istio.io/latest/docs/reference/config/analysis/ist0144/
+-a always,exit -F arch=b32 -F euid=1337 -S all -F key=user1337_activity
+-a always,exit -F arch=b64 -F euid=1337 -S all -F key=user1337_activity
+
 # Monitor network access
 -a always,exit -F proto=udp -k network_access_udp
 -a always,exit -F proto=tcp -k network_access_tcp
