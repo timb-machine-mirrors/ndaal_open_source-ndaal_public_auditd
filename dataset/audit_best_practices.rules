@@ -6527,15 +6527,48 @@
 -a always,exit -F arch=b32 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
 -a always,exit -F arch=b64 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
 
-# UID nobody
+# CrowdStrike Falcon
+# Identify CrowdStrike Falcon Sensor updates
+-a always,exit -F arch=b32 -F path=/etc/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
+-a always,exit -F arch=b64 -F path=/etc/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
+
+-a always,exit -F arch=b32 -F path=/usr/lib/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
+-a always,exit -F arch=b64 -F path=/usr/lib/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
+
+# Identify CrowdStrike Falcon Sensor
+-a always,exit -F arch=b32 -F dir=/etc/crowdstrike/ -p wa -F key=falcon_sensor
+-a always,exit -F arch=b64 -F dir=/etc/crowdstrike/ -p wa -F key=falcon_sensor
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/crowdstrike/ -p wa -F key=falcon_sensor
+-a always,exit -F arch=b64 -F dir=/usr/lib/crowdstrike/ -p wa -F key=falcon_sensor
+
+-a always,exit -F arch=b32 -F dir=/opt/CrowdStrike/ -p wa -F key=falcon_sensor
+-a always,exit -F arch=b64 -F dir=/opt/CrowdStrike/ -p wa -F key=falcon_sensor
+
+-a always,exit -F arch=b32 -F dir=/var/log/crowdstrike/ -p wa -F key=falcon_sensor
+-a always,exit -F arch=b64 -F dir=/var/log/crowdstrike/ -p wa -F key=falcon_sensor
+
+# Identify CrowdStrike Falcon Agent activity
+-a always,exit -F arch=b32 -F path=/usr/bin/falcon-scout -p x -F key=falcon_agent
+-a always,exit -F arch=b64 -F path=/usr/bin/falcon-scout -p x -F key=falcon_agent
+
+-a always,exit -F arch=b32 -F path=/usr/bin/falcon-agent -p x -F key=falcon_agent
+-a always,exit -F arch=b64 -F path=/usr/bin/falcon-agent -p x -F key=falcon_agent
+
+# Identify CrowdStrike Falcon Sensor network
+-a always,exit -F arch=b32 -S connect -F dir=+ -F obj=/opt/CrowdStrike/falcon-sensor -F key=crowdstrike_network
+-a always,exit -F arch=b64 -S connect -F dir=+ -F obj=/opt/CrowdStrike/falcon-sensor -F key=crowdstrike_network
+
+# UID
+## UID nobody
 -a always,exit -F arch=b32 -F euid=98 -S all -F key=user_nobody_activity
 -a always,exit -F arch=b64 -F euid=98 -S all -F key=user_nobody_activity
 
 -a always,exit -F arch=b32 -F euid=65534 -S all -F key=user_nobody_activity
 -a always,exit -F arch=b64 -F euid=65534 -S all -F key=user_nobody_activity
 
-# UID unused
-## https://systemd.io/UIDS-GIDS/
+## UID unused
+### https://systemd.io/UIDS-GIDS/
 -a always,exit -F arch=b32 -F uid>=60578 -F uid<=61183 -S all -k uid_range_60578_61183_activity
 -a always,exit -F arch=b64 -F uid>=60578 -F uid<=61183 -S all -k uid_range_60578_61183_activity
 
@@ -6548,13 +6581,13 @@
 -a always,exit -F arch=b32 -F uid>=1879048192 -F uid<=2147483647 -S all -k uid_range_1879048192_2147483647_activity
 -a always,exit -F arch=b64 -F uid>=1879048192 -F uid<=2147483647 -S all -k uid_range_1879048192_2147483647_activity
 
-# UID Container UID ranges
-## https://systemd.io/UIDS-GIDS/
+## UID Container UID ranges
+### https://systemd.io/UIDS-GIDS/
 -a always,exit -F arch=b32 -F uid>=524288 -F uid<=1879048191 -S all -k uid_range_524288_1879048191_activity
 -a always,exit -F arch=b64 -F uid>=524288 -F uid<=1879048191 -S all -k uid_range_524288_1879048191_activity
 
-# Istio
-## https://istio.io/latest/docs/reference/config/analysis/ist0144/
+## Istio
+### https://istio.io/latest/docs/reference/config/analysis/ist0144/
 -a always,exit -F arch=b32 -F euid=1337 -S all -F key=user_1337_activity
 -a always,exit -F arch=b64 -F euid=1337 -S all -F key=user_1337_activity
 
