@@ -6527,6 +6527,137 @@
 -a always,exit -F arch=b32 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
 -a always,exit -F arch=b64 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
 
+# Antivirus Software
+## Bitdefender
+-a always,exit -F arch=b32 -F path=/opt/bitdefender/bin/bdscan -F perm=x -F key=bitdefender_activity
+-a always,exit -F arch=b64 -F path=/opt/bitdefender/bin/bdscan -F perm=x -F key=bitdefender_activity
+
+-a always,exit -F arch=b32 -F path=/opt/bitdefender/bin/bdgui -F perm=x -F key=bitdefender_activity
+-a always,exit -F arch=b64 -F path=/opt/bitdefender/bin/bdgui -F perm=x -F key=bitdefender_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/bitdefender/ -F perm=wa -F key=bitdefender_config
+-a always,exit -F arch=b64 -F dir=/etc/bitdefender/ -F perm=wa -F key=bitdefender_config
+
+## ClamAV
+-a always,exit -F arch=b32 -F path=/usr/bin/clamd -F perm=x -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/bin/clamd -F perm=x -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/usr/bin/freshclam -F perm=x -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/bin/freshclam -F perm=x -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/clamav/ -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F dir=/etc/clamav/ -F perm=wa -F key=clamav_config
+
+## Kaspersky
+-a always,exit -F arch=b32 -F path=/opt/kaspersky/kavdaemon -F perm=x -F key=kaspersky_activity
+-a always,exit -F arch=b64 -F path=/opt/kaspersky/kavdaemon -F perm=x -F key=kaspersky_activity
+
+-a always,exit -F arch=b32 -F path=/opt/kaspersky/kavgui -F perm=x -F key=kaspersky_activity
+-a always,exit -F arch=b64 -F path=/opt/kaspersky/kavgui -F perm=x -F key=kaspersky_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/kaspersky/ -F perm=wa -F key=kaspersky_config
+-a always,exit -F arch=b64 -F dir=/etc/kaspersky/ -F perm=wa -F key=kaspersky_config
+
+## McAfee
+-a always,exit -F arch=b32 -F path=/opt/mcafee/vstcl -F perm=x -F key=kaspersky_activity
+-a always,exit -F arch=b64 -F path=/opt/mcafee/vstcl -F perm=x -F key=kaspersky_activity
+
+-a always,exit -F arch=b32 -F path=/opt/mcafee/naresh -F perm=x -F key=kaspersky_activity
+-a always,exit -F arch=b64 -F path=/opt/mcafee/naresh -F perm=x -F key=kaspersky_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/mcafee/ -F perm=wa -F key=mcafee_config
+-a always,exit -F arch=b64 -F dir=/etc/mcafee/ -F perm=wa -F key=mcafee_config
+
+## Norton:
+-a always,exit -F arch=b32 -F path=/opt/norton/nortonav -F perm=x -F key=norton_activity
+-a always,exit -F arch=b64 -F path=/opt/norton/nortonav -F perm=x -F key=norton_activity
+
+-a always,exit -F arch=b32 -F path=/opt/norton/nortongui -F perm=x -F key=norton_activity
+-a always,exit -F arch=b64 -F path=/opt/norton/nortongui -F perm=x -F key=norton_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/norton/ -F perm=wa -F key=norton_config
+-a always,exit -F arch=b64 -F dir=/etc/norton/ -F perm=wa -F key=norton_config
+
+## Panda
+-a always,exit -F arch=b32 -F path=/opt/panda/pavdaemon -F perm=x -F key=panda_activity
+-a always,exit -F arch=b64 -F path=/opt/panda/pavdaemon -F perm=x -F key=panda_activity
+
+-a always,exit -F arch=b32 -F path=/opt/panda/pavgui -F perm=x -F key=panda_activity
+-a always,exit -F arch=b64 -F path=/opt/panda/pavgui -F perm=x -F key=panda_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/panda/ -F perm=wa -F key=panda_config
+-a always,exit -F arch=b64 -F dir=/etc/panda/ -F perm=wa -F key=panda_config
+
+## Sophos
+-a always,exit -F arch=b32 -F path=/opt/sophos/savd -F perm=x -F key=sophos_activity
+-a always,exit -F arch=b64 -F path=/opt/sophos/savd -F perm=x -F key=sophos_activity
+
+-a always,exit -F arch=b32 -F path=/opt/sophos/savgui -F perm=x -F key=sophos_activity
+-a always,exit -F arch=b64 -F path=/opt/sophos/savgui -F perm=x -F key=sophos_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/sophos/ -F perm=wa -F key=sophos_config
+-a always,exit -F arch=b64 -F dir=/etc/sophos/ -F perm=wa -F key=sophos_config
+
+Symantec
+-a always,exit -F arch=b32 -F path=/opt/symantec/sep/bin/SymantecEndpointProtection -F perm=x -F key=symantec_activity
+-a always,exit -F arch=b64 -F path=/opt/symantec/sep/bin/SymantecEndpointProtection -F perm=x -F key=symantec_activity
+
+-a always,exit -F arch=b32 -F path=/opt/symantec/sep/bin/SymantecEndpointProtectionGUI -F perm=x -F key=symantec_activity
+-a always,exit -F arch=b64 -F path=/opt/symantec/sep/bin/SymantecEndpointProtectionGUI -F perm=x -F key=symantec_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/mcafee/ -F perm=wa -F key=symantec_config
+-a always,exit -F arch=b64 -F dir=/etc/mcafee/ -F perm=wa -F key=symantec_config
+
+## Trend Micro
+-a always,exit -F arch=b32 -F path=/opt/trendmicro/officeScan/bin/officescan -F perm=x -F key=trendmicro_activity
+-a always,exit -F arch=b64 -F path=/opt/trendmicro/officeScan/bin/officescan -F perm=x -F key=trendmicro_activity
+
+-a always,exit -F arch=b32 -F path=/opt/trendmicro/officeScan/bin/officescanGUI -F perm=x -F key=trendmicro_activity
+-a always,exit -F arch=b64 -F path=/opt/trendmicro/officeScan/bin/officescanGUI -F perm=x -F key=trendmicro_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/trendmicro/officeScan/ -F perm=wa -F key=trendmicro_config
+-a always,exit -F arch=b64 -F dir=/etc/trendmicro/officeScan/ -F perm=wa -F key=trendmicro_config
+
+## ESET
+-a always,exit -F arch=b32 -F path=/opt/eset/esets_daemon -F perm=x -F key=eset_activity
+-a always,exit -F arch=b64 -F path=/opt/eset/esets_daemon -F perm=x -F key=eset_activity
+
+-a always,exit -F arch=b32 -F path=/opt/eset/esets_gui -F perm=x -F key=eset_activity
+-a always,exit -F arch=b64 -F path=/opt/eset/esets_gui -F perm=x -F key=eset_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/eset/ -F perm=wa -F key=eset_config
+-a always,exit -F arch=b64 -F dir=/etc/eset/ -F perm=wa -F key=eset_config
+
+## F-Secure
+-a always,exit -F arch=b32 -F path=/opt/f-secure/fsav/bin/fsav -F perm=x -F key=fsecure_activity
+-a always,exit -F arch=b64 -F path=/opt/f-secure/fsav/bin/fsav -F perm=x -F key=fsecure_activity
+
+-a always,exit -F arch=b32 -F path=/opt/f-secure/fsav/bin/fsavgui -F perm=x -F key=fsecure_activity
+-a always,exit -F arch=b64 -F path=/opt/f-secure/fsav/bin/fsavgui -F perm=x -F key=fsecure_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/f-secure/fsav/ -F perm=wa -F key=fsecure_config
+-a always,exit -F arch=b64 -F dir=/etc/f-secure/fsav/ -F perm=wa -F key=fsecure_config
+
+## Avast
+-a always,exit -F arch=b32 -F path=/opt/avast/avastd -F perm=x -F key=avast_activity
+-a always,exit -F arch=b64 -F path=/opt/avast/avastd -F perm=x -F key=avast_activity
+
+-a always,exit -F arch=b32 -F path=/opt/avast/avastgui -F perm=x -F key=avast_activity
+-a always,exit -F arch=b64 -F path=/opt/avast/avastgui -F perm=x -F key=avast_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/avast/ -F perm=wa -F key=avast_config
+-a always,exit -F arch=b64 -F dir=/etc/avast/ -F perm=wa -F key=avast_config
+
+## AVG
+-a always,exit -F arch=b32 -F path=/opt/avg/avgd -F perm=x -F key=avg_activity
+-a always,exit -F arch=b64 -F path=/opt/avg/avgd -F perm=x -F key=avg_activity
+
+-a always,exit -F arch=b32 -F path=/opt/avg/avggui -F perm=x -F key=avg_activity
+-a always,exit -F arch=b64 -F path=/opt/avg/avggui -F perm=x -F key=avg_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/avg/ -F perm=wa -F key=avg_config
+-a always,exit -F arch=b64 -F dir=/etc/avg/ -F perm=wa -F key=avg_config
+
 # CrowdStrike Falcon
 # Identify CrowdStrike Falcon Sensor updates
 -a always,exit -F arch=b32 -F path=/etc/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
