@@ -6725,6 +6725,62 @@ Symantec
 -a always,exit -F arch=b32 -F euid=1338 -S all -F key=user_1338_activity
 -a always,exit -F arch=b64 -F euid=1338 -S all -F key=user_1338_activity
 
+## Linux UIDs for the anti-virus programs
+## Note: The UIDs used below are examples and may vary depending 
+## on the specific installation and configuration of the anti-virus software.
+### Bitdefender: UID: 501 (bitdefender)
+
+-a always,exit -F arch=b32 -F euid=501 -S all -F key=bitdefender_activity
+-a always,exit -F arch=b64 -F euid=501 -S all -F key=bitdefender_activity
+
+### ClamAV: UID: 502 (clamav)
+-a always,exit -F arch=b32 -F euid=502 -S all -F key=clamav_activity
+-a always,exit -F arch=b64 -F euid=502 -S all -F key=clamav_activity
+
+### Kaspersky: UID: 503 (kaspersky)
+-a always,exit -F arch=b32 -F euid=503 -S all -F key=kaspersky_activity
+-a always,exit -F arch=b64 -F euid=503 -S all -F key=kaspersky_activity
+
+### McAfee: UID: 504 (mcafee)
+-a always,exit -F arch=b32 -F euid=504 -S all -F key=mcafee_activity
+-a always,exit -F arch=b64 -F euid=504 -S all -F key=mcafee_activity
+
+### Norton: UID: 505 (norton)
+-a always,exit -F arch=b32 -F euid=505 -S all -F key=norton_activity
+-a always,exit -F arch=b64 -F euid=505 -S all -F key=norton_activity
+
+### Panda: UID: 506 (panda)
+-a always,exit -F arch=b32 -F euid=506 -S all -F key=panda_activity
+-a always,exit -F arch=b64 -F euid=506 -S all -F key=panda_activity
+
+### Sophos: UID: 507 (sophos)
+-a always,exit -F arch=b32 -F euid=507 -S all -F key=sophos_activity
+-a always,exit -F arch=b64 -F euid=507 -S all -F key=sophos_activity
+
+### Symantec: UID: 508 (symantec)
+-a always,exit -F arch=b32 -F euid=508 -S all -F key=symantec_activity
+-a always,exit -F arch=b64 -F euid=508 -S all -F key=symantec_activity
+
+### Trend Micro: UID: 509 (trendmicro)
+-a always,exit -F arch=b32 -F euid=509 -S all -F key=trendmicro_activity
+-a always,exit -F arch=b64 -F euid=509 -S all -F key=trendmicro_activity
+
+### ESET: UID: 510 (eset)
+-a always,exit -F arch=b32 -F euid=510 -S all -F key=eset_activity
+-a always,exit -F arch=b64 -F euid=510 -S all -F key=eset_activity
+
+### F-Secure: UID: 511 (fsecure)
+-a always,exit -F arch=b32 -F euid=511 -S all -F key=fsecure_activity
+-a always,exit -F arch=b64 -F euid=511 -S all -F key=fsecure_activity
+
+### Avast: UID: 512 (avast)
+-a always,exit -F arch=b32 -F euid=512 -S all -F key=avast_activity
+-a always,exit -F arch=b64 -F euid=512 -S all -F key=avast_activity
+
+### AVG: UID: 513 (avg)
+-a always,exit -F arch=b32 -F euid=513 -S all -F key=avg_activity
+-a always,exit -F arch=b64 -F euid=513 -S all -F key=avg_activity
+
 # Monitor network access
 -a always,exit -F proto=udp -k network_access_udp
 -a always,exit -F proto=tcp -k network_access_tcp
