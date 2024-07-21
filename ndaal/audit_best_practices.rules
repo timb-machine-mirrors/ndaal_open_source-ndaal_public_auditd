@@ -6658,6 +6658,29 @@ Symantec
 -a always,exit -F arch=b32 -F dir=/etc/avg/ -F perm=wa -F key=avg_config
 -a always,exit -F arch=b64 -F dir=/etc/avg/ -F perm=wa -F key=avg_config
 
+## MS Defender
+-a always,exit -F arch=b32 -F path=/opt/microsoft/defender/md -F perm=x -F key=msdefender_activity
+-a always,exit -F arch=b64 -F path=/opt/microsoft/defender/md -F perm=x -F key=msdefender_activity
+
+-a always,exit -F arch=b32 -F path=/opt/microsoft/defender/mdgui -F perm=x -F key=msdefender_activity
+-a always,exit -F arch=b64 -F path=/opt/microsoft/defender/mdgui -F perm=x -F key=msdefender_activity
+
+-a always,exit -F arch=b32 -F dir=/etc/microsoft/defender/ -F perm=wa -F key=msdefender_config
+-a always,exit -F arch=b64 -F dir=/etc/microsoft/defender/ -F perm=wa -F key=msdefender_config
+
+## Mandiant
+-a always,exit -F arch=b32 -F path=/opt/mandiant/mdr -F perm=x -F key=mandiant_activity
+-a always,exit -F arch=b64 -F path=/opt/mandiant/mdr -F perm=x -F key=mandiant_activity
+
+-a always,exit -F arch=b32 -F path=/opt/mandiant/mdr_gui -F perm=x -F key=mandiant_activity
+-a always,exit -F arch=b64 -F path=/opt/mandiant/mdr_gui -F perm=x -F key=mandiant_activity
+
+-a always,exit -F arch=b32 -F path=/etc/mandiant/mdr.conf -F perm=wa -F key=mandiant_mdr_config_change
+-a always,exit -F arch=b64 -F path=/etc/mandiant/mdr.conf -F perm=wa -F key=mandiant_mdr_config_change
+
+-a always,exit -F arch=b32 -F dir=/etc/mandiant/ -F perm=wa -F key=mandiant_mdr_config_change
+-a always,exit -F arch=b64 -F dir=/etc/mandiant/ -F perm=wa -F key=mandiant_mdr_config_change
+
 # CrowdStrike Falcon
 # Identify CrowdStrike Falcon Sensor updates
 -a always,exit -F arch=b32 -F path=/etc/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
@@ -6728,20 +6751,32 @@ Symantec
 ## Linux UIDs for the anti-virus programs
 ## Note: The UIDs used below are examples and may vary depending 
 ## on the specific installation and configuration of the anti-virus software.
-### Bitdefender: UID: 501 (bitdefender)
+
+### Bitdefender: UID: 501/403 (bitdefender)
+-a always,exit -F arch=b32 -F euid=403 -S all -F key=bitdefender_activity
+-a always,exit -F arch=b64 -F euid=403 -S all -F key=bitdefender_activity
 
 -a always,exit -F arch=b32 -F euid=501 -S all -F key=bitdefender_activity
 -a always,exit -F arch=b64 -F euid=501 -S all -F key=bitdefender_activity
 
-### ClamAV: UID: 502 (clamav)
+### ClamAV: UID: 502/104 (clamav)
+-a always,exit -F arch=b32 -F euid=104 -S all -F key=clamav_activity
+-a always,exit -F arch=b64 -F euid=104 -S all -F key=clamav_activity
+
 -a always,exit -F arch=b32 -F euid=502 -S all -F key=clamav_activity
 -a always,exit -F arch=b64 -F euid=502 -S all -F key=clamav_activity
 
-### Kaspersky: UID: 503 (kaspersky)
+### Kaspersky: UID: 503/450 (kaspersky)
+-a always,exit -F arch=b32 -F euid=450 -S all -F key=kaspersky_activity
+-a always,exit -F arch=b64 -F euid=450 -S all -F key=kaspersky_activity
+
 -a always,exit -F arch=b32 -F euid=503 -S all -F key=kaspersky_activity
 -a always,exit -F arch=b64 -F euid=503 -S all -F key=kaspersky_activity
 
-### McAfee: UID: 504 (mcafee)
+### McAfee: UID: 504/452 (mcafee)
+-a always,exit -F arch=b32 -F euid=452 -S all -F key=mcafee_activity
+-a always,exit -F arch=b64 -F euid=452 -S all -F key=mcafee_activity
+
 -a always,exit -F arch=b32 -F euid=504 -S all -F key=mcafee_activity
 -a always,exit -F arch=b64 -F euid=504 -S all -F key=mcafee_activity
 
@@ -6753,7 +6788,10 @@ Symantec
 -a always,exit -F arch=b32 -F euid=506 -S all -F key=panda_activity
 -a always,exit -F arch=b64 -F euid=506 -S all -F key=panda_activity
 
-### Sophos: UID: 507 (sophos)
+### Sophos: UID: 507/444 (sophos)
+-a always,exit -F arch=b32 -F euid=444 -S all -F key=sophos_activity
+-a always,exit -F arch=b64 -F euid=444 -S all -F key=sophos_activity
+
 -a always,exit -F arch=b32 -F euid=507 -S all -F key=sophos_activity
 -a always,exit -F arch=b64 -F euid=507 -S all -F key=sophos_activity
 
@@ -6765,7 +6803,10 @@ Symantec
 -a always,exit -F arch=b32 -F euid=509 -S all -F key=trendmicro_activity
 -a always,exit -F arch=b64 -F euid=509 -S all -F key=trendmicro_activity
 
-### ESET: UID: 510 (eset)
+### ESET: UID: 510/459 (eset)
+-a always,exit -F arch=b32 -F euid=459 -S all -F key=eset_activity
+-a always,exit -F arch=b64 -F euid=459 -S all -F key=eset_activity
+
 -a always,exit -F arch=b32 -F euid=510 -S all -F key=eset_activity
 -a always,exit -F arch=b64 -F euid=510 -S all -F key=eset_activity
 
@@ -6777,9 +6818,20 @@ Symantec
 -a always,exit -F arch=b32 -F euid=512 -S all -F key=avast_activity
 -a always,exit -F arch=b64 -F euid=512 -S all -F key=avast_activity
 
-### AVG: UID: 513 (avg)
+### AVG: UID: 513/450 (avg)
+-a always,exit -F arch=b32 -F euid=450 -S all -F key=avg_activity
+-a always,exit -F arch=b64 -F euid=450 -S all -F key=avg_activity
+
 -a always,exit -F arch=b32 -F euid=513 -S all -F key=avg_activity
 -a always,exit -F arch=b64 -F euid=513 -S all -F key=avg_activity
+
+### MS Defender: UID: 514/456 (msdefender)
+### MS tries to shuffle the UID 
+-a always,exit -F arch=b32 -F euid=456 -S all -F key=msdefender_activity
+-a always,exit -F arch=b64 -F euid=456 -S all -F key=msdefender_activity
+
+-a always,exit -F arch=b32 -F euid=514 -S all -F key=msdefender_activity
+-a always,exit -F arch=b64 -F euid=514 -S all -F key=msdefender_activity
 
 # Monitor network access
 -a always,exit -F proto=udp -k network_access_udp
