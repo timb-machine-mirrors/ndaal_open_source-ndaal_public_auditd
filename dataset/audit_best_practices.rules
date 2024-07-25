@@ -5962,6 +5962,31 @@
 -a always,exit -F arch=b32 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk
 -a always,exit -F arch=b64 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk 
 
+# SAP
+## Monitor SAP configuration files:
+-a always,exit -F arch=b32 -F dir=/usr/sap/SID/SYS/profile/ -F perm=wa -F key=sap_config
+-a always,exit -F arch=b64 -F dir=/usr/sap/SID/SYS/profile/ -F perm=wa -F key=sap_config
+
+## Monitor SAP executable files:
+-a always,exit -F arch=b32 -F dir=/usr/sap/SID/DVEBMGS00/exe/ -F perm=x -F key=sap_executables
+-a always,exit -F arch=b64 -F dir=/usr/sap/SID/DVEBMGS00/exe/ -F perm=x -F key=sap_executables
+
+## Monitor SAP log files:
+-a always,exit -F arch=b32 -F dir=/usr/sap/SID/DVEBMGS00/work/ -F perm=wa -F key=sap_logs
+-a always,exit -F arch=b64 -F dir=/usr/sap/SID/DVEBMGS00/work/ -F perm=wa -F key=sap_logs
+
+## Monitor SAP installation directory:
+-a always,exit -F arch=b32 -F dir=/usr/sap/ -F perm=wa -F key=sap_installation
+-a always,exit -F arch=b64 -F dir=/usr/sap/ -F perm=wa -F key=sap_installation
+
+## Monitor SAP database files:
+-a always,exit -F arch=b32 -F dir=/sapmnt/SID/global/db/ -F perm=wa -F key=sap_database
+-a always,exit -F arch=b64 -F dir=/sapmnt/SID/global/db/ -F perm=wa -F key=sap_database
+
+## Monitor SAP user activities:
+-a always,exit -F arch=b32 -S execve -F auid>=1000 -F auid!=unset -F key=sap_user_activity
+-a always,exit -F arch=b64 -S execve -F auid>=1000 -F auid!=unset -F key=sap_user_activity
+
 # samba
 -a always,exit -F arch=b32 -F path=/etc/samba/smb.conf -F perm=wa -F key=samba
 -a always,exit -F arch=b64 -F path=/etc/samba/smb.conf -F perm=wa -F key=samba
@@ -6784,7 +6809,10 @@ Symantec
 -a always,exit -F arch=b32 -F euid=505 -S all -F key=norton_activity
 -a always,exit -F arch=b64 -F euid=505 -S all -F key=norton_activity
 
-### Panda: UID: 506 (panda)
+### Panda: UID: 506/499 (panda)
+-a always,exit -F arch=b32 -F euid=499 -S all -F key=panda_activity
+-a always,exit -F arch=b64 -F euid=499 -S all -F key=panda_activity
+
 -a always,exit -F arch=b32 -F euid=506 -S all -F key=panda_activity
 -a always,exit -F arch=b64 -F euid=506 -S all -F key=panda_activity
 
@@ -6795,11 +6823,17 @@ Symantec
 -a always,exit -F arch=b32 -F euid=507 -S all -F key=sophos_activity
 -a always,exit -F arch=b64 -F euid=507 -S all -F key=sophos_activity
 
-### Symantec: UID: 508 (symantec)
+### Symantec: UID: 508/456 (symantec)
+-a always,exit -F arch=b32 -F euid=456 -S all -F key=symantec_activity
+-a always,exit -F arch=b64 -F euid=456 -S all -F key=symantec_activity
+
 -a always,exit -F arch=b32 -F euid=508 -S all -F key=symantec_activity
 -a always,exit -F arch=b64 -F euid=508 -S all -F key=symantec_activity
 
-### Trend Micro: UID: 509 (trendmicro)
+### Trend Micro: UID: 509/457 (trendmicro)
+-a always,exit -F arch=b32 -F euid=457 -S all -F key=trendmicro_activity
+-a always,exit -F arch=b64 -F euid=457 -S all -F key=trendmicro_activity
+
 -a always,exit -F arch=b32 -F euid=509 -S all -F key=trendmicro_activity
 -a always,exit -F arch=b64 -F euid=509 -S all -F key=trendmicro_activity
 
@@ -6810,11 +6844,17 @@ Symantec
 -a always,exit -F arch=b32 -F euid=510 -S all -F key=eset_activity
 -a always,exit -F arch=b64 -F euid=510 -S all -F key=eset_activity
 
-### F-Secure: UID: 511 (fsecure)
+### F-Secure: UID: 511/458 (fsecure)
+-a always,exit -F arch=b32 -F euid=458 -S all -F key=fsecure_activity
+-a always,exit -F arch=b64 -F euid=458 -S all -F key=fsecure_activity
+
 -a always,exit -F arch=b32 -F euid=511 -S all -F key=fsecure_activity
 -a always,exit -F arch=b64 -F euid=511 -S all -F key=fsecure_activity
 
-### Avast: UID: 512 (avast)
+### Avast: UID: 512/459 (avast)
+-a always,exit -F arch=b32 -F euid=459 -S all -F key=avast_activity
+-a always,exit -F arch=b64 -F euid=459 -S all -F key=avast_activity
+
 -a always,exit -F arch=b32 -F euid=512 -S all -F key=avast_activity
 -a always,exit -F arch=b64 -F euid=512 -S all -F key=avast_activity
 
