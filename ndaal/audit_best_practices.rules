@@ -7226,6 +7226,10 @@ This rule is more specific than the previous one, as it explicitly filters on th
 -a always,exit -F arch=b32 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
 -a always,exit -F arch=b64 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
 
+# catch File Integrity Monitoring
+-a always,exit -F dir=/root -F arch=b32 -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -k files_ops_root
+-a always,exit -F dir=/root -F arch=b64 -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -k files_ops_root
+
 # Log all commands (Noisy)
 # -a always,exit -F arch=b32 -S execve -F key=T1059_CommandLine_Interface
 # -a always,exit -F arch=b64 -S execve -F key=T1059_CommandLine_Interface
