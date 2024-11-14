@@ -1,30 +1,23 @@
 .
 ├── CODE_OF_CONDUCT.md
-├── CODE_OF_CONDUCT.md.sha3-512
 ├── CODE_OF_CONDUCT.txt
 ├── CODE_OF_CONDUCT_DE.md
-├── CODE_OF_CONDUCT_DE.md.sha3-512
 ├── CODE_OF_CONDUCT_DE.txt
 ├── LICENSE
 ├── README.md
-├── README.md.sha3-512
 ├── SECURITY.md
-├── SECURITY.md.sha3-512
 ├── SECURITY.rst
-├── SECURITY.rst.sha3-512
 ├── Vulnerability_Disclosure_Policy.md
-├── Vulnerability_Disclosure_Policy.md.sha3-512
 ├── content_long_list.txt
 ├── content_summary.txt
 ├── dataset
 │   └── audit_best_practices.rules
+├── dep
 ├── documentation
 │   ├── code_of_conduct.md
-│   ├── code_of_conduct.md.sha3-512
 │   ├── robots.txt
 │   └── scorecard
-│       ├── scorecard.md
-│       └── scorecard.md.sha3-512
+│       └── scorecard.md
 ├── example
 │   ├── 10-base-config.rules
 │   ├── 10-no-audit.rules
@@ -67,13 +60,16 @@
 ├── humans.txt
 ├── ndaal
 │   └── audit_best_practices.rules
+├── res
 ├── robots.txt
+├── sbom.json
+├── sbom_scan_results_2024-11-14.txt
 ├── security.txt
 ├── structure.txt
+├── test
 └── tools
     ├── Ansible_Role_Auditd
     │   ├── README.md
-    │   ├── README.md.sha3-512
     │   ├── defaults
     │   │   └── main
     │   │       └── auditd.yml
@@ -100,6 +96,10 @@
     │   └── vars
     │       └── main.yml
     ├── checkin_auditd.sh
-    └── checkin_auditd.sh.sha3-512
+    ├── checkin_auditd.sh.sha3-512
+    ├── git_config.sh
+    ├── git_config.sh.sha3-512
+    ├── git_credential.sh
+    └── git_credential.sh.sha3-512
 
-18 directories, 85 files
+21 directories, 82 files
