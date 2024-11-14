@@ -1717,16 +1717,6 @@
 -a always,exit -F arch=b32 -F exe=/usr/bin/bash -F success=1 -S connect -F key=remote_shell
 -a always,exit -F arch=b64 -F exe=/usr/bin/bash -F success=1 -S connect -F key=remote_shell
 
-### Successful IPv4 Connections (Noisy)
-
--a always,exit -F arch=b32 -S connect -F a2=16 -F success=1 -F key=network_connect_4
--a always,exit -F arch=b64 -S connect -F a2=16 -F success=1 -F key=network_connect_4
-
-### Successful IPv6 Connections (Noisy)
-
--a always,exit -F arch=b32 -S connect -F a2=28 -F success=1 -F key=network_connect_6
--a always,exit -F arch=b64 -S connect -F a2=28 -F success=1 -F key=network_connect_6
-
 ### Changes to other files
 -a always,exit -F arch=b32 -F dir=/etc/network/ -F perm=wa -F key=network_modifications
 -a always,exit -F arch=b64 -F dir=/etc/network/ -F perm=wa -F key=network_modifications
@@ -3329,6 +3319,11 @@
 
 -a always,exit -F arch=b32 -S socket -F a0=10 -F key=T1011_Exfiltration_Over_Other_Network_Medium
 -a always,exit -F arch=b64 -S socket -F a0=10 -F key=T1011_Exfiltration_Over_Other_Network_Medium
+
+## Timestomping (noisy)
+### The main purpose of this rule is to detect any attempt of timestomping.
+#-a always,exit -F arch=b32 -S utimensat -F key=timestamp-changed
+#-a always,exit -F arch=b64 -S utimensat -F key=timestamp-changed
 
 # Software Management
 
@@ -5889,10 +5884,6 @@
 -a always,exit -F arch=b32 -F path=/opt/osquery/share/osquery/osquery.example.conf -F perm=wa -F key=osquery
 -a always,exit -F arch=b64 -F path=/opt/osquery/share/osquery/osquery.example.conf -F perm=wa -F key=osquery
 
-## osquery noisy
--a always,exit -F arch=b32 -F dir=/var/osquery/ -F perm=wa -F key=osquery
--a always,exit -F arch=b64 -F dir=/var/osquery/ -F perm=wa -F key=osquery
-
 # git
 -a always,exit -F arch=b32 -F path=/usr/bin/git -F perm=x -F key=git
 -a always,exit -F arch=b64 -F path=/usr/bin/git -F perm=x -F key=git 
@@ -5961,6 +5952,12 @@
 ## https://docs.checkmk.com/latest/en/cmc_files.html
 -a always,exit -F arch=b32 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk
 -a always,exit -F arch=b64 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk 
+
+-a always,exit -F arch=b32 -S open,openat,creat -F dir=/omd/sites/ -F perm=w -F key=checkmk
+-a always,exit -F arch=b64 -S open,openat,creat -F dir=/omd/sites/ -F perm=w -F key=checkmk
+
+-a always,exit -F arch=b32 -S open,openat -F dir=/omd/sites/ -F perm=rw -F key=checkmk-logs
+-a always,exit -F arch=b64 -S open,openat -F dir=/omd/sites/ -F perm=rw -F key=checkmk-logs
 
 # SAP
 ## Monitor SAP configuration files:
@@ -7086,9 +7083,6 @@ This rule is more specific than the previous one, as it explicitly filters on th
 -a always,exit -F arch=b32 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
 -a always,exit -F arch=b64 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
 
--a always,exit -F arch=b32 -F dir=/etc/ -F perm=wra -F key=chrome-policy
--a always,exit -F arch=b64 -F dir=/etc/ -F perm=wra -F key=chrome-policy
-
 -a always,exit -F arch=b32 -S open -F dir=/bin -F success=0 -F key=unauthedfileaccess
 -a always,exit -F arch=b64 -S open -F dir=/bin -F success=0 -F key=unauthedfileaccess
 
@@ -7229,6 +7223,20 @@ This rule is more specific than the previous one, as it explicitly filters on th
 # catch File Integrity Monitoring
 -a always,exit -F dir=/root -F arch=b32 -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -k files_ops_root
 -a always,exit -F dir=/root -F arch=b64 -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -k files_ops_root
+
+### Successful IPv4 Connections (Noisy)
+
+#-a always,exit -F arch=b32 -S connect -F a2=16 -F success=1 -F key=network_connect_4
+#-a always,exit -F arch=b64 -S connect -F a2=16 -F success=1 -F key=network_connect_4
+
+### Successful IPv6 Connections (Noisy)
+
+#-a always,exit -F arch=b32 -S connect -F a2=28 -F success=1 -F key=network_connect_6
+#-a always,exit -F arch=b64 -S connect -F a2=28 -F success=1 -F key=network_connect_6
+
+## osquery noisy
+#-a always,exit -F arch=b32 -F dir=/var/osquery/ -F perm=wa -F key=osquery
+#-a always,exit -F arch=b64 -F dir=/var/osquery/ -F perm=wa -F key=osquery
 
 # Log all commands (Noisy)
 # -a always,exit -F arch=b32 -S execve -F key=T1059_CommandLine_Interface
