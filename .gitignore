@@ -464,3 +464,61 @@ gl.experiments = {};
 </html>
 
 
+iv data-blob-path=".gitignore" data-can-download-code="true" data-explain-code-available="false" data-new-workspace-path="/-/remote_development/workspaces/new" data-original-branch="453358018843aae46da5be681a4635d24f7637c4" data-project-path="ndaal_open_source/ndaal_public_git_ignore" data-ref-type="" data-resource-id="gid://gitlab/Project/41834651" data-user-id="" id="js-view-blob-app">
+<div class="gl-spinner-container" role="status"><span aria-hidden class="gl-spinner gl-spinner-md gl-spinner-dark !gl-align-text-bottom"></span><span class="gl-sr-only !gl-absolute">Loading</span>
+</div>
+</div>
+</div>
+
+</div>
+<script nonce="d4JwGSqgLULiJlm3fHw53A==">
+//<![CDATA[
+  window.gl = window.gl || {};
+  window.gl.webIDEPath = '/-/ide/project/ndaal_open_source/ndaal_public_git_ignore/edit/453358018843aae46da5be681a4635d24f7637c4/-/.gitignore'
+
+
+//]]>
+</script>
+<div data-ambiguous="false" data-ref="453358018843aae46da5be681a4635d24f7637c4" id="js-ambiguous-ref-modal"></div>
+
+</main>
+</div>
+
+
+</div>
+</div>
+
+
+<script nonce="d4JwGSqgLULiJlm3fHw53A==">
+//<![CDATA[
+if ('loading' in HTMLImageElement.prototype) {
+  document.querySelectorAll('img.lazy').forEach(img => {
+    img.loading = 'lazy';
+    let imgUrl = img.dataset.src;
+    // Only adding width + height for avatars for now
+    if (imgUrl.indexOf('/avatar/') > -1 && imgUrl.indexOf('?') === -1) {
+      const targetWidth = img.getAttribute('width') || img.width;
+      imgUrl += `?width=${targetWidth}`;
+    }
+    img.src = imgUrl;
+    img.removeAttribute('data-src');
+    img.classList.remove('lazy');
+    img.classList.add('js-lazy-loaded');
+    img.dataset.testid = 'js-lazy-loaded-content';
+  });
+}
+
+//]]>
+</script>
+<script nonce="d4JwGSqgLULiJlm3fHw53A==">
+//<![CDATA[
+gl = window.gl || {};
+gl.experiments = {};
+
+
+//]]>
+</script>
+
+</body>
+</html>
+

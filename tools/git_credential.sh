@@ -35,15 +35,15 @@ set -o pipefail
 # nosemgrep: ifs-tampering
 IFS=$'\n\t'
 
-trap cleanup SIGINT SIGTERM ERR EXIT
-
 cleanup() {
-	trap - SIGINT SIGTERM ERR EXIT
-	printf "%b\n" "\nInfo: Cleanup is running ..."
-	# Additional cleanup tasks can be added here if needed
+    trap - SIGINT SIGTERM ERR EXIT
+    printf "%b\n" "\nInfo: Cleanup is running ..."
+    # Additional cleanup tasks can be added here if needed
     rm -f -v ./*.tmp
     printf "%b\n" "\nInfo: Cleanup finished ..."
 }
+
+trap cleanup SIGINT SIGTERM ERR EXIT
 
 git config --global user.name "Pierre.Gronau@ndaal.eu"
 git config --global user.email "Pierre.Gronau@ndaal.eu"
@@ -51,10 +51,10 @@ git config --global user.email "Pierre.Gronau@ndaal.eu"
 cleanup
 
 script_name1="$(basename "${0}")"
-printf '\nInfo: script_name1: %s\n' "${script_name1}"
+printf "\nInfo: script_name1: %s\n" "${script_name1}"
 script_path1="$(realpath "$(dirname "${0}")")"
-printf 'Info: script_path1: %s\n' "${script_path1}"
+printf "Info: script_path1: %s\n" "${script_path1}"
 script_path_with_name="${script_path1}/${script_name1}"
-printf 'Info: Script path with name: %s\n' "${script_path_with_name}"
-printf 'Info: Script finished\n'
+printf "Info: Script path with name: %s\n" "${script_path_with_name}"
+printf "Info: Script finished\n"
 exit 0
