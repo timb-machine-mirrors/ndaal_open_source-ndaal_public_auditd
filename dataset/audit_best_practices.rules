@@ -3349,14 +3349,17 @@
 -a always,exit -F arch=b64 -F path=/usr/lib/rpm/rpmrc -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ### yum
+-a always,exit -F arch=b32 -F path=/etc/yum/yum.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/yum/yum.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/etc/yum.repos.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/yum.repos.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
 -a always,exit -F arch=b32 -F path=/usr/bin/yum -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/yum -F perm=x -F key=T1072_Software_Deployment_Tools
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/yum -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/sbin/yum -F perm=x -F key=T1072_Software_Deployment_Tools
-
--a always,exit -F arch=b32 -F path=/etc/yum.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F path=/etc/yum.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## DNF (Fedora/RedHat 8/CentOS 8)
 ### T1072_Software_Deployment_Tools
@@ -3369,6 +3372,9 @@
 
 -a always,exit -F arch=b32 -F dir=/etc/dnf/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F dir=/etc/dnf/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/etc/yum.repos.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/yum.repos.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 -a always,exit -F arch=b32 -F path=/usr/bin/dnf -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/dnf -F perm=x -F key=T1072_Software_Deployment_Tools
@@ -3394,6 +3400,9 @@
 -a always,exit -F arch=b32 -F path=/etc/zypp/zypp.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/etc/zypp/zypp.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F dir=/etc/zypp/repos.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/zypp/repos.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
 -a always,exit -F arch=b32 -F dir=/etc/zypp/credentials.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F dir=/etc/zypp/credentials.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
@@ -3414,6 +3423,9 @@
 -a always,exit -F arch=b32 -F path=/etc/apt/listchanges.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/etc/apt/listchanges.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F dir=/etc/dpkg/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/dpkg/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
 -a always,exit -F arch=b32 -F path=/usr/bin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
 
@@ -3428,6 +3440,9 @@
 
 -a always,exit -F arch=b32 -F path=/usr/bin/apt-config -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/apt-config -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/etc/apt/apt.conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/apt/apt.conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 -a always,exit -F arch=b32 -F path=/usr/bin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
@@ -3444,8 +3459,6 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/etc/apt/apt.conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F dir=/etc/apt/apt.conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## Pacman (Arch Linux)
 ### T1072_Software_Deployment_Tools
@@ -3456,6 +3469,12 @@
 
 -a always,exit -F arch=b32 -F dir=/etc/pacman.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F dir=/etc/pacman.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## APK (Alpine Linux)
+### T1072_Software_Deployment_Tools
+### https://wiki.alpinelinux.org/wiki/Alpine_Linux_package_management
+-a always,exit -F arch=b32 -F path=/etc/apk/repositories -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/apk/repositories -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## PIP(3) (Python installs)
 ### T1072_Software_Deployment_Tools
@@ -3551,6 +3570,9 @@
 ### https://www.npmjs.com
 ### https://docs.npmjs.com/cli/v6/commands/npm-audit
 
+-a always,exit -F arch=b32 -F path=/etc/npmrc -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/npmrc -F perm=wa -F key=T1072_Software_Deployment_Tools
+
 -a always,exit -F arch=b32 -F path=/usr/bin/npm -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/npm -F perm=x -F key=T1072_Software_Deployment_Tools
 
@@ -3571,11 +3593,26 @@
 ### T1072_Software_Deployment_Tools
 ### https://rubygems.org
 
+-a always,exit -F arch=b32 -F path=/etc/gemrc -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/gemrc -F perm=wa -F key=T1072_Software_Deployment_Tools
+
 -a always,exit -F arch=b32 -F path=/usr/bin/gem -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/gem -F perm=x -F key=T1072_Software_Deployment_Tools
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/gem -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/sbin/gem -F perm=x -F key=T1072_Software_Deployment_Tools
+
+## Composer (PHP)
+### T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/etc/composer/config.json -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/composer/config.json -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Guix
+### T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/var/guix/profiles/per-user/root/guix-profile/manifest.scm -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/var/guix/profiles/per-user/root/guix-profile/manifest.scm -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## LuaRocks (Lua installs)
 ### T1072_Software_Deployment_Tools
@@ -3587,7 +3624,154 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/luarocks -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/sbin/luarocks -F perm=x -F key=T1072_Software_Deployment_Tools
 
-## X Binary Package System (XBPS installs)
+## Cargo
+### T1072_Software_Deployment_Tools
+### https://doc.rust-lang.org/cargo/
+
+-a always,exit -F arch=b32 -F path=/etc/cargo/config.toml -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/cargo/config.toml -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Portage
+### T1072_Software_Deployment_Tools
+### https://wiki.gentoo.org/wiki/Portage
+
+-a always,exit -F arch=b32 -F path=/etc/portage/make.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/portage/make.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Paludis
+### T1072_Software_Deployment_Tools
+### https://paludis.exherbo.org/
+
+-a always,exit -F arch=b32 -F path=/etc/paludis/paludis.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/paludis/paludis.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Conary
+### T1072_Software_Deployment_Tools
+### http://wiki.rpath.com/wiki/Conary
+
+-a always,exit -F arch=b32 -F path=/etc/conary/conary.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/conary/conary.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Slackpkg
+### T1072_Software_Deployment_Tools
+### https://docs.slackware.com/slackware:slackpkg
+
+-a always,exit -F arch=b32 -F path=/etc/slackpkg/slackpkg.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/slackpkg/slackpkg.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## ZeroInstall
+### T1072_Software_Deployment_Tools
+### https://docs.0install.net/
+
+-a always,exit -F arch=b32 -F dir=/etc/0install/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/0install/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Pisi
+### T1072_Software_Deployment_Tools
+### https://wiki.pisilinux.org/wiki/Package_Management
+
+-a always,exit -F arch=b32 -F path=/etc/pisi.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/pisi.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Aurman
+### T1072_Software_Deployment_Tools
+### https://github.com/polygamma/aurman#usage
+
+-a always,exit -F arch=b32 -F path=/etc/aurman.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/aurman.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Pkg (FreeBSD)
+### T1072_Software_Deployment_Tools
+### https://www.freebsd.org/cgi/man.cgi?query=pkg&sektion=8
+
+-a always,exit -F arch=b32 -F path=/usr/local/etc/pkg.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/etc/pkg.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Opkg
+### T1072_Software_Deployment_Tools
+### https://openwrt.org/docs/guide-user/additional-software/opkg
+
+-a always,exit -F arch=b32 -F path=/etc/opkg/opkg.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/opkg/opkg.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Pkg_Add (OpenBSD)
+### T1072_Software_Deployment_Tools
+### https://man.openbsd.org/pkg_info.1
+
+-a always,exit -F arch=b32 -F path=/etc/pkg.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/pkg.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Pkgin (NetBSD)
+### T1072_Software_Deployment_Tools
+### https://pkgin.net/
+
+-a always,exit -F arch=b32 -F path=/usr/pkg/etc/pkgin/repositories.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/pkg/etc/pkgin/repositories.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Ipkg
+### T1072_Software_Deployment_Tools
+### https://git.yoctoproject.org/ipkg-utils/
+
+-a always,exit -F arch=b32 -F path=/etc/ipkg.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/ipkg.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Swupd (Clear Linux)
+### T1072_Software_Deployment_Tools
+### https://www.clearlinux.org/clear-linux-documentation/guides/clear/swupd.html#updates
+
+-a always,exit -F arch=b32 -F path=/usr/share/clear/config/swupd.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/share/clear/config/swupd.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Yay (Yet Another Yogurt, AUR Helper for Arch Linux)
+### T1072_Software_Deployment_Tools
+### https://github.com/Jguer/yay#usage
+
+-a always,exit -F arch=b32 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/pacman.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/etc/pacman.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/pacman.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Equo (Entropy, Sabayon Linux)
+### T1072_Software_Deployment_Tools
+### https://www.sabayon.org/
+
+-a always,exit -F arch=b32 -F dir=/etc/entropy/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/entropy/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## SliTaz Tazpkg
+### T1072_Software_Deployment_Tools
+### http://doc.slitaz.org/en:handbook:packages
+
+# Monitor changes to installed package receipts and metadata
+-a always,exit -F arch=b32 -F dir=/var/lib/tazpkg/installed/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/var/lib/tazpkg/installed/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+# Monitor changes to Cookutils config (if used)
+-a always,exit -F arch=b32 -F path=/etc/slitaz/cook.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/slitaz/cook.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+# (Optional) Monitor the Tazpkg log for tampering
+-a always,exit -F arch=b32 -F path=/var/log/slitaz/tazpkg.log -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/var/log/slitaz/tazpkg.log -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## KISS Linux
+### T1072_Software_Deployment_Tools
+### https://k1ss.org/package-manager
+
+# Monitor changes to installed package manifests and metadata
+-a always,exit -F arch=b32 -F dir=/var/db/kiss/installed/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/var/db/kiss/installed/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+# Monitor changes to the main repo config
+-a always,exit -F arch=b32 -F path=/etc/kiss-repo.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/kiss-repo.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+# (Optional) Monitor the KISS cache for tampering
+-a always,exit -F arch=b32 -F dir=/var/cache/kiss/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/var/cache/kiss/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## X Binary Package System (XBPS installs, Void Linux)
 ### T1072_Software_Deployment_Tools
 ### https://github.com/void-linux/xbps
 ### Repositories can be declared in a configuration file of the configuration or system configuration directories:
@@ -3612,6 +3796,34 @@
 
 -a always,exit -F arch=b32 -F path=/usr/local/bin/brew -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/brew -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/usr/local/etc/brew/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/usr/local/etc/brew/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/usr/local/Homebrew/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/usr/local/Homebrew/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Flatpak
+### T1072_Software_Deployment_Tools
+### https://docs.flatpak.org
+
+-a always,exit -F arch=b32 -F dir=/etc/flatpak/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/flatpak/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Snap
+### T1072_Software_Deployment_Tools
+### https://snapcraft.io/docs
+
+-a always,exit -F arch=b32 -F dir=/etc/snap/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/snap/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+## Nix/NixOS
+### T1072_Software_Deployment_Tools
+### https://nixos.org/manual/nix/stable
+
+-a always,exit -F arch=b32 -F path=/etc/nixos/configuration.nix -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/nixos/configuration.nix -F perm=wa -F key=T1072_Software_Deployment_Tools
+
 
 # Special Software
 
