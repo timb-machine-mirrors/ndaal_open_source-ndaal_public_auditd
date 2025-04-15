@@ -6,7 +6,7 @@
       - auditd_local_events is defined
       - auditd_local_events is string
       - auditd_local_events in [ "yes", "no" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_log_file is set correctly
   ansible.builtin.assert:
@@ -14,7 +14,7 @@
       - auditd_log_file is defined
       - auditd_log_file is string
       - auditd_log_file is not none
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_write_logs is set correctly
   ansible.builtin.assert:
@@ -22,7 +22,7 @@
       - auditd_write_logs is defined
       - auditd_write_logs is string
       - auditd_write_logs in [ "yes", "no" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_log_format is set correctly
   ansible.builtin.assert:
@@ -30,7 +30,7 @@
       - auditd_log_format is defined
       - auditd_log_format is string
       - auditd_log_format in [ "ENRICHED", "NOLOG", "RAW" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_log_group is set correctly
   ansible.builtin.assert:
@@ -38,7 +38,7 @@
       - auditd_log_group is defined
       - auditd_log_group is string
       - auditd_log_group is not none
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_priority_boost is set correctly
   ansible.builtin.assert:
@@ -46,7 +46,7 @@
       - auditd_priority_boost is defined
       - auditd_priority_boost is number
       - auditd_priority_boost in [ 0, 1, 2, 3, 4 ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_flush is set correctly
   ansible.builtin.assert:
@@ -54,7 +54,7 @@
       - auditd_flush is defined
       - auditd_flush is string
       - auditd_flush in [ "none", "incremental", "incremental_async", "data", "sync" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_freq is set correctly
   ansible.builtin.assert:
@@ -62,7 +62,7 @@
       - auditd_freq is defined
       - auditd_freq is number
       - auditd_freq >= 0
-    quiet: yes
+    quiet: true
 - name: assert | Test if auditd_num_logs is set correctly
   ansible.builtin.assert:
     that:
@@ -70,7 +70,7 @@
       - auditd_num_logs is number
       - auditd_num_logs > 0
       - auditd_num_logs < 99
-    quiet: yes
+    quiet: true
 
 
 - name: assert | Test if auditd_name_format is set correctly
@@ -79,7 +79,7 @@
       - auditd_name_format is defined
       - auditd_name_format is string
       - auditd_name_format in [ "none", "hostname", "fqd", "numeric", "user" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_disp_qos is set correctly
   ansible.builtin.assert:
@@ -88,7 +88,7 @@
       - auditd_disp_qos is string
       - auditd_disp_qos in [ "lossy", "lossless" ]
     fail_msg: "auditd_disp_qos must be one of 'lossy', 'lossless'."
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_dispatcher is set correctly
   ansible.builtin.assert:
@@ -96,7 +96,7 @@
       - auditd_dispatcher is defined
       - auditd_dispatcher is string
       - auditd_dispatcher is not none
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_max_log_file is set correctly
   ansible.builtin.assert:
@@ -104,7 +104,7 @@
       - auditd_max_log_file is defined
       - auditd_max_log_file is number
       - auditd_max_log_file > 0
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_max_log_file_action is set correctly
   ansible.builtin.assert:
@@ -112,7 +112,7 @@
       - auditd_max_log_file_action is defined
       - auditd_max_log_file_action is string
       - auditd_max_log_file_action in [ "ignore", "syslog", "suspend", "rotate" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_verify_email is set correctly
   ansible.builtin.assert:
@@ -120,7 +120,7 @@
       - auditd_verify_email is defined
       - auditd_verify_email is string
       - auditd_verify_email in [ "yes", "no" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_action_mail_acct is set correctly
   ansible.builtin.assert:
@@ -128,7 +128,7 @@
       - auditd_action_mail_acct is defined
       - auditd_action_mail_acct is string
       - auditd_action_mail_acct is not none
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_space_left is set correctly
   ansible.builtin.assert:
@@ -137,7 +137,7 @@
       - auditd_space_left is number
       - auditd_space_left >= 0
       - auditd_space_left <= 100
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_space_left_action is set correctly
   ansible.builtin.assert:
@@ -145,7 +145,7 @@
       - auditd_space_left_action is defined
       - auditd_space_left_action is string
       - auditd_space_left_action in [ "ignore", "syslog", "rotate", "email", "exec", "suspend", "single", "halt" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_admin_space_left is set correctly
   ansible.builtin.assert:
@@ -154,7 +154,7 @@
       - auditd_admin_space_left is number
       - auditd_admin_space_left >= 0
       - auditd_admin_space_left <= 100
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_admin_space_left_action is set correctly
   ansible.builtin.assert:
@@ -162,7 +162,7 @@
       - auditd_admin_space_left_action is defined
       - auditd_admin_space_left_action is string
       - auditd_admin_space_left_action in [ "ignore", "syslog", "rotate", "email", "exec", "suspend", "single", "halt" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_disk_full_action is set correctly
   ansible.builtin.assert:
@@ -170,7 +170,7 @@
       - auditd_disk_full_action is defined
       - auditd_disk_full_action is string
       - auditd_disk_full_action in [ "ignore", "syslog", "rotate", "exec", "suspend", "single", "halt" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_disk_error_action is set correctly
   ansible.builtin.assert:
@@ -178,7 +178,7 @@
       - auditd_disk_error_action is defined
       - auditd_disk_error_action is string
       - auditd_disk_error_action in [ "ignore", "syslog", "rotate", "exec", "suspend", "single", "halt" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_tcp_listen_queue is set correctly
   ansible.builtin.assert:
@@ -186,7 +186,7 @@
       - auditd_tcp_listen_queue is defined
       - auditd_tcp_listen_queue is number
       - auditd_tcp_listen_queue >= 0
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_tcp_max_per_addr is set correctly
   ansible.builtin.assert:
@@ -195,7 +195,7 @@
       - auditd_tcp_max_per_addr is number
       - auditd_tcp_max_per_addr >= 0
       - auditd_tcp_max_per_addr <= 1024
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_use_libwrap is set correctly
   ansible.builtin.assert:
@@ -203,7 +203,7 @@
       - auditd_use_libwrap is defined
       - auditd_use_libwrap is string
       - auditd_use_libwrap in [ "yes", "no" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_tcp_client_max_idle is set correctly
   ansible.builtin.assert:
@@ -211,7 +211,7 @@
       - auditd_tcp_client_max_idle is defined
       - auditd_tcp_client_max_idle is number
       - auditd_tcp_client_max_idle >= 0
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_transport is set correctly
   ansible.builtin.assert:
@@ -219,7 +219,7 @@
       - auditd_transport is defined
       - auditd_transport is string
       - auditd_transport in [ "TCP", "KRB5" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_enable_krb5 is set correctly
   ansible.builtin.assert:
@@ -227,7 +227,7 @@
       - auditd_enable_krb5 is defined
       - auditd_enable_krb5 is string
       - auditd_enable_krb5 in [ "yes", "no" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_krb5_principal is set correctly
   ansible.builtin.assert:
@@ -235,7 +235,7 @@
       - auditd_krb5_principal is defined
       - auditd_krb5_principal is string
       - auditd_krb5_principal is not none
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_distribute_network is set correctly
   ansible.builtin.assert:
@@ -243,7 +243,7 @@
       - auditd_distribute_network is defined
       - auditd_distribute_network is string
       - auditd_distribute_network in [ "yes", "no" ]
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_q_depth is set correctly
   ansible.builtin.assert:
@@ -251,7 +251,7 @@
       - auditd_q_depth is defined
       - auditd_q_depth is number
       - auditd_q_depth >= 0
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_overflow_action is set correctly
   ansible.builtin.assert:
@@ -259,7 +259,7 @@
       - auditd_overflow_action is defined
       - auditd_overflow_action is string
       - auditd_overflow_action in [ "ignore", "syslog", "suspend", "single", "halt" ]
-    quiet: yes
+    quiet: true
   when:
     - auditd_rules is defined
 
@@ -269,7 +269,7 @@
       - auditd_max_restarts is defined
       - auditd_max_restarts is number
       - auditd_max_restarts >= 0
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_plugin_dir is set correctly
   ansible.builtin.assert:
@@ -277,7 +277,7 @@
       - auditd_plugin_dir is defined
       - auditd_plugin_dir is string
       - auditd_plugin_dir is not none
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if auditd_end_of_event_timeout is set correctly
   ansible.builtin.assert:
@@ -285,7 +285,7 @@
       - auditd_end_of_event_timeout is defined
       - auditd_end_of_event_timeout is number
       - auditd_end_of_event_timeout >= 0
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if grub_audit_cmdline is set correctly
   ansible.builtin.assert:
@@ -293,7 +293,7 @@
       - grub_audit_cmdline is defined
       - grub_audit_cmdline is string
       - grub_audit_cmdline is not none
-    quiet: yes
+    quiet: true
 
 - name: assert | Test if grub_audit_backlog_cmdline is set correctly
   ansible.builtin.assert:
@@ -301,4 +301,4 @@
       - grub_audit_backlog_cmdline is defined
       - grub_audit_backlog_cmdline is string
       - grub_audit_backlog_cmdline is not none
-    quiet: yes
+    quiet: true

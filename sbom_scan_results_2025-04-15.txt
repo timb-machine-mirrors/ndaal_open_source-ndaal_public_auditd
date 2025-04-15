@@ -1,0 +1,22 @@
+Info: === Grype Scan Results ===
+
+No vulnerabilities found
+
+
+Info: === Trivy Scan Results ===
+
+Info: Updating Trivy database...
+Info: Database updated successfully
+
+Report Summary
+
+┌────────┬──────┬─────────────────┬───────────────────┬─────────┐
+│ Target │ Type │ Vulnerabilities │ Misconfigurations │ Secrets │
+├────────┼──────┼─────────────────┼───────────────────┼─────────┤
+│   -    │  -   │        -        │         -         │    -    │
+└────────┴──────┴─────────────────┴───────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
