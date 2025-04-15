@@ -70,36 +70,38 @@
 ├── structure.txt
 ├── test
 ├── tools
-│   ├── Ansible_Role_Auditd
-│   │   ├── defaults
-│   │   │   └── main
-│   │   │       └── auditd.yml
-│   │   ├── handlers
-│   │   │   └── main.yml
-│   │   ├── molecule
-│   │   │   └── default
-│   │   │       ├── converge.yml
-│   │   │       ├── molecule.yml
-│   │   │       ├── tests
-│   │   │       │   ├── __pycache__
-│   │   │       │   │   └── test_default.cpython-39-pytest-7.4.0.pyc
-│   │   │       │   └── test_default.py
-│   │   │       └── verify.yml
-│   │   ├── README.md
-│   │   ├── tasks
-│   │   │   ├── assert.yml
-│   │   │   ├── Debian.yml
-│   │   │   ├── main.yml
-│   │   │   ├── RedHat.yml
-│   │   │   └── Suse.yml
-│   │   ├── templates
-│   │   │   ├── auditd.conf.j2
-│   │   │   └── syslog.conf.j2
-│   │   └── vars
-│   │       └── main.yml
+│   ├── ansible
+│   │   ├── role
+│   │   │   ├── defaults
+│   │   │   │   └── main
+│   │   │   │       └── auditd.yml
+│   │   │   ├── handlers
+│   │   │   │   └── main.yml
+│   │   │   ├── molecule
+│   │   │   │   └── default
+│   │   │   │       ├── converge.yml
+│   │   │   │       ├── molecule.yml
+│   │   │   │       ├── tests
+│   │   │   │       │   ├── __pycache__
+│   │   │   │       │   │   └── test_default.cpython-39-pytest-7.4.0.pyc
+│   │   │   │       │   └── test_default.py
+│   │   │   │       └── verify.yml
+│   │   │   ├── README.md
+│   │   │   ├── tasks
+│   │   │   │   ├── assert.yml
+│   │   │   │   ├── Debian.yml
+│   │   │   │   ├── main.yml
+│   │   │   │   ├── RedHat.yml
+│   │   │   │   └── Suse.yml
+│   │   │   ├── templates
+│   │   │   │   ├── auditd.conf.j2
+│   │   │   │   └── syslog.conf.j2
+│   │   │   └── vars
+│   │   │       └── main.yml
+│   │   └── structure_ansible.txt
 │   ├── checkin_auditd.sh
 │   ├── git_config.sh
 │   └── git_credential.sh
 └── Vulnerability_Disclosure_Policy.md
 
-21 directories, 82 files
+22 directories, 83 files
