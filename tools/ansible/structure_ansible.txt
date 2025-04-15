@@ -1,31 +1,34 @@
 …/tools/ansible/
 ├── role
-│   ├── defaults
-│   │   └── main
-│   │       └── auditd.yml
-│   ├── handlers
-│   │   └── main.yml
-│   ├── molecule
-│   │   └── default
-│   │       ├── converge.yml
-│   │       ├── molecule.yml
-│   │       ├── tests
-│   │       │   ├── __pycache__
-│   │       │   │   └── test_default.cpython-39-pytest-7.4.0.pyc
-│   │       │   └── test_default.py
-│   │       └── verify.yml
-│   ├── README.md
-│   ├── tasks
-│   │   ├── assert.yml
-│   │   ├── Debian.yml
-│   │   ├── main.yml
-│   │   ├── RedHat.yml
-│   │   └── Suse.yml
-│   ├── templates
-│   │   ├── auditd.conf.j2
-│   │   └── syslog.conf.j2
-│   └── vars
-│       └── main.yml
+│   └── install_auditd
+│       ├── defaults
+│       │   └── main
+│       │       └── auditd.yml
+│       ├── handlers
+│       │   └── main.yml
+│       ├── meta
+│       │   └── main.yml
+│       ├── molecule
+│       │   └── default
+│       │       ├── converge.yml
+│       │       ├── molecule.yml
+│       │       ├── tests
+│       │       │   ├── __pycache__
+│       │       │   │   └── test_default.cpython-39-pytest-7.4.0.pyc
+│       │       │   └── test_default.py
+│       │       └── verify.yml
+│       ├── README.md
+│       ├── tasks
+│       │   ├── assert.yml
+│       │   ├── Debian.yml
+│       │   ├── main.yml
+│       │   ├── RedHat.yml
+│       │   └── Suse.yml
+│       ├── templates
+│       │   ├── auditd.conf.j2
+│       │   └── syslog.conf.j2
+│       └── vars
+│           └── main.yml
 └── structure_ansible.txt
 
-12 directories, 17 files
+14 directories, 18 files
