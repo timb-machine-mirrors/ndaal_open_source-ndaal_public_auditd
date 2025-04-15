@@ -3444,6 +3444,9 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F dir=/etc/apt/apt.conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/apt/apt.conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
 ## Pacman (Arch Linux)
 ### T1072_Software_Deployment_Tools
 ### https://wiki.archlinux.org/title/Pacman

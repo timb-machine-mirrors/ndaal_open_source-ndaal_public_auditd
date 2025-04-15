@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Author: Pierre Gronau <Pierre.Gronau@ndaal.eu>
-# Copyright 2024
+# Copyright 2024, 2025
 # License: All content is licensed under the terms of the <MIT License>
 # Developed on: Debian 12.x; macOS Sequoia x86 architecture
 # Tested on: Debian 12.x; macOS Sequoia x86 architecture
@@ -77,6 +77,16 @@ git config --global branch.autosetuprebase always
 # works only if you have set "${GIT_USER}" and "${GIT_PASSWORD}"
 #git remote add origin "https://"${GIT_USER}":"${GIT_PASSWORD}"@dev.azure.com/vf-commonit/WebOperations/_git/vcs-documentation-generator-draft"
 git config core.sparsecheckout "true"
+
+git config --global merge.conflictstyle "zdiff3"
+git config --global rebase.autosquash "true"
+git config --global rebase.autostash "true"
+git config --global commit.verbose "true"
+git config --global diff.colorMoved "true"
+git config --global diff.algorithm "histogram"
+git config --global grep.patternType "perl"
+git config --global feature.experimental "true"
+git config --global branch.sort "committerdate"
 
 cleanup
 
