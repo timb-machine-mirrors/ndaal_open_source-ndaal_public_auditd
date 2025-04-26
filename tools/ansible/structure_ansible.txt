@@ -18,6 +18,7 @@
 │       │       │   └── test_default.py
 │       │       └── verify.yml
 │       ├── README.md
+│       ├── README.md.sha3-512
 │       ├── tasks
 │       │   ├── assert.yml
 │       │   ├── Debian.yml
@@ -31,4 +32,4 @@
 │           └── main.yml
 └── structure_ansible.txt
 
-14 directories, 18 files
+14 directories, 19 files

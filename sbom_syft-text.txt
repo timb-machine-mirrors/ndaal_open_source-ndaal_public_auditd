@@ -1,2 +1,2 @@
-[Path: .]
+[Path: /Users/cloud/repos/ndaal_public_auditd]
 No packages discovered

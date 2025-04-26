@@ -1,9 +1,14 @@
 .
 ├── _
+├── artifact-0.3.10.tar.gz
+├── artifact-0.3.10.tar.gz.spdx.json
 ├── checkin_git.sh
+├── checkin_git.sh.sha3-512
 ├── CODE_OF_CONDUCT_DE.md
+├── CODE_OF_CONDUCT_DE.md.sha3-512
 ├── CODE_OF_CONDUCT_DE.txt
 ├── CODE_OF_CONDUCT.md
+├── CODE_OF_CONDUCT.md.sha3-512
 ├── CODE_OF_CONDUCT.txt
 ├── content_long_list.txt
 ├── content_summary.txt
@@ -11,10 +16,10 @@
 │   └── audit_best_practices.rules
 ├── dep
 ├── documentation
-│   ├── code_of_conduct.md
 │   ├── robots.txt
 │   └── scorecard
-│       └── scorecard.md
+│       ├── scorecard.md
+│       └── scorecard.md.sha3-512
 ├── example
 │   ├── 10-base-config.rules
 │   ├── 10-no-audit.rules
@@ -59,10 +64,11 @@
 ├── ndaal
 │   └── audit_best_practices.rules
 ├── README.md
+├── README.md.sha3-512
 ├── res
 ├── robots.txt
 ├── sbom_cyclonedx-json.json
-├── sbom_scan_results_2025-04-15.txt
+├── sbom_scan_results_2025-04-26.txt
 ├── sbom_spdx-json_2.2.json
 ├── sbom_spdx-tag-value_2.2.spdx
 ├── sbom_spdx-tag-value_2.3.spdx
@@ -70,13 +76,20 @@
 ├── sbom_syft-table.table
 ├── sbom_syft-text.txt
 ├── sbom.json
+├── scorecard.md
+├── scorecard.md.sha3-512
 ├── SECURITY.md
+├── SECURITY.md.sha3-512
 ├── SECURITY.rst
+├── SECURITY.rst.sha3-512
 ├── security.txt
 ├── structure.txt
 ├── test
 ├── tools
 │   ├── ansible
+│   │   ├── ansible-lint_scan_result_2025-04-26.json
+│   │   ├── ansible-lint_scan_result_2025-04-26.sarif
+│   │   ├── ansible-lint_scan_result_2025-04-26.txt
 │   │   ├── role
 │   │   │   └── install_auditd
 │   │   │       ├── defaults
@@ -96,6 +109,7 @@
 │   │   │       │       │   └── test_default.py
 │   │   │       │       └── verify.yml
 │   │   │       ├── README.md
+│   │   │       ├── README.md.sha3-512
 │   │   │       ├── tasks
 │   │   │       │   ├── assert.yml
 │   │   │       │   ├── Debian.yml
@@ -109,8 +123,12 @@
 │   │   │           └── main.yml
 │   │   └── structure_ansible.txt
 │   ├── checkin_auditd.sh
+│   ├── checkin_auditd.sh.sha3-512
 │   ├── git_config.sh
-│   └── git_credential.sh
-└── Vulnerability_Disclosure_Policy.md
+│   ├── git_config.sh.sha3-512
+│   ├── git_credential.sh
+│   └── git_credential.sh.sha3-512
+├── Vulnerability_Disclosure_Policy.md
+└── Vulnerability_Disclosure_Policy.md.sha3-512
 
-24 directories, 90 files
+24 directories, 108 files

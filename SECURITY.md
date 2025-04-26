@@ -1,61 +1,34 @@
-# Security Policy
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
 
-## Security Announcements
+# Canonical URI
+Canonical: https://ndaal.eu/.well-known/security.txt
 
-Join the GitLab issues for security and vulnerability announcements.
+# Our security address
+Contact: mailto:security@ndaal.eu
+Contact: tel:+49-221-650-86-201
 
-## Atomist Open Source Security Policies and Procedures
+Expires: 2026-05-09T13:27:00z
 
-This document outlines security procedures and general policies for the
-ndaal Open Source projects as found on <https://gitlab.com/ndaal_open_source/>.
+# Our OpenPGP key
+OpenPGP key: D1DE14AA6D1980BD3FB67BF5C706DFBCAC5EFA64
 
-* [Reporting a Vulnerability](#reporting-a-vulnerability)
-* [Disclosure Policy](#disclosure-policy)
+# Our preferred languages
+Preferred-Languages: en, de
 
-## Instructions for Reporting a Vulnerability
+-----BEGIN PGP SIGNATURE-----
 
-Instructions for reporting a vulnerability can be found on the
-[ndaal Security and Disclosure Information] page.
-
-## Supported Versions
-
-Information about supported versions can be found on the repo.
-
-## Reporting a Vulnerability
-
-The ndaal team and community take all security vulnerabilities
-seriously. Thank you for improving the security of our open source
-software. We appreciate your efforts and responsible disclosure and will
-make every effort to acknowledge your contributions.
-
-Report security vulnerabilities by emailing digitally signed the ndaal security team at:
-
-> [security@ndaal.eu](mailto://security@ndaal.eu)
-
-The lead maintainer will acknowledge your email within 24 hours, and will
-send a more detailed response within 48 hours indicating the next steps in
-handling your report. After the initial reply to your report, the security
-team will endeavor to keep you informed of the progress towards a fix and
-full announcement, and may ask for additional information or guidance.
-
-Report security vulnerabilities in third-party modules to the person or
-team maintaining the module.
-
-## Disclosure Policy
-
-When the security team receives a security bug report, they will assign it
-to a primary handler. This person will coordinate the fix and release
-process, involving the following steps:
-
-* Confirm the problem and determine the affected versions.
-* Audit code to find any potential similar problems.
-* Prepare fixes for all releases still under maintenance. These fixes
-    will be released as fast as possible to NPM.
-
-
-Create high secure hash values like SHA-512 and SHA3-512.
-
-## Notes
-
-The content of SECURITY.md and SECURITY.rst is equal.<br>
-For further information, c.f. <https://github.com/ossf/scorecard/blob/main/docs/checks.md#security-policy>
+iQIzBAEBCAAdFiEE0d4Uqm0ZgL0/tnv1xwbfvKxe+mQFAmJ5BG8ACgkQxwbfvKxe
++mQ+aRAAkzPW7DLBLr7omnZVQpG7G7PQljcTq15zoGSOm34uwp84q4daHOj5Y6l1
+Us0MABFdbUhcDfAbkJXnFKtd2R99oLl+GegnDrB2/UPARMCdlExQfWiO2a8qEmEe
+TxtX7EJVRWe26zF2xahqhiSN3+5YoGE1T3u4U0dCRimPaOs7eKXYJtzpIMof6wjt
+dQyoXYEuYK3HmBx+IjIE/pZLKtLdeZXpEszUPv+HIsl461Jbce53amT+ggHZr7ho
+ouH2RBvS87OARbZV3XqXnwF9GWf9xC3p9RZNb/PbMb3nXaUWSVD3UgXdeZVXazSh
+b1xHxGwBv+IzTTMKJO1KHeHmNu9pG7VxDkhQNZ7OcIU8NSAr5c79H8rFtMuFk4mJ
+matFaOUzPPWu0gtfirQRGevl0C1FlhEO8OGg7mV4ffNaJyVHY9kCvRQ5ZX9WO83p
+LTu3mDfOq5leZXFk41YwBJChJFe7nCNPV6CG0aR4nsV53Fr81M9DCrnGc3V90/4X
+BxqOO5jVe2LlDx9ff7krDgTWu+kHQxOUp64DTYfpZ5c6iROYdP4ZYPdXGAo9iOOS
+HDijZxDEfBEJeudln+3QplBQz76K7mNGnlX20SEUJYy+5u9FpT9hr/NxB6iapSa/
+PpzyrIfXdA2GuvoDGvic2BwDaGxCqoQxJwZ1uF2vGAt1B1OFFrM=
+=7QMG
+-----END PGP SIGNATURE-----

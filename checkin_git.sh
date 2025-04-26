@@ -2,27 +2,85 @@
 # Author: Pierre Gronau <Pierre.Gronau@ndaal.eu>
 # Copyright 2025
 # License: All content is licensed under the terms of the <Apache 2.0>
-# Developed on: Debian 12.9x; macOS Sequoia x86 architecture
-# Tested on: Debian 12.9x; macOS Sequoia x86 architecture
+# Developed on: Debian 12.10x; macOS Sequoia x86 architecture
+# Tested on: Debian 12.10x; macOS Sequoia x86 architecture
 #
-set -o errexit
-set -o errtrace
-set -o nounset
-set -o pipefail
-# set -o xtrace
 
+# Enable strict mode
+set -o errexit  # Exit on error
+set -o errtrace # Exit on error in functions
+set -o nounset  # Exit on undefined variables
+set -o pipefail # Exit on pipe failures
+# set -o xtrace # Uncomment for debugging
+
+# Set safe field separator
 # nosemgrep: ifs-tampering
 IFS=$'\n\t'
 
-cleanup() {
-    trap - SIGINT SIGTERM ERR EXIT
-    printf "%b\n" "\nInfo: Cleanup is running ..."
-    # Additional cleanup tasks can be added here if needed
-    rm -f -v ./*.tmp
-    printf "%b\n" "\nInfo: Cleanup finished ..."
+# Script name and path for better logging
+SCRIPT_NAME="$(basename "${0}")"
+readonly SCRIPT_NAME
+printf "Info: Current SCRIPT_NAME: %s\n" "${SCRIPT_NAME}"
+
+SCRIPT_PATH="$(realpath "$(dirname "${0}")")"
+readonly SCRIPT_PATH
+printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
+
+# Enhanced error trapping function with more context
+# shellcheck disable=SC2317
+error_handler() {
+    local line_number="${1}"
+    local error_code="${2}"
+    local last_command="${BASH_COMMAND}"
+    local timestamp
+    timestamp="$(date "+%Y-%m-%d %H:%M:%S")"
+
+    # Map error codes to specific messages
+    case "${error_code}" in
+        1) error_message="General errors" ;;
+        2) error_message="Misuse of shell builtins" ;;
+        126) error_message="Command invoked cannot execute" ;;
+        127) error_message="Command not found" ;;
+        128) error_message="Invalid argument to exit" ;;
+        130) error_message="Script terminated by Control-C (SIGINT signal)" ;;
+        255) error_message="Exit status out of range" ;;
+        *)
+            if (( error_code >= 128 )); then
+                signal_number=$((error_code - 128))
+                error_message="Fatal error signal ${signal_number} terminated the command"
+            else
+                error_message="Unknown error"
+            fi
+            ;;
+    esac
+
+    # Display error with more context
+    printf "[%s] ERROR: %s occurred in %s at line %s (error code: %s)\n" \
+        "${timestamp}" "${error_message}" "${SCRIPT_NAME}" "${line_number}" "${error_code}"
+    printf "[%s] ERROR: Failed command: %s\n" "${timestamp}" "${last_command}"
+
+    # Call cleanup function on error
+    cleanup
+
+    # Success case
+    return 0
 }
 
-trap cleanup SIGINT SIGTERM ERR EXIT
+# Set the error trap
+trap 'error_handler "${LINENO}" "$?" "${BASH_COMMAND}"' ERR
+
+cleanup() {
+    trap - SIGINT SIGTERM ERR EXIT
+    printf "%b\n" "\nInfo: Cleanup is running ...\n"
+    # Additional cleanup tasks can be added here if needed
+    rm -f -v ./*.tmp
+    printf "%b\n" "\nInfo: Cleanup finished ...\n"
+
+    # Success case
+    return 0
+}
+
+trap cleanup SIGINT SIGTERM EXIT
 
 if [[ "$(uname)" == "Darwin" ]]; then
     HOMEDIR="Users"
@@ -38,6 +96,7 @@ readonly HOMEDIR
 printf "Info: Home directory: %s\n" "${HOMEDIR}"
 
 USERSCRIPT="cloud"
+readonly USERSCRIPT
 # Your user! In which context it SHOULD run
 printf "Info: User script: %s\n" "${USERSCRIPT}"
 
@@ -46,17 +105,9 @@ readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
 # Define constants
-VERSION="0.3.4"
+VERSION="0.3.10"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
-
-SCRIPT_NAME="$(basename "${0}")"
-readonly SCRIPT_NAME
-printf "Info: Current SCRIPT_NAME: %s\n" "${SCRIPT_NAME}"
-
-SCRIPT_PATH="$(realpath "$(dirname "${0}")")"
-readonly SCRIPT_PATH
-printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
 
 SCRIPT_PATH_WITH_NAME="${SCRIPT_PATH}/${SCRIPT_NAME}"
 readonly SCRIPT_PATH_WITH_NAME
@@ -67,6 +118,10 @@ printf "Info: Destination Directory: %s\n" "${DESTINATION}"
 
 EXECUTIONPATH="$(realpath "$(dirname "${0}")")"
 printf "Info: Current EXECUTIONPATH: %s\n" "${EXECUTIONPATH}"
+
+SCAN_RESULTS_FILES_REMOVE=1
+readonly SCAN_RESULTS_FILES_REMOVE
+printf "Info: Current SCAN_RESULTS_FILES_REMOVE: %s\n" "${SCAN_RESULTS_FILES_REMOVE}"
 
 # Function to check if a command is available
 check_command() {
@@ -86,7 +141,7 @@ check_command "wget" || exit 1
 check_command "curl" || exit 1
 check_command "tokei" || exit 1
 check_command "tree" || exit 1
-check_command "parallel" || return 1
+check_command "ansible-lint" || exit 1
 
 create_directory() {
     local dir="${1}"
@@ -118,6 +173,11 @@ printf "Info: %s\n" "${DIRECTORY}"
 create_directory "${DIRECTORY}"
 
 DIRECTORY="${DESTINATION}documentation"
+printf "Info: %s\n" "${DIRECTORY}"
+
+create_directory "${DIRECTORY}"
+
+DIRECTORY="${DESTINATION}documentation/scorecard"
 printf "Info: %s\n" "${DIRECTORY}"
 
 create_directory "${DIRECTORY}"
@@ -212,6 +272,11 @@ Function_Modify_Structure_Ansible() {
 Function_Create_Default_Information_for_Repos() {
     # Define variables for paths
     local STRUCTURE_FILE="${SCRIPT_PATH}/tools/ansible/structure_ansible.txt"
+    printf "Info: %s\n" "${STRUCTURE_FILE}"
+
+    local ANSIBLE_LINT_FILE="${SCRIPT_PATH}/tools/ansible/ansible-lint_scan_result"
+    printf "Info: %s\n" "${ANSIBLE_LINT_FILE}"
+    rm -f -v "${ANSIBLE_LINT_FILE}"*
 
     # Check if the directory ${SCRIPT_PATH}/tools/ansible exists
     if [ -d "${SCRIPT_PATH}/tools/ansible" ]; then
@@ -238,6 +303,11 @@ Function_Create_Default_Information_for_Repos() {
     else
         printf "Warning: Directory ${SCRIPT_PATH}/tools/ansible not found. Skipping Ansible structure.\n" >&2
     fi
+
+    ansible-lint --sarif-file="${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").sarif" || true
+    ansible-lint -f full > "${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").txt" || true
+    ansible-lint -f json > "${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").json" || true
+    ansible-lint -f full || true
 
     # Update structure.txt (global, not Ansible-specific)
     printf "Info: Updating structure.txt\n"
@@ -270,6 +340,7 @@ Function_Create_Default_Information_for_Repos() {
 Function_Create_Default_Files_for_Repos() {
     printf "Info: Create Default Files for Repos\n"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://ndaal.eu/.well-known/security.txt" || true
+    cp -f -p -v "security.txt" "SECURITY.md"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/raw/main/.gitignore" || true
 
     printf "Info: Create CODE_OF_CONDUCT Files for Repos\n"
@@ -278,186 +349,232 @@ Function_Create_Default_Files_for_Repos() {
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT_DE.txt" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.txt"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT_DE.md" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.md"
 
-    printf "Info: Create robots.txt for Repos\n"
+    printf "%s\n" "Info: Create robots.txt for Repos"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt"
-    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "${DESTINATION}documentation/robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt"
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "${DESTINATION}/documentation/robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt"
 
-    printf "Info: Create Vulnerability Disclosure Policy.md for Repos\n"
+    printf "%s\n" "Info: Create Vulnerability Disclosure Policy.md for Repos"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "Vulnerability_Disclosure_Policy.md" "https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy/-/raw/main/Vulnerability_Disclosure_Policy.md?ref_type=heads"
 
-    printf "Info: Create License Files for Repos\n"
+    printf "%s\n" "Info: Create License Files for Repos"
     #wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/vPierre/initial_laptop_setup/-/raw/main/LICENSE" || true
 
     # Success case
     return 0
 }
 
-# Define the array of unwanted file extensions globally
-unwanted_file_extensions=(
-    "thumbs.db"
-    ".bak"
-    ".bak.*"
-    ".backup"
-    "~"
-    ".tmp"
-    ".temp"
-    ".DS_Store"
-    ".crdownload"
-    ".part"
-    ".cache"
-    ".dmp"
-    ".download"
-    ".partial"
-    ".swp"
-    ".log"
-    ".old"
-    ".$$$"
-    ".wbk"
-    ".xlk"
-    ".~lock"
-    ".lck"
-    ".err"
-    ".chk"
-    ".sik"
-    ".crash"
-    ".temp$"
-    ".bup"
-    ".save"
-    ".swn"
-    ".swo"
-    ".DocumentRevisions-V100"
-    ".fseventsd"
-    ".Spotlight-V100"
-    ".Trashes"
-    ".TemporaryItems"
-    ".VolumeIcon.icns"
-    ".com.apple.timemachine.donotpresent"
-    ".AppleDouble"
-    ".LSOverride"
-    "._"
-)
-
 Function_Remove_Unwished_Files() {
-    printf "\nInfo: Remove Unwished Files\n"
-    printf "Info: Currently, these file types are considered temporary:\n"
-    printf "Info: %s\n" "${unwanted_file_extensions[*]}"
-    printf "Warning: Some of these files may be important for recovery or debugging.\n"
-    printf "Info: Always ensure you have backups before performing any mass deletion of files.\n\n"
+    printf "%s\n" "\nInfo: Remove Unwished Files"
+    printf "%s\n" "Info: Currently, files with these extensions are considered temporary files:"
+    printf "%s\n" "Info: thumbs.db, .bak, ~, .tmp, .temp, .DS_Store, .crdownload, .part, .cache, .dmp, .download, .partial,"
+    printf "%s\n" "Info: .swp, .log, .old, .$$$, .wbk, .xlk, .~lock, .lck, .err, .chk, .sik, .crash, .temp$, .bup, .save"
+    printf "%s\n" "Warning: Some of these files may be important for recovery or debugging."
+    printf "%s\n\n" "Info: Always ensure you have backups before performing any mass deletion of files."
 
-    local total_removed=0
-    for ext in "${unwanted_file_extensions[@]}"; do
-        printf "Info: Removing files with extension/name: %s\n" "${ext}"
-        local count=$(find . -name "*${ext}" -type f -print -delete | wc -l)
-        total_removed=$((total_removed + count))
-        printf "Info: Removed %d file(s) with extension/name %s\n" "${count}" "${ext}"
-    done
+    printf "%s\n" "Info: remove .DS_Store (macOS desktop services store)"
+    find "." -name ".DS_Store" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove thumbs.db and Thumbs.db (Windows thumbnail cache)"
+    find "." -name "thumbs.db" -exec rm -rf {} \; || true
+    find "." -name "Thumbs.db" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .crdownload (Chrome download temp files)"
+    find "." -name ".crdownload" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .download (Generic download temp files)"
+    find "." -name ".download" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .partial (Firefox/Mozilla partial download files)"
+    find "." -name ".partial" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .cache (Generic cache files)"
+    find "." -name ".cache" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .dmp (Memory dump files)"
+    find "." -name ".dmp" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .tmp and .temp (Generic temporary files)"
+    find "." -name ".tmp" -exec rm -rf {} \; || true
+    find "." -name ".temp" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .bak (Generic backup files)"
+    find "." -name ".bak" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .backup (Generic backup files)"
+    find "." -name ".backup" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .log (Log files, use with caution)"
+    find "." -name ".log" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .swp (Vim swap files)"
+    find "." -name "*.swp" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .old (Old version files)"
+    find "." -name "*.old" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .$$$ (Temporary files used by some programs)"
+    find "." -name "*.$$$" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .wbk (Word backup files)"
+    find "." -name "*.wbk" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .xlk (Excel backup files)"
+    find "." -name "*.xlk" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .~lock (LibreOffice lock files)"
+    find "." -name ".~lock*" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .lck (Generic lock files)"
+    find "." -name "*.lck" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .err (Error log files)"
+    find "." -name "*.err" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .chk (Checkpoint files)"
+    find "." -name "*.chk" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .sik (Backup files used by some Adobe products)"
+    find "." -name "*.sik" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .crash (Crash dump files)"
+    find "." -name "*.crash" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .temp$ (Another variant of temp files)"
+    find "." -name "*.temp$" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .bup (Backup files)"
+    find "." -name "*.bup" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .save (Saved versions of files)"
+    find "." -name "*.save" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .DocumentRevisions-V100 (macOS Files)"
+    find "." -name ".DocumentRevisions-V100" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .fseventsd (macOS Files)"
+    find "." -name ".fseventsd" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .Spotlight-V100 (macOS Files)"
+    find "." -name ".Spotlight-V100" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .Trashes (macOS Files)"
+    find "." -name ".Trashes" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .DocumentRevisions-V100 (macOS Files)"
+    find "." -name ".DocumentRevisions-V100" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .TemporaryItems (macOS Files)"
+    find "." -name ".TemporaryItems" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .VolumeIcon.icns (macOS Files)"
+    find "." -name ".VolumeIcon.icns" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .com.apple.timemachine.donotpresent (macOS Files)"
+    find "." -name ".com.apple.timemachine.donotpresent" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .AppleDouble (macOS Files)"
+    find "." -name ".AppleDouble" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .LSOverride (macOS Files)"
+    find "." -name ".LSOverride" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove ._ (macOS Files)"
+    find "." -name "._" -exec rm -rf {} \; || true
+    find . -name ".TemporaryItems" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .VolumeIcon.icns (macOS Files)"
+    find "." -name ".VolumeIcon.icns" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .com.apple.timemachine.donotpresent (macOS Files)"
+    find "." -name ".com.apple.timemachine.donotpresent" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .AppleDouble (macOS Files)"
+    find "." -name ".AppleDouble" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .LSOverride (macOS Files)"
+    find "." -name ".LSOverride" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove ._ (macOS Files)"
+    find "." -name "._" -exec rm -rf {} \; || true
 
-    printf "\nInfo: Removal process completed. Total files removed: %d\n" "${total_removed}"
-    printf "Info: Please review any error messages carefully.\n"
+    printf "\nInfo: Removal process completed. Please review any error messages carefully.\n"
 
     # Success case
     return 0
 }
 
+# Helper function to create checksums
+create_checksum() {
+    local file="${1}"
+    sha512sum "${file}" | awk '{print $1}' > "${file}.sha3-512"
+}
+
 Function_Create_Checksums_for_Scripts() {
-    printf '%s\n' "Info: Create checksums files"
-    printf '%s\n' "Warning: Some of these files may be important for verification or integrity checks."
-    printf '%s\n' "Info: Always ensure you have backups before performing any mass deletion of files."
-    printf '%s\n\n' ""
+    printf "%s\n" "Info: Create checksums files"
+    printf "%s\n" "Warning: Some of these files may be important for verification or integrity checks."
+    printf "%s\n" "Info: Always ensure you have backups before performing any mass deletion of files."
+    printf "%s\n\n" ""
 
     # Remove .md5 files
-    printf '%s\n' "Info: remove .md5 (MD5 hash files)"
-    find . -name "*.md5" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .md5 (MD5 hash files)"
+    find "." -name "*.md5" -print0 | xargs -0 rm -rf || true
 
     # Remove .sha-3-512 files
-    printf '%s\n' "Info: remove .sha-3-512 (SHA-3 512-bit hash files)"
-    find . -name "*.sha-3-512" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .sha-3-512 (SHA-3 512-bit hash files)"
+    find "." -name "*.sha-3-512" -print0 | xargs -0 rm -rf || true
 
     # Remove .sha3-512 files
-    printf '%s\n' "Info: remove .sha3-512 (SHA-3 512-bit hash files)"
-    find . -name "*.sha3-512" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .sha3-512 (SHA-3 512-bit hash files)"
+    find "." -name "*.sha3-512" -print0 | xargs -0 rm -rf || true
 
     # Remove .sha512 files
-    printf '%s\n' "Info: remove .sha512 (SHA-512 hash files)"
-    find . -name "*.sha512" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .sha512 (SHA-512 hash files)"
+    find "." -name "*.sha512" -print0 | xargs -0 rm -rf || true
 
     # Remove .sha1 files
-    printf '%s\n' "Info: remove .sha1 (SHA-1 hash files)"
-    find . -name "*.sha1" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .sha1 (SHA-1 hash files)"
+    find "." -name "*.sha1" -print0 | xargs -0 rm -rf || true
 
     # Remove .sha256 files
-    printf '%s\n' "Info: remove .sha256 (SHA-256 hash files)"
-    find . -name "*.sha256" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .sha256 (SHA-256 hash files)"
+    find "." -name "*.sha256" -print0 | xargs -0 rm -rf || true
 
     # Remove .twoxhash files
-    printf '%s\n' "Info: remove .twoxhash (TwoX hash files)"
-    find . -name "*.twoxhash" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .twoxhash (TwoX hash files)"
+    find "." -name "*.twoxhash" -print0 | xargs -0 rm -rf || true
 
     # Remove .k12 files
-    printf '%s\n' "Info: remove .k12 (KangarooTwelve hash files)"
-    find . -name "*.k12" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .k12 (KangarooTwelve hash files)"
+    find "." -name "*.k12" -print0 | xargs -0 rm -rf || true
 
     # Remove .blake2 files
-    printf '%s\n' "Info: remove .blake2 (BLAKE2 hash files)"
-    find . -name "*.blake2" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .blake2 (BLAKE2 hash files)"
+    find "." -name "*.blake2" -print0 | xargs -0 rm -rf || true
+
+    # Remove .blake2b files
+    printf "%s\n" "Info: remove .blake2 (BLAKE2 hash files)"
+    find "." -name "*.blake2b" -print0 | xargs -0 rm -rf || true
 
     # Remove .blake3 files
-    printf '%s\n' "Info: remove .blake3 (BLAKE3 hash files)"
-    find . -name "*.blake3" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .blake3 (BLAKE3 hash files)"
+    find "." -name "*.blake3" -print0 | xargs -0 rm -rf || true
 
     # Remove .crc32 files
-    printf '%s\n' "Info: remove .crc32 (CRC32 checksum files)"
-    find . -name "*.crc32" -print0 | xargs -0 rm -rf || true
+    printf "%s\n" "Info: remove .crc32 (CRC32 checksum files)"
+    find "." -name "*.crc32" -print0 | xargs -0 rm -rf || true
 
-    # Create SHA-3 512 checksums for .sh files
-    #find "${DESTINATION}" -type f -name "*.sh" -print0 |
-    #    xargs -0 -n 1 sh -c "sha512sum \"\$1\" | awk '{print \$1}' | tee \"\$1.sha3-512\"" _
-
-    printf "Info: Creating checksums for script files\n"
-    
-    # Check if parallel exists and is executable
+    # Create SHA-3 512 checksums for .sh and .cfg files
     if command -v "parallel" >/dev/null 2>&1; then
-        printf "Info: Using GNU Parallel for faster processing\n"
-        
-        # Using parallel with proper argument handling
-        find "${DESTINATION}" -type f -name "*.sh" -print0 | \
-            parallel -0 --will-cite "sha512sum {} | awk '{print \$1}' | tee \"\$1.sha3-512\"" _
+        printf "%s\n" "Info: Using GNU Parallel for parallel processing"
+        export -f create_checksum
+        export PARALLEL_SHELL="/bin/bash"
+        find "${DESTINATION}" -type f \( -name "*.sh" -o -name "*.cfg" \) -print0 |
+            parallel -0 --will-cite -j+0 create_checksum
     else
-        printf "Info: Using standard sequential processing\n"
-        # Original xargs implementation as fallback
-        find "${DESTINATION}" -type f -name "*.sh" -print0 | \
-            xargs -0 -n 1 sh -c 'sha512sum "$1" | awk "{print \$1}" > "$1.sha3-512"' _
+        printf "%s\n" "Info: GNU Parallel not found, using xargs"
+        find "${DESTINATION}" -type f \( -name "*.sh" -o -name "*.cfg" \) -print0 |
+            xargs -0 -n 1 sh -c "sha512sum \"\$1\" | awk '{print \$1}' | tee \"\$1.sha3-512\"" _
     fi
-
-    # Check if any checksums were created
-    if ! find "${DESTINATION}" -name "*.sha3-512" -type f -print0 | grep -q .; then
-        printf "Warning: No checksum files were created\n"
-        return 1
-    fi
-
-    printf "Info: Checksum creation completed successfully\n"
 
     # Success case
     return 0
 }
 
 Function_Create_Checksums_for_Markdown() {
-    printf "Info: Create checksums files \n"
+    printf "%s\n" "Info: Create checksums files"
     printf "%s\n" "${DESTINATION}"
 
-    find "${DESTINATION}" -type f -name "*.md" -print0 |
-        xargs -0 -n 1 sh -c "sha512sum \"\$1\" | awk '{print \$1}' | tee \"\$1.sha3-512\"" _
+    if command -v "parallel" >/dev/null 2>&1; then
+        printf "%s\n" "Info: Using GNU Parallel for parallel processing"
+        export -f create_checksum
+        export PARALLEL_SHELL="/bin/bash"
+        find "${DESTINATION}" -type f -name "*.md" -print0 |
+            parallel -0 --will-cite -j+0 create_checksum
+    else
+        printf "%s\n" "Info: GNU Parallel not found, using xargs"
+        find "${DESTINATION}" -type f -name "*.md" -print0 |
+            xargs -0 -n 1 sh -c "sha512sum \"\$1\" | awk '{print \$1}' | tee \"\$1.sha3-512\"" _
+    fi
 
     # Success case
     return 0
 }
 
 Function_Create_Checksums_for_reStructuredText() {
-    printf "Info: Create checksums files \n"
+    printf "%s\n" "Info: Create checksums files"
     printf "%s\n" "${DESTINATION}"
 
-    find "${DESTINATION}" -type f -name "*.rst" -print0 |
-        xargs -0 -n 1 sh -c "sha512sum \"\$1\" | awk '{print \$1}' | tee \"\$1.sha3-512\"" _
+    if command -v "parallel" >/dev/null 2>&1; then
+        printf "%s\n" "Info: Using GNU Parallel for parallel processing"
+        export -f create_checksum
+        export PARALLEL_SHELL="/bin/bash"
+        find "${DESTINATION}" -type f -name "*.rst" -print0 |
+            parallel -0 --will-cite -j+0 create_checksum
+    else
+        printf "%s\n" "Info: GNU Parallel not found, using xargs"
+        find "${DESTINATION}" -type f -name "*.rst" -print0 |
+            xargs -0 -n 1 sh -c "sha512sum \"\$1\" | awk '{print \$1}' | tee \"\$1.sha3-512\"" _
+    fi
 
     # Success case
     return 0
@@ -491,6 +608,243 @@ create_sbom() {
         printf "Error: create_sbom_and_check_for_vulnerabilties.sh does not exist at %s.\n" "${SBOM_CREATE}"
         return 1
     fi
+
+    # Success case
+    return 0
+}
+
+clean_scan_results() {
+    # Only proceed if removal is enabled
+    if [[ "${SCAN_RESULTS_FILES_REMOVE:-0}" -eq 1 ]]; then
+        # Store original directory for potential error recovery
+        local original_dir="${PWD}"
+
+        # Verify and change directory with error handling
+        if ! cd "${SCRIPT_PATH:?Error: SCRIPT_PATH environment variable not set}"; then
+            printf "Error: Failed to change to directory %s\n" "${SCRIPT_PATH}" >&2
+            return 1
+        fi
+        printf "Info: Changed to directory: %s\n" "${SCRIPT_PATH}"
+
+        # Find and delete files safely
+        local files_to_remove=(sbom_scan_results_*.txt)
+
+        # Check if any files exist before attempting removal
+        if [[ "${#files_to_remove[@]}" -gt 0 ]] && [[ -e "${files_to_remove[0]}" ]]; then
+            printf "Removing files:\n"
+            # Use verbose deletion with confirmation
+            if ! rm -f -v "${files_to_remove[@]}"; then
+                printf "Error: Failed to remove some files\n" >&2
+                cd "${original_dir}" || true  # Attempt to return to original directory
+                return 1
+            fi
+        else
+            printf "Info: No files matching sbom_scan_results_*.txt found\n"
+        fi
+
+        # Return to original directory
+        if ! cd "${original_dir}"; then
+            printf "Error: Failed to return to original directory %s\n" "${original_dir}" >&2
+            return 1
+        fi
+    else
+        printf "Debug: File cleanup disabled (SCAN_RESULTS_FILES_REMOVE=%s)\n" "${SCAN_RESULTS_FILES_REMOVE:-unset}"
+    fi
+
+    # Success case
+    return 0
+}
+
+package_sbom() {
+    # Verify and change directory
+    if ! cd "${SCRIPT_PATH:?Error: SCRIPT_PATH environment variable not set}"; then
+        printf "Error: Failed to change to directory %s\n" "${SCRIPT_PATH}" >&2
+        return 1
+    fi
+    printf "Info: Changed to directory: %s\n" "${SCRIPT_PATH}"
+
+    # Check for SBOM file existence
+    if [[ ! -f "sbom.json" ]]; then
+        printf "Error: sbom.json not found in %s\n" "${PWD}" >&2
+        return 1
+    fi
+
+    # Explicitly check if VERSION is set and non-empty
+    local version
+    if [[ -n "${VERSION}" ]]; then
+        version="${VERSION}"
+    else
+        version="0.0.1"
+    fi
+
+    # Clean up any existing artifact files
+    rm -f -v artifact-0.1.*.tar.gz.spdx.json
+    rm -f -v artifact-0.1.*.tar.gz
+
+    rm -f -v artifact-0.2.*.tar.gz.spdx.json
+    rm -f -v artifact-0.2.*.tar.gz
+
+    rm -f -v artifact-0.3.*.tar.gz.spdx.json
+    rm -f -v artifact-0.3.*.tar.gz
+
+    rm -f -v artifact-0.4.*.tar.gz.spdx.json
+    rm -f -v artifact-0.4.*.tar.gz
+
+    rm -f -v artifact-0.5.*.tar.gz.spdx.json
+    rm -f -v artifact-0.5.*.tar.gz
+
+    rm -f -v artifact-0.6.*.tar.gz.spdx.json
+    rm -f -v artifact-0.6.*.tar.gz
+
+    rm -f -v artifact-0.7.*.tar.gz.spdx.json
+    rm -f -v artifact-0.7.*.tar.gz
+
+    rm -f -v artifact-0.8.*.tar.gz.spdx.json
+    rm -f -v artifact-0.8.*.tar.gz
+
+    rm -f -v artifact-0.9.*.tar.gz.spdx.json
+    rm -f -v artifact-0.9.*.tar.gz
+
+    rm -f -v artifact-0.10.*.tar.gz.spdx.json
+    rm -f -v artifact-0.10.*.tar.gz
+
+    local output_file="artifact-${version}.tar.gz.spdx.json"
+    readonly output_file
+    printf "Info: output_file: %s\n" "${output_file}"
+
+
+    # Create archive with verification
+    if ! tar -czf "${output_file}" "sbom.json"; then
+        printf "Error: Failed to create archive %s\n" "${output_file}" >&2
+        return 1
+    fi
+
+    # Verify result file
+    if [[ ! -f "${output_file}" ]]; then
+        printf "Error: Output file %s not created\n" "${output_file}" >&2
+        return 1
+    fi
+
+    if [[ ! -r "${output_file}" ]]; then
+        printf "Error: Output file %s is not readable\n" "${output_file}" >&2
+        return 1
+    fi
+
+    # Verify file integrity
+    if ! tar -tzf "${output_file}" >/dev/null 2>&1; then
+        printf "Error: Created archive %s is corrupt\n" "${output_file}" >&2
+        return 1
+    fi
+
+    printf "Info: Created valid archive %s (%s)\n" "${output_file}" "$(du -h "${output_file}" | cut -f1)"
+
+    local OUTPUT_FILE_CLEAN_NAME="${output_file%.spdx.json}"
+    readonly OUTPUT_FILE_CLEAN_NAME
+    printf "Info: OUTPUT_FILE_CLEAN_NAME: %s\n" "${OUTPUT_FILE_CLEAN_NAME}"
+
+    cp -f -p -v "${output_file}" "${OUTPUT_FILE_CLEAN_NAME}"
+
+    # Verify output file
+    if [[ ! -f "${SCRIPT_PATH}/${OUTPUT_FILE_CLEAN_NAME}" ]]; then
+        printf "Error: Output file not copied\n" >&2
+        return 1
+    fi
+
+    if [[ ! -r "${SCRIPT_PATH}/${OUTPUT_FILE_CLEAN_NAME}" ]]; then
+        printf "Error: Output file is not readable\n" >&2
+        return 1
+    fi
+
+
+    # Success case
+    return 0
+}
+
+run_scorecard() {
+    local SCORECARD_FILE="scorecard.md"
+    #readonly SCORECARD_FILE
+    printf "Info: SCORECARD_FILE: %s\n" "${SCORECARD_FILE}"
+
+
+    # Check if scorecard command exists
+    if ! command -v "scorecard" >/dev/null 2>&1; then
+        printf "Error: scorecard command not found in PATH\n" >&2
+        return 1
+    fi
+
+    # Verify directory change
+    if ! cd "${SCRIPT_PATH:?Error: SCRIPT_PATH not set}"; then
+        printf "Error: Failed to change directory to %s\n" "${SCRIPT_PATH}" >&2
+        return 1
+    fi
+    printf "Info: Changed to directory: %s\n" "${SCRIPT_PATH}"
+
+    if [ -f "${SCRIPT_PATH}/scorecard.md" ]; then
+        rm -f -v "${SCRIPT_PATH}/scorecard.md"
+    fi
+
+    if [ -f "${SCRIPT_PATH}/scorecard.txt" ]; then
+        rm -f -v "${SCRIPT_PATH}/scorecard.txt"
+    fi
+
+    if [ -f "${SCORECARD_FILE}" ]; then
+        rm -f -v "${SCORECARD_FILE}"
+    fi
+
+    # Run scorecard commands
+    scorecard --format default --local . || {
+        printf "Error: Scorecard execution failed\n" >&2;
+        return 1;
+    }
+
+    scorecard --format default --local . --output "${SCORECARD_FILE}" || {
+        printf "Error: Scorecard output generation failed\n" >&2;
+        return 1;
+    }
+
+    # Verify output file
+    if [[ ! -f "${SCORECARD_FILE}" ]]; then
+        printf "Error: Output file scorecard not created\n" >&2
+        return 1
+    fi
+
+    if [[ ! -r "${SCORECARD_FILE}" ]]; then
+        printf "Error: Output file scorecard is not readable\n" >&2
+        return 1
+    fi
+
+    DIRECTORY="${DESTINATION}documentation"
+    printf "Info: %s\n" "${DIRECTORY}"
+
+    create_directory "${DIRECTORY}"
+
+    DIRECTORY="${DESTINATION}documentation/scorecard"
+    printf "Info: %s\n" "${DIRECTORY}"
+
+    create_directory "${DIRECTORY}"
+
+    if [ -f "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}" ]; then
+        rm -f -v "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}"
+    fi
+
+    printf "Info: %s\n" "${SCRIPT_PATH}/${SCORECARD_FILE}"
+    cp -f -p -v "${SCRIPT_PATH}/${SCORECARD_FILE}" "${SCRIPT_PATH}/documentation/scorecard/"
+
+    # Verify output file
+    if [[ ! -f "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}" ]]; then
+        printf "Error: Output file scorecard not copied\n" >&2
+        return 1
+    fi
+
+    if [[ ! -r "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}" ]]; then
+        printf "Error: Output file scorecard is not readable\n" >&2
+        return 1
+    fi
+
+    printf "Info: Scorecard operations completed\n"
+
+    # Success case
+    return 0
 }
 
 cd "${DESTINATION}" || exit
@@ -533,20 +887,26 @@ else
 fi
 git --no-pager config --list
 
+printf "Info: Want to change to the desired Directory: %s\n" "${SCRIPT_PATH}"
+cd "${SCRIPT_PATH}" || exit
+printf "Info: Changed to the desired Directory: %s\n" "${SCRIPT_PATH}"
+
 Function_Git_Pull_Repos
 Function_Create_Default_Files_for_Repos
 Function_Remove_Unwished_Files
+Function_Create_Checksums_for_Scripts
 Function_Create_Checksums_for_Markdown
 Function_Create_Checksums_for_reStructuredText
-Function_Create_Checksums_for_Scripts
 git repack -a -d -f --depth=250 --window=250
 
 # Define the path to the SBOM creation script
 SBOM_CREATE="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_eicar_test_files/create_sbom_and_check_for_vulnerabilties.sh"
 printf "Info: Current SBOM_CREATE: %s\n" "${SBOM_CREATE}"
 
+clean_scan_results
+
 # Call the function with the script path as an argument
-#create_sbom "${SBOM_CREATE}"
+create_sbom "${SBOM_CREATE}"
 
 # Capture the return status
 status="${?}"
@@ -557,6 +917,10 @@ if [ "${status}" -eq 0 ]; then
 else
     printf "Error: SBOM creation failed.\n"
 fi
+
+package_sbom
+
+run_scorecard
 
 Function_Create_Default_Information_for_Repos
 Function_Git_Push_Repos

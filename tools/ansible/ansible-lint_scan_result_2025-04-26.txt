@@ -1,0 +1,28 @@
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/no-changed-when/\no-changed-when]8;;\[0m[2m:[0m [31mCommands should not change things if nothing needs doing.[0m
+[35mtools/ansible/role/install_auditd/handlers/main.yml[0m:2 [2mTask/Handler: Generate auditd[0m
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/no-changed-when/\no-changed-when]8;;\[0m[2m:[0m [31mCommands should not change things if nothing needs doing.[0m
+[35mtools/ansible/role/install_auditd/handlers/main.yml[0m:6 [2mTask/Handler: Update grub[0m
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/no-changed-when/\no-changed-when]8;;\[0m[2m:[0m [31mCommands should not change things if nothing needs doing.[0m
+[35mtools/ansible/role/install_auditd/handlers/main.yml[0m:10 [2mTask/Handler: Update grub2[0m
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/schema/\schema[meta]]8;;\[0m[2m:[0m [31m$.galaxy_info.min_ansible_version 2.9 is not of type 'string'. See https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html#using-role-dependencies[0m
+[35mtools/ansible/role/install_auditd/meta/main.yml[0m:1 [2m Returned errors will not include exact line numbers, but they will mention
+the schema name being used as a tag, like ``schema[playbook]``,
+``schema[tasks]``.
+
+This rule is not skippable and stops further processing of the file.
+
+If incorrect schema was picked, you might want to either:
+
+* move the file to standard location, so its file is detected correctly.
+* use ``kinds:`` option in linter config to help it pick correct file type.
+[/]
+[0m[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/fqcn/\fqcn[action-core]]8;;\[0m[2m:[0m [31mUse FQCN for builtin module actions (ansible.builtin.yum).[0m
+[35mtools/ansible/role/install_auditd/tasks/RedHat.yml[0m:24:3 [2mUse `ansible.builtin.dnf` or `ansible.legacy.dnf` instead.[0m
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/no-changed-when/\no-changed-when]8;;\[0m[2m:[0m [31mCommands should not change things if nothing needs doing.[0m
+[35mtools/ansible/role/install_auditd/tasks/main.yml[0m:40 [2mTask/Handler: Backup auditd.conf with timestamp[0m
+[0m

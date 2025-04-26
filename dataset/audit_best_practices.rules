@@ -429,6 +429,12 @@
 -a always,exit -F arch=b32 -F path=/etc/logwatch/conf/logwatch.conf -F perm=wa -F key=logwatch
 -a always,exit -F arch=b64 -F path=/etc/logwatch/conf/logwatch.conf -F perm=wa -F key=logwatch
 
+-a always,exit -F arch=b32 -F path=/etc/logwatch/conf/ignore.conf -F perm=wa -F key=logwatch
+-a always,exit -F arch=b64 -F path=/etc/logwatch/conf/ignore.conf -F perm=wa -F key=logwatch
+
+-a always,exit -F arch=b32 -F path=/etc/logwatch/conf/services/sshd.conf -F perm=wa -F key=logwatch
+-a always,exit -F arch=b64 -F path=/etc/logwatch/conf/services/sshd.conf -F perm=wa -F key=logwatch
+
 -a always,exit -F arch=b32 -F dir=/etc/logwatch/conf/ -F perm=wa -F key=logwatch
 -a always,exit -F arch=b64 -F dir=/etc/logwatch/conf/ -F perm=wa -F key=logwatch
 
