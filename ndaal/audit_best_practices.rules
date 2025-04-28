@@ -5923,6 +5923,11 @@
 -a always,exit -F arch=b32 -S memfd_create -F key=anon_file_create
 -a always,exit -F arch=b64 -S memfd_create -F key=anon_file_create
 
+### https://github.com/CheraghiMilad/bypass-Neo23x0-auditd-config
+### Bypassing the Neo23x0 (Florian Roth) auditd Configuration Using the fexecve Systemcall
+-a always,exit -F arch=b32 -S fexecve -k fexecve_detect
+-a always,exit -F arch=b64 -S fexecve -k fexecve_detect
+
 # Modify logging configuration
 ## https://github.com/quantum-sec/auditd-config/blob/master/config/quantum_auditd.rules
 
@@ -6776,6 +6781,14 @@
 ## hbbr - RustDesk Relay server
 -a always,exit -F arch=b32 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
 -a always,exit -F arch=b64 -F dir=/var/lib/rustdesk-server/ -F perm=wa -F key=RustDesk
+
+# Camunda
+## https://github.com/camunda/camunda
+-a always,exit -F arch=b32 -F dir=/opt/camunda/server/deployments/ -F perm=rwxa -F key=camunda
+-a always,exit -F arch=b64 -F dir=/opt/camunda/server/deployments/ -F perm=rwxa -F key=camunda
+
+-a always,exit -F arch=b32 -F path=/opt/camunda/bin/start-camunda.sh -F perm=wa -F key=camunda_config
+-a always,exit -F arch=b64 -F path=/opt/camunda/bin/start-camunda.sh -F perm=wa -F key=camunda_config
 
 # Antivirus Software
 ## Bitdefender
