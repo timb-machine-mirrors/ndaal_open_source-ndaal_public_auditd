@@ -26,6 +26,10 @@ SCRIPT_PATH="$(realpath "$(dirname "${0}")")"
 readonly SCRIPT_PATH
 printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
 
+SCRIPT_PATH_WITH_NAME="${SCRIPT_PATH}/${SCRIPT_NAME}"
+readonly SCRIPT_PATH_WITH_NAME
+printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
+
 # Enhanced error trapping function with more context
 # shellcheck disable=SC2317
 error_handler() {
@@ -93,12 +97,12 @@ fi
 readonly HOMEDIR
 
 # Under Linux you use `home` under macOS `Users`
-printf "Info: Home directory: %s\n" "${HOMEDIR}"
+printf "Info: Current Home directory: %s\n" "${HOMEDIR}"
 
 USERSCRIPT="cloud"
 readonly USERSCRIPT
 # Your user! In which context it SHOULD run
-printf "Info: User script: %s\n" "${USERSCRIPT}"
+printf "Info: Current User script: %s\n" "${USERSCRIPT}"
 
 DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
@@ -108,10 +112,6 @@ printf "Info: Current date: %s\n" "${DIRDATE}"
 VERSION="0.3.10"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
-
-SCRIPT_PATH_WITH_NAME="${SCRIPT_PATH}/${SCRIPT_NAME}"
-readonly SCRIPT_PATH_WITH_NAME
-printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 DESTINATION="${SCRIPT_PATH}/"
 printf "Info: Destination Directory: %s\n" "${DESTINATION}"
@@ -296,6 +296,17 @@ Function_Create_Default_Information_for_Repos() {
                 printf "Error: Function_Modify_Structure_Ansible failed.\n" >&2
                 return 1
             }
+
+        DIRECTORY="${SCRIPT_PATH}/tools/ansible/graphs"
+        printf "Info: %s\n" "${DIRECTORY}"
+
+        create_directory "${DIRECTORY}"
+
+        DIRECTORY="${SCRIPT_PATH}/tools/ansible/playbooks"
+        printf "Info: %s\n" "${DIRECTORY}"
+
+        create_directory "${DIRECTORY}"
+
         else
             printf "Error: structure_ansible.txt does not exist.\n" >&2
             return 1
