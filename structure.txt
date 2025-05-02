@@ -91,6 +91,7 @@
 │   │   ├── ansible-lint_scan_result_2025-05-02.sarif
 │   │   ├── ansible-lint_scan_result_2025-05-02.txt
 │   │   ├── graphs
+│   │   ├── inventory
 │   │   ├── playbooks
 │   │   ├── role
 │   │   │   └── install_auditd
@@ -133,4 +134,4 @@
 ├── Vulnerability_Disclosure_Policy.md
 └── Vulnerability_Disclosure_Policy.md.sha3-512
 
-26 directories, 108 files
+27 directories, 108 files

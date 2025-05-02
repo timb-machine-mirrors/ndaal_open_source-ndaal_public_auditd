@@ -1,4 +1,6 @@
 …/tools/ansible/
+├── graphs
+├── playbooks
 ├── role
 │   └── install_auditd
 │       ├── defaults
@@ -32,4 +34,4 @@
 │           └── main.yml
 └── structure_ansible.txt
 
-14 directories, 19 files
+16 directories, 19 files

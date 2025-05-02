@@ -307,6 +307,11 @@ Function_Create_Default_Information_for_Repos() {
 
         create_directory "${DIRECTORY}"
 
+        DIRECTORY="${SCRIPT_PATH}/tools/ansible/inventory"
+        printf "Info: %s\n" "${DIRECTORY}"
+
+        create_directory "${DIRECTORY}"
+
         else
             printf "Error: structure_ansible.txt does not exist.\n" >&2
             return 1
