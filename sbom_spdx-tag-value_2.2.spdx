@@ -2,11 +2,11 @@ SPDXVersion: SPDX-2.2
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: /Users/cloud/repos/ndaal_public_auditd
-DocumentNamespace: https://anchore.com/syft/dir/Users/cloud/repos/ndaal_public_auditd-dc2a7090-bc5d-439a-be0b-ff1b9acec248
+DocumentNamespace: https://anchore.com/syft/dir/Users/cloud/repos/ndaal_public_auditd-5e9d7a53-3a1d-4b7a-90c9-dc0e0b446535
 LicenseListVersion: 3.25
 Creator: Organization: Anchore, Inc
 Creator: Tool: syft-1.23.1
-Created: 2025-05-02T14:12:09Z
+Created: 2025-05-02T15:25:49Z
 
 ##### Unpackaged files
 
@@ -280,29 +280,29 @@ LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
 
-FileName: .git/objects/pack/pack-ee44e1067fdd64cc5d392aeebdadba6b600c3766.idx
-SPDXID: SPDXRef-File-...pack-ee44e1067fdd64cc5d392aeebdadba6b600c3766.idx-4bb261c99919815a
+FileName: .git/objects/pack/pack-6156aea8e9ed0e346298c48481489645710977e7.idx
+SPDXID: SPDXRef-File-...pack-6156aea8e9ed0e346298c48481489645710977e7.idx-b6b2d514fdb16bcd
 FileType: APPLICATION
-FileChecksum: SHA1: c516bea8eb214fc4b3fde9375fa8b2d5d8280017
-FileChecksum: SHA256: 2a01d35f6cfb3ef8c1a326c39ce0301e70c43d011cf60e31c88f11a280f74027
+FileChecksum: SHA1: 50138c1a4d9d17289cc6efbd2172520ce1beebdb
+FileChecksum: SHA256: cfce1fedffbb8169b601745dfa9d09c764ec334f4a2af2565157319ba33a7860
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
 
-FileName: .git/objects/pack/pack-ee44e1067fdd64cc5d392aeebdadba6b600c3766.pack
-SPDXID: SPDXRef-File-...pack-ee44e1067fdd64cc5d392aeebdadba6b600c3766.pack-40f0c5a54633e5c1
+FileName: .git/objects/pack/pack-6156aea8e9ed0e346298c48481489645710977e7.pack
+SPDXID: SPDXRef-File-...pack-6156aea8e9ed0e346298c48481489645710977e7.pack-31cf633450d505f7
 FileType: APPLICATION
-FileChecksum: SHA1: ad589bfdf3d45f6e7d391ea5374e2e1c35201dc5
-FileChecksum: SHA256: 1df6e15a9be63c83a761515e750d2287bcccd566e13d18cfc3c99ec118191347
+FileChecksum: SHA1: 06cca9144ebb119a63e3f1ad0672a3e8db40f514
+FileChecksum: SHA256: e595f122300666b0a4c24430bde4be73d5b56b32f433e45dadec2c9f75684696
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
 
-FileName: .git/objects/pack/pack-ee44e1067fdd64cc5d392aeebdadba6b600c3766.rev
-SPDXID: SPDXRef-File-...pack-ee44e1067fdd64cc5d392aeebdadba6b600c3766.rev-ca64a42593947bdf
+FileName: .git/objects/pack/pack-6156aea8e9ed0e346298c48481489645710977e7.rev
+SPDXID: SPDXRef-File-...pack-6156aea8e9ed0e346298c48481489645710977e7.rev-fd2eaa0e80cb0b91
 FileType: APPLICATION
-FileChecksum: SHA1: 4216f081b0395a9ca3fc91bb982ad44e08e18097
-FileChecksum: SHA256: 13e060162d414ac541c1ac2a0b531cb869b1ebe4700062accd1c070524e5e854
+FileChecksum: SHA1: 5ec306e761032a7d9bb97ae07268eda6369f0664
+FileChecksum: SHA256: b6b7958d2815cd17a6ecfc8d0754846c5ba7d14b4d1d60cf28f31bcb16d8262a
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -517,8 +517,8 @@ FileCopyrightText: NOASSERTION
 FileName: .git/FETCH_HEAD
 SPDXID: SPDXRef-File-.git-FETCH-HEAD-8d84cfdfa85fdeb8
 FileType: TEXT
-FileChecksum: SHA1: c75f33003655d2dfe5ad96b850dacca1e83efa65
-FileChecksum: SHA256: 9913e58d76cbf20d88c8fe5bac5d116507437db2265b0e3b5d8a7ed3c4b4d819
+FileChecksum: SHA1: 97e171e9f32f3943327f4c83842c76b336782027
+FileChecksum: SHA256: a873a7485ef792e247cf1fb9954f010e1595d90eab1644f0989be6ffd6d6712b
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -535,8 +535,8 @@ FileCopyrightText: NOASSERTION
 FileName: .git/ORIG_HEAD
 SPDXID: SPDXRef-File-.git-ORIG-HEAD-c459704d043d7d84
 FileType: TEXT
-FileChecksum: SHA1: aab9f3b076679d1f51203f52330a5ac6c0045b9d
-FileChecksum: SHA256: 8228dfb87000a188444feabf7a09ce4cb652d4d54c5307a016d1652b5ddfc08c
+FileChecksum: SHA1: 3fcb5c42a0f4f5bbfb2b95a101bb21a97a192b1b
+FileChecksum: SHA256: df23df58a4dac9b2615a6966ed00be3b444f41230bcd313a542846cf3cffacd3
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -696,8 +696,8 @@ FileCopyrightText: NOASSERTION
 FileName: .git/index
 SPDXID: SPDXRef-File-.git-index-4d411fc211175ca1
 FileType: APPLICATION
-FileChecksum: SHA1: a6bef7b1475dfe9bab04531bde744b63d8a30a40
-FileChecksum: SHA256: 84c8a6c02ce1b0d040a5997456bda3b82a569643ce1eb3ae81033f544778c12f
+FileChecksum: SHA1: f2c748bc9445c65f95a859857eba070468f93c1b
+FileChecksum: SHA256: 52533ddbe949bccccd9ee5b7c4c3f706a911daa03696e945842e0e53d6d85d62
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -722,8 +722,8 @@ FileCopyrightText: NOASSERTION
 FileName: .git/info/refs
 SPDXID: SPDXRef-File-.git-info-refs-00c077822c6167a0
 FileType: TEXT
-FileChecksum: SHA1: 0b77138dd8d7d86e8a7714edff91a7f7897c7e1f
-FileChecksum: SHA256: 909a33b22428f1f75bc4f76bed8a93309b46482cca2fe4f734b8ab1b9efeaaf1
+FileChecksum: SHA1: c0742531f3e6c0db402a55e7d9ca3e037eb3bf0b
+FileChecksum: SHA256: 93f714be4289b52d92a70a2f8582c56cbd8b32dc04ad74222884c43843231c9b
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -731,8 +731,8 @@ FileCopyrightText: NOASSERTION
 FileName: .git/logs/HEAD
 SPDXID: SPDXRef-File-.git-logs-HEAD-b5540665ab4fd887
 FileType: TEXT
-FileChecksum: SHA1: a7de40fa0f482d13d3cc739bd113650ebcd69fe6
-FileChecksum: SHA256: a6f1840762aeb274e3a484b6d59732c6cba433cff8766d8be4f7bed3027ea433
+FileChecksum: SHA1: 37dad991f0bf61c84ed225bf093cd21b81a76bba
+FileChecksum: SHA256: 41e13c3d52ba64e13a4c998bac96eb880f6844f14c4945d2952b3dd1dd11519c
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -764,8 +764,8 @@ FileCopyrightText: NOASSERTION
 FileName: .git/logs/refs/heads/main
 SPDXID: SPDXRef-File-.git-logs-refs-heads-main-6256f720afed91e1
 FileType: TEXT
-FileChecksum: SHA1: a7de40fa0f482d13d3cc739bd113650ebcd69fe6
-FileChecksum: SHA256: a6f1840762aeb274e3a484b6d59732c6cba433cff8766d8be4f7bed3027ea433
+FileChecksum: SHA1: 37dad991f0bf61c84ed225bf093cd21b81a76bba
+FileChecksum: SHA256: 41e13c3d52ba64e13a4c998bac96eb880f6844f14c4945d2952b3dd1dd11519c
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -798,8 +798,8 @@ FileCopyrightText: NOASSERTION
 FileName: .git/logs/refs/remotes/origin/main
 SPDXID: SPDXRef-File-.git-logs-refs-remotes-origin-main-0fe4156722ef3562
 FileType: TEXT
-FileChecksum: SHA1: 23e86fbed76a234db5a08e2ff0301faf81c2bc02
-FileChecksum: SHA256: 8151190f7b78d8adb972f39601d1f8891b8b205fca47a2cdee4a056dce74c6aa
+FileChecksum: SHA1: a766def2f3cddccfecd86bba6e610f74c5a975ba
+FileChecksum: SHA256: c87a3bd76fde0248bab0981b2da590caf750675b4c36b3f5ff4d30336ec2244f
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -832,8 +832,8 @@ FileCopyrightText: NOASSERTION
 FileName: .git/objects/info/packs
 SPDXID: SPDXRef-File-.git-objects-info-packs-7fa8a0956106935d
 FileType: TEXT
-FileChecksum: SHA1: 41147951899a82901dac5756dd8e1935ab49e9ce
-FileChecksum: SHA256: 5c225affe3de57cf3a8907cad105cddd9ca4715f14024716e9c8dd77903cecc3
+FileChecksum: SHA1: e97606f3f1d02f2a1c1df23c30bac89166b61745
+FileChecksum: SHA256: 6b0af18e96c17f5b18062f3850f50d0d4edd243e39b1cd5d6665876cb7401062
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -874,8 +874,8 @@ FileCopyrightText: NOASSERTION
 FileName: .git/refs/heads/main
 SPDXID: SPDXRef-File-.git-refs-heads-main-824c78ebc9dc1e05
 FileType: TEXT
-FileChecksum: SHA1: aab9f3b076679d1f51203f52330a5ac6c0045b9d
-FileChecksum: SHA256: 8228dfb87000a188444feabf7a09ce4cb652d4d54c5307a016d1652b5ddfc08c
+FileChecksum: SHA1: 3fcb5c42a0f4f5bbfb2b95a101bb21a97a192b1b
+FileChecksum: SHA256: df23df58a4dac9b2615a6966ed00be3b444f41230bcd313a542846cf3cffacd3
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -908,8 +908,8 @@ FileCopyrightText: NOASSERTION
 FileName: .git/refs/remotes/origin/main
 SPDXID: SPDXRef-File-.git-refs-remotes-origin-main-883d0e491da320af
 FileType: TEXT
-FileChecksum: SHA1: aab9f3b076679d1f51203f52330a5ac6c0045b9d
-FileChecksum: SHA256: 8228dfb87000a188444feabf7a09ce4cb652d4d54c5307a016d1652b5ddfc08c
+FileChecksum: SHA1: 3fcb5c42a0f4f5bbfb2b95a101bb21a97a192b1b
+FileChecksum: SHA256: df23df58a4dac9b2615a6966ed00be3b444f41230bcd313a542846cf3cffacd3
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -1115,8 +1115,8 @@ FileName: artifact-0.3.10.tar.gz
 SPDXID: SPDXRef-File-artifact-0.3.10.tar.gz-b75087dab18de424
 FileType: APPLICATION
 FileType: ARCHIVE
-FileChecksum: SHA1: bb3be13dd10dfc998711775436c0166e4d9ede94
-FileChecksum: SHA256: 04c20e37804de43d5482a6be692e75dc1a9b1771f03158f4792398d04b93f2d3
+FileChecksum: SHA1: b583e5fdc73029828c41c37bd240867ca1df3954
+FileChecksum: SHA256: bad67c769266e95dfbae4c401711634f15151af896a599cfecc5623076927160
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -1125,8 +1125,8 @@ FileName: artifact-0.3.10.tar.gz.spdx.json
 SPDXID: SPDXRef-File-artifact-0.3.10.tar.gz.spdx.json-4dc7c0fc0d5da3b6
 FileType: APPLICATION
 FileType: ARCHIVE
-FileChecksum: SHA1: bb3be13dd10dfc998711775436c0166e4d9ede94
-FileChecksum: SHA256: 04c20e37804de43d5482a6be692e75dc1a9b1771f03158f4792398d04b93f2d3
+FileChecksum: SHA1: b583e5fdc73029828c41c37bd240867ca1df3954
+FileChecksum: SHA256: bad67c769266e95dfbae4c401711634f15151af896a599cfecc5623076927160
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -1152,8 +1152,8 @@ FileCopyrightText: NOASSERTION
 FileName: content_long_list.txt
 SPDXID: SPDXRef-File-content-long-list.txt-955f436240b8383f
 FileType: TEXT
-FileChecksum: SHA1: cfd3bf350724d7a4f72f07aea1dfaf78f5dcef28
-FileChecksum: SHA256: 5a7d063b75d89487946bf94cf872725b42472415927b46d74496e3cdf89bd71e
+FileChecksum: SHA1: f114b9fd3b527866a06aea1367f50884f6673e61
+FileChecksum: SHA256: f864e702c16eabee9ea20a58cbe5126bf8946a59b82175b3f13ffa2c6e56b1f5
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -1161,8 +1161,8 @@ FileCopyrightText: NOASSERTION
 FileName: content_summary.txt
 SPDXID: SPDXRef-File-content-summary.txt-2ce34187942f4957
 FileType: TEXT
-FileChecksum: SHA1: 9db98e52b63c8707da91dda5600593f3d2f149cc
-FileChecksum: SHA256: bc2bd6401de54ad3aca5d52d223c2afba058eed79aec73ac0642031611f55208
+FileChecksum: SHA1: 98d3de4d421054e9fe2b2ca8e79c36523f34e14f
+FileChecksum: SHA256: da1ac2117a35e331660817814f14fc140ee746db76b61eaf58a340f3cd6b2d12
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -1532,8 +1532,8 @@ FileCopyrightText: NOASSERTION
 FileName: structure.txt
 SPDXID: SPDXRef-File-structure.txt-796a9e47e18f2eec
 FileType: TEXT
-FileChecksum: SHA1: faa8ef8ce7f1ee58bb59a869b6fae5a1503eb813
-FileChecksum: SHA256: 753062c1be111a38e5263c757aa501d8e54ba52652b9005c5d2ceef51f43b423
+FileChecksum: SHA1: b5aa154cd7ec1c888a42ac50772d755156ea4dbb
+FileChecksum: SHA256: d3560049cc3bc38dadb6b7083bf249b83fcee91a9954023def21e5cb50be2d08
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
@@ -1564,6 +1564,14 @@ FileCopyrightText: NOASSERTION
 
 FileName: tools/ansible/graphs
 SPDXID: SPDXRef-File-tools-ansible-graphs-208b4f07c16d5df4
+FileType: OTHER
+FileChecksum: SHA1: 0000000000000000000000000000000000000000
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NOASSERTION
+FileCopyrightText: NOASSERTION
+
+FileName: tools/ansible/inventory
+SPDXID: SPDXRef-File-tools-ansible-inventory-9138280459669232
 FileType: OTHER
 FileChecksum: SHA1: 0000000000000000000000000000000000000000
 LicenseConcluded: NOASSERTION
@@ -1613,8 +1621,8 @@ FileCopyrightText: NOASSERTION
 FileName: tools/ansible/structure_ansible.txt
 SPDXID: SPDXRef-File-tools-ansible-structure-ansible.txt-1b8ddf74e7734f4b
 FileType: TEXT
-FileChecksum: SHA1: e4c893060919a042100cd22fd572fd825e2b62e4
-FileChecksum: SHA256: 32c41dd01806511b430c965fcd1ae8aee5eeb6754766be3c052a6600b7af9d20
+FileChecksum: SHA1: d5d7e8c1ff11067ab0e6af4636b35e9b0e50696e
+FileChecksum: SHA256: af8cb767d0ca874e72da3d46a2f36b530d000b60c0ababc3e4a5a78975fed6a7
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NOASSERTION
 FileCopyrightText: NOASSERTION
