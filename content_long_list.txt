@@ -53,8 +53,8 @@
  ./humans.txt                        39            0           12           27
  |le/structure_ansible.txt           38            0           37            1
  |an_result_2025-05-03.txt           28            0           25            3
- |documentation/robots.txt          585            0          437          148
  ./CODE_OF_CONDUCT_DE.txt           109            0          104            5
+ |documentation/robots.txt          585            0          437          148
 -------------------------------------------------------------------------------
  Markdown                8         1663            0         1284          379
  |- YAML                 1            5            5            0            0

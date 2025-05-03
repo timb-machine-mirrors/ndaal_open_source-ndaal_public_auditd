@@ -601,11 +601,11 @@ create_sbom() {
 
     # Check if the script exists before executing
     if [ -f "${SBOM_CREATE}" ]; then
-        printf "Info: Executing create_sbom_and_check_for_vulnerabilties.sh...\n"
+        printf "Info: Executing create_sbom_and_check_for_vulnerabilities.sh...\n"
 
         # Execute the script
         if ! bash "${SBOM_CREATE}" "${EXECUTIONPATH}"; then
-            printf "Error: Failed to execute create_sbom_and_check_for_vulnerabilties.sh\n"
+            printf "Error: Failed to execute create_sbom_and_check_for_vulnerabilities.sh\n"
             return 1
         fi
 
@@ -621,7 +621,7 @@ create_sbom() {
             return 1
         fi
     else
-        printf "Error: create_sbom_and_check_for_vulnerabilties.sh does not exist at %s.\n" "${SBOM_CREATE}"
+        printf "Error: create_sbom_and_check_for_vulnerabilities.sh does not exist at %s.\n" "${SBOM_CREATE}"
         return 1
     fi
 
@@ -916,7 +916,7 @@ Function_Create_Checksums_for_reStructuredText
 git repack -a -d -f --depth=250 --window=250
 
 # Define the path to the SBOM creation script
-SBOM_CREATE="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_eicar_test_files/create_sbom_and_check_for_vulnerabilties.sh"
+SBOM_CREATE="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_sbom_creation_vulnerabilties_scan_with_bash/create_sbom_and_check_for_vulnerabilities.sh"
 printf "Info: Current SBOM_CREATE: %s\n" "${SBOM_CREATE}"
 
 clean_scan_results
