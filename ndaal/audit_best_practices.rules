@@ -6776,6 +6776,38 @@
 -a always,exit -F arch=b32 -F dir=/opt/axway/b2bi/Integrator/data/ -F perm=wa -F key=Axway_B2Bi_Logs
 -a always,exit -F arch=b64 -F dir=/opt/axway/b2bi/Integrator/data/ -F perm=wa -F key=Axway_B2Bi_Logs
 
+# GOSS
+## https://github.com/goss-org/goss
+-a always,exit -F arch=b32 -F path=/usr/bin/goss -F perm=wa -F key=goos_binary_modifications
+-a always,exit -F arch=b64 -F path=/usr/bin/goss -F perm=wa -F key=goos_binary_modifications
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/goss -F perm=wa -F key=goos_binary_modifications
+-a always,exit -F arch=b64 -F path=/usr/sbin/goss -F perm=wa -F key=goos_binary_modifications
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/goss -F perm=wa -F key=goos_binary_modifications
+-a always,exit -F arch=b64 -F path=/usr/local/bin/goss -F perm=wa -F key=goos_binary_modifications
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/goss -F perm=wa -F key=goos_binary_modifications
+-a always,exit -F arch=b64 -F path=/usr/bin/goss -F perm=wa -F key=goos_binary_modifications
+
+# GOSS 
+## Monitor Go binary installations and modifications
+
+-a always,exit -F arch=b32 -F dir=/usr/local/go/bin -F perm=wa -F key=goos_binary_modifications
+-a always,exit -F arch=b64 -F dir=/usr/local/go/bin -F perm=wa -F key=goos_binary_modifications
+
+## Monitor Go source files and packages
+-a always,exit -F arch=b32 -F dir=/usr/local/go/src -F perm=wa -F key=goos_source_modifications
+-a always,exit -F arch=b64 -F dir=/usr/local/go/src -F perm=wa -F key=goos_source_modifications
+
+## Monitor Go workspace modifications (GOPATH)
+-a always,exit -F arch=b32 -F dir=/go -F perm=wa -F key=goos_workspace_modifications
+-a always,exit -F arch=b64 -F dir=/go -F perm=wa -F key=goos_workspace_modifications
+
+## Monitor Go-specific system calls
+-a always,exit -F arch=b32 -S mmap -S mprotect -F exe=/usr/local/go/bin/go -F key=goos_syscalls
+-a always,exit -F arch=b64 -S mmap -S mprotect -F exe=/usr/local/go/bin/go -F key=goos_syscalls
+
 # RustDesk
 ## hbbs - RustDesk ID/Rendezvous server
 ## hbbr - RustDesk Relay server
