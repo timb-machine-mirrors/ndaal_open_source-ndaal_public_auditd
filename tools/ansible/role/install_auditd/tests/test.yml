@@ -1,0 +1,50 @@
+---
+- name: Test Auditd role
+  hosts: all
+  become: true
+  roles:
+    - install_auditd
+
+  tasks:
+    - name: Verify auditd package is installed
+      package_facts:
+        manager: auto
+      register: pkg_facts
+
+    - name: Assert auditd package exists
+      assert:
+        that: 
+          - "'audit' in pkg_facts.packages or 'auditd' in pkg_facts.packages"
+        fail_msg: "Auditd package is not installed"
+
+    - name: Check if auditd service is running and enabled
+      service_facts:
+
+    - name: Assert auditd service is running and enabled
+      assert:
+        that:
+          - "ansible_facts.services['auditd.service'].state == 'running'"
+          - "ansible_facts.services['auditd.service'].status == 'enabled'"
+        fail_msg: "Auditd service is not running or not enabled"
+
+    - name: Check if audit rules file exists
+      stat:
+        path: /etc/audit/rules.d/audit.rules
+      register: rules_file
+
+    - name: Assert audit rules file exists
+      assert:
+        that:
+          - "rules_file.stat.exists"
+        fail_msg: "Audit rules file does not exist"
+
+    - name: Verify audit rules are loaded
+      command: auditctl -l
+      register: audit_rules
+      changed_when: false
+
+    - name: Assert audit rules are not empty
+      assert:
+        that:
+          - "audit_rules.stdout != ''"
+        fail_msg: "No audit rules are loaded"

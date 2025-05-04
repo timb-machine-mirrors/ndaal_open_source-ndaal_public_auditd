@@ -61,6 +61,8 @@
 │   └── README-rules
 ├── humans.txt
 ├── LICENSE
+├── LIESMICH.md
+├── LIESMICH.md.sha3-512
 ├── ndaal
 │   └── audit_best_practices.rules
 ├── README.md
@@ -68,7 +70,7 @@
 ├── res
 ├── robots.txt
 ├── sbom_cyclonedx-json.json
-├── sbom_scan_results_2025-05-03.txt
+├── sbom_scan_results_2025-05-04.txt
 ├── sbom_spdx-json_2.2.json
 ├── sbom_spdx-tag-value_2.2.spdx
 ├── sbom_spdx-tag-value_2.3.spdx
@@ -87,9 +89,9 @@
 ├── test
 ├── tools
 │   ├── ansible
-│   │   ├── ansible-lint_scan_result_2025-05-03.json
-│   │   ├── ansible-lint_scan_result_2025-05-03.sarif
-│   │   ├── ansible-lint_scan_result_2025-05-03.txt
+│   │   ├── ansible-lint_scan_result_2025-05-04.json
+│   │   ├── ansible-lint_scan_result_2025-05-04.sarif
+│   │   ├── ansible-lint_scan_result_2025-05-04.txt
 │   │   ├── graphs
 │   │   ├── inventory
 │   │   ├── playbooks
@@ -100,6 +102,8 @@
 │   │   │       │       └── auditd.yml
 │   │   │       ├── handlers
 │   │   │       │   └── main.yml
+│   │   │       ├── LIESMICH.md
+│   │   │       ├── LIESMICH.md.sha3-512
 │   │   │       ├── meta
 │   │   │       │   └── main.yml
 │   │   │       ├── molecule
@@ -122,6 +126,8 @@
 │   │   │       ├── templates
 │   │   │       │   ├── auditd.conf.j2
 │   │   │       │   └── syslog.conf.j2
+│   │   │       ├── tests
+│   │   │       │   └── test.yml
 │   │   │       └── vars
 │   │   │           └── main.yml
 │   │   └── structure_ansible.txt
@@ -134,4 +140,4 @@
 ├── Vulnerability_Disclosure_Policy.md
 └── Vulnerability_Disclosure_Policy.md.sha3-512
 
-27 directories, 108 files
+28 directories, 113 files

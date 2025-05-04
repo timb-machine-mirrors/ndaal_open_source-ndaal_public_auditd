@@ -9,6 +9,8 @@
 │       │       └── auditd.yml
 │       ├── handlers
 │       │   └── main.yml
+│       ├── LIESMICH.md
+│       ├── LIESMICH.md.sha3-512
 │       ├── meta
 │       │   └── main.yml
 │       ├── molecule
@@ -31,8 +33,10 @@
 │       ├── templates
 │       │   ├── auditd.conf.j2
 │       │   └── syslog.conf.j2
+│       ├── tests
+│       │   └── test.yml
 │       └── vars
 │           └── main.yml
 └── structure_ansible.txt
 
-17 directories, 19 files
+18 directories, 22 files

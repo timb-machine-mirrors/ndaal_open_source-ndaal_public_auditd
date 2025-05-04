@@ -26,3 +26,6 @@ If incorrect schema was picked, you might want to either:
 [31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/no-changed-when/\no-changed-when]8;;\[0m[2m:[0m [31mCommands should not change things if nothing needs doing.[0m
 [35mtools/ansible/role/install_auditd/tasks/main.yml[0m:40 [2mTask/Handler: Backup auditd.conf with timestamp[0m
 [0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/syntax-check/\syntax-check[specific]]8;;\[0m[2m:[0m [31mthe role 'install_auditd' was not found in /Users/cloud/repos/ndaal_public_auditd/tools/ansible/role/install_auditd/tests/roles:/Users/cloud/repos/ndaal_public_auditd/.ansible/roles:/Users/cloud/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles:/Users/cloud/repos/ndaal_public_auditd/tools/ansible/role/install_auditd/tests[0m
+[35mtools/ansible/role/install_auditd/tests/test.yml[0m:6:7
+[0m
