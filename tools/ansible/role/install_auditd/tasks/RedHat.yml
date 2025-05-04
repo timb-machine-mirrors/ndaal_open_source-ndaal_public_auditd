@@ -21,7 +21,7 @@
     - CCE-80943-4
 
 - name: Redhat Family | Install auditd
-  ansible.builtin.yum:
+  ansible.builtin.dnf:
     name: audit
     state: present
   become: true
