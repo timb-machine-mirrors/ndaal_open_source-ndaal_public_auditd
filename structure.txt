@@ -62,7 +62,6 @@
 ├── humans.txt
 ├── LICENSE
 ├── LIESMICH.md
-├── LIESMICH.md.sha3-512
 ├── ndaal
 │   └── audit_best_practices.rules
 ├── README.md
@@ -140,4 +139,4 @@
 ├── Vulnerability_Disclosure_Policy.md
 └── Vulnerability_Disclosure_Policy.md.sha3-512
 
-28 directories, 113 files
+28 directories, 112 files

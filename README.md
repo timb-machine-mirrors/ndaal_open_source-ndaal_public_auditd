@@ -1,20 +1,93 @@
-# Ansible Role for Auditd
+# Linux Audit Daemon (Auditd) Best Practices and Deployment
 
-This role installs and configures [Auditd](https://linux.die.net/man/8/auditd) on Debian, SUSE, and RHEL machines. It implements security best practices and configures the latest auditd rules from [ndaal's best practices repository](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules).
+This repository provides comprehensive best practices for Linux Audit Daemon (Auditd) configuration and deployment, including an extensive set of security-focused audit rules and an Ansible role for automated deployment.
 
-## Auditd (Audit Daemon)
+## Overview
 
-Auditd is a Linux-based software utility that provides comprehensive system auditing and monitoring capabilities. It logs various system events including:
-- File access and modifications
-- Process execution
-- User authentication (login/logout)
-- System configuration changes
-- Security-relevant events
-- System calls
+Auditd is a powerful Linux auditing system that provides comprehensive system monitoring and logging capabilities. It is designed to track security-relevant events and is essential for:
 
-The logs can be used for security monitoring, compliance auditing, and incident investigation.
+- Security monitoring and threat detection
+- Compliance auditing (PCI-DSS, NISPOM, FISMA, STIG)
+- Incident investigation and forensics
+- System behavior analysis
 
-## Features
+### Key Features
+
+- File access and modifications tracking
+- Process execution monitoring
+- User authentication logging
+- System configuration change detection
+- Security-relevant event recording
+- System call auditing
+
+## Audit Rules Best Practices
+
+Our comprehensive audit rules (`/ndaal/audit_best_practices.rules`) are designed to meet various security standards and best practices, including:
+
+- PCI DSS compliance requirements
+- NISPOM compliance guidelines
+- STIG security guidelines
+- Industry best practices from multiple sources
+
+### Key Areas Covered
+
+1. **System Access Monitoring**
+   - User authentication events
+   - Privilege escalation attempts
+   - Access to sensitive files
+
+2. **File System Auditing**
+   - Changes to system binaries
+   - Modifications to configuration files
+   - Access to sensitive directories
+
+3. **Security Events**
+   - System call monitoring
+   - Privilege modifications
+   - Security-relevant commands
+
+4. **System Configuration**
+   - Changes to audit configuration
+   - System time modifications
+   - Network configuration changes
+
+## Installation Methods
+
+### Manual Installation
+
+1. **Install Auditd**:
+   ```bash
+   # Debian/Ubuntu
+   sudo apt-get install auditd audispd-plugins
+
+   # RHEL/CentOS
+   sudo yum install audit audit-libs
+
+   # SUSE
+   sudo zypper install audit
+   ```
+
+2. **Configure Audit Rules**:
+   ```bash
+   # Backup existing rules
+   sudo cp /etc/audit/rules.d/audit.rules /etc/audit/rules.d/audit.rules.bak
+
+   # Copy our best practice rules
+   sudo cp ndaal/audit_best_practices.rules /etc/audit/rules.d/audit.rules
+
+   # Restart auditd
+   sudo service auditd restart
+   ```
+
+3. **Verify Installation**:
+   ```bash
+   sudo auditctl -l    # List all rules
+   sudo auditctl -s    # Check status
+   ```
+
+### Automated Deployment (Ansible)
+
+Our Ansible role (`/tools/ansible/role/install_auditd`) provides automated deployment with the following features:
 
 - OS-family specific installation (Debian, RHEL, SUSE)
 - Comprehensive auditd configuration management

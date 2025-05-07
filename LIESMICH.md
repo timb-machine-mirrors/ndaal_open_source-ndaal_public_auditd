@@ -1,27 +1,100 @@
-# Ansible-Rolle für Auditd
+# Linux Audit Daemon (Auditd) Best Practices und Deployment
 
-Diese Rolle installiert und konfiguriert [Auditd](https://linux.die.net/man/8/auditd) auf Debian-, SUSE- und RHEL-Systemen. Sie implementiert Sicherheits-Best-Practices und konfiguriert die neuesten Auditd-Regeln aus dem [ndaal Best-Practices-Repository](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules).
+Dieses Repository bietet umfassende Best Practices für die Konfiguration und Bereitstellung des Linux Audit Daemon (Auditd), einschließlich eines umfangreichen Satzes sicherheitsorientierter Audit-Regeln und einer Ansible-Rolle für die automatisierte Bereitstellung.
 
-## Auditd (Audit-Daemon)
+## Übersicht
 
-Auditd ist ein Linux-basiertes Software-Dienstprogramm, das umfassende System-Audit- und Überwachungsfunktionen bietet. Es protokolliert verschiedene Systemereignisse, darunter:
-- Dateizugriff und -änderungen
-- Prozessausführung
-- Benutzerauthentifizierung (Login/Logout)
-- Systemkonfigurationsänderungen
-- Sicherheitsrelevante Ereignisse
-- Systemaufrufe
+Auditd ist ein leistungsfähiges Linux-Auditing-System, das umfassende System-Überwachungs- und Protokollierungsfunktionen bietet. Es wurde entwickelt, um sicherheitsrelevante Ereignisse zu verfolgen und ist essentiell für:
 
-Die Protokolle können für Sicherheitsüberwachung, Compliance-Auditing und Vorfalluntersuchung verwendet werden.
+- Sicherheitsüberwachung und Bedrohungserkennung
+- Compliance-Auditing (PCI-DSS, NISPOM, FISMA, STIG)
+- Vorfallsuntersuchung und Forensik
+- Systemverhaltensanalyse
 
-## Funktionen
+### Hauptfunktionen
 
-- Betriebssystemfamilien-spezifische Installation (Debian, RHEL, SUSE)
+- Überwachung von Dateizugriffen und -änderungen
+- Prozessausführungsüberwachung
+- Benutzerauthentifizierungsprotokollierung
+- Erkennung von Systemkonfigurationsänderungen
+- Aufzeichnung sicherheitsrelevanter Ereignisse
+- System-Call-Auditing
+
+## Best Practices für Audit-Regeln
+
+Unsere umfassenden Audit-Regeln (`/ndaal/audit_best_practices.rules`) sind darauf ausgelegt, verschiedene Sicherheitsstandards und Best Practices zu erfüllen, darunter:
+
+- PCI DSS Compliance-Anforderungen
+- NISPOM Compliance-Richtlinien
+- STIG Sicherheitsrichtlinien
+- Branchen-Best-Practices aus verschiedenen Quellen
+
+### Abgedeckte Hauptbereiche
+
+1. **Systemzugriffsüberwachung**
+   - Benutzerauthentifizierungsereignisse
+   - Versuche zur Rechteerweiterung
+   - Zugriff auf sensible Dateien
+
+2. **Dateisystem-Auditing**
+   - Änderungen an Systembinärdateien
+   - Änderungen an Konfigurationsdateien
+   - Zugriff auf sensible Verzeichnisse
+
+3. **Sicherheitsereignisse**
+   - System-Call-Überwachung
+   - Berechtigungsänderungen
+   - Sicherheitsrelevante Befehle
+
+4. **Systemkonfiguration**
+   - Änderungen an der Audit-Konfiguration
+   - Systemzeitänderungen
+   - Netzwerkkonfigurationsänderungen
+
+## Installationsmethoden
+
+### Manuelle Installation
+
+1. **Auditd installieren**:
+   ```bash
+   # Debian/Ubuntu
+   sudo apt-get install auditd audispd-plugins
+
+   # RHEL/CentOS
+   sudo yum install audit audit-libs
+
+   # SUSE
+   sudo zypper install audit
+   ```
+
+2. **Audit-Regeln konfigurieren**:
+   ```bash
+   # Backup der bestehenden Regeln
+   sudo cp /etc/audit/rules.d/audit.rules /etc/audit/rules.d/audit.rules.bak
+
+   # Kopieren unserer Best-Practice-Regeln
+   sudo cp ndaal/audit_best_practices.rules /etc/audit/rules.d/audit.rules
+
+   # Auditd neustarten
+   sudo service auditd restart
+   ```
+
+3. **Installation überprüfen**:
+   ```bash
+   sudo auditctl -l    # Alle Regeln auflisten
+   sudo auditctl -s    # Status prüfen
+   ```
+
+### Automatisierte Bereitstellung (Ansible)
+
+Unsere Ansible-Rolle (`/tools/ansible/role/install_auditd`) bietet eine automatisierte Bereitstellung mit folgenden Funktionen:
+
+- Betriebssystemspezifische Installation (Debian, RHEL, SUSE)
 - Umfassende Auditd-Konfigurationsverwaltung
 - Automatische Bereitstellung von Audit-Regeln
-- Syslog-Weiterleitungsunterstützung
+- Syslog-Forwarding-Unterstützung
 - Konfigurationssicherung
-- Systemd-Dienstverwaltung
+- Systemd-Service-Management
 - Grub-Konfiguration für Kernel-Audit-Parameter
 
 ## Konfiguration
@@ -29,11 +102,11 @@ Die Protokolle können für Sicherheitsüberwachung, Compliance-Auditing und Vor
 ### Audit-Regeln
 Standardmäßig ruft die Rolle die neuesten Best-Practice-Audit-Regeln aus dem [ndaal-Repository](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules) ab.
 
-Um benutzerdefinierte Regeln zu verwenden, ändern Sie die Variable `auditd_rules` in Ihrem Playbook oder in `vars/main.yml`.
+Um benutzerdefinierte Regeln zu verwenden, modifizieren Sie die Variable `auditd_rules` in Ihrem Playbook oder in `vars/main.yml`.
 
 ### Hauptkonfigurationsoptionen
 
-Wichtige Variablen, die konfiguriert werden können (Standardwerte werden angezeigt):
+Wichtige Variablen, die konfiguriert werden können (Standardwerte gezeigt):
 
 ```yaml
 auditd_log_file: "/var/log/audit/audit.log"
@@ -71,20 +144,30 @@ Mit benutzerdefinierter Konfiguration:
 ## Anforderungen
 
 - Ansible 2.9 oder höher
-- Root/Sudo-Zugriff auf Zielmaschinen
+- Root/sudo-Zugriff auf Zielmaschinen
 - Unterstützte Betriebssysteme: Debian 11.x, SLES 15.x, RHEL 8.x
 
 ## Tests
 
 Die Rolle enthält:
-- Molecule-Tests für automatisierte Tests
+- Molecule-Tests für automatisiertes Testen
 - Umfassende Playbook-Tests (test.yml)
 - Idempotenz-Tests
 
 ## Roadmap
 
 - Unterstützung für weitere Linux-Distributionen
-- Erweiterte Anpassung der Audit-Regeln
+- Erweiterte Audit-Regel-Anpassung
 - Integration mit SIEM-Systemen
 - Leistungsoptimierungsoptionen
 - Container-spezifische Audit-Konfigurationen
+
+Molecule-Tests werden auch für privilegierte Debian-Container bereitgestellt.
+
+## Mitwirkung
+
+Jeder Beitrag zur Verbesserung der Rolle ist willkommen.
+
+- [Raphael Habereder](Raphael.Habereder@bamf.bund.de)
+- [Pierre Gronau](pierre.gronau@ndaal.eu) / ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG in Köln
+- [Ayesha Shafqat](ayesha.shafqat@ndaal.eu) / ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG in Köln
