@@ -4495,7 +4495,7 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/ack -F perm=x -F key=T1081_Unsecured_Credentials
 
 ## semgrep
-## https://github.com/returntocorp/semgrep
+### https://github.com/returntocorp/semgrep
 -a always,exit -F arch=b32 -F path=/usr/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
 -a always,exit -F arch=b64 -F path=/usr/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
@@ -4506,11 +4506,110 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
 -a always,exit -F arch=b64 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
 
+## rzgrep
+### https://github.com/MoserMichael/rzgrep
+-a always,exit -F arch=b32 -F path=/usr/bin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+## xlsxgrep
+### https://github.com/zazuum/xlsxgrep
+-a always,exit -F arch=b32 -F path=/usr/bin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+## mp4grep
+### https://github.com/o-oconnell/mp4grep
+-a always,exit -F arch=b32 -F path=/usr/bin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
+
+## hackers-grep
+### https://github.com/codypierce/hackers-grep
+-a always,exit -F arch=b32 -F path=/usr/bin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
+
+## jvgrep
+### https://github.com/mattn/jvgrep
+-a always,exit -F arch=b32 -F path=/usr/bin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+## livegrep
+### https://livegrep.com/search/linux
+-a always,exit -F arch=b32 -F path=/usr/bin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+## pru
+### https://github.com/grosser/pru
+-a always,exit -F arch=b32 -F path=/usr/bin/pru -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/pru -F perm=x -F key=T1081_Unsecured_Credentials
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pru -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/pru -F perm=x -F key=T1081_Unsecured_Credentials
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pru -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pru -F perm=x -F key=T1081_Unsecured_Credentials
+
+## ytgrep
+### https://pypi.org/project/ytgrep/
+-a always,exit -F arch=b32 -F path=/usr/bin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/bin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/sbin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
+
+###
 -a always,exit -F arch=b32 -F path=/usr/bin/vi -F perm=x -F key=T1081_Unsecured_Credentials
 -a always,exit -F arch=b64 -F path=/usr/bin/vi -F perm=x -F key=T1081_Unsecured_Credentials
 
 -a always,exit -F arch=b32 -F path=/usr/bin/vim -F perm=x -F key=T1081_Unsecured_Credentials
 -a always,exit -F arch=b64 -F path=/usr/bin/vim -F perm=x -F key=T1081_Unsecured_Credentials
+
+
 
 ## T1083 File And Directory Discovery
 
@@ -6320,6 +6419,52 @@
 -a always,exit -F arch=b32 -F dir=/etc/nginx/conf.d/ -F perm=wa -F key=nginx
 -a always,exit -F arch=b64 -F dir=/etc/nginx/conf.d/ -F perm=wa -F key=nginx
 
+# OpenVAS (Open Vulnerability Assessment System)
+## Monitor OpenVAS scanner configuration
+-a always,exit -F arch=b32 -F path=/etc/openvas/openvas.conf -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F path=/etc/openvas/openvas.conf -F perm=wa -F key=openvas
+
+## Monitor OpenVAS configuration files
+-a always,exit -F arch=b32 -F dir=/etc/openvas/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/etc/openvas/ -F perm=wa -F key=openvas
+
+## Monitor OpenVAS data directory
+-a always,exit -F arch=b32 -F dir=/var/lib/openvas/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/var/lib/openvas/ -F perm=wa -F key=openvas
+
+## Monitor OpenVAS executables
+-a always,exit -F arch=b32 -F path=/usr/bin/openvas -F perm=x -F key=openvas
+-a always,exit -F arch=b64 -F path=/usr/bin/openvas -F perm=x -F key=openvas
+
+## Monitor OpenVAS scanner
+-a always,exit -F arch=b32 -F path=/usr/sbin/openvassd -F perm=x -F key=openvas
+-a always,exit -F arch=b64 -F path=/usr/sbin/openvassd -F perm=x -F key=openvas
+
+## Monitor OpenVAS manager
+-a always,exit -F arch=b32 -F path=/usr/sbin/openvasmd -F perm=x -F key=openvas
+-a always,exit -F arch=b64 -F path=/usr/sbin/openvasmd -F perm=x -F key=openvas
+
+## Monitor OpenVAS CLI
+-a always,exit -F arch=b32 -F path=/usr/bin/omp -F perm=x -F key=openvas
+-a always,exit -F arch=b64 -F path=/usr/bin/omp -F perm=x -F key=openvas
+
+## Monitor OpenVAS certificates
+-a always,exit -F arch=b32 -F dir=/var/lib/openvas/CA/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/var/lib/openvas/CA/ -F perm=wa -F key=openvas
+
+## Monitor OpenVAS private keys
+-a always,exit -F arch=b32 -F dir=/var/lib/openvas/private/CA/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/var/lib/openvas/private/CA/ -F perm=wa -F key=openvas
+
+## Monitor OpenVAS NVT feed
+-a always,exit -F arch=b32 -F dir=/var/lib/openvas/plugins/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/var/lib/openvas/plugins/ -F perm=wa -F key=openvas
+
+## Monitor OpenVAS logs
+-a always,exit -F arch=b32 -F dir=/var/log/openvas/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/var/log/openvas/ -F perm=wa -F key=openvas
+
+# NGINX
 -a always,exit -F arch=b32 -F dir=/usr/local/nginx/conf/ -F perm=wa -F key=nginx
 -a always,exit -F arch=b64 -F dir=/usr/local/nginx/conf/ -F perm=wa -F key=nginx
 
