@@ -1002,7 +1002,7 @@ package_sbom() {
 #   0 on success, 1 on failure
 #
 # Example usage:
-#   run_scorecard || echo "Scorecard analysis failed"
+#   run_scorecard || printf "Scorecard analysis failed\n"
 run_scorecard() {
     # Configuration
     local SCORECARD_FILE="scorecard.md"
@@ -1022,7 +1022,7 @@ run_scorecard() {
 
     # Check scorecard version
     local current_version
-    current_version=$(scorecard --version 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || echo "0.0.0")
+    current_version=$(scorecard --version 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || printf "0.0.0\n")
     printf "Info: Found scorecard version %s (minimum required: %s)\n" "${current_version}" "${MIN_SCORECARD_VERSION}"
 
     # Verify directory change
