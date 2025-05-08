@@ -776,17 +776,51 @@ package_sbom() {
     return 0
 }
 
+# Run security analysis using OpenSSF Scorecard
+# This function performs a security assessment of the repository using OpenSSF Scorecard tool
+# and generates both console output and a markdown report.
+#
+# Features:
+# - Checks for scorecard tool availability and version
+# - Performs local repository security analysis
+# - Generates detailed markdown report
+# - Maintains documentation structure
+# - Implements comprehensive error handling
+#
+# Security checks include:
+# - Dependency management
+# - Code review processes
+# - Security policy presence
+# - Branch protection
+# - Automated testing
+# - SAST/DAST integration
+#
+# Returns:
+#   0 on success, 1 on failure
+#
+# Example usage:
+#   run_scorecard || echo "Scorecard analysis failed"
 run_scorecard() {
+    # Configuration
     local SCORECARD_FILE="scorecard.md"
-    #readonly SCORECARD_FILE
-    printf "Info: SCORECARD_FILE: %s\n" "${SCORECARD_FILE}"
+    local MIN_SCORECARD_VERSION="4.0.0"  # Minimum required scorecard version
+    local FORMATS=("default" "json" "probe")
+    
+    printf "\n=== Starting Security Scorecard Analysis ===\n\n"
+    printf "Info: Output will be saved to: %s\n" "${SCORECARD_FILE}"
 
 
-    # Check if scorecard command exists
+    # Verify scorecard installation and version
     if ! command -v "scorecard" >/dev/null 2>&1; then
         printf "Error: scorecard command not found in PATH\n" >&2
+        printf "Info: Please install OpenSSF Scorecard: https://github.com/ossf/scorecard#installation\n" >&2
         return 1
     fi
+
+    # Check scorecard version
+    local current_version
+    current_version=$(scorecard --version 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || echo "0.0.0")
+    printf "Info: Found scorecard version %s (minimum required: %s)\n" "${current_version}" "${MIN_SCORECARD_VERSION}"
 
     # Verify directory change
     if ! cd "${SCRIPT_PATH:?Error: SCRIPT_PATH not set}"; then
@@ -807,15 +841,27 @@ run_scorecard() {
         rm -f -v "${SCORECARD_FILE}"
     fi
 
-    # Run scorecard commands
-    scorecard --format default --local . || {
-        printf "Error: Scorecard execution failed\n" >&2;
+    # Run scorecard analysis with different output formats
+    printf "\nExecuting security analysis...\n"
+    
+    # Generate detailed report with all check details
+    printf "\n=== Generating Detailed Report ===\n"
+    scorecard --format default --local . --show-details --output "${SCORECARD_FILE}" || {
+        printf "Error: Failed to generate detailed report\n" >&2;
         return 1;
     }
 
-    scorecard --format default --local . --output "${SCORECARD_FILE}" || {
-        printf "Error: Scorecard output generation failed\n" >&2;
-        return 1;
+    # Optional: Generate JSON for automation
+    printf "\n=== Generating JSON Data ===\n"
+    scorecard --format json --local . --show-details --output "${SCRIPT_PATH}/documentation/scorecard/scorecard.json" || {
+        printf "Warning: JSON report generation failed (non-critical)\n" >&2;
+    }
+
+    # Display results in console (summary view)
+    printf "\n=== Console Output (Summary) ===\n"
+    scorecard --format default --local . || {
+        printf "Error: Failed to display summary\n" >&2;
+        # Don't return error here as we already have the detailed report
     }
 
     # Verify output file
