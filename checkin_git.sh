@@ -202,31 +202,125 @@ printf "Info: %s\n" "${DIRECTORY}"
 
 create_directory "${DIRECTORY}"
 
+# Synchronize local repository with remote changes
+# This function performs a safe git pull operation with the following features:
+# - Stashes local changes if needed
+# - Verifies remote connection
+# - Handles conflicts gracefully
+# - Provides detailed progress information
+# - Restores local changes after pull
+#
+# Returns:
+#   0 on success, 1 on failure
 Function_Git_Pull_Repos() {
-    (
-        printf "Info: \n"
-        printf "Info: Git Pull from Repos\n"
-        printf "Info: \n"
+    printf "\n=== Starting Git Pull Operation ===\n"
 
-        #git config pull.rebase false
-        git pull --verbose
-    )
+    # Check if we're in a git repository
+    if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
 
-    # Success case
+    # Check remote connection
+    if ! git fetch --dry-run >/dev/null 2>&1; then
+        printf "Error: Cannot connect to remote repository\n" >&2
+        return 1
+    fi
+
+    # Save current branch name
+    local current_branch
+    current_branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+    printf "Info: Current branch: %s\n" "${current_branch}"
+
+    # Check for local changes
+    if git diff --quiet; then
+        printf "Info: No local changes to stash\n"
+    else
+        printf "Info: Stashing local changes...\n"
+        if ! git stash push -m "Auto-stash before pull"; then
+            printf "Error: Failed to stash local changes\n" >&2
+            return 1
+        fi
+    fi
+
+    # Perform pull with detailed output
+    printf "\nInfo: Pulling updates from remote...\n"
+    if ! git pull --verbose --no-rebase; then
+        printf "Error: Pull failed\n" >&2
+        # Attempt to restore stashed changes if any
+        git stash pop >/dev/null 2>&1 || true
+        return 1
+    fi
+
+    # Restore stashed changes if any
+    if git stash list | grep -q "Auto-stash before pull"; then
+        printf "\nInfo: Restoring local changes...\n"
+        if ! git stash pop; then
+            printf "Warning: Could not automatically restore local changes\n" >&2
+            printf "Info: Your changes are saved in the stash\n"
+            printf "Info: Use 'git stash list' to see them\n"
+        fi
+    fi
+
+    printf "\n=== Git Pull Completed Successfully ===\n"
     return 0
 }
 
+# Push local changes to remote repository
+# This function performs a safe git push operation with the following features:
+# - Validates staged changes
+# - Provides meaningful commit messages
+# - Handles push conflicts safely
+# - Avoids force push by default
+# - Includes detailed logging
+#
+# Returns:
+#   0 on success, 1 on failure
 Function_Git_Push_Repos() {
-    printf "Info: \n"
-    printf "Info: Git Push to Repos\n"
-    printf "Info: \n"
-    git add --verbose -A || true
-    git commit -m "update content" || true
-    #git commit -m "update # nosemgrep: ifs-tampering" || true
-    #git push origin HEAD:main || true
-    git push --verbose --force || true
+    printf "\n=== Starting Git Push Operation ===\n"
 
-    # Success case
+    # Check if we're in a git repository
+    if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
+
+    # Check for changes to commit
+    if git diff --quiet && git diff --cached --quiet; then
+        printf "Info: No changes to commit\n"
+        return 0
+    fi
+
+    # Stage changes with detailed output
+    printf "\nInfo: Staging changes...\n"
+    if ! git add --verbose -A; then
+        printf "Error: Failed to stage changes\n" >&2
+        return 1
+    fi
+
+    # Generate meaningful commit message
+    local timestamp
+    timestamp=$(date "+%Y-%m-%d %H:%M:%S")
+    local commit_msg="update: Automated commit at ${timestamp}"
+
+    # Commit changes
+    printf "\nInfo: Committing changes...\n"
+    if ! git commit -m "${commit_msg}"; then
+        if ! git diff --cached --quiet; then
+            printf "Error: Commit failed\n" >&2
+            return 1
+        fi
+        # No error if there was nothing to commit
+    fi
+
+    # Push changes safely
+    printf "\nInfo: Pushing to remote...\n"
+    if ! git push --verbose; then
+        printf "Error: Push failed. Try pulling latest changes first\n" >&2
+        return 1
+    fi
+
+    printf "\n=== Git Push Completed Successfully ===\n"
     return 0
 }
 
@@ -268,6 +362,98 @@ Function_Modify_Structure_Ansible() {
     return 0
 }
 
+
+# Analyze Ansible roles using Checkov security scanner
+# This function performs security scanning of Ansible roles with the following features:
+# - Validates Checkov installation
+# - Runs security checks on Ansible roles
+# - Generates detailed reports
+# - Handles multiple output formats
+#
+# Returns:
+#   0 on success, non-zero on failure
+Function_Check_With_Checkov() {
+    printf "\n=== Starting Ansible Security Analysis with Checkov ===\n"
+
+    # Check if checkov is available
+    if ! command -v "checkov" >/dev/null 2>&1; then
+        printf "Error: checkov is not installed. Please install it using:\n"
+        printf "Info: pip install checkov\n"
+        return 1
+    fi
+
+    # Define output directory for reports
+
+    local CHECKOV_OUTPUT_DIR="${SCRIPT_PATH}/documentation/security/checkov"
+    readonly CHECKOV_OUTPUT_DIR
+    printf "Info: Current CHECKOV_OUTPUT_DIR: %s\n" "${CHECKOV_OUTPUT_DIR}"
+
+    DIRECTORY="${CHECKOV_OUTPUT_DIR}"
+    printf "Info: %s\n" "${DIRECTORY}"
+
+    create_directory "${DIRECTORY}"
+
+    # Define Ansible roles directory
+    local ANSIBLE_ROLES_DIR="${SCRIPT_PATH}/tools/ansible"
+    if [ ! -d "${ANSIBLE_ROLES_DIR}" ]; then
+        printf "Error: Ansible roles directory not found at %s\n" "${ANSIBLE_ROLES_DIR}"
+        return 1
+    fi
+
+    printf "Info: Scanning Ansible roles in %s\n" "${ANSIBLE_ROLES_DIR}"
+
+    # Run Checkov with various output formats
+    local exit_code=0
+    local timestamp
+    timestamp="$(date +"%Y-%m-%d")"
+
+    # JSON output (for automation)
+    printf "\n--- Generating JSON Report ---\n"
+    if ! checkov --quiet \
+               --directory "${ANSIBLE_ROLES_DIR}" \
+               --framework ansible \
+               --output json \
+               --output-file "${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.json"; then
+        printf "Warning: Checkov found security issues\n" >&2
+        exit_code=1
+    fi
+
+    # CLI output (for human reading)
+    printf "\n--- Generating CLI Report ---\n"
+    if ! checkov --quiet \
+               --directory "${ANSIBLE_ROLES_DIR}" \
+               --framework ansible \
+               --output cli \
+               --output-file "${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.txt"; then
+        printf "Warning: Checkov found security issues\n" >&2
+        exit_code=1
+    fi
+
+    # JUnit output (for CI integration)
+    printf "\n--- Generating JUnit Report ---\n"
+    if ! checkov --quiet \
+               --directory "${ANSIBLE_ROLES_DIR}" \
+               --framework ansible \
+               --output junitxml \
+               --output-file "${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.xml"; then
+        printf "Warning: Checkov found security issues\n" >&2
+        exit_code=1
+    fi
+
+    # Display summary
+    if [ ${exit_code} -eq 0 ]; then
+        printf "\n=== Ansible Security Analysis Completed: No Issues Found ===\n"
+    else
+        printf "\n=== Ansible Security Analysis Completed: Issues Found ===\n"
+        printf "Info: Reports are available in: %s\n" "${CHECKOV_OUTPUT_DIR}"
+        printf "Info: Review the following files:\n"
+        printf "Info: JSON Report: ansible_scan_%s.json\n" "${timestamp}"
+        printf "Info: Text Report: ansible_scan_%s.txt\n" "${timestamp}"
+        printf "Info: JUnit Report: ansible_scan_%s.xml\n" "${timestamp}"
+    fi
+
+    return ${exit_code}
+}
 
 Function_Create_Default_Information_for_Repos() {
     # Define variables for paths
@@ -353,6 +539,23 @@ Function_Create_Default_Information_for_Repos() {
     return 0
 }
 
+# Initialize repository with standard community health files and policies
+# This function downloads and sets up essential repository files including:
+# - Security policies
+# - Code of conduct (in multiple languages)
+# - Git configuration
+# - Robots.txt
+# - Vulnerability disclosure policy
+#
+# Features:
+# - Secure HTTPS-only downloads
+# - Certificate verification
+# - Retry mechanism for reliability
+# - Multi-language support
+# - Proper file permissions preservation
+#
+# Returns:
+#   0 on success, non-zero on failure
 Function_Create_Default_Files_for_Repos() {
     printf "Info: Create Default Files for Repos\n"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://ndaal.eu/.well-known/security.txt" || true
@@ -984,7 +1187,13 @@ package_sbom
 
 run_scorecard
 
+
+# Run infrastructure security checks
+printf "\nInfo: Running infrastructure security analysis...\n"
+Function_Check_With_Checkov
+
 Function_Create_Default_Information_for_Repos
+
 Function_Git_Push_Repos
 
 cleanup

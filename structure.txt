@@ -17,10 +17,18 @@
 ├── dep
 ├── documentation
 │   ├── robots.txt
-│   └── scorecard
-│       ├── scorecard.json
-│       ├── scorecard.md
-│       └── scorecard.md.sha3-512
+│   ├── scorecard
+│   │   ├── scorecard.json
+│   │   ├── scorecard.md
+│   │   └── scorecard.md.sha3-512
+│   └── security
+│       └── checkov
+│           ├── ansible_scan_2025-05-09.json
+│           │   └── results_json.json
+│           ├── ansible_scan_2025-05-09.txt
+│           │   └── results_cli.txt
+│           └── ansible_scan_2025-05-09.xml
+│               └── results_junitxml.xml
 ├── example
 │   ├── 10-base-config.rules
 │   ├── 10-no-audit.rules
@@ -71,7 +79,7 @@
 ├── res
 ├── robots.txt
 ├── sbom_cyclonedx-json.json
-├── sbom_scan_results_2025-05-08.txt
+├── sbom_scan_results_2025-05-09.txt
 ├── sbom_spdx-json_2.2.json
 ├── sbom_spdx-tag-value_2.2.spdx
 ├── sbom_spdx-tag-value_2.3.spdx
@@ -90,9 +98,9 @@
 ├── test
 ├── tools
 │   ├── ansible
-│   │   ├── ansible-lint_scan_result_2025-05-08.json
-│   │   ├── ansible-lint_scan_result_2025-05-08.sarif
-│   │   ├── ansible-lint_scan_result_2025-05-08.txt
+│   │   ├── ansible-lint_scan_result_2025-05-09.json
+│   │   ├── ansible-lint_scan_result_2025-05-09.sarif
+│   │   ├── ansible-lint_scan_result_2025-05-09.txt
 │   │   ├── graphs
 │   │   ├── inventory
 │   │   ├── playbooks
@@ -141,4 +149,4 @@
 ├── Vulnerability_Disclosure_Policy.md
 └── Vulnerability_Disclosure_Policy.md.sha3-512
 
-28 directories, 114 files
+33 directories, 117 files
