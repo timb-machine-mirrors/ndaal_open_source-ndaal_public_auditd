@@ -109,7 +109,7 @@ readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
 # Define constants
-VERSION="0.3.10"
+VERSION="0.3.13"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -123,6 +123,142 @@ SCAN_RESULTS_FILES_REMOVE=1
 readonly SCAN_RESULTS_FILES_REMOVE
 printf "Info: Current SCAN_RESULTS_FILES_REMOVE: %s\n" "${SCAN_RESULTS_FILES_REMOVE}"
 
+# Input validation function for paths
+validate_path() {
+  local path="${1}"
+  local description="${2}"
+  local must_exist="${3:-false}"
+
+  # Check if path is empty
+  if [[ -z "${path}" ]]; then
+    printf "Error: %s path cannot be empty\n" "${description}" >&2
+    return 1
+  fi
+
+  # Check for path traversal attempts
+  if [[ "${path}" == *".."* || "${path}" == *";"* || "${path}" == *"|"* || "${path}" == *">"* ]]; then
+    printf "Error: %s path contains invalid characters\n" "${description}" >&2
+    return 1
+  fi
+
+  # Check if path must exist but does not
+  if [[ "${must_exist}" == "true" && ! -e "${path}" ]]; then
+    printf "Error: %s path does not exist: %s\n" "${description}" "${path}" >&2
+    return 1
+  fi
+
+  # Check if path is a directory when it should be
+  if [[ "${must_exist}" == "dir" && ! -d "${path}" ]]; then
+    printf "Error: %s is not a directory: %s\n" "${description}" "${path}" >&2
+    return 1
+  fi
+
+  # Check if path is a file when it should be
+  if [[ "${must_exist}" == "file" && ! -f "${path}" ]]; then
+    printf "Error: %s is not a regular file: %s\n" "${description}" "${path}" >&2
+    return 1
+  fi
+
+  # Check write permissions if needed
+  if [[ "${must_exist}" == "writable" ]]; then
+    if [[ ! -w "${path}" ]]; then
+      printf "Error: %s path is not writable: %s\n" "${description}" "${path}" >&2
+      return 1
+    fi
+  fi
+
+  return 0
+}
+
+# Input validation for version strings
+validate_version() {
+  local version="${1}"
+  
+  if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    printf "Error: Invalid version format. Expected format: X.Y.Z (e.g., 1.2.3)\n" >&2
+    return 1
+  fi
+  
+  return 0
+}
+
+# Input validation for URLs
+validate_url() {
+  local url="${1}"
+  local description="${2}"
+  
+  # Check if URL is empty
+  if [[ -z "${url}" ]]; then
+    printf "Error: %s URL cannot be empty\n" "${description}" >&2
+    return 1
+  fi
+  
+  # Basic URL format validation
+  if [[ ! "${url}" =~ ^https?:// ]]; then
+    printf "Error: %s must start with http:// or https://\n" "${description}" >&2
+    return 1
+  fi
+  
+  # Check for malicious URL patterns (basic check)
+  if [[ "${url}" == *"javascript:"* || "${url}" == *"data:"* ]]; then
+    printf "Error: %s contains potentially unsafe URL scheme\n" "${description}" >&2
+    return 1
+  fi
+  
+  return 0
+}
+
+# Input validation for commands/arguments
+validate_command() {
+  local cmd="${1}"
+  
+  # Check for command injection attempts
+  if [[ "${cmd}" == *";"* || "${cmd}" == *"|"* || "${cmd}" == *"&"* || 
+        "${cmd}" == *">"* || "${cmd}" == *"<"* ]]; then
+    printf "Error: Command contains potentially dangerous characters\n" >&2
+    return 1
+  fi
+  
+  return 0
+}
+
+# Validate environment variables
+validate_environment() {
+  # Check essential environment variables
+  local essential_vars=("SCRIPT_PATH" "HOMEDIR" "USERSCRIPT")
+  
+  for var in "${essential_vars[@]}"; do
+    if [[ -z "${!var}" ]]; then
+      printf "Error: Required environment variable %s is not set\n" "${var}" >&2
+      return 1
+    fi
+  done
+  
+  # Validate specific paths
+  validate_path "${SCRIPT_PATH}" "Script path" "dir" || return 1
+  validate_path "${DESTINATION}" "Destination" "writable" || return 1
+  
+  # Validate version
+  validate_version "${VERSION}" || return 1
+  
+  return 0
+}
+
+# Validate arguments passed to the script
+validate_arguments() {
+  # If your script accepts arguments, validate them here
+  local arg_count="${#}"
+  
+  # Example: If script should not have any arguments
+  if [[ "${arg_count}" -gt 0 ]]; then
+    printf "Error: This script does not accept arguments\n" >&2
+    printf "Usage: %s\n" "${SCRIPT_NAME}" >&2
+    return 1
+  fi
+  
+  return 0
+}
+
 # Function to check if a command is available
 check_command() {
     if ! command -v "${1}" &>/dev/null; then
@@ -133,6 +269,10 @@ check_command() {
     # Success case
     return 0
 }
+
+# Validate environment and arguments
+validate_environment || exit 1
+validate_arguments "$@" || exit 1
 
 # Check for required commands
 check_command "git" || exit 1
@@ -157,50 +297,28 @@ create_directory() {
     return 0
 }
 
-DIRECTORY="${DESTINATION}.build"
-printf "Info: %s\n" "${DIRECTORY}"
+# For creating multiple directories:
+create_directories() {
+  local dirs=(
+    "${DESTINATION}.build"
+    "${DESTINATION}.config"
+    "${DESTINATION}dep"
+    "${DESTINATION}documentation"
+    "${DESTINATION}documentation/scorecard"
+    "${DESTINATION}example"
+    "${DESTINATION}res"
+    "${DESTINATION}test"
+    "${DESTINATION}tools"
+  )
+  
+  for dir in "${dirs[@]}"; do
+    create_directory "${dir}"
+    printf "Info: %s\n" "${dir}"
+  done
+}
 
-create_directory "${DIRECTORY}"
-
-DIRECTORY="${DESTINATION}.config"
-printf "Info: %s\n" "${DIRECTORY}"
-
-create_directory "${DIRECTORY}"
-
-DIRECTORY="${DESTINATION}dep"
-printf "Info: %s\n" "${DIRECTORY}"
-
-create_directory "${DIRECTORY}"
-
-DIRECTORY="${DESTINATION}documentation"
-printf "Info: %s\n" "${DIRECTORY}"
-
-create_directory "${DIRECTORY}"
-
-DIRECTORY="${DESTINATION}documentation/scorecard"
-printf "Info: %s\n" "${DIRECTORY}"
-
-create_directory "${DIRECTORY}"
-
-DIRECTORY="${DESTINATION}example"
-printf "Info: %s\n" "${DIRECTORY}"
-
-create_directory "${DIRECTORY}"
-
-DIRECTORY="${DESTINATION}res"
-printf "Info: %s\n" "${DIRECTORY}"
-
-create_directory "${DIRECTORY}"
-
-DIRECTORY="${DESTINATION}test"
-printf "Info: %s\n" "${DIRECTORY}"
-
-create_directory "${DIRECTORY}"
-
-DIRECTORY="${DESTINATION}tools"
-printf "Info: %s\n" "${DIRECTORY}"
-
-create_directory "${DIRECTORY}"
+# Create required directories
+create_directories
 
 # Synchronize local repository with remote changes
 # This function performs a safe git pull operation with the following features:
@@ -263,6 +381,8 @@ Function_Git_Pull_Repos() {
     fi
 
     printf "\n=== Git Pull Completed Successfully ===\n"
+
+    # Success case
     return 0
 }
 
@@ -321,6 +441,8 @@ Function_Git_Push_Repos() {
     fi
 
     printf "\n=== Git Push Completed Successfully ===\n"
+
+    # Success case
     return 0
 }
 
@@ -558,8 +680,20 @@ Function_Create_Default_Information_for_Repos() {
 #   0 on success, non-zero on failure
 Function_Create_Default_Files_for_Repos() {
     printf "Info: Create Default Files for Repos\n"
+    
+    # Validate URLs before downloading
+    validate_url "https://ndaal.eu/.well-known/security.txt" "Security.txt URL" || return 1
+    validate_url "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/raw/main/.gitignore" "Gitignore URL" || return 1
+    
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://ndaal.eu/.well-known/security.txt" || true
+    
+    # Validate file exists after download
+    validate_path "security.txt" "Downloaded security.txt" "file" || {
+        printf "Warning: Failed to download security.txt\n" >&2
+    }
+    
     cp -f -p -v "security.txt" "SECURITY.md"
+    
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/raw/main/.gitignore" || true
 
     printf "Info: Create CODE_OF_CONDUCT Files for Repos\n"
