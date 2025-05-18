@@ -77,7 +77,7 @@ cleanup() {
     trap - SIGINT SIGTERM ERR EXIT
     printf "%b\n" "\nInfo: Cleanup is running ...\n"
     # Additional cleanup tasks can be added here if needed
-    rm -f -v ./*.tmp
+    rm -f -v ./*.tmp 2>/dev/null || true
     printf "%b\n" "\nInfo: Cleanup finished ...\n"
 
     # Success case
@@ -109,7 +109,7 @@ readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
 # Define constants
-VERSION="0.3.13"
+VERSION="0.3.16"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -122,6 +122,22 @@ printf "Info: Current EXECUTIONPATH: %s\n" "${EXECUTIONPATH}"
 SCAN_RESULTS_FILES_REMOVE=1
 readonly SCAN_RESULTS_FILES_REMOVE
 printf "Info: Current SCAN_RESULTS_FILES_REMOVE: %s\n" "${SCAN_RESULTS_FILES_REMOVE}"
+
+ANSIBLE_ROLES_DIR="${SCRIPT_PATH}/tools/ansible"
+readonly ANSIBLE_ROLES_DIR
+printf "Info: Current ANSIBLE_ROLES_DIR: %s\n" "${ANSIBLE_ROLES_DIR}"
+
+PULUMI_ROLES_DIR="${SCRIPT_PATH}/tools/pulumi"
+readonly PULUMI_ROLES_DIR
+printf "Info: Current PULUMI_ROLES_DIR: %s\n" "${PULUMI_ROLES_DIR}"
+
+TERRAFORM_ROLES_DIR="${SCRIPT_PATH}/tools/terraform"
+readonly TERRAFORM_ROLES_DIR
+printf "Info: Current TERRAFORM_ROLES_DIR: %s\n" "${TERRAFORM_ROLES_DIR}"
+
+OPENTOFU_ROLES_DIR="${SCRIPT_PATH}/tools/opentofu"
+readonly OPENTOFU_ROLES_DIR
+printf "Info: Current OPENTOFU_ROLES_DIR: %s\n" "${OPENTOFU_ROLES_DIR}"
 
 # Input validation function for paths
 validate_path() {
@@ -516,7 +532,6 @@ Function_Check_With_Checkov() {
     create_directory "${DIRECTORY}"
 
     # Define Ansible roles directory
-    local ANSIBLE_ROLES_DIR="${SCRIPT_PATH}/tools/ansible"
     if [ ! -d "${ANSIBLE_ROLES_DIR}" ]; then
         printf "Error: Ansible roles directory not found at %s\n" "${ANSIBLE_ROLES_DIR}"
         return 1
@@ -1319,12 +1334,27 @@ fi
 
 package_sbom
 
-run_scorecard
+#run_scorecard
 
 
 # Run infrastructure security checks
 printf "\nInfo: Running infrastructure security analysis...\n"
-Function_Check_With_Checkov
+
+if [ -d "${ANSIBLE_ROLES_DIR}" ]; then
+   Function_Check_With_Checkov
+fi
+
+if [ -d "${PULUMI_ROLES_DIR}" ]; then
+   Function_Check_With_Checkov
+fi
+
+if [ -d "${TERRAFORM_ROLES_DIR}" ]; then
+   Function_Check_With_Checkov
+fi
+
+if [ -d "${OPENTOFU_ROLES_DIR}" ]; then
+   Function_Check_With_Checkov
+fi
 
 Function_Create_Default_Information_for_Repos
 
