@@ -6692,11 +6692,62 @@
 -a always,exit -F arch=b64 -F dir=/etc/mysql/ -F perm=wa -F key=mysql
 
 # PostgreSQL
+-a always,exit -F arch=b32 -F path=/etc/postgresql/17/main/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/postgresql/17/main/postgresql.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/etc/postgresql/16/main/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/postgresql/16/main/postgresql.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/etc/postgresql/15/main/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/postgresql/15/main/postgresql.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/etc/postgresql/14/main/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/postgresql/14/main/postgresql.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/etc/postgresql/13/main/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/postgresql/13/main/postgresql.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/etc/postgresql/12/main/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/postgresql/12/main/postgresql.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/etc/postgresql/11/main/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/postgresql/11/main/postgresql.conf -F perm=wa -F key=postgresql
+
 -a always,exit -F arch=b32 -F dir=/etc/postgresql/ -F perm=wa -F key=postgresql
 -a always,exit -F arch=b64 -F dir=/etc/postgresql/ -F perm=wa -F key=postgresql
 
 -a always,exit -F arch=b32 -F path=/var/lib/pgsql/data/postgresql.conf -F perm=wa -F key=postgresql
 -a always,exit -F arch=b64 -F path=/var/lib/pgsql/data/postgresql.conf -F perm=wa -F key=postgresql
+
+# Redis
+## Debian
+-a always,exit -F arch=b32 -F path=/etc/redis/redis.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/redis/redis.conf -F perm=wa -F key=postgresql
+
+## RHEL
+-a always,exit -F arch=b32 -F path=/etc/redis.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/redis.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F dir=/etc/redis/ -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F dir=/etc/redis/ -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F dir=/var/lib/redis/ -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F dir=/var/lib/redis/ -F perm=wa -F key=postgresql
+
+# Redict (fork of Redis)
+## Debian
+-a always,exit -F arch=b32 -F path=/etc/redict/redict.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/redict/redict.conf -F perm=wa -F key=postgresql
+
+## RHEL
+-a always,exit -F arch=b32 -F path=/etc/redict.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/redict.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F dir=/etc/redict/ -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F dir=/etc/redict/ -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F dir=/var/lib/redict/ -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F dir=/var/lib/redict/ -F perm=wa -F key=postgresql
 
 # coredns
 -a always,exit -F arch=b32 -F path=/etc/coredns/Corefile -F perm=wa -F key=coredns
