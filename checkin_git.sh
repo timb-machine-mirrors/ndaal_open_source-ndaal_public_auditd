@@ -37,7 +37,7 @@ error_handler() {
     local error_code="${2}"
     local last_command="${BASH_COMMAND}"
     local timestamp
-    timestamp="$(date "+%Y-%m-%d %H:%M:%S")"
+    timestamp="$(date "%Y-%m-%d %H:%M:%S")"
 
     # Map error codes to specific messages
     case "${error_code}" in
@@ -109,7 +109,7 @@ readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
 # Define constants
-VERSION="0.3.16"
+VERSION="0.3.18"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -183,6 +183,8 @@ validate_path() {
     fi
   fi
 
+
+  # Success case
   return 0
 }
 
@@ -195,6 +197,7 @@ validate_version() {
     return 1
   fi
   
+  # Success case
   return 0
 }
 
@@ -221,6 +224,7 @@ validate_url() {
     return 1
   fi
   
+  # Success case
   return 0
 }
 
@@ -235,6 +239,7 @@ validate_command() {
     return 1
   fi
   
+  # Success case
   return 0
 }
 
@@ -257,6 +262,7 @@ validate_environment() {
   # Validate version
   validate_version "${VERSION}" || return 1
   
+  # Success case
   return 0
 }
 
@@ -272,6 +278,7 @@ validate_arguments() {
     return 1
   fi
   
+  # Success case
   return 0
 }
 
@@ -835,6 +842,9 @@ Function_Remove_Unwished_Files() {
 create_checksum() {
     local file="${1}"
     sha512sum "${file}" | awk '{print $1}' > "${file}.sha3-512"
+
+    # Success case
+    return 0
 }
 
 Function_Create_Checksums_for_Scripts() {
