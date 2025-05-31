@@ -22,7 +22,7 @@ SCRIPT_NAME="$(basename "${0}")"
 readonly SCRIPT_NAME
 printf "Info: Current SCRIPT_NAME: %s\n" "${SCRIPT_NAME}"
 
-SCRIPT_PATH="$(realpath "$(dirname "${0}")")"
+SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly SCRIPT_PATH
 printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
 
@@ -37,7 +37,7 @@ error_handler() {
     local error_code="${2}"
     local last_command="${BASH_COMMAND}"
     local timestamp
-    timestamp="$(date "%Y-%m-%d %H:%M:%S")"
+    timestamp="$(date "+%Y-%m-%d_%H-%M-%S")"
 
     # Map error codes to specific messages
     case "${error_code}" in
@@ -109,7 +109,7 @@ readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
 # Define constants
-VERSION="0.3.18"
+VERSION="0.3.19"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -1374,7 +1374,7 @@ cleanup
 
 script_name1="$(basename "${0}")"
 printf "\nInfo: script_name1: %s\n" "${script_name1}"
-script_path1="$(realpath "$(dirname "${0}")")"
+script_path1="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 printf "Info: script_path1: %s\n" "${script_path1}"
 script_path_with_name="${script_path1}/${script_name1}"
 printf "Info: Script path with name: %s\n" "${script_path_with_name}"

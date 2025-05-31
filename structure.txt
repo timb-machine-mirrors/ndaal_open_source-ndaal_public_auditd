@@ -1,7 +1,7 @@
 .
 ├── _
-├── artifact-0.3.18.tar.gz
-├── artifact-0.3.18.tar.gz.spdx.json
+├── artifact-0.3.19.tar.gz
+├── artifact-0.3.19.tar.gz.spdx.json
 ├── checkin_git.sh
 ├── checkin_git.sh.sha3-512
 ├── CODE_OF_CONDUCT_DE.md
@@ -51,7 +51,13 @@
 │           │   └── results_json.json
 │           ├── ansible_scan_2025-05-23.txt
 │           │   └── results_cli.txt
-│           └── ansible_scan_2025-05-23.xml
+│           ├── ansible_scan_2025-05-23.xml
+│           │   └── results_junitxml.xml
+│           ├── ansible_scan_2025-05-31.json
+│           │   └── results_json.json
+│           ├── ansible_scan_2025-05-31.txt
+│           │   └── results_cli.txt
+│           └── ansible_scan_2025-05-31.xml
 │               └── results_junitxml.xml
 ├── example
 │   ├── 10-base-config.rules
@@ -103,7 +109,7 @@
 ├── res
 ├── robots.txt
 ├── sbom_cyclonedx-json.json
-├── sbom_scan_results_2025-05-23.txt
+├── sbom_scan_results_2025-05-31.txt
 ├── sbom_spdx-json_2.2.json
 ├── sbom_spdx-tag-value_2.2.spdx
 ├── sbom_spdx-tag-value_2.3.spdx
@@ -122,9 +128,9 @@
 ├── test
 ├── tools
 │   ├── ansible
-│   │   ├── ansible-lint_scan_result_2025-05-23.json
-│   │   ├── ansible-lint_scan_result_2025-05-23.sarif
-│   │   ├── ansible-lint_scan_result_2025-05-23.txt
+│   │   ├── ansible-lint_scan_result_2025-05-31.json
+│   │   ├── ansible-lint_scan_result_2025-05-31.sarif
+│   │   ├── ansible-lint_scan_result_2025-05-31.txt
 │   │   ├── graphs
 │   │   ├── inventory
 │   │   ├── playbooks
@@ -173,4 +179,4 @@
 ├── Vulnerability_Disclosure_Policy.md
 └── Vulnerability_Disclosure_Policy.md.sha3-512
 
-45 directories, 129 files
+48 directories, 132 files
