@@ -1,95 +1,46 @@
 # Ansible Role for Auditd
 
-This role installs and configures [Auditd](https://linux.die.net/man/8/auditd) on Debian, SUSE, and RHEL machines. It implements security best practices and configures the latest auditd rules from [ndaal's best practices repository](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules).
+This role will install and configure [Auditd](https://linux.die.net/man/8/auditd) on Debian, SUSE, and RHEL machines. Additionally, it will also configure the latest auditd rules defined [here](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules).
 
 ## Auditd (Audit Daemon)
 
-Auditd is a Linux-based software utility that provides comprehensive system auditing and monitoring capabilities. It logs various system events including:
-- File access and modifications
-- Process execution
-- User authentication (login/logout)
-- System configuration changes
-- Security-relevant events
-- System calls
+Auditd is a Linux-based software utility that provides auditing and monitoring capabilities for system activities. It logs events like file access, process execution, user login/logout, and configuration changes. Custom rules can also be defined for monitoring and recording logs to aid in security, compliance, and incident investigation.
 
-The logs can be used for security monitoring, compliance auditing, and incident investigation.
+## Audit Rules
 
-## Features
+The latest best-practice audit rules from ndaal are fetched by this role from [here](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules). 
 
-- OS-family specific installation (Debian, RHEL, SUSE)
-- Comprehensive auditd configuration management
-- Automatic audit rules deployment
-- Syslog forwarding support
-- Configuration backup
-- Systemd service management
-- Grub configuration for kernel audit parameters
-
-## Configuration
-
-### Audit Rules
-By default, the role fetches the latest best-practice audit rules from [ndaal's repository](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules). 
-
-To use custom rules, modify the `auditd_rules` variable in your playbook or in `vars/main.yml`.
-
-### Main Configuration Options
-
-Key variables that can be configured (defaults shown):
-
-```yaml
-auditd_log_file: "/var/log/audit/audit.log"
-auditd_log_format: "RAW"
-auditd_max_log_file: 8
-auditd_max_log_file_action: "keep_logs"
-auditd_space_left_action: "syslog"
-auditd_admin_space_left_action: "suspend"
-auditd_disk_full_action: "suspend"
-```
-
-See `defaults/main/auditd.yml` for all available options.
+However, the reference variable `auditd_rules` can be changed in the `/var/main.yml` file to reference the rules file of your choice.
 
 ## Example Playbook
 
-Basic usage:
-```yaml
-- hosts: servers
-  become: true
-  roles:
-    - install_auditd
-```
+For default behavior of role (i.e., to install and configure auditd with the latest rules), use it as follows in ansible playbooks:
 
-With custom configuration:
 ```yaml
-- hosts: servers
+- hosts: linux
   become: true
-  vars:
-    auditd_max_log_file: 16
-    auditd_space_left_action: "email"
+  become_method: sudo
   roles:
-    - install_auditd
+    - Ansible_Role_Auditd
 ```
 
 ## Requirements
 
-- Ansible 2.9 or higher
-- Root/sudo access on target machines
-- Supported OS: Debian 11.x, SLES 15.x, RHEL 8.x
+This role has no requirements and/or dependencies.
 
 ## Testing
 
-The role includes:
-- Molecule tests for automated testing
-- Comprehensive playbook tests (test.yml)
-- Idempotence tests
+Comprehensive tests are included in the `tests/test.yml` file. These tests verify:
+- Auditd package installation
+- Service status (running and enabled)
+- Presence of audit rules file
+- Proper loading of audit rules
+
+Molecule testing is also provided for privileged debian containers.
 
 ## Roadmap
 
-- Support for additional Linux distributions
-- Enhanced audit rule customization
-- Integration with SIEM systems
-- Performance optimization options
-- Container-specific audit configurations
-
-Molecule testing is also provided for privileged debian containers.
+This ansible role works on debian 11.x distributions, sles 15.x distributions and rhel 8.x distributions. It can be easily expanded to other distributions in future.
 
 ## Contributions
 

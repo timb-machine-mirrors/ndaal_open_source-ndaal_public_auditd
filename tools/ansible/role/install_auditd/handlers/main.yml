@@ -1,18 +1,12 @@
 ---
 - name: Generate auditd
   ansible.builtin.command: augenrules
-  register: augenrules_result
-  changed_when: augenrules_result.rc == 0
   become: true
 
 - name: Update grub
   ansible.builtin.command: update-grub
-  register: update_grub_result
-  changed_when: update_grub_result.rc == 0
   become: true
 
 - name: Update grub2
   ansible.builtin.command: grub2-mkconfig -o /boot/grub2/grub.cfg
-  register: grub2_mkconfig_result
-  changed_when: grub2_mkconfig_result.rc == 0
   become: true

@@ -1,4 +1,4 @@
 ansible scan results:
 
-Passed checks: 3, Failed checks: 0, Skipped checks: 0
+Passed checks: 5, Failed checks: 0, Skipped checks: 0
 

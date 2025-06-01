@@ -39,8 +39,6 @@
 
 - name: Backup auditd.conf with timestamp
   ansible.builtin.command: cp /etc/audit/auditd.conf /etc/audit/auditd.conf_{{ current_datetime }}{{ auditd_conf_backup_extension }}
-  register: backup_result
-  changed_when: backup_result.rc == 0
 
 - name: Set auditd.conf
   ansible.builtin.template:

@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
-<testsuites disabled="0" errors="0" failures="0" tests="3" time="0.0">
-	<testsuite disabled="0" errors="0" failures="0" name="ansible scan" skipped="0" tests="3" time="0">
+<testsuites disabled="0" errors="0" failures="0" tests="5" time="0.0">
+	<testsuite disabled="0" errors="0" failures="0" name="ansible scan" skipped="0" tests="5" time="0">
 		<properties>
 			<property name="directory" value="['/Users/cloud/repos/ndaal_public_auditd/tools/ansible']"/>
 			<property name="add_check" value="False"/>
@@ -37,6 +37,8 @@
 			<property name="secrets_history_timeout" value="12h"/>
 			<property name="custom_tool_name" value="Checkov"/>
 		</properties>
+		<testcase name="[NONE][CKV_ANSIBLE_3] Ensure that certificate validation isn't disabled with yum" classname="/role/install_auditd/tasks/RedHat.yml.tasks.ansible.builtin.yum.Redhat Family | Install auditd" file="/role/install_auditd/tasks/RedHat.yml"/>
+		<testcase name="[NONE][CKV_ANSIBLE_4] Ensure that SSL validation isn't disabled with yum" classname="/role/install_auditd/tasks/RedHat.yml.tasks.ansible.builtin.yum.Redhat Family | Install auditd" file="/role/install_auditd/tasks/RedHat.yml"/>
 		<testcase name="[NONE][CKV_ANSIBLE_6] Ensure that the force parameter is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state" classname="/role/install_auditd/tasks/Debian.yml.tasks.ansible.builtin.apt.Debian/Ubuntu Family |Install auditd" file="/role/install_auditd/tasks/Debian.yml"/>
 		<testcase name="[NONE][CKV_ANSIBLE_5] Ensure that packages with untrusted or missing signatures are not used" classname="/role/install_auditd/tasks/Debian.yml.tasks.ansible.builtin.apt.Debian/Ubuntu Family |Install auditd" file="/role/install_auditd/tasks/Debian.yml"/>
 		<testcase name="[NONE][CKV_ANSIBLE_2] Ensure that certificate validation isn't disabled with get_url" classname="/role/install_auditd/tasks/main.yml.tasks.ansible.builtin.get_url.Copy latest auditd rules" file="/role/install_auditd/tasks/main.yml"/>
