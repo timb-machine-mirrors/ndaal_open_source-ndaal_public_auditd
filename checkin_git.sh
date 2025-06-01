@@ -22,7 +22,7 @@ SCRIPT_NAME="$(basename "${0}")"
 readonly SCRIPT_NAME
 printf "Info: Current SCRIPT_NAME: %s\n" "${SCRIPT_NAME}"
 
-SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_PATH="$(CDPATH= cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
 readonly SCRIPT_PATH
 printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
 
@@ -109,7 +109,7 @@ readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
 # Define constants
-VERSION="0.3.19"
+VERSION="0.3.20"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -642,6 +642,12 @@ Function_Create_Default_Information_for_Repos() {
 
         create_directory "${DIRECTORY}"
 
+        printf "Info: Processing ansible-lint ...\n"
+        ansible-lint --sarif-file="${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").sarif" || true
+        ansible-lint -f full > "${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").txt" || true
+        ansible-lint -f json > "${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").json" || true
+        ansible-lint -f full || true
+
         else
             printf "Error: structure_ansible.txt does not exist.\n" >&2
             return 1
@@ -650,10 +656,6 @@ Function_Create_Default_Information_for_Repos() {
         printf "Warning: Directory ${SCRIPT_PATH}/tools/ansible not found. Skipping Ansible structure.\n" >&2
     fi
 
-    ansible-lint --sarif-file="${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").sarif" || true
-    ansible-lint -f full > "${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").txt" || true
-    ansible-lint -f json > "${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").json" || true
-    ansible-lint -f full || true
 
     # Update structure.txt (global, not Ansible-specific)
     printf "Info: Updating structure.txt\n"
@@ -1374,7 +1376,7 @@ cleanup
 
 script_name1="$(basename "${0}")"
 printf "\nInfo: script_name1: %s\n" "${script_name1}"
-script_path1="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+script_path1="$(CDPATH= cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
 printf "Info: script_path1: %s\n" "${script_path1}"
 script_path_with_name="${script_path1}/${script_name1}"
 printf "Info: Script path with name: %s\n" "${script_path_with_name}"
