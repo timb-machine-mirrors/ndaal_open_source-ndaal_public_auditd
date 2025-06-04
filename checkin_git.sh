@@ -2,8 +2,8 @@
 # Author: Pierre Gronau <Pierre.Gronau@ndaal.eu>
 # Copyright 2025
 # License: All content is licensed under the terms of the <Apache 2.0>
-# Developed on: Debian 12.10x; macOS Sequoia x86 architecture
-# Tested on: Debian 12.10x; macOS Sequoia x86 architecture
+# Developed on: Debian 12.11x; macOS Sequoia x86 architecture
+# Tested on: Debian 12.11x; macOS Sequoia x86 architecture
 #
 
 # Enable strict mode
@@ -22,7 +22,8 @@ SCRIPT_NAME="$(basename "${0}")"
 readonly SCRIPT_NAME
 printf "Info: Current SCRIPT_NAME: %s\n" "${SCRIPT_NAME}"
 
-SCRIPT_PATH="$(CDPATH= cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
+SCRIPT_PATH="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
+
 readonly SCRIPT_PATH
 printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
 
@@ -109,14 +110,14 @@ readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
 # Define constants
-VERSION="0.3.20"
+VERSION="0.3.23"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
 DESTINATION="${SCRIPT_PATH}/"
 printf "Info: Destination Directory: %s\n" "${DESTINATION}"
 
-EXECUTIONPATH="$(realpath "$(dirname "${0}")")"
+EXECUTIONPATH="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
 printf "Info: Current EXECUTIONPATH: %s\n" "${EXECUTIONPATH}"
 
 SCAN_RESULTS_FILES_REMOVE=1
@@ -735,6 +736,30 @@ Function_Create_Default_Files_for_Repos() {
 
     printf "%s\n" "Info: Create License Files for Repos"
     #wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/vPierre/initial_laptop_setup/-/raw/main/LICENSE" || true
+
+    printf "%s\n" "Info: Find files containing control characters and remove these control characters ..."
+
+    # Detect OS and set SED_INPLACE accordingly
+    case "$(uname)" in
+       Darwin*) SED_INPLACE="-i ''" ;;  # macOS (BSD sed)
+       *)       SED_INPLACE="-i"    ;;  # Linux (GNU sed)
+     esac
+
+    # Remove control characters from .md and .txt files in current directory (non-recursive)
+    for file in ./*.md ./*.txt; do
+      if [ -f "${file}" ]; then
+        eval "LC_ALL=C sed ${SED_INPLACE} 's/[[:cntrl:]]//g' \"${file}\""
+      fi
+    done
+
+    printf "%s\n" "Info: Find files containing control characters ..."
+
+    # Find files (non-recursive) that still contain control characters
+    for file in ./*.md ./*.txt; do
+      if [ -f "${file}" ]; then
+        LC_ALL=C grep -q '[[:cntrl:]]' "${file}" && printf "%s\n" "${file}"
+      fi
+    done
 
     # Success case
     return 0
@@ -1376,7 +1401,7 @@ cleanup
 
 script_name1="$(basename "${0}")"
 printf "\nInfo: script_name1: %s\n" "${script_name1}"
-script_path1="$(CDPATH= cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
+script_path1="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
 printf "Info: script_path1: %s\n" "${script_path1}"
 script_path_with_name="${script_path1}/${script_name1}"
 printf "Info: Script path with name: %s\n" "${script_path_with_name}"
