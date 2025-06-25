@@ -1,11 +1,64 @@
 #!/usr/bin/env bash
+#
+# Description:
+# This script automates the management and security analysis of a repository.
+# It is designed to streamline various tasks related to version control,
+# security checks, and repository maintenance, ensuring that best practices
+# are followed throughout the development lifecycle. The script includes
+# functionalities for pulling updates from a remote repository, validating
+# environment and paths, creating necessary directories, running security
+# checks using Checkov, generating checksums for files, and creating default
+# community health files. It is built to work seamlessly on both Debian and
+# macOS systems, providing detailed logging and error handling throughout its execution.
+
+# Key Features:
+# 1. **Error Handling**:
+#    - Implements strict error handling using `set -o errexit`, `set -o errtrace`,
+#      `set -o nounset`, and `set -o pipefail` to ensure the script exits on errors
+#      and provides detailed error messages with context.
+#    - An enhanced error handler function captures error codes and line numbers,
+#      providing meaningful feedback on what went wrong.
+
+# 2. **Environment Validation**:
+#    - Validates essential environment variables and paths before proceeding with
+#      operations to ensure that the script runs in a suitable environment.
+#    - Checks for the existence of required commands and tools, alerting the user
+#      if any are missing.
+
+# 3. **Directory Management**:
+#    - Creates necessary directories for organizing files and outputs, ensuring
+#      a clean and structured repository layout.
+#    - Supports the creation of multiple directories in one go, enhancing efficiency.
+
+# 4. **Security Analysis**:
+#    - Utilizes Checkov, a security scanning tool, to perform security checks on
+#      Ansible roles and other infrastructure as code (IaC) configurations.
+#    - Generates detailed reports in various formats (JSON, CLI, JUnit) for
+#      further analysis and integration into CI/CD pipelines.
+
+# 5. **Checksum Generation**:
+#    - Creates checksums for scripts and markdown files to ensure file integrity
+#      and detect any unauthorized changes.
+#    - Supports parallel processing for efficiency when generating checksums.
+
+# 6. **Community Health Files**:
+#    - Downloads and sets up essential community health files, including security
+#      policies, code of conduct, and other documentation to promote best practices
+#      in open-source projects.
+#    - Ensures that the repository adheres to community standards and guidelines.
+
+# 7. **Cross-Platform Compatibility**:
+#    - Works on both Debian and macOS systems, adapting to the environment as needed
+#      (e.g., handling differences in command-line tools and file paths).
+#    - Provides informative logging messages to guide users through the script's
+#      execution process.
+#
 # Author: Pierre Gronau <Pierre.Gronau@ndaal.eu>
 # Copyright 2025
 # License: All content is licensed under the terms of the <Apache 2.0>
 # Developed on: Debian 12.11x; macOS Sequoia x86 architecture
 # Tested on: Debian 12.11x; macOS Sequoia x86 architecture
 #
-
 # Enable strict mode
 set -o errexit  # Exit on error
 set -o errtrace # Exit on error in functions
@@ -38,7 +91,7 @@ error_handler() {
     local error_code="${2}"
     local last_command="${BASH_COMMAND}"
     local timestamp
-    timestamp="$(date "+%Y-%m-%d_%H-%M-%S")"
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
 
     # Map error codes to specific messages
     case "${error_code}" in
@@ -105,12 +158,24 @@ readonly USERSCRIPT
 # Your user! In which context it SHOULD run
 printf "Info: Current User script: %s\n" "${USERSCRIPT}"
 
+# Detect OS using uname
+OS="$(uname -s)"
+case "${OS}" in
+  Linux*)   SED_CMD='sed -i' ;;
+  Darwin*)  SED_CMD='sed -i ""' ;;  # macOS requires empty backup extension
+  *)
+    printf 'Warning: Unsupported OS: %s\n' "${OS}"
+    exit 1
+    ;;
+esac
+readonly SED_CMD
+printf "Info: Current SED_CMD: %s\n" "${SED_CMD}"
+
 DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
-# Define constants
-VERSION="0.3.23"
+VERSION="0.3.31"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -305,7 +370,13 @@ check_command "wget" || exit 1
 check_command "curl" || exit 1
 check_command "tokei" || exit 1
 check_command "tree" || exit 1
+check_command "sha512sum" || exit 1
+# https://github.com/ansible/ansible-lint
 check_command "ansible-lint" || exit 1
+# https://github.com/bridgecrewio/checkov
+check_command "checkov" || exit 1
+# https://github.com/hadolint/hadolint
+check_command "hadolint" || exit 1
 
 create_directory() {
     local dir="${1}"
@@ -315,6 +386,66 @@ create_directory() {
         touch "${dir}/placeholder.txt"
         printf "Info: Directory %s is created.\n" "${dir}"
         rm -f -v "${dir}/placeholder.txt"
+    fi
+
+    # Success case
+    return 0
+}
+
+# Cross-platform directory creation with proper permissions checking
+create_directory() {
+    local dir="${1}"
+    local perms="${2:-755}"
+
+    printf "Info: Directory will be %s\n" "${dir}"
+
+    if [[ ! -d "${dir}" ]]; then
+        if [[ ! -w "$(dirname "${dir}")" ]]; then
+            printf "Error: No write permission in parent directory %s\n" "$(dirname "${dir}")"
+            return 1
+        fi
+
+        mkdir -p -v "${dir}" || {
+            printf "Error: Failed to create directory %s\n" "${dir}"
+            return 1
+        }
+        printf "Info: Directory %s is created.\n" "${dir}"
+
+        # Cross-platform stat
+        local before_perms
+        if stat --version >/dev/null 2>&1; then
+            before_perms="$(stat -c "%A %a" "${dir}" 2>/dev/null || printf "Warning: unknown unknown")"
+        else
+            before_perms="$(stat -f "%Sp %Mp" "${dir}" 2>/dev/null || printf "Warning: unknown unknown")"
+        fi
+        printf "Info: Permissions before chmod: %s\n" "${before_perms}"
+
+        chmod "${perms}" "${dir}" || {
+            printf "Error: Failed to set permissions for %s\n" "${dir}"
+            return 1
+        }
+        printf "Info: Permissions for %s set to %s.\n" "${dir}" "${perms}"
+
+        local after_perms
+        if stat --version >/dev/null 2>&1; then
+            after_perms="$(stat -c "%A %a" "${dir}" 2>/dev/null || printf "Warning: unknown unknown")"
+        else
+            after_perms="$(stat -f "%Sp %Mp" "${dir}" 2>/dev/null || printf "Warning: unknown unknown")"
+        fi
+        printf "Info: Permissions after chmod: %s\n" "${after_perms}"
+
+        # Placeholder file test
+        touch "${dir}/placeholder.txt" && {
+            printf "Info: placeholder.txt created and will be removed from %s\n" "${dir}"
+            rm -f -v "${dir}/placeholder.txt" || {
+                printf "Warning: Failed to remove placeholder.txt from %s\n" "${dir}"
+            }
+        } || {
+            printf "Error: Failed to create placeholder.txt in %s\n" "${dir}"
+            return 1
+        }
+    else
+        printf "Info: Directory %s already exists. No creation needed.\n" "${dir}"
     fi
 
     # Success case
@@ -355,7 +486,7 @@ create_directories
 # Returns:
 #   0 on success, 1 on failure
 Function_Git_Pull_Repos() {
-    printf "\n=== Starting Git Pull Operation ===\n"
+    printf "\nInfo: === Starting Git Pull Operation ===\n"
 
     # Check if we're in a git repository
     if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -404,7 +535,7 @@ Function_Git_Pull_Repos() {
         fi
     fi
 
-    printf "\n=== Git Pull Completed Successfully ===\n"
+    printf "\nInfo: === Git Pull Completed Successfully ===\n"
 
     # Success case
     return 0
@@ -421,7 +552,7 @@ Function_Git_Pull_Repos() {
 # Returns:
 #   0 on success, 1 on failure
 Function_Git_Push_Repos() {
-    printf "\n=== Starting Git Push Operation ===\n"
+    printf "\nInfo: === Starting Git Push Operation ===\n"
 
     # Check if we're in a git repository
     if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -444,7 +575,7 @@ Function_Git_Push_Repos() {
 
     # Generate meaningful commit message
     local timestamp
-    timestamp=$(date "+%Y-%m-%d %H:%M:%S")
+    timestamp=$(date "+%Y-%m-%dT%H:%M:%S")
     local commit_msg="update: Automated commit at ${timestamp}"
 
     # Commit changes
@@ -464,40 +595,39 @@ Function_Git_Push_Repos() {
         return 1
     fi
 
-    printf "\n=== Git Push Completed Successfully ===\n"
+    printf "\nInfo: === Git Push Completed Successfully ===\n"
 
     # Success case
     return 0
 }
 
 Function_Modify_Structure_Ansible() {
-    # Print starting message
     printf "Info: Starting to modify structure_ansible.txt ...\n"
 
     # Define the file path
-    local file="${SCRIPT_PATH}/tools/ansible/structure_ansible.txt"
+    file="${SCRIPT_PATH}/tools/ansible/structure_ansible.txt"
 
     # Check if the file exists
     if [ -f "${file}" ]; then
         printf "Info: File found: %s\n" "${file}"
 
         # Remove the first line
-        sed -i '' '1d' "${file}" 2>/dev/null || sed -i '1d' "${file}"
+        eval "${SED_CMD} '1d' \"\${file}\""
         printf "Info: Removed the first line of structure_ansible.txt.\n"
 
-        # Insert the new first line and an empty line after it (macOS and Linux compatibility)
-        if [[ "$OSTYPE" == "darwin"* ]]; then
-            # macOS (BSD sed)
-            sed -i '' '1i\
-…/tools/ansible/\
-' "${file}"
+        # Insert the new first line and an empty line after it
+        if [ "${OS}" = "Darwin" ]; then
+            # BSD sed (macOS) requires a literal newline after the i\ command
+            eval "${SED_CMD} '1i\\
+…/tools/ansible/\\
+' \"\${file}\""
         else
-            # Linux (GNU sed)
-            sed -i '1i …/tools/ansible/\n' "${file}"
+            # GNU sed (Linux) allows \n in the argument
+            eval "${SED_CMD} '1i …/tools/ansible/\\
+' \"\${file}\""
         fi
         printf "Info: Inserted new first line and empty line into structure_ansible.txt.\n"
 
-        # Success message
         printf "Info: Modified structure_ansible.txt successfully.\n"
     else
         printf "Warning: File not found: %s\n" "${file}"
@@ -519,7 +649,7 @@ Function_Modify_Structure_Ansible() {
 # Returns:
 #   0 on success, non-zero on failure
 Function_Check_With_Checkov() {
-    printf "\n=== Starting Ansible Security Analysis with Checkov ===\n"
+    printf "\nInfo: === Starting Ansible Security Analysis with Checkov ===\n"
 
     # Check if checkov is available
     if ! command -v "checkov" >/dev/null 2>&1; then
@@ -587,9 +717,9 @@ Function_Check_With_Checkov() {
 
     # Display summary
     if [ ${exit_code} -eq 0 ]; then
-        printf "\n=== Ansible Security Analysis Completed: No Issues Found ===\n"
+        printf "\nInfo: === Ansible Security Analysis Completed: No Issues Found ===\n"
     else
-        printf "\n=== Ansible Security Analysis Completed: Issues Found ===\n"
+        printf "\nInfo: === Ansible Security Analysis Completed: Issues Found ===\n"
         printf "Info: Reports are available in: %s\n" "${CHECKOV_OUTPUT_DIR}"
         printf "Info: Review the following files:\n"
         printf "Info: JSON Report: ansible_scan_%s.json\n" "${timestamp}"
@@ -654,9 +784,8 @@ Function_Create_Default_Information_for_Repos() {
             return 1
         fi
     else
-        printf "Warning: Directory ${SCRIPT_PATH}/tools/ansible not found. Skipping Ansible structure.\n" >&2
+        printf "Warning: Directory %s/tools/ansible not found. Skipping Ansible structure.\n" "$SCRIPT_PATH" >&2
     fi
-
 
     # Update structure.txt (global, not Ansible-specific)
     printf "Info: Updating structure.txt\n"
@@ -666,6 +795,7 @@ Function_Create_Default_Information_for_Repos() {
     }
     cat "${SCRIPT_PATH}/structure.txt" || return 1
 
+    tokei -V
     # Update content_summary.txt
     printf "Info: Updating content_summary.txt\n"
     tokei --sort code --no-ignore-parent --no-ignore-vcs --no-ignore-dot > "${SCRIPT_PATH}/content_summary.txt" || {
@@ -708,7 +838,6 @@ Function_Create_Default_Files_for_Repos() {
     
     # Validate URLs before downloading
     validate_url "https://ndaal.eu/.well-known/security.txt" "Security.txt URL" || return 1
-    validate_url "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/raw/main/.gitignore" "Gitignore URL" || return 1
     
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://ndaal.eu/.well-known/security.txt" || true
     
@@ -719,15 +848,25 @@ Function_Create_Default_Files_for_Repos() {
     
     cp -f -p -v "security.txt" "SECURITY.md"
     
+    validate_url "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/raw/main/.gitignore" "Gitignore URL" || return 1
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/raw/main/.gitignore" || true
 
     printf "Info: Create CODE_OF_CONDUCT Files for Repos\n"
+
+    validate_url "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.txt" "CODE_OF_CONDUCT.txt URL"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT.txt" "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.txt"
+
+    validate_url "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md" "CODE_OF_CONDUCT.md URL"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT.md" "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md"
+
+    validate_url "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.txt" "CODE_OF_CONDUCT_DE.txt URL"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT_DE.txt" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.txt"
+
+    validate_url "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.md" "CODE_OF_CONDUCT_DE.md URL"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT_DE.md" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.md"
 
     printf "%s\n" "Info: Create robots.txt for Repos"
+    validate_url "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt" "robots.txt URL"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt"
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "${DESTINATION}/documentation/robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt"
 
@@ -735,20 +874,14 @@ Function_Create_Default_Files_for_Repos() {
     wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "Vulnerability_Disclosure_Policy.md" "https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy/-/raw/main/Vulnerability_Disclosure_Policy.md?ref_type=heads"
 
     printf "%s\n" "Info: Create License Files for Repos"
-    #wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/vPierre/initial_laptop_setup/-/raw/main/LICENSE" || true
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/vPierre/initial_laptop_setup/-/raw/main/LICENSE" || true
 
     printf "%s\n" "Info: Find files containing control characters and remove these control characters ..."
-
-    # Detect OS and set SED_INPLACE accordingly
-    case "$(uname)" in
-       Darwin*) SED_INPLACE="-i ''" ;;  # macOS (BSD sed)
-       *)       SED_INPLACE="-i"    ;;  # Linux (GNU sed)
-     esac
 
     # Remove control characters from .md and .txt files in current directory (non-recursive)
     for file in ./*.md ./*.txt; do
       if [ -f "${file}" ]; then
-        eval "LC_ALL=C sed ${SED_INPLACE} 's/[[:cntrl:]]//g' \"${file}\""
+        eval "LC_ALL=C ${SED_CMD} 's/[[:cntrl:]]//g' \"${file}\""
       fi
     done
 
@@ -1004,6 +1137,7 @@ create_sbom() {
         # Check if sbom.json exists in the DESTINATION directory
         if [ -f "${DESTINATION}/sbom.json" ]; then
             printf "Info: sbom.json exists in the destination directory: %s\n" "${DESTINATION}"
+            # Success case
             return 0
         else
             printf "Warning: sbom.json does not exist in the destination directory: %s\n" "${DESTINATION}"
@@ -1013,9 +1147,6 @@ create_sbom() {
         printf "Error: create_sbom_and_check_for_vulnerabilities.sh does not exist at %s.\n" "${SBOM_CREATE}"
         return 1
     fi
-
-    # Success case
-    return 0
 }
 
 clean_scan_results() {
@@ -1160,10 +1291,88 @@ package_sbom() {
         return 1
     fi
 
-
     # Success case
     return 0
 }
+
+hadolint_lint_and_report() {
+    local output_dir="${DESTINATION}documentation/hadolint"
+    printf "Info: Directory is %s\n" "${output_dir}"
+    create_directory "${output_dir}"
+
+    # Find Dockerfiles safely
+    local dockerfiles=()
+    while IFS= read -r -d '' file; do
+        dockerfiles+=("${file}")
+    done < <(find . -type f -iname 'Dockerfile*' -print0)
+
+    if [ "${#dockerfiles[@]}" -eq 0 ]; then
+        printf "Info: No Dockerfiles found. Skipping Hadolint analysis.\n"
+        return 0
+    fi
+
+    printf "Info: Found %d Dockerfile(s). Running Hadolint...\n" "${#dockerfiles[@]}"
+    local container_engine=""
+    #local engine_status=0
+
+    # Try Podman first
+    if command -v "podman" >/dev/null 2>&1; then
+        if podman info >/dev/null 2>&1; then
+            container_engine="podman"
+            printf "Info: Using container engine: %s\n" "${container_engine}"
+        else
+            printf "Warning: Podman installed but cannot connect. Trying Docker...\n"
+        fi
+    fi
+
+    # If Podman not usable, try Docker
+    if [[ -z "${container_engine}" ]] && command -v "docker" >/dev/null 2>&1; then
+        if docker info >/dev/null 2>&1; then
+            container_engine="docker"
+            printf "Info: Using container engine: %s\n" "${container_engine}"
+        else
+            printf "Warning: Docker installed but cannot connect. Skipping Hadolint analysis.\n"
+        fi
+    fi
+
+    if [[ -z "${container_engine}" ]]; then
+        printf "Warning: Neither Podman nor Docker is available or connectable. Skipping Hadolint analysis.\n"
+        return 0
+    fi
+
+    # TTY output (aggregate all into one file)
+    {
+        for file in "${dockerfiles[@]}"; do
+            printf "\nInfo: === Hadolint TTY Output for: %s ===\n" "${file}"
+            if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format tty - < "${file}"; then
+                printf "Warning: Hadolint failed for %s (TTY output)\n" "${file}"
+            fi
+        done
+    } > "${output_dir}/hadolint.txt" || true
+
+    # JSON output (all Dockerfiles in one report)
+    if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format json "${dockerfiles[@]}" \
+        > "${output_dir}/hadolint.json"; then
+        printf "Warning: Hadolint failed to generate JSON report.\n"
+    fi
+
+    # SARIF output (all Dockerfiles in one report)
+    if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format sarif "${dockerfiles[@]}" \
+        > "${output_dir}/hadolint.sarif"; then
+        printf "Warning: Hadolint failed to generate SARIF report.\n"
+    fi
+
+    printf "Info: Hadolint reports generated (if any):\n"
+    printf "  - TTY:   %s\n" "${output_dir}/hadolint.txt"
+    printf "  - JSON:  %s\n" "${output_dir}/hadolint.json"
+    printf "  - SARIF: %s\n" "${output_dir}/hadolint.sarif"
+
+    # Always proceed, never exit nonzero
+    return 0
+}
+
+hadolint_lint_and_report
+
 
 # Run security analysis using OpenSSF Scorecard
 # This function performs a security assessment of the repository using OpenSSF Scorecard tool
@@ -1195,7 +1404,7 @@ run_scorecard() {
     local MIN_SCORECARD_VERSION="4.0.0"  # Minimum required scorecard version
     local FORMATS=("default" "json" "probe")
     
-    printf "\n=== Starting Security Scorecard Analysis ===\n\n"
+    printf "\nInfo: === Starting Security Scorecard Analysis ===\n\n"
     printf "Info: Output will be saved to: %s\n" "${SCORECARD_FILE}"
 
 
@@ -1231,23 +1440,23 @@ run_scorecard() {
     fi
 
     # Run scorecard analysis with different output formats
-    printf "\nExecuting security analysis...\n"
+    printf "\nInfo: Executing security analysis...\n"
     
     # Generate detailed report with all check details
-    printf "\n=== Generating Detailed Report ===\n"
-    scorecard --format default --local . --show-details --output "${SCORECARD_FILE}" || {
-        printf "Error: Failed to generate detailed report\n" >&2;
-        return 1;
-    }
+    printf "\nInfo: === Generating Detailed Report ===\n"
+    if ! scorecard --format default --local . --show-details --output "${SCORECARD_FILE}"; then
+        printf "Error: Scorecard failed. Check Dockerfile syntax, especially for unpinned dependencies and formatting errors.\n"
+        exit 1
+    fi
 
     # Optional: Generate JSON for automation
-    printf "\n=== Generating JSON Data ===\n"
+    printf "\nInfo: === Generating JSON Data ===\n"
     scorecard --format json --local . --show-details --output "${SCRIPT_PATH}/documentation/scorecard/scorecard.json" || {
         printf "Warning: JSON report generation failed (non-critical)\n" >&2;
     }
 
     # Display results in console (summary view)
-    printf "\n=== Console Output (Summary) ===\n"
+    printf "\nInfo: === Console Output (Summary) ===\n"
     scorecard --format default --local . || {
         printf "Error: Failed to display summary\n" >&2;
         # Don't return error here as we already have the detailed report
@@ -1343,12 +1552,45 @@ cd "${SCRIPT_PATH}" || exit
 printf "Info: Changed to the desired Directory: %s\n" "${SCRIPT_PATH}"
 
 Function_Git_Pull_Repos
+
+if [ -d "${SCRIPT_PATH}/.vagrant" ]; then
+  printf "Warning: Removing directory: %s\n" "${SCRIPT_PATH}/.vagrant"
+  rm -f -r -v "${SCRIPT_PATH}/.vagrant"
+fi
+
+if [ -d "${SCRIPT_PATH}/.ansible" ]; then
+  printf "Warning: Removing directory: %s\n" "${SCRIPT_PATH}/.ansible"
+  rm -f -r -v "${SCRIPT_PATH}/.ansible"
+fi
+
+# Run infrastructure security checks
+printf "\nInfo: Running infrastructure security analysis...\n"
+
+if [ -d "${ANSIBLE_ROLES_DIR}" ]; then
+   Function_Check_With_Checkov
+fi
+
+if [ -d "${PULUMI_ROLES_DIR}" ]; then
+   Function_Check_With_Checkov
+fi
+
+if [ -d "${TERRAFORM_ROLES_DIR}" ]; then
+   Function_Check_With_Checkov
+fi
+
+if [ -d "${OPENTOFU_ROLES_DIR}" ]; then
+   Function_Check_With_Checkov
+fi
+
 Function_Create_Default_Files_for_Repos
 Function_Remove_Unwished_Files
 Function_Create_Checksums_for_Scripts
 Function_Create_Checksums_for_Markdown
 Function_Create_Checksums_for_reStructuredText
+Function_Create_Default_Information_for_Repos
 git repack -a -d -f --depth=250 --window=250
+
+# run_scorecard
 
 # Define the path to the SBOM creation script
 SBOM_CREATE="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_sbom_creation_vulnerabilties_scan_with_bash/create_sbom_and_check_for_vulnerabilities.sh"
@@ -1371,29 +1613,6 @@ fi
 
 package_sbom
 
-#run_scorecard
-
-
-# Run infrastructure security checks
-printf "\nInfo: Running infrastructure security analysis...\n"
-
-if [ -d "${ANSIBLE_ROLES_DIR}" ]; then
-   Function_Check_With_Checkov
-fi
-
-if [ -d "${PULUMI_ROLES_DIR}" ]; then
-   Function_Check_With_Checkov
-fi
-
-if [ -d "${TERRAFORM_ROLES_DIR}" ]; then
-   Function_Check_With_Checkov
-fi
-
-if [ -d "${OPENTOFU_ROLES_DIR}" ]; then
-   Function_Check_With_Checkov
-fi
-
-Function_Create_Default_Information_for_Repos
 
 Function_Git_Push_Repos
 

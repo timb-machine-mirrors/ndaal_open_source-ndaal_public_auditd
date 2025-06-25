@@ -1603,3 +1603,11 @@ Disallow:/
 
 Sitemap: https://www.ndaal.eu/sitemap.xml
  
+:/
+User-agent: zauba.io
+Disallow:/
+User-agent: zgrab
+Disallow:/
+
+Sitemap: https://www.ndaal.eu/sitemap.xml
+ 

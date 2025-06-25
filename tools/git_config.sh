@@ -35,22 +35,82 @@ set -o pipefail
 # nosemgrep: ifs-tampering
 IFS=$'\n\t'
 
-cleanup() {
-    trap - SIGINT SIGTERM ERR EXIT
-    printf "%b\n" "\nInfo: Cleanup is running ..."
-    # Additional cleanup tasks can be added here if needed
-    rm -f -v ./*.tmp
-    printf "%b\n" "\nInfo: Cleanup finished ..."
+# Script name and path for better logging
+SCRIPT_NAME="$(basename "${0}")"
+readonly SCRIPT_NAME
+printf "Info: Current SCRIPT_NAME: %s\n" "${SCRIPT_NAME}"
+
+SCRIPT_PATH="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
+
+readonly SCRIPT_PATH
+printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
+
+SCRIPT_PATH_WITH_NAME="${SCRIPT_PATH}/${SCRIPT_NAME}"
+readonly SCRIPT_PATH_WITH_NAME
+printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
+
+# Enhanced error trapping function with more context
+# shellcheck disable=SC2317
+error_handler() {
+    local line_number="${1}"
+    local error_code="${2}"
+    local last_command="${BASH_COMMAND}"
+    local timestamp
+    timestamp="$(date "+%Y-%m-%d_%H-%M-%S")"
+
+    # Map error codes to specific messages
+    case "${error_code}" in
+        1) error_message="General errors" ;;
+        2) error_message="Misuse of shell builtins" ;;
+        126) error_message="Command invoked cannot execute" ;;
+        127) error_message="Command not found" ;;
+        128) error_message="Invalid argument to exit" ;;
+        130) error_message="Script terminated by Control-C (SIGINT signal)" ;;
+        255) error_message="Exit status out of range" ;;
+        *)
+            if (( error_code >= 128 )); then
+                signal_number=$((error_code - 128))
+                error_message="Fatal error signal ${signal_number} terminated the command"
+            else
+                error_message="Unknown error"
+            fi
+            ;;
+    esac
+
+    # Display error with more context
+    printf "[%s] ERROR: %s occurred in %s at line %s (error code: %s)\n" \
+        "${timestamp}" "${error_message}" "${SCRIPT_NAME}" "${line_number}" "${error_code}"
+    printf "[%s] ERROR: Failed command: %s\n" "${timestamp}" "${last_command}"
+
+    # Call cleanup function on error
+    cleanup
+
+    # Success case
+    return 0
 }
 
-trap cleanup SIGINT SIGTERM ERR EXIT
+# Set the error trap
+trap 'error_handler "${LINENO}" "$?" "${BASH_COMMAND}"' ERR
+
+cleanup() {
+    trap - SIGINT SIGTERM ERR EXIT
+    printf "%b\n" "\nInfo: Cleanup is running ...\n"
+    # Additional cleanup tasks can be added here if needed
+    rm -f -v ./*.tmp 2>/dev/null || true
+    printf "%b\n" "\nInfo: Cleanup finished ...\n"
+
+    # Success case
+    return 0
+}
+
+trap cleanup SIGINT SIGTERM EXIT
 
 # https://www.shellhacks.com/git-show-config-list-global-local-settings/
 git --no-pager config --list
 git --no-pager config --list --show-origin
 
-git config --global core.packed.GitLimit "512m" 
-git config --global core.GitWindowSize "512m" 
+git config --global core.packed.GitLimit "1024m"
+git config --global core.GitWindowSize "1024m"
 git config --global core.compression "0"
 
 git config --global pack.windowMemory "2047m"
@@ -92,7 +152,7 @@ cleanup
 
 script_name1="$(basename "${0}")"
 printf "\nInfo: script_name1: %s\n" "${script_name1}"
-script_path1="$(realpath "$(dirname "${0}")")"
+script_path1="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
 printf "Info: script_path1: %s\n" "${script_path1}"
 script_path_with_name="${script_path1}/${script_name1}"
 printf "Info: Script path with name: %s\n" "${script_path_with_name}"
