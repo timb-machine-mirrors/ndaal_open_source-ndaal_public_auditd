@@ -2,8 +2,8 @@
 ├── _
 ├── ansible.cfg
 ├── ansible.cfg.sha3-512
-├── artifact-0.3.26.tar.gz
-├── artifact-0.3.26.tar.gz.spdx.json
+├── artifact-0.3.31.tar.gz
+├── artifact-0.3.31.tar.gz.spdx.json
 ├── checkin_git.sh
 ├── checkin_git.sh.sha3-512
 ├── CODE_OF_CONDUCT_DE.md
@@ -136,7 +136,7 @@
 ├── res
 ├── robots.txt
 ├── sbom_cyclonedx-json.json
-├── sbom_scan_results_2025-06-20.txt
+├── sbom_scan_results_2025-06-25.txt
 ├── sbom_spdx-json_2.2.json
 ├── sbom_spdx-tag-value_2.2.spdx
 ├── sbom_spdx-tag-value_2.3.spdx

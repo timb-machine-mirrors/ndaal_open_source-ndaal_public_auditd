@@ -76,7 +76,6 @@ readonly SCRIPT_NAME
 printf "Info: Current SCRIPT_NAME: %s\n" "${SCRIPT_NAME}"
 
 SCRIPT_PATH="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
-
 readonly SCRIPT_PATH
 printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
 
@@ -175,7 +174,7 @@ DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
-VERSION="0.3.31"
+VERSION="0.3.32"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
