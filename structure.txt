@@ -2,8 +2,8 @@
 ├── _
 ├── ansible.cfg
 ├── ansible.cfg.sha3-512
-├── artifact-0.3.31.tar.gz
-├── artifact-0.3.31.tar.gz.spdx.json
+├── artifact-0.3.32.tar.gz
+├── artifact-0.3.32.tar.gz.spdx.json
 ├── checkin_git.sh
 ├── checkin_git.sh.sha3-512
 ├── CODE_OF_CONDUCT_DE.md
@@ -84,7 +84,13 @@
 │           │   └── results_json.json
 │           ├── ansible_scan_2025-06-25.txt
 │           │   └── results_cli.txt
-│           └── ansible_scan_2025-06-25.xml
+│           ├── ansible_scan_2025-06-25.xml
+│           │   └── results_junitxml.xml
+│           ├── ansible_scan_2025-06-27.json
+│           │   └── results_json.json
+│           ├── ansible_scan_2025-06-27.txt
+│           │   └── results_cli.txt
+│           └── ansible_scan_2025-06-27.xml
 │               └── results_junitxml.xml
 ├── example
 │   ├── 10-base-config.rules
@@ -155,9 +161,9 @@
 ├── test
 ├── tools
 │   ├── ansible
-│   │   ├── ansible-lint_scan_result_2025-06-25.json
-│   │   ├── ansible-lint_scan_result_2025-06-25.sarif
-│   │   ├── ansible-lint_scan_result_2025-06-25.txt
+│   │   ├── ansible-lint_scan_result_2025-06-27.json
+│   │   ├── ansible-lint_scan_result_2025-06-27.sarif
+│   │   ├── ansible-lint_scan_result_2025-06-27.txt
 │   │   ├── graphs
 │   │   ├── inventory
 │   │   ├── playbooks
@@ -206,4 +212,4 @@
 ├── Vulnerability_Disclosure_Policy.md
 └── Vulnerability_Disclosure_Policy.md.sha3-512
 
-61 directories, 146 files
+64 directories, 149 files

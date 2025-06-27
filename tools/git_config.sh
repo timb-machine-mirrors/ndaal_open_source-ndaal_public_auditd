@@ -109,8 +109,8 @@ trap cleanup SIGINT SIGTERM EXIT
 git --no-pager config --list
 git --no-pager config --list --show-origin
 
-git config --global core.packed.GitLimit "1024m"
-git config --global core.GitWindowSize "1024m"
+git config --global core.packed.GitLimit "512m"
+git config --global core.GitWindowSize "512m"
 git config --global core.compression "0"
 
 git config --global pack.windowMemory "2047m"

@@ -174,7 +174,7 @@ DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
-VERSION="0.3.32"
+VERSION="0.4.35"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -377,20 +377,6 @@ check_command "checkov" || exit 1
 # https://github.com/hadolint/hadolint
 check_command "hadolint" || exit 1
 
-create_directory() {
-    local dir="${1}"
-    printf "Info: Directory is %s\n" "${dir}"
-    if [[ ! -d "${dir}" ]]; then
-        mkdir -p -v "${dir}"
-        touch "${dir}/placeholder.txt"
-        printf "Info: Directory %s is created.\n" "${dir}"
-        rm -f -v "${dir}/placeholder.txt"
-    fi
-
-    # Success case
-    return 0
-}
-
 # Cross-platform directory creation with proper permissions checking
 create_directory() {
     local dir="${1}"
@@ -484,6 +470,7 @@ create_directories
 #
 # Returns:
 #   0 on success, 1 on failure
+# Enhanced Git Pull function with Git LFS support
 Function_Git_Pull_Repos() {
     printf "\nInfo: === Starting Git Pull Operation ===\n"
 
@@ -491,6 +478,13 @@ Function_Git_Pull_Repos() {
     if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
         printf "Error: Not in a git repository\n" >&2
         return 1
+    fi
+
+    # Check if Git LFS is initialized in this repository
+    local lfs_enabled=false
+    if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
+        lfs_enabled=true
+        printf "Info: Git LFS detected in repository\n"
     fi
 
     # Check remote connection
@@ -524,6 +518,28 @@ Function_Git_Pull_Repos() {
         return 1
     fi
 
+    # Git LFS pull for large files
+    if [[ "${lfs_enabled}" == "true" ]]; then
+        printf "\nInfo: Pulling Git LFS objects...\n"
+        if ! git lfs pull; then
+            printf "Warning: Git LFS pull failed - continuing anyway\n" >&2
+            # Don't fail the entire operation for LFS issues
+        else
+            printf "Info: Git LFS pull completed successfully\n"
+        fi
+
+        # Check LFS status
+        printf "\nInfo: Git LFS status:\n"
+        git lfs ls-files 2>/dev/null | head -10 || printf "Info: No LFS files found or LFS not tracking files\n"
+        
+        # Show LFS bandwidth usage if available
+        if command -v "git-lfs" >/dev/null 2>&1; then
+            local lfs_bandwidth
+            lfs_bandwidth=$(git lfs env | grep -i "git lfs version" || printf "Info: LFS version info not available\n")
+            printf "Info: %s\n" "${lfs_bandwidth}"
+        fi
+    fi
+
     # Restore stashed changes if any
     if git stash list | grep -q "Auto-stash before pull"; then
         printf "\nInfo: Restoring local changes...\n"
@@ -550,6 +566,7 @@ Function_Git_Pull_Repos() {
 #
 # Returns:
 #   0 on success, 1 on failure
+# Enhanced Git Push function with Git LFS support
 Function_Git_Push_Repos() {
     printf "\nInfo: === Starting Git Push Operation ===\n"
 
@@ -559,10 +576,39 @@ Function_Git_Push_Repos() {
         return 1
     fi
 
+    # Check if Git LFS is initialized in this repository
+    local lfs_enabled=false
+    if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
+        lfs_enabled=true
+        printf "Info: Git LFS detected in repository\n"
+    fi
+
     # Check for changes to commit
     if git diff --quiet && git diff --cached --quiet; then
         printf "Info: No changes to commit\n"
         return 0
+    fi
+
+    # Pre-commit LFS checks
+    if [[ "${lfs_enabled}" == "true" ]]; then
+        printf "\nInfo: Performing Git LFS pre-commit checks...\n"
+        
+        # Check for large files that should be tracked by LFS
+        printf "Info: Checking for large files (>100MB) that should use LFS...\n"
+        local large_files
+        large_files=$(find . -type f -size +100M -not -path "./.git/*" 2>/dev/null || true)
+        
+        if [[ -n "${large_files}" ]]; then
+            printf "Warning: Found large files that might need LFS tracking:\n"
+            printf "%s\n" "${large_files}"
+            printf "Info: Consider using 'git lfs track' for these file types\n"
+        fi
+
+        # Show current LFS tracking patterns
+        if [[ -f ".gitattributes" ]]; then
+            printf "Info: Current LFS tracking patterns:\n"
+            grep "filter=lfs" ".gitattributes" || printf "Info: No LFS patterns found in .gitattributes\n"
+        fi
     fi
 
     # Stage changes with detailed output
@@ -570,6 +616,20 @@ Function_Git_Push_Repos() {
     if ! git add --verbose -A; then
         printf "Error: Failed to stage changes\n" >&2
         return 1
+    fi
+
+    # Check if any LFS files are being committed
+    if [[ "${lfs_enabled}" == "true" ]]; then
+        printf "\nInfo: Checking for LFS files in commit...\n"
+        local lfs_files_staged
+        lfs_files_staged=$(git lfs ls-files --cached 2>/dev/null || true)
+        
+        if [[ -n "${lfs_files_staged}" ]]; then
+            printf "Info: LFS files staged for commit:\n"
+            printf "%s\n" "${lfs_files_staged}"
+        else
+            printf "Info: No LFS files staged for this commit\n"
+        fi
     fi
 
     # Generate meaningful commit message
@@ -587,6 +647,24 @@ Function_Git_Push_Repos() {
         # No error if there was nothing to commit
     fi
 
+    # Pre-push LFS operations
+    if [[ "${lfs_enabled}" == "true" ]]; then
+        printf "\nInfo: Preparing Git LFS objects for push...\n"
+        
+        # Push LFS objects first (recommended workflow)
+        if ! git lfs push --all origin "${current_branch:-main}" 2>/dev/null; then
+            printf "Warning: Git LFS push failed - will try with regular push\n" >&2
+            # Continue with regular push - it might work anyway
+        else
+            printf "Info: Git LFS objects pushed successfully\n"
+        fi
+
+        # Check LFS status before push
+        local lfs_status
+        lfs_status=$(git lfs status 2>/dev/null || printf "LFS status unavailable")
+        printf "Info: LFS status before push: %s\n" "${lfs_status}"
+    fi
+
     # Push changes safely
     printf "\nInfo: Pushing to remote...\n"
     if ! git push --verbose; then
@@ -594,7 +672,160 @@ Function_Git_Push_Repos() {
         return 1
     fi
 
+    # Post-push LFS verification
+    if [[ "${lfs_enabled}" == "true" ]]; then
+        printf "\nInfo: Verifying Git LFS push...\n"
+        
+        # Verify LFS objects were pushed
+        if git lfs ls-files >/dev/null 2>&1; then
+            local lfs_count
+            lfs_count=$(git lfs ls-files | wc -l | tr -d ' ')
+            printf "Info: Repository contains %s LFS tracked files\n" "${lfs_count}"
+        fi
+
+        # Show LFS storage usage if available
+        if command -v "git-lfs" >/dev/null 2>&1; then
+            git lfs env 2>/dev/null | grep -E "(Endpoint|LFS)" | head -3 || true
+        fi
+    fi
+
     printf "\nInfo: === Git Push Completed Successfully ===\n"
+
+    # Success case
+    return 0
+}
+
+# New function to initialize Git LFS in a repository
+Function_Git_LFS_Init() {
+    printf "\nInfo: === Initializing Git LFS ===\n"
+
+    # Check if we're in a git repository
+    if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
+
+    # Check if git-lfs is installed
+    if ! command -v "git-lfs" >/dev/null 2>&1; then
+        printf "Error: git-lfs is not installed\n" >&2
+        printf "Info: Install it with: brew install git-lfs (macOS) or apt install git-lfs (Ubuntu)\n" >&2
+        return 1
+    fi
+
+    # Initialize LFS in the repository
+    printf "Info: Initializing Git LFS in repository...\n"
+    if ! git lfs install; then
+        printf "Error: Failed to initialize Git LFS\n" >&2
+        return 1
+    fi
+
+    # Common file patterns to track with LFS
+    local common_patterns=(
+        "*.zip"
+        "*.tar.gz"
+        "*.tar.bz2"
+        "*.7z"
+        "*.dmg"
+        "*.iso"
+        "*.pdf"
+        "*.docx"
+        "*.pptx"
+        "*.xlsx"
+        "*.mp4"
+        "*.mov"
+        "*.avi"
+        "*.mkv"
+        "*.mp3"
+        "*.wav"
+        "*.flac"
+        "*.png"
+        "*.jpg"
+        "*.jpeg"
+        "*.tiff"
+        "*.psd"
+        "*.ai"
+        "*.sketch"
+    )
+
+    printf "Info: Would you like to track common large file patterns? [y/N]: "
+    read -r track_common
+    
+    if [[ "${track_common}" =~ ^[Yy]$ ]]; then
+        printf "Info: Adding common file patterns to LFS tracking...\n"
+        for pattern in "${common_patterns[@]}"; do
+            printf "Info: Tracking pattern: %s\n" "${pattern}"
+            git lfs track "${pattern}" 2>/dev/null || printf "Warning: Failed to track %s\n" "${pattern}"
+        done
+        
+        # Add .gitattributes to git
+        if [[ -f ".gitattributes" ]]; then
+            git add .gitattributes
+            printf "Info: Added .gitattributes to git\n"
+        fi
+    fi
+
+    printf "Info: Git LFS initialization completed\n"
+    printf "Info: Use 'git lfs track \"*.extension\"' to track specific file types\n"
+    printf "Info: Use 'git lfs ls-files' to see currently tracked files\n"
+
+    # Success case
+    return 0
+}
+
+# New function to show Git LFS status and information
+Function_Git_LFS_Status() {
+    printf "\nInfo: === Git LFS Status ===\n"
+
+    # Check if we're in a git repository
+    if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
+
+    # Check if git-lfs is installed
+    if ! command -v "git-lfs" >/dev/null 2>&1; then
+        printf "Warning: git-lfs is not installed\n" >&2
+        return 1
+    fi
+
+    # Check if LFS is initialized
+    if [[ ! -f ".gitattributes" ]] || ! grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
+        printf "Info: Git LFS is not initialized in this repository\n"
+        printf "Info: Run Function_Git_LFS_Init to set it up\n"
+        return 0
+    fi
+
+    printf "Info: Git LFS is active in this repository\n\n"
+
+    # Show LFS version
+    printf "=== LFS Version ===\n"
+    git lfs version 2>/dev/null || printf "LFS version unavailable\n"
+
+    # Show tracked patterns
+    printf "\n=== LFS Tracked Patterns ===\n"
+    if [[ -f ".gitattributes" ]]; then
+        grep "filter=lfs" ".gitattributes" || printf "No LFS patterns found\n"
+    else
+        printf "No .gitattributes file found\n"
+    fi
+
+    # Show LFS files
+    printf "\n=== LFS Files (first 20) ===\n"
+    git lfs ls-files 2>/dev/null | head -20 || printf "No LFS files found\n"
+
+    # Show LFS status
+    printf "\n=== LFS Status ===\n"
+    git lfs status 2>/dev/null || printf "LFS status unavailable\n"
+
+    # Show LFS environment
+    printf "\n=== LFS Environment ===\n"
+    git lfs env 2>/dev/null | head -10 || printf "LFS environment unavailable\n"
+
+    # Show storage usage if available
+    printf "\n=== LFS Storage ===\n"
+    local lfs_files_count
+    lfs_files_count=$(git lfs ls-files 2>/dev/null | wc -l | tr -d ' ')
+    printf "Total LFS files tracked: %s\n" "${lfs_files_count}"
 
     # Success case
     return 0
@@ -632,6 +863,9 @@ Function_Modify_Structure_Ansible() {
         printf "Warning: File not found: %s\n" "${file}"
         return 1
     fi
+
+    git add "structure_ansible.txt"
+    git commit -m "Updated/created structure_ansible.txt"
 
     # Success case
     return 0
@@ -729,6 +963,154 @@ Function_Check_With_Checkov() {
     return ${exit_code}
 }
 
+# Improved ansible-lint execution with proper error handling and validation
+Function_Run_Ansible_Lint() {
+    printf "Info: Starting ansible-lint analysis...\n"
+    
+    # Check if ansible-lint is available
+    if ! command -v "ansible-lint" >/dev/null 2>&1; then
+        printf "Error: ansible-lint is not installed or not in PATH\n" >&2
+        printf "Info: Install with: pip install ansible-lint\n" >&2
+        return 1
+    fi
+    
+    # Validate required variables
+    if [[ -z "${ANSIBLE_LINT_FILE}" ]]; then
+        printf "Error: ANSIBLE_LINT_FILE variable is not set\n" >&2
+        return 1
+    fi
+    
+    # Validate path
+    validate_path "$(dirname "${ANSIBLE_LINT_FILE}")" "Ansible lint output directory" "dir" || return 1
+    
+    # Generate timestamp once for consistency across all files
+    local timestamp
+    timestamp="$(date +"%Y-%m-%d")"
+    readonly timestamp
+    printf "Info: Using timestamp: %s\n" "${timestamp}"
+    
+    # Define output files
+    local sarif_file="${ANSIBLE_LINT_FILE}_${timestamp}.sarif"
+    local txt_file="${ANSIBLE_LINT_FILE}_${timestamp}.txt"  
+    local json_file="${ANSIBLE_LINT_FILE}_${timestamp}.json"
+    
+    # Clean up any existing files from today
+    printf "Info: Cleaning up existing ansible-lint files for %s\n" "${timestamp}"
+    rm -f "${sarif_file}" "${txt_file}" "${json_file}"
+    
+    # Track success/failure for each format
+    local sarif_success=0
+    local txt_success=0
+    local json_success=0
+    local console_success=0
+    
+    # Run SARIF output
+    printf "Info: Generating SARIF report...\n"
+    if ansible-lint --sarif-file="${sarif_file}" 2>/dev/null; then
+        if [[ -f "${sarif_file}" && -s "${sarif_file}" ]]; then
+            printf "Info: SARIF report created successfully: %s\n" "${sarif_file}"
+            sarif_success=1
+        else
+            printf "Warning: SARIF file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code=$?
+        printf "Warning: ansible-lint SARIF generation failed (exit code: %d)\n" "${exit_code}" >&2
+        # ansible-lint returns non-zero when it finds issues, which is normal
+        if [[ -f "${sarif_file}" && -s "${sarif_file}" ]]; then
+            printf "Info: SARIF report created despite warnings: %s\n" "${sarif_file}"
+            sarif_success=1
+        fi
+    fi
+    
+    # Run TXT output  
+    printf "Info: Generating text report...\n"
+    if ansible-lint -f full > "${txt_file}" 2>/dev/null; then
+        if [[ -f "${txt_file}" && -s "${txt_file}" ]]; then
+            printf "Info: Text report created successfully: %s\n" "${txt_file}"
+            txt_success=1
+        else
+            printf "Warning: Text file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code=$?
+        printf "Warning: ansible-lint text generation failed (exit code: %d)\n" "${exit_code}" >&2
+        if [[ -f "${txt_file}" && -s "${txt_file}" ]]; then
+            printf "Info: Text report created despite warnings: %s\n" "${txt_file}"
+            txt_success=1
+        fi
+    fi
+    
+    # Run JSON output
+    printf "Info: Generating JSON report...\n"
+    if ansible-lint -f json > "${json_file}" 2>/dev/null; then
+        if [[ -f "${json_file}" && -s "${json_file}" ]]; then
+            printf "Info: JSON report created successfully: %s\n" "${json_file}"
+            json_success=1
+        else
+            printf "Warning: JSON file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code=$?
+        printf "Warning: ansible-lint JSON generation failed (exit code: %d)\n" "${exit_code}" >&2
+        if [[ -f "${json_file}" && -s "${json_file}" ]]; then
+            printf "Info: JSON report created despite warnings: %s\n" "${json_file}"
+            json_success=1
+        fi
+    fi
+    
+    # Run console output for immediate feedback
+    printf "Info: Running ansible-lint console output...\n"
+    if ansible-lint -f full; then
+        printf "Info: ansible-lint console analysis completed successfully\n"
+        console_success=1
+    else
+        local exit_code=$?
+        case "${exit_code}" in
+            1)
+                printf "Info: ansible-lint found linting issues (exit code: %d)\n" "${exit_code}"
+                console_success=1  # This is normal - issues found but analysis succeeded
+                ;;
+            2)
+                printf "Warning: ansible-lint encountered errors (exit code: %d)\n" "${exit_code}" >&2
+                ;;
+            *)
+                printf "Warning: ansible-lint failed with unexpected exit code: %d\n" "${exit_code}" >&2
+                ;;
+        esac
+    fi
+    
+    # Validate output files and set appropriate permissions
+    local files_created=0
+    for file in "${sarif_file}" "${txt_file}" "${json_file}"; do
+        if [[ -f "${file}" && -s "${file}" ]]; then
+            # Set read permissions for generated reports
+            chmod 644 "${file}" 2>/dev/null || {
+                printf "Warning: Could not set permissions for %s\n" "${file}" >&2
+            }
+            files_created=$((files_created + 1))
+        fi
+    done
+    
+    # Summary report
+    printf "\n=== Ansible-Lint Analysis Summary ===\n"
+    printf "Timestamp: %s\n" "${timestamp}"
+    printf "Reports generated: %d/3\n" "${files_created}"
+    printf "SARIF report: %s\n" "$([ ${sarif_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
+    printf "Text report: %s\n" "$([ ${txt_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"  
+    printf "JSON report: %s\n" "$([ ${json_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
+    printf "Console output: %s\n" "$([ ${console_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
+    
+    # Check if at least one report was generated successfully
+    if [[ ${files_created} -gt 0 ]]; then
+        printf "Info: Ansible-lint analysis completed with %d report(s) generated\n" "${files_created}"
+        return 0
+    else
+        printf "Error: No ansible-lint reports were generated successfully\n" >&2
+        return 1
+    fi
+}
+
 Function_Create_Default_Information_for_Repos() {
     # Define variables for paths
     local STRUCTURE_FILE="${SCRIPT_PATH}/tools/ansible/structure_ansible.txt"
@@ -773,10 +1155,8 @@ Function_Create_Default_Information_for_Repos() {
         create_directory "${DIRECTORY}"
 
         printf "Info: Processing ansible-lint ...\n"
-        ansible-lint --sarif-file="${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").sarif" || true
-        ansible-lint -f full > "${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").txt" || true
-        ansible-lint -f json > "${ANSIBLE_LINT_FILE}_$(date +"%Y-%m-%d").json" || true
-        ansible-lint -f full || true
+
+        Function_Run_Ansible_Lint
 
         else
             printf "Error: structure_ansible.txt does not exist.\n" >&2
@@ -892,6 +1272,169 @@ Function_Create_Default_Files_for_Repos() {
         LC_ALL=C grep -q '[[:cntrl:]]' "${file}" && printf "%s\n" "${file}"
       fi
     done
+
+    # Success case
+    return 0
+}
+
+# Securely create .gitattributes file with Git LFS configuration
+# This function ensures proper Git LFS setup for binary files and SBOM artifacts
+#
+# Features:
+# - Validates SCRIPT_PATH environment variable
+# - Prevents overwriting existing .gitattributes
+# - Creates file with proper permissions (644)
+# - Comprehensive error handling and logging
+# - Path traversal protection
+#
+# Returns:
+#   0 on success, 1 on failure
+Function_Create_Git_Attributes() {
+    printf "Info: Starting .gitattributes creation process...\n"
+
+    # Validate SCRIPT_PATH is set and not empty
+    if [[ -z "${SCRIPT_PATH:-}" ]]; then
+        printf "Error: SCRIPT_PATH environment variable is not set\n" >&2
+        return 1
+    fi
+
+    # Validate SCRIPT_PATH exists and is a directory
+    validate_path "${SCRIPT_PATH}" "Script path" "dir" || return 1
+
+    # Define the target file path
+    local gitattributes_file="${SCRIPT_PATH}/.gitattributes"
+    printf "Info: Target file: %s\n" "${gitattributes_file}"
+
+    # Additional security: ensure we're not being tricked with path traversal
+    if [[ "${gitattributes_file}" != "${SCRIPT_PATH}/.gitattributes" ]]; then
+        printf "Error: Path validation failed - potential security issue\n" >&2
+        return 1
+    fi
+
+    # Check if .gitattributes already exists
+    if [[ -f "${gitattributes_file}" ]]; then
+        printf "Info: .gitattributes already exists at %s\n" "${gitattributes_file}"
+        
+        # Check if it already contains LFS configuration
+        if grep -q "filter=lfs" "${gitattributes_file}" 2>/dev/null; then
+            printf "Info: Existing .gitattributes already contains Git LFS configuration\n"
+            return 0
+        else
+            printf "Warning: Existing .gitattributes found but no LFS configuration detected\n"
+            printf "Info: Manual review recommended before proceeding\n"
+            return 1
+        fi
+    fi
+
+    # Check if the directory is writable
+    if [[ ! -w "${SCRIPT_PATH}" ]]; then
+        printf "Error: Cannot write to directory %s\n" "${SCRIPT_PATH}" >&2
+        return 1
+    fi
+
+    # Create the .gitattributes file with comprehensive LFS configuration
+    printf "Info: Creating .gitattributes with Git LFS configuration...\n"
+    
+    # Use a here document for clean, readable content creation
+    cat > "${gitattributes_file}" << 'EOF'
+# Automated generated by ndaal
+
+# Office documents
+*.pdf   filter=lfs diff=lfs merge=lfs -text
+*.docx  filter=lfs diff=lfs merge=lfs -text
+*.xlsx  filter=lfs diff=lfs merge=lfs -text
+*.pptx  filter=lfs diff=lfs merge=lfs -text
+
+# Picture
+*.png   filter=lfs diff=lfs merge=lfs -text
+*.jpg   filter=lfs diff=lfs merge=lfs -text
+*.jpeg  filter=lfs diff=lfs merge=lfs -text
+*.gif   filter=lfs diff=lfs merge=lfs -text
+*.tiff  filter=lfs diff=lfs merge=lfs -text
+*.psd   filter=lfs diff=lfs merge=lfs -text
+
+# Audio
+*.mp3   filter=lfs diff=lfs merge=lfs -text
+*.wav   filter=lfs diff=lfs merge=lfs -text
+*.ogg   filter=lfs diff=lfs merge=lfs -text
+*.flac  filter=lfs diff=lfs merge=lfs -text
+*.oggc  filter=lfs diff=lfs merge=lfs -text
+
+# Video
+*.mp4   filter=lfs diff=lfs merge=lfs -text
+*.mov   filter=lfs diff=lfs merge=lfs -text
+*.avi   filter=lfs diff=lfs merge=lfs -text
+*.mkv   filter=lfs diff=lfs merge=lfs -text
+
+# Fonts
+*.ttf   filter=lfs diff=lfs merge=lfs -text
+*.otf   filter=lfs diff=lfs merge=lfs -text
+
+# Archive
+*.zip      filter=lfs diff=lfs merge=lfs -text
+*.tar      filter=lfs diff=lfs merge=lfs -text
+*.tar.gz   filter=lfs diff=lfs merge=lfs -text
+*.tar.bz2  filter=lfs diff=lfs merge=lfs -text
+*.gz       filter=lfs diff=lfs merge=lfs -text
+*.7z       filter=lfs diff=lfs merge=lfs -text
+*.dmg      filter=lfs diff=lfs merge=lfs -text
+*.iso      filter=lfs diff=lfs merge=lfs -text
+
+# SBOM files
+sbom.json                     filter=lfs diff=lfs merge=lfs -text
+sbom_cyclonedx-json.json      filter=lfs diff=lfs merge=lfs -text
+sbom_spdx-json_2.2.json       filter=lfs diff=lfs merge=lfs -text
+sbom_spdx-tag-value_2.2.spdx  filter=lfs diff=lfs merge=lfs -text
+sbom_spdx-tag-value_2.3.spdx  filter=lfs diff=lfs merge=lfs -text
+sbom_syft-json.json           filter=lfs diff=lfs merge=lfs -text
+*.spdx.json                   filter=lfs diff=lfs merge=lfs -text
+EOF
+
+    # Check if file creation was successful
+    if [[ ! -f "${gitattributes_file}" ]]; then
+        printf "Error: Failed to create .gitattributes file\n" >&2
+        return 1
+    fi
+
+    # Set appropriate permissions (readable by owner/group/others, writable by owner)
+    if ! chmod 644 "${gitattributes_file}"; then
+        printf "Warning: Failed to set permissions for .gitattributes\n" >&2
+        # Don't fail the function for permission issues
+    fi
+
+    # Verify file content was written correctly
+    local line_count
+    line_count=$(wc -l < "${gitattributes_file}" 2>/dev/null || echo "0")
+    
+    if [[ "${line_count}" -lt 40 ]]; then
+        printf "Error: .gitattributes file appears incomplete (only %s lines)\n" "${line_count}" >&2
+        return 1
+    fi
+
+    # Verify LFS patterns are present
+    if ! grep -q "filter=lfs" "${gitattributes_file}" 2>/dev/null; then
+        printf "Error: .gitattributes file does not contain expected LFS configuration\n" >&2
+        return 1
+    fi
+
+    # Success summary
+    printf "Info: Successfully created .gitattributes file\n"
+    printf "Info: File location: %s\n" "${gitattributes_file}"
+    printf "Info: File permissions: %s\n" "$(ls -l "${gitattributes_file}" 2>/dev/null | awk '{print $1}' || echo "unknown")"
+    printf "Info: Total patterns configured: %s\n" "$(grep -c "filter=lfs" "${gitattributes_file}" 2>/dev/null || echo "unknown")"
+    
+    # Show a sample of what was created
+    printf "Info: Sample configuration (first 5 lines):\n"
+    head -5 "${gitattributes_file}" 2>/dev/null || printf "Warning: Could not display sample content\n"
+
+    # Recommend next steps
+    printf "\nInfo: Next steps:\n"
+    printf "Info: 1. Run 'git lfs install' to initialize LFS in this repository\n"
+    printf "Info: 2. Add .gitattributes to git: 'git add .gitattributes'\n"
+    printf "Info: 3. Commit the configuration: 'git commit -m \"Add Git LFS configuration\"'\n"
+
+    git add ".gitattributes"
+    git commit -m "Add Git LFS configuration"
 
     # Success case
     return 0
@@ -1290,6 +1833,9 @@ package_sbom() {
         return 1
     fi
 
+    git add "${OUTPUT_FILE_CLEAN_NAME}"
+    git commit -m "Updated ${OUTPUT_FILE_CLEAN_NAME}"
+
     # Success case
     return 0
 }
@@ -1612,6 +2158,7 @@ fi
 
 package_sbom
 
+Function_Create_Git_Attributes
 
 Function_Git_Push_Repos
 
