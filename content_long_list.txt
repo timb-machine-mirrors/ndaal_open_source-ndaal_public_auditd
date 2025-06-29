@@ -1,9 +1,9 @@
 ===============================================================================
  Language            Files        Lines         Code     Comments       Blanks
 ===============================================================================
- Shell                   4         2986         1990          489          507
+ Shell                   4         2987         1991          489          507
 -------------------------------------------------------------------------------
- ./checkin_git.sh                  2558         1744          377          437
+ ./checkin_git.sh                  2559         1745          377          437
  ./tools/checkin_auditd.sh          148           93           25           30
  ./tools/git_config.sh              160           90           47           23
  ./tools/git_credential.sh          120           63           40           17
@@ -39,16 +39,13 @@
  |xml/results_junitxml.xml           44           44            0            0
  |xml/results_junitxml.xml           44           44            0            0
 -------------------------------------------------------------------------------
- JSON                   19           79           79            0            0
+ JSON                   19           86           86            0            0
 -------------------------------------------------------------------------------
- |-0.4.41.tar.gz.spdx.json           61           61            0            0
+ |-0.4.41.tar.gz.spdx.json           69           69            0            0
  |sbom_cyclonedx-json.json            1            1            0            0
- ./sbom_syft-json.json                1            1            0            0
- ./sbom.json                          1            1            0            0
  |scorecard/scorecard.json            1            1            0            0
- |n_result_2025-06-29.json            1            1            0            0
  |7.json/results_json.json            1            1            0            0
- |0.json/results_json.json            1            1            0            0
+ ./sbom_syft-json.json                1            1            0            0
  |1.json/results_json.json            1            1            0            0
  |1.json/results_json.json            1            1            0            0
  |9.json/results_json.json            1            1            0            0
@@ -59,7 +56,10 @@
  |9.json/results_json.json            1            1            0            0
  |5.json/results_json.json            1            1            0            0
  |3.json/results_json.json            1            1            0            0
+ ./sbom.json                          1            1            0            0
  ./sbom_spdx-json_2.2.json            1            1            0            0
+ |0.json/results_json.json            1            1            0            0
+ |n_result_2025-06-29.json            0            0            0            0
 -------------------------------------------------------------------------------
  ReStructuredText        1           69           47            0           22
 -------------------------------------------------------------------------------
@@ -69,32 +69,32 @@
 -------------------------------------------------------------------------------
  |lt/tests/test_default.py           44           33            1           10
 -------------------------------------------------------------------------------
- Plain Text             25         2830            0         2554          276
+ Plain Text             25         2900            0         2621          279
 -------------------------------------------------------------------------------
  ./structure.txt                    221            0          220            1
  ./robots.txt                      1613            0         1563           50
  ./security.txt                      34            0           27            7
  ./CODE_OF_CONDUCT.txt               97            0           92            5
- ./sbom_syft-text.txt                 2            0            2            0
  ./content_long_list.txt              0            0            0            0
- ./content_summary.txt               18            0           18            0
+ ./sbom_syft-text.txt                 2            0            2            0
  ./humans.txt                        39            0           12           27
  |n_results_2025-06-29.txt           22            0           14            8
- |an_result_2025-06-29.txt            0            0            0            0
- |le/structure_ansible.txt           42            0           41            1
- |documentation/robots.txt          585            0          437          148
- |5-23.txt/results_cli.txt            4            0            2            2
- |5-19.txt/results_cli.txt            4            0            2            2
+ |6-20.txt/results_cli.txt            4            0            2            2
+ |an_result_2025-06-29.txt           70            0           67            3
  |5-18.txt/results_cli.txt            4            0            2            2
+ ./content_summary.txt               18            0           18            0
+ |5-19.txt/results_cli.txt            4            0            2            2
  |5-31.txt/results_cli.txt            4            0            2            2
  |5-22.txt/results_cli.txt            4            0            2            2
+ |documentation/robots.txt          585            0          437          148
  |5-09.txt/results_cli.txt            4            0            2            2
- |6-01.txt/results_cli.txt            4            0            2            2
+ |5-23.txt/results_cli.txt            4            0            2            2
  |6-29.txt/results_cli.txt            4            0            2            2
+ |6-01.txt/results_cli.txt            4            0            2            2
  |6-04.txt/results_cli.txt            4            0            2            2
- |6-20.txt/results_cli.txt            4            0            2            2
- |6-27.txt/results_cli.txt            4            0            2            2
  |6-25.txt/results_cli.txt            4            0            2            2
+ |6-27.txt/results_cli.txt            4            0            2            2
+ |le/structure_ansible.txt           42            0           41            1
  ./CODE_OF_CONDUCT_DE.txt           109            0          104            5
 -------------------------------------------------------------------------------
  Markdown               10          828            0          601          227
@@ -103,21 +103,16 @@
  (Total)                            910           62          613          235
 -------------------------------------------------------------------------------
  ./SECURITY.md                       34            0           27            7
- ./scorecard.md                      45            0           44            1
  |ity_Disclosure_Policy.md           60            0           38           22
- ./CODE_OF_CONDUCT_DE.md            144            0          107           37
+ ./scorecard.md                      45            0           44            1
  |n/scorecard/scorecard.md           45            0           44            1
+ ./CODE_OF_CONDUCT_DE.md            144            0          107           37
  ./CODE_OF_CONDUCT.md               134            0           97           37
 -- ./LIESMICH.md --------------------------------------------------------------
  |- Markdown                        137            0           95           42
  |- BASH                             18            8            6            4
  |- YAML                             18           18            0            0
  ./LIESMICH.md                      137            0           95           42
--- ./README.md ----------------------------------------------------------------
- |- Markdown                        137            0           95           42
- |- BASH                             18            8            6            4
- |- YAML                             18           18            0            0
- ./README.md                        137            0           95           42
 -- ./tools/ansible/role/install_auditd/LIESMICH.md ----------------------------
  |- Markdown                         46            0           27           19
  |- YAML                              5            5            0            0
@@ -126,6 +121,11 @@
  |- Markdown                         46            0           27           19
  |- YAML                              5            5            0            0
  ./tools/ansible/role/install_auditd/README.md           46            0           27           19
+-- ./README.md ----------------------------------------------------------------
+ |- Markdown                        137            0           95           42
+ |- BASH                             18            8            6            4
+ |- YAML                             18           18            0            0
+ ./README.md                        137            0           95           42
 ===============================================================================
- Total                  85         8020         3253         3656         1111
+ Total                  85         8098         3261         3723         1114
 ===============================================================================

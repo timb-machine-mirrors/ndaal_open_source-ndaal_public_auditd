@@ -1582,7 +1582,7 @@ Function_Create_Git_Attributes() {
         else
             printf "Warning: Existing .gitattributes found but no LFS configuration detected\n"
             printf "Info: Backing up existing file and creating new one\n"
-            cp "${gitattributes_file}" "${gitattributes_file}.backup.$(date +%Y%m%d_%H%M%S)"
+            cp -f -p -v "${gitattributes_file}" "${gitattributes_file}.backup.$(date +%Y%m%d_%H%M%S)"
         fi
     fi
 
@@ -1618,6 +1618,7 @@ hadolint*.sarif               filter=lfs diff=lfs merge=lfs -text
 
 # Office documents
 *.pdf   filter=lfs diff=lfs merge=lfs -text
+*.ebub  filter=lfs diff=lfs merge=lfs -text
 *.docx  filter=lfs diff=lfs merge=lfs -text
 *.xlsx  filter=lfs diff=lfs merge=lfs -text
 *.pptx  filter=lfs diff=lfs merge=lfs -text
