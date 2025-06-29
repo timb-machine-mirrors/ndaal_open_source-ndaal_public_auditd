@@ -155,7 +155,7 @@ cleanup() {
     return 0
 }
 
-trap cleanup SIGINT SIGTERM EXIT
+trap cleanup SIGINT SIGTERM SIGHUP EXIT
 
 if [[ "$(uname)" == "Darwin" ]]; then
     HOMEDIR="Users"
