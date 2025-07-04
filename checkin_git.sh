@@ -192,7 +192,7 @@ DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
-VERSION="0.4.41"
+VERSION="0.4.43"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -221,6 +221,47 @@ printf "Info: Current TERRAFORM_ROLES_DIR: %s\n" "${TERRAFORM_ROLES_DIR}"
 OPENTOFU_ROLES_DIR="${SCRIPT_PATH}/tools/opentofu"
 readonly OPENTOFU_ROLES_DIR
 printf "Info: Current OPENTOFU_ROLES_DIR: %s\n" "${OPENTOFU_ROLES_DIR}"
+
+# Safe git add and commit function
+safe_git_commit() {
+    local file_path="${1}"
+    local commit_message="${2}"
+    
+    # Check if file exists
+    if [[ ! -f "${file_path}" ]]; then
+        printf "Warning: File does not exist, skipping commit: %s\n" "${file_path}" >&2
+        return 0
+    fi
+    
+    # Check if file has content
+    if [[ ! -s "${file_path}" ]]; then
+        printf "Warning: File is empty, skipping commit: %s\n" "${file_path}" >&2
+        return 0
+    fi
+    
+    # Try to add the file
+    if ! git add "${file_path}" 2>/dev/null; then
+        printf "Warning: Failed to add file to git: %s\n" "${file_path}" >&2
+        return 0
+    fi
+    
+    # Check if there are staged changes
+    if git diff --cached --quiet; then
+        printf "Info: No changes to commit for: %s\n" "${file_path}"
+        return 0
+    fi
+    
+    # Try to commit
+    if ! git commit -m "${commit_message}" 2>/dev/null; then
+        printf "Warning: Failed to commit: %s\n" "${commit_message}" >&2
+        return 0
+    fi
+    
+    printf "Info: Successfully committed: %s\n" "${file_path}"
+
+  # Success case
+  return 0
+}
 
 # Enhanced LFS verification and troubleshooting function
 Function_Git_LFS_Comprehensive_Status() {
@@ -257,7 +298,7 @@ Function_Git_LFS_Comprehensive_Status() {
     printf "Info: === 1. LFS Tracking Patterns Verification ===\n"
     if [[ -f ".gitattributes" ]]; then
         local lfs_patterns
-        lfs_patterns=$(grep "filter=lfs" ".gitattributes" | wc -l | tr -d ' ')
+        lfs_patterns="$(grep -c "filter=lfs" ".gitattributes" 2>/dev/null || printf "0")"
         printf "Found %s LFS tracking patterns:\n" "${lfs_patterns}"
         grep "filter=lfs" ".gitattributes" | sed 's/^/  /'
     else
@@ -318,9 +359,12 @@ Function_Git_LFS_Comprehensive_Status() {
         printf "\nInfo: Largest LFS files (top 5):\n"
         printf "%s\n" "${lfs_files_with_size}" | sort -k2 -nr | head -5 | while read -r line; do
             if [[ -n "$line" ]]; then
-                local oid=$(printf "%s\n" "${line}" | awk '{print $1}')
-                local size=$(printf "%s\n" "${line}" | awk '{print $2}')
-                local file=$(printf "%s\n" "${line}" | awk '{print $3}')
+                local oid
+                local size
+                local file
+                oid="$(printf "%s\n" "${line}" | awk "{print \$1}")"
+                size="$(printf "%s\n" "${line}" | awk "{print \$2}")"
+                file="$(printf "%s\n" "${line}" | awk "{print \$3}")"
                 
                 # FIXED: Validate size before arithmetic
                 local size_mb=0
@@ -468,7 +512,9 @@ Function_Git_LFS_Troubleshoot() {
     fi
 
     printf "\nInfo: === Troubleshooting Complete ===\n"
-    return 0
+
+  # Success case
+  return 0
 }
 
 # Integration function to add to existing workflow
@@ -483,7 +529,9 @@ Function_Git_LFS_Integration_Check() {
     fi
 
     printf "\nInfo: ✅ Git LFS integration is healthy!\n"
-    return 0
+
+  # Success case
+  return 0
 }
 
 # ============================================================================
@@ -596,7 +644,8 @@ validate_command() {
 # Validate environment variables
 validate_environment() {
   # Check essential environment variables
-  local essential_vars=("SCRIPT_PATH" "HOMEDIR" "USERSCRIPT")
+  local essential_vars
+  essential_vars=("SCRIPT_PATH" "HOMEDIR" "USERSCRIPT")
 
   for var in "${essential_vars[@]}"; do
     if [[ -z "${!var}" ]]; then
@@ -1178,36 +1227,47 @@ Function_Check_With_Checkov() {
     local timestamp
     timestamp="$(date +"%Y-%m-%d")"
 
+    # Define output files
+    local json_file="${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.json"
+    local txt_file="${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.txt"
+    local xml_file="${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.xml"
+
     # JSON output (for automation)
     printf "\n--- Generating JSON Report ---\n"
-    if ! checkov --quiet \
+    if checkov --quiet \
                --directory "${ANSIBLE_ROLES_DIR}" \
                --framework ansible \
                --output json \
-               --output-file "${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.json"; then
-        printf "Warning: Checkov found security issues\n" >&2
+               --output-file "${json_file}" 2>/dev/null; then
+        printf "Info: JSON report generated successfully\n"
+    else
+        printf "Warning: Checkov found issues or failed to generate JSON report\n" >&2
         exit_code=1
     fi
 
     # CLI output (for human reading)
     printf "\n--- Generating CLI Report ---\n"
-    if ! checkov --quiet \
+    if checkov --quiet \
                --directory "${ANSIBLE_ROLES_DIR}" \
                --framework ansible \
                --output cli \
-               --output-file "${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.txt"; then
-        printf "Warning: Checkov found security issues\n" >&2
+               --output-file "${txt_file}" 2>/dev/null; then
+        printf "Info: CLI report generated successfully\n"
+    else
+        printf "Warning: Checkov found issues or failed to generate CLI report\n" >&2
         exit_code=1
     fi
 
     # JUnit output (for CI integration)
     printf "\n--- Generating JUnit Report ---\n"
-    if ! checkov --quiet \
+    if checkov --quiet \
                --directory "${ANSIBLE_ROLES_DIR}" \
                --framework ansible \
                --output junitxml \
-               --output-file "${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.xml"; then
-        printf "Warning: Checkov found security issues\n" >&2
+               --output-file "${xml_file}" 2>/dev/null; then
+        printf "Info: JUnit report generated successfully\n"
+    else
+        printf "Warning: Checkov found issues or failed to generate JUnit report\n" >&2
         exit_code=1
     fi
 
@@ -1222,6 +1282,11 @@ Function_Check_With_Checkov() {
         printf "Info: Text Report: ansible_scan_%s.txt\n" "${timestamp}"
         printf "Info: JUnit Report: ansible_scan_%s.xml\n" "${timestamp}"
     fi
+
+    # Safe commits for generated files
+    safe_git_commit "${txt_file}" "Created Checkov text report"
+    safe_git_commit "${json_file}" "Created Checkov JSON report"  
+    safe_git_commit "${xml_file}" "Created Checkov XML report"
 
     return ${exit_code}
 }
@@ -1363,6 +1428,11 @@ Function_Run_Ansible_Lint() {
     printf "Text report: %s\n" "$([ ${txt_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
     printf "JSON report: %s\n" "$([ ${json_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
     printf "Console output: %s\n" "$([ ${console_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
+
+    # Safe commits for generated files
+    safe_git_commit "${sarif_file}" "Created ansible-lint SARIF report"
+    safe_git_commit "${txt_file}" "Created ansible-lint text report"
+    safe_git_commit "${json_file}" "Created ansible-lint JSON report"
 
     # Check if at least one report was generated successfully
     if [[ ${files_created} -gt 0 ]]; then
@@ -2033,41 +2103,13 @@ package_sbom() {
         version="0.0.1"
     fi
 
-    # Clean up any existing artifact files
-    rm -f -v artifact-0.1.*.tar.gz.spdx.json
-    rm -f -v artifact-0.1.*.tar.gz
-
-    rm -f -v artifact-0.2.*.tar.gz.spdx.json
-    rm -f -v artifact-0.2.*.tar.gz
-
-    rm -f -v artifact-0.3.*.tar.gz.spdx.json
-    rm -f -v artifact-0.3.*.tar.gz
-
-    rm -f -v artifact-0.4.*.tar.gz.spdx.json
-    rm -f -v artifact-0.4.*.tar.gz
-
-    rm -f -v artifact-0.5.*.tar.gz.spdx.json
-    rm -f -v artifact-0.5.*.tar.gz
-
-    rm -f -v artifact-0.6.*.tar.gz.spdx.json
-    rm -f -v artifact-0.6.*.tar.gz
-
-    rm -f -v artifact-0.7.*.tar.gz.spdx.json
-    rm -f -v artifact-0.7.*.tar.gz
-
-    rm -f -v artifact-0.8.*.tar.gz.spdx.json
-    rm -f -v artifact-0.8.*.tar.gz
-
-    rm -f -v artifact-0.9.*.tar.gz.spdx.json
-    rm -f -v artifact-0.9.*.tar.gz
-
-    rm -f -v artifact-0.10.*.tar.gz.spdx.json
-    rm -f -v artifact-0.10.*.tar.gz
+    # Clean up any existing artifact files with safe removal
+    printf "Info: Cleaning up existing artifact files...\n"
+    find . -name "artifact-*.tar.gz*" -type f -exec rm -f -v {} \; 2>/dev/null || true
 
     local output_file="artifact-${version}.tar.gz.spdx.json"
     readonly output_file
     printf "Info: output_file: %s\n" "${output_file}"
-
 
     # Create archive with verification
     if ! tar -czf "${output_file}" "sbom.json"; then
@@ -2111,8 +2153,8 @@ package_sbom() {
         return 1
     fi
 
-    git add "${OUTPUT_FILE_CLEAN_NAME}"
-    git commit -m "Updated ${OUTPUT_FILE_CLEAN_NAME}"
+    # Safe commit for package file
+    safe_git_commit "${OUTPUT_FILE_CLEAN_NAME}" "Updated ${OUTPUT_FILE_CLEAN_NAME}"
 
     # Success case
     return 0
@@ -2162,6 +2204,11 @@ hadolint_lint_and_report() {
         return 0
     fi
 
+    # Define output files
+    local txt_file="${output_dir}/hadolint.txt"
+    local json_file="${output_dir}/hadolint.json"
+    local sarif_file="${output_dir}/hadolint.sarif"
+
     # TTY output (aggregate all into one file)
     {
         for file in "${dockerfiles[@]}"; do
@@ -2170,29 +2217,75 @@ hadolint_lint_and_report() {
                 printf "Warning: Hadolint failed for %s (TTY output)\n" "${file}"
             fi
         done
-    } > "${output_dir}/hadolint.txt" || true
+    } > "${txt_file}" || true
 
     # JSON output (all Dockerfiles in one report)
     if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format json "${dockerfiles[@]}" \
-        > "${output_dir}/hadolint.json"; then
+        > "${json_file}" 2>/dev/null; then
         printf "Warning: Hadolint failed to generate JSON report.\n"
     fi
 
     # SARIF output (all Dockerfiles in one report)
     if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format sarif "${dockerfiles[@]}" \
-        > "${output_dir}/hadolint.sarif"; then
+        > "${sarif_file}" 2>/dev/null; then
         printf "Warning: Hadolint failed to generate SARIF report.\n"
     fi
 
     printf "Info: Hadolint reports generated (if any):\n"
-    printf "  - TTY:   %s\n" "${output_dir}/hadolint.txt"
-    printf "  - JSON:  %s\n" "${output_dir}/hadolint.json"
-    printf "  - SARIF: %s\n" "${output_dir}/hadolint.sarif"
+    printf "  - TTY:   %s\n" "${txt_file}"
+    printf "  - JSON:  %s\n" "${json_file}"
+    printf "  - SARIF: %s\n" "${sarif_file}"
+
+    # Safe commits for generated files
+    safe_git_commit "${sarif_file}" "Created Hadolint SARIF report"
+    safe_git_commit "${txt_file}" "Created Hadolint text report"
+    safe_git_commit "${json_file}" "Created Hadolint JSON report"
 
     # Always proceed, never exit nonzero
     return 0
 }
 
+# Additional fixes for Function_Modify_Structure_Ansible
+Function_Modify_Structure_Ansible() {
+    printf "Info: Starting to modify structure_ansible.txt ...\n"
+
+    # Define the file path
+    file="${SCRIPT_PATH}/tools/ansible/structure_ansible.txt"
+
+    # Check if the file exists
+    if [ -f "${file}" ]; then
+        printf "Info: File found: %s\n" "${file}"
+
+        # Remove the first line
+        eval "${SED_CMD} '1d' \"\${file}\""
+        printf "Info: Removed the first line of structure_ansible.txt.\n"
+
+        # Insert the new first line and an empty line after it
+        if [ "${OS}" = "Darwin" ]; then
+            # BSD sed (macOS) requires a literal newline after the i\ command
+            eval "${SED_CMD} '1i\\
+…/tools/ansible/\\
+' \"\${file}\""
+        else
+            # GNU sed (Linux) allows \n in the argument
+            eval "${SED_CMD} '1i …/tools/ansible/\\
+' \"\${file}\""
+        fi
+        printf "Info: Inserted new first line and empty line into structure_ansible.txt.\n"
+
+        printf "Info: Modified structure_ansible.txt successfully.\n"
+    else
+        printf "Warning: File not found: %s\n" "${file}"
+        return 1
+    fi
+
+    # Safe commit for structure file
+    safe_git_commit "${file}" "Updated/created structure_ansible.txt"
+
+    # Always proceed, never exit nonzero
+    return 0
+}
+    
 hadolint_lint_and_report
 
 # Run security analysis using OpenSSF Scorecard
