@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 #
+# Author: Pierre Gronau <Pierre.Gronau@ndaal.eu>
+# Copyright 2025
+# License: All content is licensed under the terms of the <Apache 2.0>
+# Developed on: Debian 12.11x; macOS Sequoia x86 architecture
+# Tested on: Debian 12.11x; macOS Sequoia x86 architecture
+#
 # Description:
 # This script automates the management and security analysis of a repository.
 # It is designed to streamline various tasks related to version control,
@@ -58,13 +64,6 @@
 #    - Pre-commit and post-push verification for LFS objects
 #    - Automatic issue detection and recovery for missing LFS objects
 #    - Enhanced tracking configuration for SBOM files and security scan results
-#
-# Author: Pierre Gronau <Pierre.Gronau@ndaal.eu>
-# Copyright 2025
-# License: All content is licensed under the terms of the <Apache 2.0>
-# Developed on: Debian 12.11x; macOS Sequoia x86 architecture
-# Tested on: Debian 12.11x; macOS Sequoia x86 architecture
-# Fixed: Arithmetic expressions and grep command issues resolved
 #
 # Enable strict mode
 set -o errexit  # Exit on error
@@ -192,7 +191,7 @@ DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
-VERSION="0.4.43"
+VERSION="0.4.45"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -2095,21 +2094,22 @@ package_sbom() {
         return 1
     fi
 
-    # Explicitly check if VERSION is set and non-empty
-    local version
-    if [[ -n "${VERSION}" ]]; then
-        version="${VERSION}"
-    else
-        version="0.0.1"
-    fi
+    # Create unique version with timestamp and git commit
+    local version="${VERSION:-0.0.1}"
+    local timestamp="$(date +"%Y%m%d-%H%M")"
+    local git_hash="$(git rev-parse --short HEAD 2>/dev/null || printf "unknown")"
+    local unique_version="${version}-${timestamp}-${git_hash}"
 
     # Clean up any existing artifact files with safe removal
     printf "Info: Cleaning up existing artifact files...\n"
-    find . -name "artifact-*.tar.gz*" -type f -exec rm -f -v {} \; 2>/dev/null || true
+    find . -name "artifact-*.tar.gz*" -type f -mtime +7 -exec rm -f -v {} \; 2>/dev/null || true
+    
+    # Keep only the 5 most recent artifacts
+    ls -t artifact-*.tar.gz 2>/dev/null | tail -n +6 | xargs rm -f -v 2>/dev/null || true
 
-    local output_file="artifact-${version}.tar.gz.spdx.json"
+    local output_file="artifact-${unique_version}.tar.gz"
     readonly output_file
-    printf "Info: output_file: %s\n" "${output_file}"
+    printf "Info: Creating unique artifact: %s\n" "${output_file}"
 
     # Create archive with verification
     if ! tar -czf "${output_file}" "sbom.json"; then
@@ -2123,38 +2123,19 @@ package_sbom() {
         return 1
     fi
 
-    if [[ ! -r "${output_file}" ]]; then
-        printf "Error: Output file %s is not readable\n" "${output_file}" >&2
-        return 1
-    fi
-
     # Verify file integrity
     if ! tar -tzf "${output_file}" >/dev/null 2>&1; then
         printf "Error: Created archive %s is corrupt\n" "${output_file}" >&2
         return 1
     fi
 
-    printf "Info: Created valid archive %s (%s)\n" "${output_file}" "$(du -h "${output_file}" | cut -f1)"
+    printf "Info: Created unique artifact %s (%s)\n" "${output_file}" "$(du -h "${output_file}" | cut -f1)"
 
-    local OUTPUT_FILE_CLEAN_NAME="${output_file%.spdx.json}"
-    readonly OUTPUT_FILE_CLEAN_NAME
-    printf "Info: OUTPUT_FILE_CLEAN_NAME: %s\n" "${OUTPUT_FILE_CLEAN_NAME}"
-
-    cp -f -p -v "${output_file}" "${OUTPUT_FILE_CLEAN_NAME}"
-
-    # Verify output file
-    if [[ ! -f "${SCRIPT_PATH}/${OUTPUT_FILE_CLEAN_NAME}" ]]; then
-        printf "Error: Output file not copied\n" >&2
-        return 1
-    fi
-
-    if [[ ! -r "${SCRIPT_PATH}/${OUTPUT_FILE_CLEAN_NAME}" ]]; then
-        printf "Error: Output file is not readable\n" >&2
-        return 1
-    fi
+    # Create a symlink to the latest version for easy access
+    ln -sf "${output_file}" "artifact-latest.tar.gz" || printf "Warning: Could not create symlink\n"
 
     # Safe commit for package file
-    safe_git_commit "${OUTPUT_FILE_CLEAN_NAME}" "Updated ${OUTPUT_FILE_CLEAN_NAME}"
+    safe_git_commit "${output_file}" "Add timestamped artifact ${unique_version}"
 
     # Success case
     return 0
@@ -2612,7 +2593,7 @@ Function_Create_Checksums_for_reStructuredText
 Function_Create_Default_Information_for_Repos
 git repack -a -d -f --depth=250 --window=250
 
-# run_scorecard
+run_scorecard
 
 # Define the path to the SBOM creation script
 SBOM_CREATE="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_sbom_creation_vulnerabilties_scan_with_bash/create_sbom_and_check_for_vulnerabilities.sh"

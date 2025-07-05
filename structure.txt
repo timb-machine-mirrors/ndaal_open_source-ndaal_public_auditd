@@ -19,8 +19,8 @@
 ├── _
 ├── ansible.cfg
 ├── ansible.cfg.sha3-512
-├── artifact-0.4.41.tar.gz
-├── artifact-0.4.41.tar.gz.spdx.json
+├── artifact-0.4.43.tar.gz
+├── artifact-0.4.43.tar.gz.spdx.json
 ├── checkin_git.sh
 ├── checkin_git.sh.sha3-512
 ├── content_long_list.txt
@@ -113,7 +113,13 @@
 │           │   └── results_json.json
 │           ├── ansible_scan_2025-07-04.txt
 │           │   └── results_cli.txt
-│           └── ansible_scan_2025-07-04.xml
+│           ├── ansible_scan_2025-07-04.xml
+│           │   └── results_junitxml.xml
+│           ├── ansible_scan_2025-07-05.json
+│           │   └── results_json.json
+│           ├── ansible_scan_2025-07-05.txt
+│           │   └── results_cli.txt
+│           └── ansible_scan_2025-07-05.xml
 │               └── results_junitxml.xml
 ├── example
 │   ├── 10-base-config.rules
@@ -175,9 +181,9 @@
 ├── test
 └── tools
     ├── ansible
-    │   ├── ansible-lint_scan_result_2025-07-04.json
-    │   ├── ansible-lint_scan_result_2025-07-04.sarif
-    │   ├── ansible-lint_scan_result_2025-07-04.txt
+    │   ├── ansible-lint_scan_result_2025-07-05.json
+    │   ├── ansible-lint_scan_result_2025-07-05.sarif
+    │   ├── ansible-lint_scan_result_2025-07-05.txt
     │   ├── graphs
     │   ├── inventory
     │   ├── playbooks
@@ -224,4 +230,4 @@
     ├── git_credential.sh
     └── git_credential.sh.sha3-512
 
-70 directories, 155 files
+73 directories, 158 files
