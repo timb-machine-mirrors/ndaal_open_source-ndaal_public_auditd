@@ -4,15 +4,13 @@
 ├── playbooks
 ├── role
 │   └── install_auditd
-│       ├── LIESMICH.md
-│       ├── LIESMICH.md.sha3-512
-│       ├── README.md
-│       ├── README.md.sha3-512
 │       ├── defaults
 │       │   └── main
 │       │       └── auditd.yml
 │       ├── handlers
 │       │   └── main.yml
+│       ├── LIESMICH.md
+│       ├── LIESMICH.md.sha3-512
 │       ├── meta
 │       │   └── main.yml
 │       ├── molecule
@@ -24,12 +22,14 @@
 │       │       │   │   └── test_default.cpython-39-pytest-7.4.0.pyc
 │       │       │   └── test_default.py
 │       │       └── verify.yml
+│       ├── README.md
+│       ├── README.md.sha3-512
 │       ├── tasks
-│       │   ├── Debian.yml
-│       │   ├── RedHat.yml
-│       │   ├── Suse.yml
 │       │   ├── assert.yml
-│       │   └── main.yml
+│       │   ├── Debian.yml
+│       │   ├── main.yml
+│       │   ├── RedHat.yml
+│       │   └── Suse.yml
 │       ├── templates
 │       │   ├── auditd.conf.j2
 │       │   └── syslog.conf.j2

@@ -1,14 +1,14 @@
 ===============================================================================
  Language            Files        Lines         Code     Comments       Blanks
 ===============================================================================
- Shell                   4         3061         2032          512          517
+ Shell                   4         4471         3020          736          715
 -------------------------------------------------------------------------------
- ./checkin_git.sh                  2633         1786          400          447
+ ./checkin_git.sh                  4007         2756          615          636
+ ./tools/git_config.sh              198          109           56           33
  ./tools/checkin_auditd.sh          148           93           25           30
- ./tools/git_config.sh              160           90           47           23
- ./tools/git_credential.sh          120           63           40           17
+ ./tools/git_credential.sh          118           62           40           16
 -------------------------------------------------------------------------------
- XML                    14          632          632            0            0
+ XML                    16          724          724            0            0
 -------------------------------------------------------------------------------
  |xml/results_junitxml.xml           46           46            0            0
  |xml/results_junitxml.xml           46           46            0            0
@@ -18,6 +18,8 @@
  |xml/results_junitxml.xml           46           46            0            0
  |xml/results_junitxml.xml           46           46            0            0
  |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
  |xml/results_junitxml.xml           44           44            0            0
  |xml/results_junitxml.xml           44           44            0            0
  |xml/results_junitxml.xml           44           44            0            0
@@ -25,45 +27,49 @@
  |xml/results_junitxml.xml           44           44            0            0
  |xml/results_junitxml.xml           44           44            0            0
 -------------------------------------------------------------------------------
- YAML                   13          644          564           11           69
+ YAML                   13          657          564           24           69
 -------------------------------------------------------------------------------
- |_auditd/tasks/assert.yml          304          267            0           37
- |ll_auditd/tasks/main.yml           67           58            0            9
- |ll_auditd/tests/test.yml           50           42            0            8
- |defaults/main/auditd.yml           45           39            5            1
- |ll_auditd/tasks/Suse.yml           34           29            1            4
- |all_auditd/meta/main.yml           28           28            0            0
- |ule/default/molecule.yml           25           25            0            0
- |_auditd/tasks/Debian.yml           27           24            1            2
- |_auditd/tasks/RedHat.yml           27           23            1            3
- |auditd/handlers/main.yml           12           10            0            2
- |ecule/default/verify.yml           10            8            1            1
- |ule/default/converge.yml            8            7            1            0
- |all_auditd/vars/main.yml            7            4            1            2
+ |_auditd/tasks/assert.yml          305          267            1           37
+ |ll_auditd/tasks/main.yml           68           58            1            9
+ |ll_auditd/tests/test.yml           51           42            1            8
+ |defaults/main/auditd.yml           46           39            6            1
+ |ll_auditd/tasks/Suse.yml           35           29            2            4
+ |all_auditd/meta/main.yml           29           28            1            0
+ |ule/default/molecule.yml           26           25            1            0
+ |_auditd/tasks/Debian.yml           28           24            2            2
+ |_auditd/tasks/RedHat.yml           28           23            2            3
+ |auditd/handlers/main.yml           13           10            1            2
+ |ecule/default/verify.yml           11            8            2            1
+ |ule/default/converge.yml            9            7            2            0
+ |all_auditd/vars/main.yml            8            4            2            2
 -------------------------------------------------------------------------------
- JSON                   21           83           83            0            0
+ JSON                   25          115          115            0            0
 -------------------------------------------------------------------------------
  |-0.4.43.tar.gz.spdx.json           63           63            0            0
- |sbom_cyclonedx-json.json            1            1            0            0
- ./sbom_syft-json.json                1            1            0            0
- ./sbom.json                          1            1            0            0
- |n_result_2025-07-05.json            1            1            0            0
+ |fmt_json_2025-07-13.json           17           17            0            0
+ |fmt_json_2025-07-14.json           17           17            0            0
+ |n_result_2025-07-14.json            1            1            0            0
  |scorecard/scorecard.json            1            1            0            0
  |7.json/results_json.json            1            1            0            0
+ |0.json/results_json.json            1            1            0            0
+ |1.json/results_json.json            1            1            0            0
+ |1.json/results_json.json            1            1            0            0
+ |9.json/results_json.json            1            1            0            0
+ |4.json/results_json.json            1            1            0            0
  |2.json/results_json.json            1            1            0            0
  |8.json/results_json.json            1            1            0            0
  |5.json/results_json.json            1            1            0            0
- |4.json/results_json.json            1            1            0            0
- |0.json/results_json.json            1            1            0            0
  |9.json/results_json.json            1            1            0            0
  |4.json/results_json.json            1            1            0            0
- |1.json/results_json.json            1            1            0            0
+ |4.json/results_json.json            1            1            0            0
  |9.json/results_json.json            1            1            0            0
+ |8.json/results_json.json            1            1            0            0
  |5.json/results_json.json            1            1            0            0
- |1.json/results_json.json            1            1            0            0
- |9.json/results_json.json            1            1            0            0
  |3.json/results_json.json            1            1            0            0
- ./sbom_spdx-json_2.2.json            1            1            0            0
+ |sbom_cyclonedx-json.json            0            0            0            0
+ ./sbom_syft-json.json                0            0            0            0
+ ./sbom.json                          0            0            0            0
+ ./sbom_spdx-json_2.2.json            0            0            0            0
 -------------------------------------------------------------------------------
  ReStructuredText        1           69           47            0           22
 -------------------------------------------------------------------------------
@@ -73,35 +79,40 @@
 -------------------------------------------------------------------------------
  |lt/tests/test_default.py           44           33            1           10
 -------------------------------------------------------------------------------
- Plain Text             27         2920            0         2637          283
+ Plain Text             32         3703            0         3379          324
 -------------------------------------------------------------------------------
- ./structure.txt                    233            0          232            1
- ./robots.txt                      1613            0         1563           50
- |n_results_2025-07-04.txt           22            0           14            8
- ./security.txt                      34            0           27            7
+ ./structure.txt                    256            0          255            1
  ./CODE_OF_CONDUCT.txt               97            0           92            5
- ./sbom_syft-text.txt                 2            0            2            0
+ ./security.txt                      34            0           27            7
+ ./robots.txt                      1613            0         1563           50
+ ./sbom_syft-text.txt                 0            0            0            0
  ./content_long_list.txt              0            0            0            0
  ./content_summary.txt               18            0           18            0
  ./humans.txt                        39            0           12           27
  |le/structure_ansible.txt           42            0           41            1
- |an_result_2025-07-05.txt           70            0           67            3
- |documentation/robots.txt          585            0          437          148
- |5-19.txt/results_cli.txt            4            0            2            2
+ |an_result_2025-07-14.txt           12            0           12            0
+ ./CODE_OF_CONDUCT_DE.txt           109            0          104            5
+ |hfmt_diff_2025-07-14.txt           91            0           85            6
+ |hfmt_diff_2025-07-13.txt          297            0          285           12
+ |mt_report_2025-07-14.txt          123            0          110           13
+ |mt_report_2025-07-13.txt          323            0          306           17
  |5-18.txt/results_cli.txt            4            0            2            2
+ |7-08.txt/results_cli.txt            4            0            2            2
+ |5-19.txt/results_cli.txt            4            0            2            2
+ |documentation/robots.txt          585            0          437          148
  |5-31.txt/results_cli.txt            4            0            2            2
  |5-22.txt/results_cli.txt            4            0            2            2
  |5-23.txt/results_cli.txt            4            0            2            2
  |5-09.txt/results_cli.txt            4            0            2            2
- |6-27.txt/results_cli.txt            4            0            2            2
  |6-29.txt/results_cli.txt            4            0            2            2
- |6-01.txt/results_cli.txt            4            0            2            2
  |6-04.txt/results_cli.txt            4            0            2            2
- |7-05.txt/results_cli.txt            4            0            2            2
+ |6-01.txt/results_cli.txt            4            0            2            2
  |6-20.txt/results_cli.txt            4            0            2            2
  |6-25.txt/results_cli.txt            4            0            2            2
+ |6-27.txt/results_cli.txt            4            0            2            2
+ |7-14.txt/results_cli.txt            4            0            2            2
+ |7-05.txt/results_cli.txt            4            0            2            2
  |7-04.txt/results_cli.txt            4            0            2            2
- ./CODE_OF_CONDUCT_DE.txt           109            0          104            5
 -------------------------------------------------------------------------------
  Markdown               10          828            0          601          227
  |- BASH                 2           36           16           12            8
@@ -112,8 +123,8 @@
  ./scorecard.md                      45            0           44            1
  |ity_Disclosure_Policy.md           60            0           38           22
  ./CODE_OF_CONDUCT_DE.md            144            0          107           37
- |n/scorecard/scorecard.md           45            0           44            1
  ./CODE_OF_CONDUCT.md               134            0           97           37
+ |n/scorecard/scorecard.md           45            0           44            1
 -- ./LIESMICH.md --------------------------------------------------------------
  |- Markdown                        137            0           95           42
  |- BASH                             18            8            6            4
@@ -133,5 +144,5 @@
  |- YAML                              5            5            0            0
  ./tools/ansible/role/install_auditd/README.md           46            0           27           19
 ===============================================================================
- Total                  91         8281         3391         3762         1128
+ Total                 102        10611         4503         4741         1367
 ===============================================================================

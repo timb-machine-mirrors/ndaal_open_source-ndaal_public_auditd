@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 ---
 
 - name: assert | Test if auditd_local_events is set correctly

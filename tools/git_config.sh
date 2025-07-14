@@ -41,7 +41,6 @@ readonly SCRIPT_NAME
 printf "Info: Current SCRIPT_NAME: %s\n" "${SCRIPT_NAME}"
 
 SCRIPT_PATH="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
-
 readonly SCRIPT_PATH
 printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
 
@@ -52,101 +51,141 @@ printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 # Enhanced error trapping function with more context
 # shellcheck disable=SC2317
 error_handler() {
-    local line_number="${1}"
-    local error_code="${2}"
-    local last_command="${BASH_COMMAND}"
-    local timestamp
-    timestamp="$(date "+%Y-%m-%d_%H-%M-%S")"
+	local line_number="${1}"
+	local error_code="${2}"
+	local last_command="${BASH_COMMAND}"
+	local timestamp
+	timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
 
-    # Map error codes to specific messages
-    case "${error_code}" in
-        1) error_message="General errors" ;;
-        2) error_message="Misuse of shell builtins" ;;
-        126) error_message="Command invoked cannot execute" ;;
-        127) error_message="Command not found" ;;
-        128) error_message="Invalid argument to exit" ;;
-        130) error_message="Script terminated by Control-C (SIGINT signal)" ;;
-        255) error_message="Exit status out of range" ;;
-        *)
-            if (( error_code >= 128 )); then
-                signal_number=$((error_code - 128))
-                error_message="Fatal error signal ${signal_number} terminated the command"
-            else
-                error_message="Unknown error"
-            fi
-            ;;
-    esac
+	# Map error codes to specific messages
+	case "${error_code}" in
+	1) error_message="General errors" ;;
+	2) error_message="Misuse of shell builtins" ;;
+	126) error_message="Command invoked cannot execute" ;;
+	127) error_message="Command not found" ;;
+	128) error_message="Invalid argument to exit" ;;
+	130) error_message="Script terminated by Control-C (SIGINT signal)" ;;
+	255) error_message="Exit status out of range" ;;
+	*)
+		if (("${error_code}" >= 128)); then
+			signal_number=$(("${error_code}" - 128))
+			error_message="Fatal error signal ${signal_number} terminated the command"
+		else
+			error_message="Unknown error"
+		fi
+		;;
+	esac
 
-    # Display error with more context
-    printf "[%s] ERROR: %s occurred in %s at line %s (error code: %s)\n" \
-        "${timestamp}" "${error_message}" "${SCRIPT_NAME}" "${line_number}" "${error_code}"
-    printf "[%s] ERROR: Failed command: %s\n" "${timestamp}" "${last_command}"
+	# Display error with more context
+	printf "[%s] ERROR: %s occurred in %s at line %s (error code: %s)\n" \
+		"${timestamp}" "${error_message}" "${SCRIPT_NAME}" "${line_number}" "${error_code}"
+	printf "[%s] ERROR: Failed command: %s\n" "${timestamp}" "${last_command}"
 
-    # Call cleanup function on error
-    cleanup
+	# Call cleanup function on error
+	cleanup
 
-    # Success case
-    return 0
+	# Success case
+	return 0
 }
 
 # Set the error trap
-trap 'error_handler "${LINENO}" "$?" "${BASH_COMMAND}"' ERR
+trap 'error_handler "${LINENO}" "${?}" "${BASH_COMMAND}"' ERR
 
 cleanup() {
-    trap - SIGINT SIGTERM ERR EXIT
-    printf "%b\n" "\nInfo: Cleanup is running ...\n"
-    # Additional cleanup tasks can be added here if needed
-    rm -f -v ./*.tmp 2>/dev/null || true
-    printf "%b\n" "\nInfo: Cleanup finished ...\n"
+	trap - SIGINT SIGTERM ERR EXIT
+	printf "%b\n" "\nInfo: Cleanup is running ...\n"
+	# Additional cleanup tasks can be added here if needed
+	rm -f -v ./*.tmp 2>/dev/null || true
+	printf "%b\n" "\nInfo: Cleanup finished ...\n"
 
-    # Success case
-    return 0
+	# Success case
+	return 0
 }
 
 trap cleanup SIGINT SIGTERM EXIT
 
-# https://www.shellhacks.com/git-show-config-list-global-local-settings/
-git --no-pager config --list
-git --no-pager config --list --show-origin
+# Remove any existing Git configuration lock files
+printf "Info: Removing any existing Git configuration lock files...\n"
+rm -f -v "${HOME}/.gitconfig.lock"
 
-git config --global core.packed.GitLimit "512m"
-git config --global core.GitWindowSize "512m"
-git config --global core.compression "0"
+# Function to safely set git config with error handling
+set_git_config() {
+	local config_key="${1}"
+	local config_value="${2}"
+	local scope="${3:-global}"
 
-git config --global pack.windowMemory "2047m"
-git config --global pack.packSizeLimit "2047m"
-git config --global pack.deltaCacheSize "2047m"
+	printf "Setting: git config --%s %s %s\n" "${scope}" "${config_key}" "${config_value}"
 
-git config --global http.sslVersion "tlsv1.2"
-git config --global http.sslVerify "false"
-git config --global http.maxrequestbuffer "100m"
-#git config --global http.postbuffer "150m"
-# error HTTP 502 curl 22 The requested URL returned error: 502
-git config --global http.postbuffer "500m"
-#git config --global http.version "HTTP/1.1"
-git config --global http.version "HTTP/2"
-git config --global https.sslVerify "false"
-git config --global transfer.fsckobjects "true"
-git config --global transfer.threads "0"
-git config --global merge.renameLimit "62016"
-git config --global merge.verifySignatures "false"
+	# Remove any existing lock files before attempting to set config
+	if [[ "${scope}" == "global" ]]; then
+		rm -f "${HOME}/.gitconfig.lock" 2>/dev/null || true
+	fi
 
-# https://coderwall.com/p/tnoiug/rebase-by-default-when-doing-git-pull
-git config --global branch.autosetuprebase always
+	# Attempt to set the configuration
+	if ! git config "--${scope}" "${config_key}" "${config_value}"; then
+		printf "Warning: Failed to set %s = %s\n" "${config_key}" "${config_value}"
+		return 1
+	fi
+}
 
-# works only if you have set "${GIT_USER}" and "${GIT_PASSWORD}"
-#git remote add origin "https://"${GIT_USER}":"${GIT_PASSWORD}"@dev.azure.com/vf-commonit/WebOperations/_git/vcs-documentation-generator-draft"
-git config core.sparsecheckout "true"
+# Display current configuration
+printf "\nInfo: Displaying current Git configuration...\n"
+git --no-pager config --list || true
+git --no-pager config --list --show-origin || true
 
-git config --global merge.conflictstyle "zdiff3"
-git config --global rebase.autosquash "true"
-git config --global rebase.autostash "true"
-git config --global commit.verbose "true"
-git config --global diff.colorMoved "true"
-git config --global diff.algorithm "histogram"
-git config --global grep.patternType "perl"
-git config --global feature.experimental "true"
-git config --global branch.sort "committerdate"
+printf "\nConfiguring Git settings...\n"
+
+# Core settings (FIXED: correct key names)
+set_git_config "core.packedGitLimit" "512m"
+set_git_config "core.packedGitWindowSize" "512m"
+set_git_config "core.compression" "0"
+
+# Pack settings
+set_git_config "pack.windowMemory" "2047m"
+set_git_config "pack.packSizeLimit" "2047m"
+set_git_config "pack.deltaCacheSize" "2047m"
+
+# HTTP/HTTPS settings
+set_git_config "http.sslVersion" "tlsv1.2"
+set_git_config "http.sslVerify" "false"
+set_git_config "http.maxRequestBuffer" "100m"
+set_git_config "http.postBuffer" "500m"
+set_git_config "http.version" "HTTP/2"
+set_git_config "https.sslVerify" "false"
+
+# Transfer settings
+set_git_config "transfer.fsckObjects" "true"
+set_git_config "transfer.threads" "0"
+
+# Merge settings
+set_git_config "merge.renameLimit" "62016"
+set_git_config "merge.verifySignatures" "false"
+set_git_config "merge.conflictStyle" "zdiff3"
+
+# Branch settings
+set_git_config "branch.autoSetupRebase" "always"
+set_git_config "branch.sort" "committerdate"
+
+# Rebase settings
+set_git_config "rebase.autoSquash" "true"
+set_git_config "rebase.autoStash" "true"
+
+# Commit and diff settings
+set_git_config "commit.verbose" "true"
+set_git_config "diff.colorMoved" "true"
+set_git_config "diff.algorithm" "histogram"
+
+# Grep settings
+set_git_config "grep.patternType" "perl"
+
+# Experimental features
+set_git_config "feature.experimental" "true"
+
+# Sparse checkout (repository-specific)
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+	printf "Info: Configuring sparse checkout for current repository...\n"
+	set_git_config "core.sparseCheckout" "true" "local"
+fi
 
 cleanup
 
@@ -156,5 +195,4 @@ script_path1="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1
 printf "Info: script_path1: %s\n" "${script_path1}"
 script_path_with_name="${script_path1}/${script_name1}"
 printf "Info: Script path with name: %s\n" "${script_path_with_name}"
-printf "Info: Script finished\n"
 exit 0

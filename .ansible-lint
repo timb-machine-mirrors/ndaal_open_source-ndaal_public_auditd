@@ -1,12 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+# .ansible-lint
 ---
-#
-# Ansible managed
-#
+# Use the production profile for the most comprehensive linting
+profile: production
+# Exclude paths to ignore during linting
 exclude_paths:
-  - ./meta/preferences.yml
-  - ./molecule/default/prepare.yml
-  - ./molecule/default/converge.yml
-  - ./molecule/default/verify.yml
-  - ./molecule/default/collections.yml
-  - ./.tox
-  - ./.cache
+  - .cache/
+  - .git/
+  - tests/
+  - molecule/
+# Enable offline mode to improve performance
+offline: true
+# Enable strict mode for more rigorous checking
+strict: true
+# Use default rules
+use_default_rules: true
+# Enable specific opt-in rules
+enable_list:
+  - empty-string-compare
+  - no-log-password
+  - no-same-owner
+  - yaml
+# Warn on these rules instead of failing
+warn_list:
+  - experimental
+  - role-name
+# Skip specific rules
+skip_list:
+  - package-latest
+# Enforce variable naming pattern
+var_naming_pattern: "^[a-z_][a-z0-9_]*$"
+# Set task name prefix
+task_name_prefix: "{stem} | "
+# Disable automatic fixes
+write_list:
+  - none
+# Set maximum block depth
+max_block_depth: 20
+# Custom file identification
+kinds:
+  - yaml: "**/*.{yml,yaml}"
+  - playbook: "**/playbooks/*.{yml,yaml}"
+  - tasks: "**/tasks/*.{yml,yaml}"
+  - handlers: "**/handlers/*.{yml,yaml}"
+  - vars: "**/vars/*.{yml,yaml}"
+  - meta: "**/meta/main.{yml,yaml}"
+# Disable action validation as Ansible syntax check covers it
+skip_action_validation: false
