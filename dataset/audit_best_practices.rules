@@ -3025,6 +3025,10 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/fish -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/bin/fish -F perm=x -F key=susp_shell
 
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/fish -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/fish -F perm=x -F key=susp_shell
+
 ### https://linux.die.net/man/1/ginsh
 ### https://gtfobins.github.io/gtfobins/ginsh/
 -a always,exit -F arch=b32 -F path=/bin/ginsh -F perm=x -F key=susp_shell
