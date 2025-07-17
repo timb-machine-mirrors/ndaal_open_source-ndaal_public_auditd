@@ -1,155 +1,161 @@
-====================================================================================================================================
- Language                                                                 Files        Lines         Code     Comments       Blanks
-====================================================================================================================================
- Shell                                                                        4         4472         3021          736          715
-------------------------------------------------------------------------------------------------------------------------------------
- ./checkin_git.sh                                                                       4008         2757          615          636
- ./tools/git_config.sh                                                                   198          109           56           33
- ./tools/checkin_auditd.sh                                                               148           93           25           30
- ./tools/git_credential.sh                                                               118           62           40           16
-------------------------------------------------------------------------------------------------------------------------------------
- XML                                                                         17          770          770            0            0
-------------------------------------------------------------------------------------------------------------------------------------
- |cumentation/security/checkov/ansible_scan_2025-07-08.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-06-29.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-06-01.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-06-04.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-07-16.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-07-14.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-07-04.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-07-05.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-06-20.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-06-25.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-06-27.xml/results_junitxml.xml           46           46            0            0
- |cumentation/security/checkov/ansible_scan_2025-05-31.xml/results_junitxml.xml           44           44            0            0
- |cumentation/security/checkov/ansible_scan_2025-05-18.xml/results_junitxml.xml           44           44            0            0
- |cumentation/security/checkov/ansible_scan_2025-05-19.xml/results_junitxml.xml           44           44            0            0
- |cumentation/security/checkov/ansible_scan_2025-05-23.xml/results_junitxml.xml           44           44            0            0
- |cumentation/security/checkov/ansible_scan_2025-05-22.xml/results_junitxml.xml           44           44            0            0
- |cumentation/security/checkov/ansible_scan_2025-05-09.xml/results_junitxml.xml           44           44            0            0
-------------------------------------------------------------------------------------------------------------------------------------
- YAML                                                                        13          657          564           24           69
-------------------------------------------------------------------------------------------------------------------------------------
- ./tools/ansible/role/install_auditd/tasks/assert.yml                                    305          267            1           37
- ./tools/ansible/role/install_auditd/tasks/main.yml                                       68           58            1            9
- ./tools/ansible/role/install_auditd/tests/test.yml                                       51           42            1            8
- ./tools/ansible/role/install_auditd/defaults/main/auditd.yml                             46           39            6            1
- ./tools/ansible/role/install_auditd/tasks/Suse.yml                                       35           29            2            4
- ./tools/ansible/role/install_auditd/meta/main.yml                                        29           28            1            0
- ./tools/ansible/role/install_auditd/molecule/default/molecule.yml                        26           25            1            0
- ./tools/ansible/role/install_auditd/tasks/Debian.yml                                     28           24            2            2
- ./tools/ansible/role/install_auditd/tasks/RedHat.yml                                     28           23            2            3
- ./tools/ansible/role/install_auditd/handlers/main.yml                                    13           10            1            2
- ./tools/ansible/role/install_auditd/molecule/default/verify.yml                          11            8            2            1
- ./tools/ansible/role/install_auditd/molecule/default/converge.yml                         9            7            2            0
- ./tools/ansible/role/install_auditd/vars/main.yml                                         8            4            2            2
-------------------------------------------------------------------------------------------------------------------------------------
- JSON                                                                        27          139          139            0            0
-------------------------------------------------------------------------------------------------------------------------------------
- ./artifact-0.5.63.tar.gz.spdx.json                                                       65           65            0            0
- ./documentation/shfmt/shfmt_json_2025-07-16.json                                         17           17            0            0
- ./documentation/shfmt/shfmt_json_2025-07-13.json                                         17           17            0            0
- ./documentation/shfmt/shfmt_json_2025-07-14.json                                         17           17            0            0
- ./tools/ansible/ansible-lint_scan_result_2025-07-16.json                                  1            1            0            0
- ./sbom_cyclonedx-json.json                                                                1            1            0            0
- ./sbom_syft-json.json                                                                     1            1            0            0
- ./documentation/scorecard/scorecard.json                                                  1            1            0            0
- ./sbom.json                                                                               1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-06-27.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-06-20.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-05-31.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-07-16.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-06-01.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-05-09.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-05-22.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-07-14.json/results_json.json            1            1            0            0
- ./sbom_spdx-json_2.2.json                                                                 1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-05-18.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-07-05.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-06-04.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-06-29.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-07-04.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-05-19.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-07-08.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-06-25.json/results_json.json            1            1            0            0
- |documentation/security/checkov/ansible_scan_2025-05-23.json/results_json.json            1            1            0            0
-------------------------------------------------------------------------------------------------------------------------------------
- ReStructuredText                                                             1           69           47            0           22
-------------------------------------------------------------------------------------------------------------------------------------
- ./SECURITY.rst                                                                           69           47            0           22
-------------------------------------------------------------------------------------------------------------------------------------
- Python                                                                       1           44           33            1           10
-------------------------------------------------------------------------------------------------------------------------------------
- ./tools/ansible/role/install_auditd/molecule/default/tests/test_default.py               44           33            1           10
-------------------------------------------------------------------------------------------------------------------------------------
- Plain Text                                                                  36         3954            0         3601          353
-------------------------------------------------------------------------------------------------------------------------------------
- ./structure.txt                                                                         265            0          264            1
- ./CODE_OF_CONDUCT.txt                                                                    97            0           92            5
- ./sbom_scan_results_2025-07-14.txt                                                       22            0           14            8
- ./sbom_syft-text.txt                                                                      2            0            2            0
- ./content_long_list.txt                                                                   0            0            0            0
- ./content_summary.txt                                                                    18            0           18            0
- ./robots.txt                                                                           1613            0         1563           50
- ./humans.txt                                                                             39            0           12           27
- ./security.txt                                                                           34            0           27            7
- ./tools/ansible/structure_ansible.txt                                                    42            0           41            1
- ./tools/ansible/ansible-lint_scan_result_2025-07-16.txt                                  12            0           12            0
- ./CODE_OF_CONDUCT_DE.txt                                                                109            0          104            5
- ./documentation/shfmt/shfmt_diff_2025-07-16.txt                                          91            0           85            6
- ./documentation/shfmt/shfmt_diff_2025-07-14.txt                                          91            0           85            6
- ./documentation/security/checkov/ansible_scan_2025-07-08.txt/results_cli.txt              4            0            2            2
- ./documentation/shfmt/shfmt_diff_2025-07-13.txt                                         297            0          285           12
- ./documentation/security/checkov/ansible_scan_2025-05-18.txt/results_cli.txt              4            0            2            2
- ./documentation/shfmt/shfmt_report_2025-07-16.txt                                       123            0          110           13
- ./documentation/shfmt/shfmt_report_2025-07-14.txt                                       123            0          110           13
- ./documentation/security/checkov/ansible_scan_2025-05-19.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-05-31.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-05-22.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-05-23.txt/results_cli.txt              4            0            2            2
- ./documentation/shfmt/shfmt_report_2025-07-13.txt                                       323            0          306           17
- ./documentation/security/checkov/ansible_scan_2025-05-09.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-06-29.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-06-01.txt/results_cli.txt              4            0            2            2
- ./documentation/robots.txt                                                              585            0          437          148
- ./documentation/security/checkov/ansible_scan_2025-06-04.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-06-20.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-06-25.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-06-27.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-07-14.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-07-16.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-07-05.txt/results_cli.txt              4            0            2            2
- ./documentation/security/checkov/ansible_scan_2025-07-04.txt/results_cli.txt              4            0            2            2
-------------------------------------------------------------------------------------------------------------------------------------
- Markdown                                                                    10          828            0          601          227
- |- BASH                                                                      2           36           16           12            8
- |- YAML                                                                      4           46           46            0            0
- (Total)                                                                                 910           62          613          235
-------------------------------------------------------------------------------------------------------------------------------------
- ./SECURITY.md                                                                            34            0           27            7
- ./scorecard.md                                                                           45            0           44            1
- ./Vulnerability_Disclosure_Policy.md                                                     60            0           38           22
- ./CODE_OF_CONDUCT.md                                                                    134            0           97           37
- ./CODE_OF_CONDUCT_DE.md                                                                 144            0          107           37
- ./documentation/scorecard/scorecard.md                                                   45            0           44            1
--- ./tools/ansible/role/install_auditd/README.md -----------------------------------------------------------------------------------
- |- Markdown                                                                              46            0           27           19
- |- YAML                                                                                   5            5            0            0
- ./tools/ansible/role/install_auditd/README.md                                            46            0           27           19
--- ./README.md ---------------------------------------------------------------------------------------------------------------------
- |- Markdown                                                                             137            0           95           42
- |- BASH                                                                                  18            8            6            4
- |- YAML                                                                                  18           18            0            0
- ./README.md                                                                             137            0           95           42
--- ./LIESMICH.md -------------------------------------------------------------------------------------------------------------------
- |- Markdown                                                                             137            0           95           42
- |- BASH                                                                                  18            8            6            4
- |- YAML                                                                                  18           18            0            0
- ./LIESMICH.md                                                                           137            0           95           42
--- ./tools/ansible/role/install_auditd/LIESMICH.md ---------------------------------------------------------------------------------
- |- Markdown                                                                              46            0           27           19
- |- YAML                                                                                   5            5            0            0
- ./tools/ansible/role/install_auditd/LIESMICH.md                                          46            0           27           19
-====================================================================================================================================
- Total                                                                      109        10933         4574         4963         1396
-====================================================================================================================================
+===============================================================================
+ Language            Files        Lines         Code     Comments       Blanks
+===============================================================================
+ Shell                   4         4524         3058          740          726
+-------------------------------------------------------------------------------
+ ./checkin_git.sh                  4055         2791          618          646
+ ./tools/git_config.sh              202          111           57           34
+ ./tools/checkin_auditd.sh          148           93           25           30
+ ./tools/git_credential.sh          119           63           40           16
+-------------------------------------------------------------------------------
+ XML                    18          816          816            0            0
+-------------------------------------------------------------------------------
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           46           46            0            0
+ |xml/results_junitxml.xml           44           44            0            0
+ |xml/results_junitxml.xml           44           44            0            0
+ |xml/results_junitxml.xml           44           44            0            0
+ |xml/results_junitxml.xml           44           44            0            0
+ |xml/results_junitxml.xml           44           44            0            0
+ |xml/results_junitxml.xml           44           44            0            0
+-------------------------------------------------------------------------------
+ YAML                   13          657          564           24           69
+-------------------------------------------------------------------------------
+ |_auditd/tasks/assert.yml          305          267            1           37
+ |ll_auditd/tasks/main.yml           68           58            1            9
+ |ll_auditd/tests/test.yml           51           42            1            8
+ |defaults/main/auditd.yml           46           39            6            1
+ |ll_auditd/tasks/Suse.yml           35           29            2            4
+ |all_auditd/meta/main.yml           29           28            1            0
+ |ule/default/molecule.yml           26           25            1            0
+ |_auditd/tasks/Debian.yml           28           24            2            2
+ |_auditd/tasks/RedHat.yml           28           23            2            3
+ |auditd/handlers/main.yml           13           10            1            2
+ |ecule/default/verify.yml           11            8            2            1
+ |ule/default/converge.yml            9            7            2            0
+ |all_auditd/vars/main.yml            8            4            2            2
+-------------------------------------------------------------------------------
+ JSON                   29          174          174            0            0
+-------------------------------------------------------------------------------
+ |-0.5.63.tar.gz.spdx.json           82           82            0            0
+ |fmt_json_2025-07-17.json           17           17            0            0
+ |fmt_json_2025-07-16.json           17           17            0            0
+ |fmt_json_2025-07-13.json           17           17            0            0
+ |fmt_json_2025-07-14.json           17           17            0            0
+ |sbom_cyclonedx-json.json            1            1            0            0
+ ./sbom_syft-json.json                1            1            0            0
+ |n_result_2025-07-17.json            1            1            0            0
+ |scorecard/scorecard.json            1            1            0            0
+ ./sbom.json                          1            1            0            0
+ |7.json/results_json.json            1            1            0            0
+ ./sbom_spdx-json_2.2.json            1            1            0            0
+ |7.json/results_json.json            1            1            0            0
+ |0.json/results_json.json            1            1            0            0
+ |1.json/results_json.json            1            1            0            0
+ |6.json/results_json.json            1            1            0            0
+ |1.json/results_json.json            1            1            0            0
+ |9.json/results_json.json            1            1            0            0
+ |4.json/results_json.json            1            1            0            0
+ |2.json/results_json.json            1            1            0            0
+ |8.json/results_json.json            1            1            0            0
+ |5.json/results_json.json            1            1            0            0
+ |4.json/results_json.json            1            1            0            0
+ |9.json/results_json.json            1            1            0            0
+ |4.json/results_json.json            1            1            0            0
+ |9.json/results_json.json            1            1            0            0
+ |8.json/results_json.json            1            1            0            0
+ |5.json/results_json.json            1            1            0            0
+ |3.json/results_json.json            1            1            0            0
+-------------------------------------------------------------------------------
+ ReStructuredText        1           69           47            0           22
+-------------------------------------------------------------------------------
+ ./SECURITY.rst                      69           47            0           22
+-------------------------------------------------------------------------------
+ Python                  1           44           33            1           10
+-------------------------------------------------------------------------------
+ |lt/tests/test_default.py           44           33            1           10
+-------------------------------------------------------------------------------
+ Plain Text             39         4169            0         3795          374
+-------------------------------------------------------------------------------
+ ./structure.txt                    274            0          273            1
+ ./robots.txt                      1613            0         1563           50
+ ./security.txt                      34            0           27            7
+ |n_results_2025-07-16.txt           22            0           14            8
+ ./CODE_OF_CONDUCT.txt               97            0           92            5
+ ./content_long_list.txt              0            0            0            0
+ ./sbom_syft-text.txt                 2            0            2            0
+ ./content_summary.txt               18            0           18            0
+ ./humans.txt                        39            0           12           27
+ |an_result_2025-07-17.txt            0            0            0            0
+ |le/structure_ansible.txt           42            0           41            1
+ |hfmt_diff_2025-07-13.txt          297            0          285           12
+ |hfmt_diff_2025-07-14.txt           91            0           85            6
+ |hfmt_diff_2025-07-16.txt           91            0           85            6
+ |hfmt_diff_2025-07-17.txt           91            0           85            6
+ |mt_report_2025-07-14.txt          123            0          110           13
+ |mt_report_2025-07-16.txt          123            0          110           13
+ |mt_report_2025-07-17.txt          123            0          110           13
+ |documentation/robots.txt          585            0          437          148
+ |mt_report_2025-07-13.txt          323            0          306           17
+ |5-18.txt/results_cli.txt            4            0            2            2
+ ./CODE_OF_CONDUCT_DE.txt           109            0          104            5
+ |7-08.txt/results_cli.txt            4            0            2            2
+ |5-31.txt/results_cli.txt            4            0            2            2
+ |5-19.txt/results_cli.txt            4            0            2            2
+ |5-22.txt/results_cli.txt            4            0            2            2
+ |5-09.txt/results_cli.txt            4            0            2            2
+ |5-23.txt/results_cli.txt            4            0            2            2
+ |6-01.txt/results_cli.txt            4            0            2            2
+ |6-29.txt/results_cli.txt            4            0            2            2
+ |6-04.txt/results_cli.txt            4            0            2            2
+ |6-20.txt/results_cli.txt            4            0            2            2
+ |6-25.txt/results_cli.txt            4            0            2            2
+ |6-27.txt/results_cli.txt            4            0            2            2
+ |7-14.txt/results_cli.txt            4            0            2            2
+ |7-17.txt/results_cli.txt            4            0            2            2
+ |7-16.txt/results_cli.txt            4            0            2            2
+ |7-05.txt/results_cli.txt            4            0            2            2
+ |7-04.txt/results_cli.txt            4            0            2            2
+-------------------------------------------------------------------------------
+ Markdown               10          828            0          601          227
+ |- BASH                 2           36           16           12            8
+ |- YAML                 4           46           46            0            0
+ (Total)                            910           62          613          235
+-------------------------------------------------------------------------------
+ ./SECURITY.md                       34            0           27            7
+ ./scorecard.md                      45            0           44            1
+ |ity_Disclosure_Policy.md           60            0           38           22
+ ./CODE_OF_CONDUCT_DE.md            144            0          107           37
+ |n/scorecard/scorecard.md           45            0           44            1
+ ./CODE_OF_CONDUCT.md               134            0           97           37
+-- ./tools/ansible/role/install_auditd/LIESMICH.md ----------------------------
+ |- Markdown                         46            0           27           19
+ |- YAML                              5            5            0            0
+ ./tools/ansible/role/install_auditd/LIESMICH.md           46            0           27           19
+-- ./tools/ansible/role/install_auditd/README.md ------------------------------
+ |- Markdown                         46            0           27           19
+ |- YAML                              5            5            0            0
+ ./tools/ansible/role/install_auditd/README.md           46            0           27           19
+-- ./README.md ----------------------------------------------------------------
+ |- Markdown                        137            0           95           42
+ |- BASH                             18            8            6            4
+ |- YAML                             18           18            0            0
+ ./README.md                        137            0           95           42
+-- ./LIESMICH.md --------------------------------------------------------------
+ |- Markdown                        137            0           95           42
+ |- BASH                             18            8            6            4
+ |- YAML                             18           18            0            0
+ ./LIESMICH.md                      137            0           95           42
+===============================================================================
+ Total                 115        11281         4692         5161         1428
+===============================================================================
