@@ -244,7 +244,7 @@ DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
-VERSION="0.5.63"
+VERSION="0.5.67"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -333,6 +333,10 @@ printf "Info: Current DEFAULT_LICENSE: %s\n" "${DEFAULT_LICENSE}"
 ADD_SPDX_LICENSE_HEADER=1
 readonly ADD_SPDX_LICENSE_HEADER
 printf "Info: Current ADD_SPDX_LICENSE_HEADER: %s\n" "${ADD_SPDX_LICENSE_HEADER}"
+
+SET_KEEP_EMPTY_DIRECTORY=true
+readonly SET_KEEP_EMPTY_DIRECTORY
+printf "Info: Current SET_KEEP_EMPTY_DIRECTORY: %s\n" "${SET_KEEP_EMPTY_DIRECTORY}"
 
 remove_gitattributes() {
     if [[ "${REMOVE_EXISTING_GITATTRIBUTES}" == "1" ]]; then
@@ -930,6 +934,26 @@ fi
 
 add_spdx_headers "${DEFAULT_LICENSE}" "${ANSIBLE_ROLES_DIR}"
 
+keep_empty_directories_with_gitkeep() {
+    if [ "${SET_KEEP_EMPTY_DIRECTORY}" = "true" ]; then
+        if [ ! -d "${SCRIPT_PATH}" ]; then
+            printf "Directory '%s' does not exist.\n" "${SCRIPT_PATH}"
+            return 1
+        fi
+
+        # Find empty directories
+        while IFS= read -r -d '' dir; do
+            # Create .gitkeep file in the empty directory
+            printf "Info: Placing .gitkeep in empty directory: %s\n" "${dir}"
+            touch "${dir}/.gitkeep"
+        done < <(find "${SCRIPT_PATH}" -type d -empty -print0)
+
+        printf "Info: Empty directory check and .gitkeep creation complete.\n"
+    else
+        printf "Info: SET_KEEP_EMPTY_DIRECTORY is not set to 'true', skipping operation.\n"
+    fi
+}
+
 #exit 0
 
 check_git_lfs() {
@@ -946,7 +970,10 @@ check_git_lfs() {
     # Initialize git lfs for the current repository only if INSTALL_GIT_LFS=1
     if [ "${INSTALL_GIT_LFS}" = "1" ]; then
         printf "Info: Initializing Git LFS for this repository...\n"
+        
         git lfs install
+        
+        git config lfs.locksverify true
         
         if [ $? -eq 0 ]; then
             printf "Info: Git LFS successfully initialized for this repository\n"
@@ -2002,6 +2029,24 @@ Function_Git_Push_Repos() {
     fi
 
     printf "\nInfo: === Enhanced Git Push Completed Successfully ===\n"
+
+    # Success case
+    return 0
+}
+
+
+    git add --verbose -A || true
+    git commit -m "update" || true
+    git push --verbose --force || true
+
+Function_Git_Push_Repos_Last_Defence() {
+    printf "Info: \n"
+    printf "Info: Git Push to Repos enforcig\n"
+    printf "Info: \n"
+    git add --verbose -A || true
+    git commit -m "update" || true
+    git push origin HEAD:main || true
+    git push --verbose --force || true
 
     # Success case
     return 0
@@ -3968,6 +4013,7 @@ Function_Create_Git_Attributes
 
 Function_Create_Default_Files_for_Repos
 Function_Remove_Unwished_Files
+keep_empty_directories_with_gitkeep
 Function_Create_Checksums_for_Scripts
 Function_Create_Checksums_for_Markdown
 Function_Create_Checksums_for_reStructuredText
@@ -3995,6 +4041,7 @@ package_sbom
 
 # Enhanced Git Push with comprehensive LFS verification
 Function_Git_Push_Repos
+Function_Git_Push_Repos_Last_Defence
 
 cleanup
 
