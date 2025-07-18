@@ -92,17 +92,17 @@ error_handler() {
 trap 'error_handler "${LINENO}" "$?" "${BASH_COMMAND}"' ERR
 
 cleanup() {
-	trap - SIGINT SIGTERM ERR EXIT
-	printf "%b\n" "\nInfo: Cleanup is running ...\n"
-	# Additional cleanup tasks can be added here if needed
-	rm -f -v ./*.tmp 2>/dev/null || true
-	printf "%b\n" "\nInfo: Cleanup finished ...\n"
+    trap - SIGINT SIGTERM SIGHUP ERR EXIT
+    printf "%b\n" "\nInfo: Cleanup is running ...\n"
+    # Additional cleanup tasks can be added here if needed
+    rm -f -v ./*.tmp 2>/dev/null || true
+    printf "%b\n" "\nInfo: Cleanup finished ...\n"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
-trap cleanup SIGINT SIGTERM EXIT
+trap cleanup SIGINT SIGTERM SIGHUP EXIT
 
 git config --global user.name "Pierre.Gronau@ndaal.eu"
 git config --global user.email "Pierre.Gronau@ndaal.eu"
@@ -113,6 +113,7 @@ script_name1="$(basename "${0}")"
 printf "\nInfo: script_name1: %s\n" "${script_name1}"
 script_path1="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
 printf "Info: script_path1: %s\n" "${script_path1}"
-script_path_with_name="${script_path1}/${script_name1}"
-printf "Info: Script path with name: %s\n" "${script_path_with_name}"
+script_path_with_name1="${script_path1}/${script_name1}"
+printf "Info: Script path with name: %s\n" "${script_path_with_name1}"
+printf "Info: Script finished\n"
 exit 0

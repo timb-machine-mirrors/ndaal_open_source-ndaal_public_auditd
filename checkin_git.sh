@@ -244,7 +244,7 @@ DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
-VERSION="0.5.67"
+VERSION="0.5.71"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -278,27 +278,51 @@ OPENTOFU_ROLES_DIR="${SCRIPT_PATH}/tools/opentofu"
 readonly OPENTOFU_ROLES_DIR
 printf "Info: Current OPENTOFU_ROLES_DIR: %s\n" "${OPENTOFU_ROLES_DIR}"
 
-KEEP_EXISTING_GITIGNORE=1
+KEEP_EXISTING_GITIGNORE="true"
 readonly KEEP_EXISTING_GITIGNORE
 printf "Info: Current KEEP_EXISTING_GITIGNORE: %s\n" "${KEEP_EXISTING_GITIGNORE}"
 
-REMOVE_EXISTING_GITIGNORE=0
+REMOVE_EXISTING_GITIGNORE="true"
 readonly REMOVE_EXISTING_GITIGNORE
 printf "Info: Current REMOVE_EXISTING_GITIGNORE: %s\n" "${REMOVE_EXISTING_GITIGNORE}"
-
-REMOVE_EXISTING_GITATTRIBUTES=1
-readonly REMOVE_EXISTING_GITATTRIBUTES
-printf "Info: Current REMOVE_EXISTING_GITATTRIBUTES: %s\n" "${REMOVE_EXISTING_GITATTRIBUTES}"
 
 USE_ANSIBLE_GITIGNORE=1
 readonly USE_ANSIBLE_GITIGNORE
 printf "Info: Current USE_ANSIBLE_GITIGNORE: %s\n" "${USE_ANSIBLE_GITIGNORE}"
 
-USE_ANSIBLE_CFG=1
+KEEP_EXISTING_GITATTRIBUTES="true"
+readonly KEEP_EXISTING_GITATTRIBUTES
+printf "Info: Current KEEP_EXISTING_GITATTRIBUTES: %s\n" "${KEEP_EXISTING_GITATTRIBUTES}"
+
+REMOVE_EXISTING_GITATTRIBUTES="true"
+readonly REMOVE_EXISTING_GITATTRIBUTES
+printf "Info: Current REMOVE_EXISTING_GITATTRIBUTES: %s\n" "${REMOVE_EXISTING_GITATTRIBUTES}"
+
+USE_GITATTRIBUTES="true"
+readonly USE_GITATTRIBUTES
+printf "Info: Current USE_GITATTRIBUTES: %s\n" "${USE_GITATTRIBUTES}"
+
+KEEP_EXISTING_ANSIBLE_CFG="true"
+readonly KEEP_EXISTING_ANSIBLE_CFG
+printf "Info: Current KEEP_EXISTING_ANSIBLE_CFG: %s\n" "${KEEP_EXISTING_ANSIBLE_CFG}"
+
+REMOVE_EXISTING_ANSIBLE_CFG="true"
+readonly REMOVE_EXISTING_ANSIBLE_CFG
+printf "Info: Current REMOVE_EXISTING_ANSIBLE_CFG: %s\n" "${REMOVE_EXISTING_ANSIBLE_CFG}"
+
+USE_ANSIBLE_CFG="true"
 readonly USE_ANSIBLE_CFG
 printf "Info: Current USE_ANSIBLE_CFG: %s\n" "${USE_ANSIBLE_CFG}"
 
-USE_ANSIBLE_LINT=1
+KEEP_EXISTING_ANSIBLE_LINT="true"
+readonly KEEP_EXISTING_ANSIBLE_LINT
+printf "Info: Current KEEP_EXISTING_ANSIBLE_LINT: %s\n" "${KEEP_EXISTING_ANSIBLE_LINT}"
+
+REMOVE_EXISTING_ANSIBLE_LINT="true"
+readonly REMOVE_EXISTING_ANSIBLE_LINT
+printf "Info: Current REMOVE_EXISTING_ANSIBLE_LINT: %s\n" "${REMOVE_EXISTING_ANSIBLE_LINT}"
+
+USE_ANSIBLE_LINT="true"
 readonly USE_ANSIBLE_LINT
 printf "Info: Current USE_ANSIBLE_LINT: %s\n" "${USE_ANSIBLE_LINT}"
 
@@ -334,12 +358,24 @@ ADD_SPDX_LICENSE_HEADER=1
 readonly ADD_SPDX_LICENSE_HEADER
 printf "Info: Current ADD_SPDX_LICENSE_HEADER: %s\n" "${ADD_SPDX_LICENSE_HEADER}"
 
-SET_KEEP_EMPTY_DIRECTORY=true
+SET_KEEP_EMPTY_DIRECTORY="true"
 readonly SET_KEEP_EMPTY_DIRECTORY
 printf "Info: Current SET_KEEP_EMPTY_DIRECTORY: %s\n" "${SET_KEEP_EMPTY_DIRECTORY}"
 
+KEEP_EXISTING_GITLEAKS_TOML="true"
+readonly KEEP_EXISTING_GITLEAKS_TOML
+printf "Info: Current KEEP_EXISTING_GITLEAKS_TOML: %s\n" "${KEEP_EXISTING_GITLEAKS_TOML}"
+
+REMOVE_EXISTING_GITLEAKS_TOML="true"
+readonly REMOVE_EXISTING_GITLEAKS_TOML
+printf "Info: Current REMOVE_EXISTING_GITLEAKS_TOML: %s\n" "${REMOVE_EXISTING_GITLEAKS_TOML}"
+
+USE_GITLEAKS_TOML="true"
+readonly USE_GITLEAKS_TOML
+printf "Info: Current USE_GITLEAKS_TOML: %s\n" "${USE_GITLEAKS_TOML}"
+
 remove_gitattributes() {
-    if [[ "${REMOVE_EXISTING_GITATTRIBUTES}" == "1" ]]; then
+    if [[ "${REMOVE_EXISTING_GITATTRIBUTES}" == "true" ]]; then
         local gitattributes_file="${SCRIPT_PATH}/.gitattributes"
         if [[ -f "${gitattributes_file}" ]]; then
             rm -f -v "${gitattributes_file}"
@@ -354,7 +390,7 @@ remove_gitattributes() {
 }
 
 remove_gitignore() {
-    if [[ "${REMOVE_EXISTING_GITIGNORE}" == "1" ]]; then
+    if [[ "${REMOVE_EXISTING_GITIGNORE}" == "true" ]]; then
         local gitignore_file="${SCRIPT_PATH}/.gitignore"
         if [[ -f "${gitignore_file}" ]]; then
             rm -f -v "${gitignore_file}"
@@ -369,7 +405,7 @@ remove_gitignore() {
 }
 
 remove_ansible_cfg() {
-    if [[ "${USE_ANSIBLE_CFG}" == "1" ]]; then
+    if [[ "${REMOVE_EXISTING_ANSIBLE_CFG}" == "true" ]]; then
         local ansible_cfg_file="${SCRIPT_PATH}/ansible.cfg"
         if [[ -f "${ansible_cfg_file}" ]]; then
             rm -f -v "${ansible_cfg_file}"
@@ -384,7 +420,7 @@ remove_ansible_cfg() {
 }
 
 remove_ansible_lint() {
-    if [[ "${USE_ANSIBLE_LINT}" == "1" ]]; then
+    if [[ "${REMOVE_EXISTING_ANSIBLE_LINT}" == "true" ]]; then
         local ansible_lint_file="${SCRIPT_PATH}/.ansible-lint"
         if [[ -f "${ansible_lint_file}" ]]; then
             rm -f -v "${ansible_lint_file}"
@@ -398,12 +434,82 @@ remove_ansible_lint() {
     return 0
 }
 
+remove_gitleaks_toml() {
+    if [[ "${REMOVE_EXISTING_GITLEAKS_TOML}" == "yes" ]]; then
+        local gitleaks_toml_file="${SCRIPT_PATH}/.gitleaks.toml"
+        if [[ -f "${gitleaks_toml_file}" ]]; then
+            rm -f -v "${gitleaks_toml_file}"
+            printf "Info: Removed %s\n" "${gitleaks_toml_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${gitleaks_toml_file}"
+        fi
+    fi
+}
+
+use_gitleaks_toml() {
+    local gitleaks_toml_file="${SCRIPT_PATH}/.gitleaks.toml"
+    printf "Info: Current gitleaks_toml_file: %s\n" "${gitleaks_toml_file}"
+    if [[ "${USE_GITLEAKS_TOML}" == "yes" ]]; then
+        if [[ -f "${gitleaks_toml_file}" ]]; then
+            rm -f -v "${gitleaks_toml_file}"
+            printf "Info: Removed %s\n" "${gitleaks_toml_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${gitleaks_toml_file}"
+        fi
+        # Create the new .gitleaks.toml file with the given content
+        printf "Info: Create the new .gitleaks.toml file with the given content %s\n"
+        cat > "${gitleaks_toml_file}" <<'EOF'
+# SPDX-License-Identifier: Apache-2.0
+#---------------------------------------------------------------------------#
+# Authors: André Breuer, Pierre Gronau                                      #
+# Created: 2024-02-01                                                       #
+# Updated: 2025-07-18                                                       #
+# This configuration is a global allowlist that extends the default         #
+# GitLeaks ruleset found under:                                             #
+#  https://github.com/zricethezav/gitleaks/blob/master/config/gitleaks.toml #
+#                                                                           #
+# License: Apache 2.0                                                       #
+# Copyright (C) 2023, 2024 ndaal GmbH & Co KG, Cologe                       #
+#---------------------------------------------------------------------------#
+
+title = "ndaal gitleaks allowlist"
+
+#---------------------------------------------------------------------------#
+# State that this ruleset extends the default ruleset                       #
+#---------------------------------------------------------------------------#
+
+[extend]
+
+useDefault = true
+
+#---------------------------------------------------------------------------#
+# Global allowlist for RegEx and Paths                                      #
+#---------------------------------------------------------------------------#
+
+[allowlist]
+description = "global allowlist"
+regexes = [
+    '''(?:[a-zA-Z]*)(\.)?(?:[a-zA-Z]+)@ndaal.eu''',
+    '''https:\/\/ndaal\.eu\/.*''',
+    '''D1DE14AA6D1980BD3FB67BF5C706DFBCAC5EFA64''',
+]
+paths = ['''(\.)?gitleaks_.*\.toml''', '''security.txt''']
+EOF
+        printf "Info: Created %s\n" "${gitleaks_toml_file}"
+    fi
+
+    # Success case
+    return 0
+}
+
 remove_gitattributes
 remove_gitignore
 remove_ansible_cfg
 remove_ansible_lint
+remove_gitleaks_toml
 
-#exit 0
+use_gitleaks_toml
+
 
 function run_shellcheck_analysis() {
     local timestamp="$(date +"%Y-%m-%d")"
@@ -655,13 +761,14 @@ shfmt_format() {
         return 1
     fi
 
-    local timestamp="$(date +"%Y-%m-%d")"
+    local timestamp 
+    timestamp="$(date +"%Y-%m-%d")"
     local output_dir="${SCRIPT_PATH}/documentation/shfmt"
 
     # Create output directory if it doesn't exist
     if [[ ! -d "${output_dir}" ]]; then
         printf "Info: Creating output directory: %s\n" "${output_dir}"
-        mkdir -p "${output_dir}" || {
+        mkdir -p -v "${output_dir}" || {
             printf "Error: Failed to create output directory: %s\n" "${output_dir}" >&2
             return 1
         }
@@ -1266,7 +1373,7 @@ Function_Git_LFS_Comprehensive_Status() {
         
         # FIXED: Validate before any arithmetic operations
         local total_size_mb=0
-        if [[ -n "$total_size_bytes" && "$total_size_bytes" =~ ^[0-9]+$ ]]; then
+        if [[ -n "${total_size_bytes}" && "${total_size_bytes}" =~ ^[0-9]+$ ]]; then
             total_size_mb=$((total_size_bytes / 1024 / 1024))
         fi
 
@@ -1285,7 +1392,7 @@ Function_Git_LFS_Comprehensive_Status() {
                 
                 # FIXED: Validate size before arithmetic
                 local size_mb=0
-                if [[ -n "$size" && "$size" =~ ^[0-9]+$ ]]; then
+                if [[ -n "${size}" && "${size}" =~ ^[0-9]+$ ]]; then
                     size_mb=$((size / 1024 / 1024))
                 fi
                 
@@ -1676,7 +1783,7 @@ create_directory() {
             printf "Info: Current permissions for %s: %s\n" "${target_path}" "${current_perms}"
             
             # Try to fix permissions
-            if chmod "${target_perms}" "${target_path}" 2>/dev/null; then
+            if chmod -v "${target_perms}" "${target_path}" 2>/dev/null; then
                 printf "Info: Successfully adjusted permissions for %s to %s\n" "${target_path}" "${target_perms}"
                 
                 # Verify the fix worked
@@ -1707,7 +1814,7 @@ create_directory() {
             printf "Info: Successfully created directory: %s\n" "${target_path}"
             
             # Set permissions on newly created directory
-            if chmod "${target_perms}" "${target_path}" 2>/dev/null; then
+            if chmod -v "${target_perms}" "${target_path}" 2>/dev/null; then
                 printf "Info: Set permissions %s on %s\n" "${target_perms}" "${target_path}"
             else
                 printf "Warning: Failed to set permissions on %s\n" "${target_path}"
@@ -1751,7 +1858,7 @@ create_directory() {
     printf "Info: Testing directory write access...\n"
     if touch "${dir}/placeholder.txt" 2>/dev/null; then
         printf "Info: placeholder.txt created and will be removed from %s\n" "${dir}"
-        if rm -f "${dir}/placeholder.txt" 2>/dev/null; then
+        if rm -f -v "${dir}/placeholder.txt" 2>/dev/null; then
             printf "Info: placeholder.txt successfully removed\n"
         else
             printf "Warning: Failed to remove placeholder.txt from %s\n" "${dir}"
@@ -1762,7 +1869,9 @@ create_directory() {
     fi
     
     printf "Info: Directory creation completed successfully: %s\n" "${dir}"
-    return 0
+
+  # Success case
+  return 0
 }
 
 # For creating multiple directories:
@@ -1783,6 +1892,9 @@ create_directories() {
     create_directory "${dir}"
     printf "Info: %s\n" "${dir}"
   done
+
+  # Success case
+  return 0
 }
 
 # Create required directories
@@ -2035,10 +2147,6 @@ Function_Git_Push_Repos() {
 }
 
 
-    git add --verbose -A || true
-    git commit -m "update" || true
-    git push --verbose --force || true
-
 Function_Git_Push_Repos_Last_Defence() {
     printf "Info: \n"
     printf "Info: Git Push to Repos enforcig\n"
@@ -2065,7 +2173,7 @@ safe_git_stash() {
     # Check for index lock
     if [[ -f ".git/index.lock" ]]; then
         printf "Warning: Index lock detected, removing...\n" >&2
-        rm -f ".git/index.lock" || {
+        rm -f -v ".git/index.lock" || {
             printf "Error: Could not remove index lock\n" >&2
             return 1
         }
@@ -2204,7 +2312,9 @@ enhanced_git_pull() {
     fi
     
     printf "Info: === Enhanced Git Pull Completed ===\n"
-    return 0
+
+  # Success case
+  return 0
 }
 
 # Repository health check function
@@ -2229,7 +2339,7 @@ check_repo_health() {
         health_score=$((health_score + 1))
     else
         printf "⚠️  Index lock: Present (will be removed)\n"
-        rm -f ".git/index.lock"
+        rm -f -v ".git/index.lock"
     fi
     
     # Check 3: No merge conflicts
@@ -2258,7 +2368,7 @@ check_repo_health() {
     
     # Check 6: Git LFS (if configured)
     if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
-        if command -v git-lfs >/dev/null 2>&1 && git lfs env >/dev/null 2>&1; then
+        if command -v "git-lfs" >/dev/null 2>&1 && git lfs env >/dev/null 2>&1; then
             printf "✅ Git LFS: Healthy\n"
             health_score=$((health_score + 1))
         else
@@ -2646,7 +2756,7 @@ Function_Run_Ansible_Lint() {
 
     # Clean up any existing files from today
     printf "Info: Cleaning up existing ansible-lint files for %s\n" "${timestamp}"
-    rm -f "${sarif_file}" "${txt_file}" "${json_file}"
+    rm -f -v "${sarif_file}" "${txt_file}" "${json_file}"
 
     # Track success/failure for each format
     local sarif_success=0
@@ -2735,7 +2845,7 @@ Function_Run_Ansible_Lint() {
     for file in "${sarif_file}" "${txt_file}" "${json_file}"; do
         if [[ -f "${file}" && -s "${file}" ]]; then
             # Set read permissions for generated reports
-            chmod 644 "${file}" 2>/dev/null || {
+            chmod -v 644 "${file}" 2>/dev/null || {
                 printf "Warning: Could not set permissions for %s\n" "${file}" >&2
             }
             files_created=$((files_created + 1))
@@ -2818,7 +2928,7 @@ Function_Create_Default_Information_for_Repos() {
             return 1
         fi
     else
-        printf "Warning: Directory %s/tools/ansible not found. Skipping Ansible structure.\n" "$SCRIPT_PATH" >&2
+        printf "Warning: Directory %s/tools/ansible not found. Skipping Ansible structure.\n" "${SCRIPT_PATH}" >&2
     fi
 
     local STRUCTURE_FILE="${OPENTOFU_ROLES_DIR}/structure_opentofu.txt"
@@ -2852,7 +2962,7 @@ Function_Create_Default_Information_for_Repos() {
             return 1
         fi
     else
-        printf "Warning: Directory %s/tools/opentofu not found. Skipping OpenTofu structure.\n" "$SCRIPT_PATH" >&2
+        printf "Warning: Directory %s/tools/opentofu not found. Skipping OpenTofu structure.\n" "${SCRIPT_PATH}" >&2
     fi
 
     local STRUCTURE_FILE="${TERRAFORM_ROLES_DIR}/structure_terraform.txt"
@@ -2886,7 +2996,7 @@ Function_Create_Default_Information_for_Repos() {
             return 1
         fi
     else
-        printf "Warning: Directory %s/tools/terraform not found. Skipping OpenTofu structure.\n" "$SCRIPT_PATH" >&2
+        printf "Warning: Directory %s/tools/terraform not found. Skipping OpenTofu structure.\n" "${SCRIPT_PATH}" >&2
     fi
 
     local STRUCTURE_FILE="${PULUMI_ROLES_DIR}/structure_pulumi.txt"
@@ -2920,7 +3030,7 @@ Function_Create_Default_Information_for_Repos() {
             return 1
         fi
     else
-        printf "Warning: Directory %s/tools/pulumi not found. Skipping Pulumi structure.\n" "$SCRIPT_PATH" >&2
+        printf "Warning: Directory %s/tools/pulumi not found. Skipping Pulumi structure.\n" "${SCRIPT_PATH}" >&2
     fi
 
     # Update structure.txt (global, not Ansible-specific)
@@ -3164,7 +3274,7 @@ EOF
     fi
 
     # Set appropriate permissions
-    chmod 644 "${gitattributes_file}" || printf "Warning: Failed to set permissions for .gitattributes\n"
+    chmod -v 644 "${gitattributes_file}" || printf "Warning: Failed to set permissions for .gitattributes\n"
 
     # Comprehensive verification
     printf "\nInfo: Verifying .gitattributes configuration...\n"
@@ -3676,7 +3786,7 @@ hadolint_lint_and_report() {
     safe_git_commit "${txt_file}" "Created Hadolint text report"
     safe_git_commit "${json_file}" "Created Hadolint JSON report"
 
-    # Always proceed, never exit nonzero
+    # Success case
     return 0
 }
 
@@ -3795,8 +3905,20 @@ run_scorecard() {
 # MAIN SCRIPT EXECUTION WITH LFS INTEGRATION AND ALL FIXES APPLIED
 # ============================================================================
 
-cd "${DESTINATION}" || exit
-printf "Info: Changed to the desired Directory: %s\n" "${DESTINATION}"
+printf "Info: Want to change to the desired Directory: %s\n" "${DESTINATION}"
+if [[ -z "${DESTINATION}" ]]; then
+    printf "Error: DESTINATION not set\n" >&2; exit 1
+fi
+if [[ ! -d "${DESTINATION}" ]]; then
+    printf "Error: DESTINATION directory does not exist: %s\n" "${DESTINATION}" >&2; exit 1
+fi
+if [[ "${DESTINATION}" == *".."* ]]; then
+    printf "Error: Unsafe DESTINATION path: %s\n" "${DESTINATION}" >&2; exit 1
+fi
+if ! cd "${DESTINATION}"; then
+    printf "Error: Cannot change to DESTINATION: %s\n" "${DESTINATION}" >&2; exit 1
+fi
+printf "Info: Changed to the desired Directory: %s\n" "${PWD}"
 
 # Print a message indicating that a read-only array of required files is being defined
 printf "Info: Defining a read-only array of required files:\n"
@@ -3895,8 +4017,19 @@ check_lfs_health() {
 }
 
 printf "Info: Want to change to the desired Directory: %s\n" "${SCRIPT_PATH}"
-cd "${SCRIPT_PATH}" || exit
-printf "Info: Changed to the desired Directory: %s\n" "${SCRIPT_PATH}"
+if [[ -z "${SCRIPT_PATH}" ]]; then
+    printf "Error: SCRIPT_PATH not set\n" >&2; exit 1
+fi
+if [[ ! -d "${SCRIPT_PATH}" ]]; then
+    printf "Error: SCRIPT_PATH directory does not exist: %s\n" "${SCRIPT_PATH}" >&2; exit 1
+fi
+if [[ "${SCRIPT_PATH}" == *".."* ]]; then
+    printf "Error: Unsafe SCRIPT_PATH: %s\n" "${SCRIPT_PATH}" >&2; exit 1
+fi
+if ! cd "${SCRIPT_PATH}"; then
+    printf "Error: Cannot change to SCRIPT_PATH: %s\n" "${SCRIPT_PATH}" >&2; exit 1
+fi
+printf "Info: Changed to the desired Directory: %s\n" "${PWD}"
 
 # Run the health check with proper error handling
 if ! check_lfs_health; then
