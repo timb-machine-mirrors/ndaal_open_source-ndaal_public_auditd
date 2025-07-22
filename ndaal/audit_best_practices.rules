@@ -1323,6 +1323,9 @@
 -a always,exit -F arch=b32 -S mount -S umount -S umount2 -F auid!=-1 -F key=mount
 -a always,exit -F arch=b64 -S mount -S umount -S umount2 -F auid!=-1 -F key=mount
 
+-a always,exit -F arch=b32 -S move_mount -F auid!=-1 -k mount
+-a always,exit -F arch=b64 -S move_mount -F auid!=-1 -k mount
+
 ## Change swap (only attributable)
 
 -a always,exit -F arch=b32 -S swapon -S swapoff -F auid!=-1 -F key=swap
@@ -6696,6 +6699,9 @@
 -a always,exit -F arch=b64 -F dir=/etc/mysql/ -F perm=wa -F key=mysql
 
 # PostgreSQL
+-a always,exit -F arch=b32 -F path=/etc/postgresql/18/main/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b64 -F path=/etc/postgresql/18/main/postgresql.conf -F perm=wa -F key=postgresql
+
 -a always,exit -F arch=b32 -F path=/etc/postgresql/17/main/postgresql.conf -F perm=wa -F key=postgresql
 -a always,exit -F arch=b64 -F path=/etc/postgresql/17/main/postgresql.conf -F perm=wa -F key=postgresql
 
@@ -6722,6 +6728,49 @@
 
 -a always,exit -F arch=b32 -F path=/var/lib/pgsql/data/postgresql.conf -F perm=wa -F key=postgresql
 -a always,exit -F arch=b64 -F path=/var/lib/pgsql/data/postgresql.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/var/lib/postgresql/18/data/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F path=/var/lib/postgresql/18/data/postgresql.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/var/lib/postgresql/17/data/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F path=/var/lib/postgresql/17/data/postgresql.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/var/lib/postgresql/16/data/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F path=/var/lib/postgresql/16/data/postgresql.conf -F perm=wa -F key=postgresql
+
+-a always,exit -F arch=b32 -F path=/var/lib/postgresql/15/data/postgresql.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F path=/var/lib/postgresql/15/data/postgresql.conf -F perm=wa -F key=postgresql
+
+# GitLab 
+
+-a always,exit -F arch=b32 -F dir=/etc/gitlab/ssl/ -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F dir=/etc/gitlab/ssl/ -F perm=wa -F key=gitlab
+
+-a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
+
+-a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
+
+-a always,exit -F arch=b32 -F dir=/etc/letsencrypt/live/gitlab/ -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F dir=/etc/letsencrypt/live/gitlab/ -F perm=wa -F key=gitlab
+
+-a always,exit -F arch=b32 -F dir=/usr/local/share/ca-certificates/ -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F dir=/usr/local/share/ca-certificates/ -F perm=wa -F key=gitlab
+
+# OpenVAS
+
+-a always,exit -F arch=b32 -F path=/etc/openvas/ssl/cert.pem -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F path=/etc/openvas/ssl/cert.pem -F perm=wa -F key=openvas
+
+-a always,exit -F arch=b32 -F path=/etc/openvas/ssl/key.pem -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F path=/etc/openvas/ssl/key.pem -F perm=wa -F key=openvas
+
+-a always,exit -F arch=b32 -F path=/etc/openvas/ssl/dhparam.pem -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F path=/etc/openvas/ssl/dhparam.pem -F perm=wa -F key=openvas
+
+-a always,exit -F arch=b32 -F dir=/etc/openvas/ssl/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/etc/openvas/ssl/ -F perm=wa -F key=openvas
 
 # Redis
 ## Debian
