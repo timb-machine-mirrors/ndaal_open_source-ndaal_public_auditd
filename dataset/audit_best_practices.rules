@@ -263,8 +263,8 @@
 -a always,exit -F arch=b32 -F dir=/var/log/secure/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
 -a always,exit -F arch=b64 -F dir=/var/log/secure/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
 
--a always,exit -F arch=b32 -F dir=/var/log/auth.log/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
--a always,exit -F arch=b64 -F dir=/var/log/auth.log/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
+-a always,exit -F arch=b32 -F path=/var/log/auth.log -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
+-a always,exit -F arch=b64 -F path=/var/log/auth.log -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
 
 ## Auditd configuration
 ### Modifications to audit configuration that occur while the audit collection functions are operating
