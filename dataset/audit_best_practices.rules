@@ -2113,12 +2113,18 @@
 
 ## Pre-OS Boot
 ### https://attack.mitre.org/techniques/T1542/003/
+
+### Fedora
 -a always,exit -F arch=b32 -F path=/boot/grub2/grub.cfg -F perm=wa -F key=T1542.003_Pre-OS_Boot_Bootkit
 -a always,exit -F arch=b64 -F path=/boot/grub2/grub.cfg -F perm=wa -F key=T1542.003_Pre-OS_Boot_Bootkit
 
-### Debian and Ubuntu 
+### Debian and Ubuntu
 -a always,exit -F arch=b32 -F path=/boot/grub/grub.cfg -F perm=wa -F key=T1542.003_Pre-OS_Bootkit
 -a always,exit -F arch=b64 -F path=/boot/grub/grub.cfg -F perm=wa -F key=T1542.003_Pre-OS_Bootkit
+
+### ESP mounted directly (UEFI systems)
+-a always,exit -F arch=b32 -F path=/efi/grub/grub.cfg -F perm=wa -F key=T1542.003_Pre-OS_Bootkit
+-a always,exit -F arch=b64 -F path=/efi/grub/grub.cfg -F perm=wa -F key=T1542.003_Pre-OS_Bootkit
 
 ## Privileged Command Execution Related Events
 

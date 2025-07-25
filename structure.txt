@@ -8,6 +8,7 @@
 ├── checkin_git_2025-07-22T11:19:58.sh.backup
 ├── checkin_git_2025-07-22T12:36:47.sh.backup
 ├── checkin_git_2025-07-24T18:16:25.sh.backup
+├── checkin_git_2025-07-25T03:33:33.sh.backup
 ├── checkin_git.sh
 ├── checkin_git.sh.sha3-512
 ├── CODE_OF_CONDUCT_DE.md
@@ -160,7 +161,13 @@
 │   │       │   └── results_json.json
 │   │       ├── ansible_scan_2025-07-24T18:16:35.txt
 │   │       │   └── results_cli.txt
-│   │       └── ansible_scan_2025-07-24T18:16:35.xml
+│   │       ├── ansible_scan_2025-07-24T18:16:35.xml
+│   │       │   └── results_junitxml.xml
+│   │       ├── ansible_scan_2025-07-25T03:33:43.json
+│   │       │   └── results_json.json
+│   │       ├── ansible_scan_2025-07-25T03:33:43.txt
+│   │       │   └── results_cli.txt
+│   │       └── ansible_scan_2025-07-25T03:33:43.xml
 │   │           └── results_junitxml.xml
 │   └── shfmt
 │       ├── shfmt_diff_2025-07-13.txt
@@ -171,6 +178,7 @@
 │       ├── shfmt_diff_2025-07-22T11:19:58.txt
 │       ├── shfmt_diff_2025-07-22T12:36:47.txt
 │       ├── shfmt_diff_2025-07-24T18:16:25.txt
+│       ├── shfmt_diff_2025-07-25T03:33:33.txt
 │       ├── shfmt_json_2025-07-13.json
 │       ├── shfmt_json_2025-07-14.json
 │       ├── shfmt_json_2025-07-16.json
@@ -179,6 +187,7 @@
 │       ├── shfmt_json_2025-07-22T11:19:58.json
 │       ├── shfmt_json_2025-07-22T12:36:47.json
 │       ├── shfmt_json_2025-07-24T18:16:25.json
+│       ├── shfmt_json_2025-07-25T03:33:33.json
 │       ├── shfmt_report_2025-07-13.txt
 │       ├── shfmt_report_2025-07-14.txt
 │       ├── shfmt_report_2025-07-16.txt
@@ -186,7 +195,8 @@
 │       ├── shfmt_report_2025-07-18.txt
 │       ├── shfmt_report_2025-07-22T11:19:58.txt
 │       ├── shfmt_report_2025-07-22T12:36:47.txt
-│       └── shfmt_report_2025-07-24T18:16:25.txt
+│       ├── shfmt_report_2025-07-24T18:16:25.txt
+│       └── shfmt_report_2025-07-25T03:33:33.txt
 ├── example
 │   ├── 10-base-config.rules
 │   ├── 10-no-audit.rules
@@ -237,7 +247,7 @@
 ├── res
 ├── robots.txt
 ├── sbom_cyclonedx-json.json
-├── sbom_scan_results_2025-07-22.txt
+├── sbom_scan_results_2025-07-24.txt
 ├── sbom_spdx-json_2.2.json
 ├── sbom_spdx-tag-value_2.2.spdx
 ├── sbom_spdx-tag-value_2.3.spdx
@@ -256,9 +266,9 @@
 ├── test
 ├── tools
 │   ├── ansible
-│   │   ├── ansible-lint_scan_result_2025-07-24T18:17:02.json
-│   │   ├── ansible-lint_scan_result_2025-07-24T18:17:02.sarif
-│   │   ├── ansible-lint_scan_result_2025-07-24T18:17:02.txt
+│   │   ├── ansible-lint_scan_result_2025-07-25T03:34:10.json
+│   │   ├── ansible-lint_scan_result_2025-07-25T03:34:10.sarif
+│   │   ├── ansible-lint_scan_result_2025-07-25T03:34:10.txt
 │   │   ├── graphs
 │   │   ├── inventory
 │   │   ├── playbooks
@@ -310,4 +320,4 @@
 ├── Vulnerability_Disclosure_Policy.md
 └── Vulnerability_Disclosure_Policy.md.sha3-512
 
-98 directories, 213 files
+101 directories, 220 files
