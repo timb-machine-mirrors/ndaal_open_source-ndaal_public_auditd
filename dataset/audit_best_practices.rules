@@ -2515,6 +2515,9 @@
 -a always,exit -F arch=b32 -S getdents -S getdents -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
 -a always,exit -F arch=b64 -S getdents -S getdents -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
 
+-a always,exit -F arch=b32 -S getdents -S getdents64 -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST 
+-a always,exit -F arch=b64 -S getdents -S getdents64 -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
+
 # Special Rules
 
 ## AWS specific rules
