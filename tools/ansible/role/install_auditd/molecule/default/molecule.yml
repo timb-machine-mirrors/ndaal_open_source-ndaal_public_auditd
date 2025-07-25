@@ -5,13 +5,57 @@ dependency:
 driver:
   name: podman
 platforms:
-  - name: debian
+  - name: debian-11
     image: docker.io/jrei/systemd-debian:11
     command: /sbin/init
     tmpfs:
       - /run
       - /tmp
-      - /run/lock
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+    privileged: true
+  - name: debian-12
+    image: docker.io/jrei/systemd-debian:12
+    command: /sbin/init
+    tmpfs:
+      - /run
+      - /tmp
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+    privileged: true
+  - name: debian-13
+    image: docker.io/jrei/systemd-debian:13
+    command: /sbin/init
+    tmpfs:
+      - /run
+      - /tmp
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+    privileged: true
+  - name: almalinux-8
+    image: docker.io/almalinux:8
+    command: /usr/sbin/init
+    tmpfs:
+      - /run
+      - /tmp
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+    privileged: true
+  - name: almalinux-9
+    image: docker.io/almalinux:9
+    command: /usr/sbin/init
+    tmpfs:
+      - /run
+      - /tmp
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+    privileged: true
+  - name: almalinux-10
+    image: docker.io/almalinux:10
+    command: /usr/sbin/init
+    tmpfs:
+      - /run
+      - /tmp
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:ro
     privileged: true

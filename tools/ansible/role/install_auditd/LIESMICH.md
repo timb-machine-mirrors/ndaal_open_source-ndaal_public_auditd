@@ -1,6 +1,6 @@
 # Ansible-Rolle für Auditd
 
-Diese Rolle installiert und konfiguriert [Auditd](https://linux.die.net/man/8/auditd) auf Debian-, SUSE- und RHEL-Systemen. Zusätzlich werden die neuesten Auditd-Regeln konfiguriert, die [hier](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules) definiert sind.
+Diese Rolle installiert und konfiguriert [Auditd](https://linux.die.net/man/8/auditd) auf Debian-, SUSE- und RHEL-Systemen. Zusätzlich werden die neuesten [ndaal auditd-Regeln](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules) konfiguriert.
 
 ## Auditd (Audit-Daemon)
 
@@ -8,7 +8,7 @@ Auditd ist ein Linux-basiertes Software-Dienstprogramm, das Audit- und Überwach
 
 ## Audit-Regeln
 
-Die neuesten Best-Practice-Audit-Regeln von ndaal werden von dieser Rolle von [hier](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules) abgerufen.
+Die neuesten Best-Practice-Audit-Regeln von ndaal werden von dieser Rolle aus dem [ndaal public auditd repository](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules) abgerufen.
 
 Die Referenzvariable `auditd_rules` kann in der Datei `/var/main.yml` angepasst werden, um auf eine andere Regeldatei zu verweisen.
 
@@ -31,16 +31,32 @@ Diese Rolle hat keine Anforderungen und/oder Abhängigkeiten.
 ## Tests
 
 Umfassende Tests sind in der Datei `tests/test.yml` enthalten. Diese Tests überprüfen:
+
 - Installation des Auditd-Pakets
 - Service-Status (läuft und aktiviert)
 - Vorhandensein der Audit-Regeldatei
 - Korrekte Ladung der Audit-Regeln
 
-Molecule-Tests werden auch für privilegierte Debian-Container bereitgestellt.
+Molecule-Tests werden auch bereitgestellt, um die Rolle gegen die folgenden Plattformen zu testen:
 
-## Roadmap
+- Debian 11, 12, 13
+- AlmaLinux 8, 9, 10 (für RHEL-Kompatibilität)
 
-Diese Ansible-Rolle funktioniert auf Debian 11.x-Distributionen, SLES 15.x-Distributionen und RHEL 8.x-Distributionen. Sie kann in Zukunft leicht auf andere Distributionen erweitert werden.
+## Unterstützte Plattformen
+
+Diese Rolle wurde auf den folgenden Betriebssystemen getestet und funktioniert bekanntermaßen:
+
+- **Debian**
+  - 11 (Bullseye)
+  - 12 (Bookworm)
+  - 13 (Trixie)
+- **Enterprise Linux (RHEL-basiert)**:
+  - 7
+  - 8
+  - 9
+  - 10
+- **SUSE**:
+  - SLES 15
 
 ## Mitwirkung
 
