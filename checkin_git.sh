@@ -244,7 +244,7 @@ DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
-VERSION="0.5.85"
+VERSION="0.5.89"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -370,9 +370,9 @@ REMOVE_EXISTING_GITLEAKS_TOML="true"
 readonly REMOVE_EXISTING_GITLEAKS_TOML
 printf "Info: Current REMOVE_EXISTING_GITLEAKS_TOML: %s\n" "${REMOVE_EXISTING_GITLEAKS_TOML}"
 
-USE_GITLEAKS_TOML="true"
-readonly USE_GITLEAKS_TOML
-printf "Info: Current USE_GITLEAKS_TOML: %s\n" "${USE_GITLEAKS_TOML}"
+CREATE_GITLEAKS_TOML="true"
+readonly CREATE_GITLEAKS_TOML
+printf "Info: Current CREATE_GITLEAKS_TOML: %s\n" "${CREATE_GITLEAKS_TOML}"
 
 CREATE_TOKEI_REPORT="false"
 readonly CREATE_TOKEI_REPORT
@@ -385,6 +385,38 @@ printf "Info: Current CREATE_BACKUP_CHECKIN_GIT_SH: %s\n" "${CREATE_BACKUP_CHECK
 REMOVE_EXISTING_BACKUP_CHECKIN_GIT_SH="false"
 readonly REMOVE_EXISTING_BACKUP_CHECKIN_GIT_SH
 printf "Info: Current REMOVE_EXISTING_BACKUP_CHECKIN_GIT_SH: %s\n" "${REMOVE_EXISTING_BACKUP_CHECKIN_GIT_SH}"
+
+REMOVE_SHELLCHECKRC="true"
+readonly REMOVE_SHELLCHECKRC
+printf "Info: Current REMOVE_SHELLCHECKRC: %s\n" "${REMOVE_SHELLCHECKRC}"
+
+CREATE_SHELLCHECKRC="true"
+readonly CREATE_SHELLCHECKRC
+printf "Info: Current CREATE_SHELLCHECKRC: %s\n" "${CREATE_SHELLCHECKRC}"
+
+REMOVE_SEMGREPIGNORE="true"
+readonly REMOVE_SEMGREPIGNORE
+printf "Info: Current REMOVE_SEMGREPIGNORE: %s\n" "${REMOVE_SEMGREPIGNORE}"
+
+CREATE_SEMGREPIGNORE="true"
+readonly CREATE_SEMGREPIGNORE
+printf "Info: Current CREATE_SEMGREPIGNORE: %s\n" "${CREATE_SEMGREPIGNORE}"
+
+REMOVE_GITLEAKSIGNORE="true"
+readonly REMOVE_GITLEAKSIGNORE
+printf "Info: Current REMOVE_GITLEAKSIGNORE: %s\n" "${REMOVE_GITLEAKSIGNORE}"
+
+CREATE_GITLEAKSIGNORE="true"
+readonly CREATE_GITLEAKSIGNORE
+printf "Info: Current CREATE_GITLEAKSIGNORE: %s\n" "${CREATE_GITLEAKSIGNORE}"
+
+REMOVE_YAMLLINT="true"
+readonly REMOVE_YAMLLINT
+printf "Info: Current REMOVE_YAMLLINT: %s\n" "${REMOVE_YAMLLINT}"
+
+CREATE_YAMLLINT="true"
+readonly CREATE_YAMLLINT
+printf "Info: Current CREATE_YAMLLINT: %s\n" "${CREATE_YAMLLINT}"
 
 CREATE_CHECKSUM_B2SUM="true"
 ##readonly CREATE_CHECKSUM_B2SUM
@@ -848,9 +880,74 @@ check_command() {
 	return 0
 }
 
+remove_yamllint() {
+	if [[ "${REMOVE_YAMLLINT}" == "true" ]]; then
+		local yamllint_file
+        yamllint_file="${SCRIPT_PATH}/.yamllint"
+		if [[ -f "${yamllint_file}" ]]; then
+			rm -f -v "${yamllint_file}"
+			printf "Info: Removed %s\n" "${yamllint_file}"
+		else
+			printf "Warning: File %s does not exist\n" "${yamllint_file}"
+		fi
+	fi
+
+	# Success case
+	return 0
+}
+
+remove_gitleaksignore() {
+	if [[ "${REMOVE_GITLEAKSIGNORE}" == "true" ]]; then
+		local gitleaksignore_file
+        gitleaksignore_file="${SCRIPT_PATH}/.gitleaksignore"
+		if [[ -f "${gitleaksignore_file}" ]]; then
+			rm -f -v "${gitleaksignore_file}"
+			printf "Info: Removed %s\n" "${gitleaksignore_file}"
+		else
+			printf "Warning: File %s does not exist\n" "${gitleaksignore_file}"
+		fi
+	fi
+
+	# Success case
+	return 0
+}
+
+remove_semgrepignore() {
+	if [[ "${REMOVE_SEMGREPIGNORE}" == "true" ]]; then
+		local semgrepignore_file
+        semgrepignore_file="${SCRIPT_PATH}/.semgrepignore"
+		if [[ -f "${semgrepignore_file}" ]]; then
+			rm -f -v "${semgrepignore_file}"
+			printf "Info: Removed %s\n" "${semgrepignore_file}"
+		else
+			printf "Warning: File %s does not exist\n" "${semgrepignore_file}"
+		fi
+	fi
+
+	# Success case
+	return 0
+}
+
+remove_shellcheckrc() {
+	if [[ "${REMOVE_SHELLCHECKRC}" == "true" ]]; then
+		local shellcheckrc_file
+        shellcheckrc_file="${SCRIPT_PATH}/.shellcheckrc"
+		if [[ -f "${shellcheckrc_file}" ]]; then
+			rm -f -v "${shellcheckrc_file}"
+			printf "Info: Removed %s\n" "${shellcheckrc_file}"
+		else
+			printf "Warning: File %s does not exist\n" "${shellcheckrc_file}"
+		fi
+	fi
+
+	# Success case
+	return 0
+}
+
 remove_gitattributes() {
 	if [[ "${REMOVE_EXISTING_GITATTRIBUTES}" == "true" ]]; then
-		local gitattributes_file="${SCRIPT_PATH}/.gitattributes"
+		local gitattributes_file
+        gitattributes_file="${SCRIPT_PATH}/.gitattributes"
 		if [[ -f "${gitattributes_file}" ]]; then
 			rm -f -v "${gitattributes_file}"
 			printf "Info: Removed %s\n" "${gitattributes_file}"
@@ -880,7 +977,8 @@ remove_gitignore() {
 
 remove_ansible_cfg() {
 	if [[ "${REMOVE_EXISTING_ANSIBLE_CFG}" == "true" ]]; then
-		local ansible_cfg_file="${SCRIPT_PATH}/ansible.cfg"
+		local ansible_cfg_file
+        ansible_cfg_file="${SCRIPT_PATH}/ansible.cfg"
 		if [[ -f "${ansible_cfg_file}" ]]; then
 			rm -f -v "${ansible_cfg_file}"
 			printf "Info: Removed %s\n" "${ansible_cfg_file}"
@@ -895,7 +993,8 @@ remove_ansible_cfg() {
 
 remove_ansible_lint() {
 	if [[ "${REMOVE_EXISTING_ANSIBLE_LINT}" == "true" ]]; then
-		local ansible_lint_file="${SCRIPT_PATH}/.ansible-lint"
+		local ansible_lint_file
+        ansible_lint_file="${SCRIPT_PATH}/.ansible-lint"
 		if [[ -f "${ansible_lint_file}" ]]; then
 			rm -f -v "${ansible_lint_file}"
 			printf "Info: Removed %s\n" "${ansible_lint_file}"
@@ -910,7 +1009,8 @@ remove_ansible_lint() {
 
 remove_gitleaks_toml() {
 	if [[ "${REMOVE_EXISTING_GITLEAKS_TOML}" == "yes" ]]; then
-		local gitleaks_toml_file="${SCRIPT_PATH}/.gitleaks.toml"
+		local gitleaks_toml_file
+        gitleaks_toml_file="${SCRIPT_PATH}/.gitleaks.toml"
 		if [[ -f "${gitleaks_toml_file}" ]]; then
 			rm -f -v "${gitleaks_toml_file}"
 			printf "Info: Removed %s\n" "${gitleaks_toml_file}"
@@ -920,11 +1020,11 @@ remove_gitleaks_toml() {
 	fi
 }
 
-use_gitleaks_toml() {
+create_gitleaks_toml() {
 	local gitleaks_toml_file
     gitleaks_toml_file="${SCRIPT_PATH}/.gitleaks.toml"
 	printf "Info: Current gitleaks_toml_file: %s\n" "${gitleaks_toml_file}"
-	if [[ "${USE_GITLEAKS_TOML}" == "yes" ]]; then
+	if [[ "${CREATE_GITLEAKS_TOML}" == "yes" ]]; then
 		if [[ -f "${gitleaks_toml_file}" ]]; then
 			rm -f -v "${gitleaks_toml_file}"
 			printf "Info: Removed %s\n" "${gitleaks_toml_file}"
@@ -977,13 +1077,181 @@ EOF
 	return 0
 }
 
+create_gitleaks_ignore() {
+    local gitleaks_file_path
+    gitleaks_file_path="${SCRIPT_PATH}/.gitleaksignore"
+    
+    if [ "${CREATE_GITLEAKSIGNORE}" = "true" ]; then
+        # Remove existing file first
+        rm -f -v "${gitleaks_file_path}"
+        
+        # Create the .gitleaksignore file with specified content
+        cat > "${gitleaks_file_path}" << 'EOF'
+# SPDX-License-Identifier: Apache-2.0
+[allowlist]
+description = "repo specific whitelists"
+regexes = [
+    '''02f28018208d1c1e999daf4dd965e1e77ccec5b9''',
+    '''UeVd9RK46yb4rxbWr_xwDqY8DJXYEhrlzYBE-nDmrPSH_1FNJApL5B4yjxtFOFHeTWG5gimjY8hGN9gC5awpEw==''',
+    '''11c8f304eb91ab249386a2d929f28804e5''',
+    '''112a1dfb4ac8209130c4b630efe824f589''',
+    '''AKIAXZ2LLX5SDPAO4YOM''',
+    '''security@ndaal.eu''',
+    '''D1DE14AA6D1980BD3FB67BF5C706DFBCAC5EFA64''',
+    '''iQIzBAEBCAAdFiEE0d4Uqm0ZgL0/tnv1xwbfvKxe+mQFAmJ5BG8ACgkQxwbfvKxe
++mQ+aRAAkzPW7DLBLr7omnZVQpG7G7PQljcTq15zoGSOm34uwp84q4daHOj5Y6l1
+Us0MABFdbUhcDfAbkJXnFKtd2R99oLl+GegnDrB2/UPARMCdlExQfWiO2a8qEmEe
+TxtX7EJVRWe26zF2xahqhiSN3+5YoGE1T3u4U0dCRimPaOs7eKXYJtzpIMof6wjt
+dQyoXYEuYK3HmBx+IjIE/pZLKtLdeZXpEszUPv+HIsl461Jbce53amT+ggHZr7ho
+ouH2RBvS87OARbZV3XqXnwF9GWf9xC3p9RZNb/PbMb3nXaUWSVD3UgXdeZVXazSh
+b1xHxGwBv+IzTTMKJO1KHeHmNu9pG7VxDkhQNZ7OcIU8NSAr5c79H8rFtMuFk4mJ
+matFaOUzPPWu0gtfirQRGevl0C1FlhEO8OGg7mV4ffNaJyVHY9kCvRQ5ZX9WO83p
+LTu3mDfOq5leZXFk41YwBJChJFe7nCNPV6CG0aR4nsV53Fr81M9DCrnGc3V90/4X
+BxqOO5jVe2LlDx9ff7krDgTWu+kHQxOUp64DTYfpZ5c6iROYdP4ZYPdXGAo9iOOS
+HDijZxDEfBEJeudln+3QplBQz76K7mNGnlX20SEUJYy+5u9FpT9hr/NxB6iapSa/
+PpzyrIfXdA2GuvoDGvic2BwDaGxCqoQxJwZ1uF2vGAt1B1OFFrM=
+=7QMG'''
+]
+paths = [
+]
+EOF
+        
+        printf "Created %s\n" "${gitleaks_file_path}"
+    else
+        printf "CREATE_GITLEAKSIGNORE is not set to 'true', skipping .gitleaksignore creation\n"
+    fi
+}
+
+create_semgrep_ignore() {
+    local semgrep_file_path
+    semgrep_file_path="${SCRIPT_PATH}/.semgrepignore"
+    
+    if [ "${CREATE_SEMGREPIGNORE}" = "true" ]; then
+        # Remove existing file first
+        rm -f -v "${semgrep_file_path}"
+        
+        # Create the .semgrepignore file with specified content
+        cat > "${semgrep_file_path}" << 'EOF'
+# SPDX-License-Identifier: Apache-2.0
+# Common large paths
+node_modules/
+build/
+dist/
+vendor/
+.env/
+.venv/
+.tox/
+*.min.js
+.npm/
+.yarn/
+
+# Common test paths
+test/
+tests/
+*_test.go
+
+# Semgrep rules folder
+.semgrep
+
+# Semgrep-action log folder
+.semgrep_logs/
+
+# files
+.gitleaks.toml
+.gitleaksignore
+.gitignore
+EOF
+        
+        printf "Info: Created %s\n" "${semgrep_file_path}"
+    else
+        printf "Warning: CREATE_SEMGREPSIGNORE is not set to 'true', skipping .semgrepignore creation\n"
+    fi
+}
+
+create_shellcheckrc() {
+    local shellcheckrc_file_path
+    shellcheckrc_file_path="${SCRIPT_PATH}/.shellcheckrc"
+    
+    if [ "${CREATE_SHELLCHECKRC}" = "true" ]; then
+        # Remove existing file first
+        rm -f -v "${shellcheckrc_file_path}"
+        
+        # Create the .semgrepignore file with specified content
+        cat > "${shellcheckrc_file_path}" << 'EOF'
+# SPDX-License-Identifier: Apache-2.0
+# Add the script directory to the search path for source statements
+source-path=SCRIPTDIR
+
+# Enable all checks (inc. optional)
+enable=all
+
+# Disable some checks
+#
+# SC2250    require-variable-braces         optional
+# disable=SC2250
+EOF
+        
+        printf "Info: Created %s\n" "${shellcheckrc_file_path}"
+    else
+        printf "Warning: CREATE_SHELLCHECKRC is not set to 'true', skipping .shellcheckrc creation\n"
+    fi
+}
+
+create_yamllint() {
+    local yamllint_file_path
+    yamllint_file_path="${SCRIPT_PATH}/.yamllint"
+    
+    if [ "${CREATE_YAMLLINT}" = "true" ]; then
+        # Remove existing file first
+        rm -f -v "${yamllint_file_path}"
+        
+        # Create the .semgrepignore file with specified content
+        cat > "${yamllint_file_path}" << 'EOF'
+# SPDX-License-Identifier: Apache-2.0
+# YAML 1.2 conformity
+rules:
+  truthy:
+    allowed-values: ["true", "True", "TRUE", "false", "False", "FALSE"]
+  key-duplicates: enable
+  quoted-strings:
+    required: only-when-needed
+  octal-values:
+    forbid-implicit-octal: true
+  empty-values:
+    forbid-in-block-mappings: true
+    forbid-in-flow-mappings: true
+  anchors:
+    forbid-duplicated-anchors: true
+    forbid-unused-anchors: true
+  indentation:
+    spaces: consistent
+  line-length:
+    max: 120
+    level: warning  # Optional, kann auch "error" sein
+  new-line-at-end-of-file: enable
+  trailing-spaces: enable
+EOF
+        
+        printf "Info: Created %s\n" "${yamllint_file_path}"
+    else
+        printf "Warning: CREATE_YAMLLINT is not set to 'true', skipping .yamllint creation\n"
+    fi
+}
+
+remove_gitleaksignore
+remove_semgrepignore
+remove_shellcheckrc
 remove_gitattributes
 remove_gitignore
 remove_ansible_cfg
 remove_ansible_lint
 remove_gitleaks_toml
 
-use_gitleaks_toml
+create_gitleaks_toml
+create_gitleaks_ignore
+create_semgrep_ignore
+create_shellcheckrc
+create_yamllint
 
 #exit 0
 

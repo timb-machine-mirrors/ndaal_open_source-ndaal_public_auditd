@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # Add the script directory to the search path for source statements
 source-path=SCRIPTDIR
 
@@ -7,4 +8,4 @@ enable=all
 # Disable some checks
 #
 # SC2250    require-variable-braces         optional
-disable=SC2250
+# disable=SC2250

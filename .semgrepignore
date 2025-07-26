@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # Common large paths
 node_modules/
 build/
@@ -21,12 +22,7 @@ tests/
 # Semgrep-action log folder
 .semgrep_logs/
 
-# paths 
-tools/Windows/UniExtract2_nightly/
-tools/Windows/UniExtract2_RC3/
-
 # files
 .gitleaks.toml
 .gitleaksignore
 .gitignore
-

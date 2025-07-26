@@ -134,7 +134,8 @@
 
 # Buffer Size
 ## Feel free to increase this if the machine panic's
--b 8192
+#-b 8192
+-b 16384
 
 ## This determine how long to wait in burst of events
 ## https://man7.org/linux/man-pages/man3/audit_set_backlog_wait_time.3.html

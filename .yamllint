@@ -1,22 +1,23 @@
----
-extends: default
-
+# SPDX-License-Identifier: Apache-2.0
+# YAML 1.2 conformity
 rules:
-  braces:
-    max-spaces-inside: 1
-    level: error
-  brackets:
-    max-spaces-inside: 1
-    level: error
-  comments:
-    min-spaces-from-content: 1
-  comments-indentation: false
+  truthy:
+    allowed-values: ["true", "True", "TRUE", "false", "False", "FALSE"]
+  key-duplicates: enable
+  quoted-strings:
+    required: only-when-needed
   octal-values:
     forbid-implicit-octal: true
-    forbid-explicit-octal: true
-  line-length: disable
-  truthy: disable
-
-ignore: |
-  .tox/
-  .cache/
+  empty-values:
+    forbid-in-block-mappings: true
+    forbid-in-flow-mappings: true
+  anchors:
+    forbid-duplicated-anchors: true
+    forbid-unused-anchors: true
+  indentation:
+    spaces: consistent
+  line-length:
+    max: 120
+    level: warning  # Optional, kann auch "error" sein
+  new-line-at-end-of-file: enable
+  trailing-spaces: enable
