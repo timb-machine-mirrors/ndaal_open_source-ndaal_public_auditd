@@ -1157,6 +1157,32 @@
 -a always,exit -F arch=b32 -F dir=/etc/xen/ -F perm=wa -F key=xen
 -a always,exit -F arch=b64 -F dir=/etc/xen/ -F perm=wa -F key=xen
 
+#### Monitoring Xen Management Tool Execution (execve)
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/xl   -k xen_management
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/xl   -k xen_management
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/xm   -k xen_management
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/xm   -k xen_management
+
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/xend -k xen_management
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/xend -k xen_management
+
+#### /etc/xen/ - configs (open for writes, create, unlink/delete, rename, chmod, chown, etc.)
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/xen/  -k xen_config
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/xen/  -k xen_config
+
+#### /var/lib/xen/ - VM storage changes
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/xen/  -k xen_vm_storage
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/xen/  -k xen_vm_storage
+
+#### Bootloader Directory Changes (/boot/)
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/boot/  -k xen_boot
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/boot/  -k xen_boot
+
+#### Module Loads/Unloads
+-a always,exit -F arch=b32 -S init_module -S delete_module -k module_change
+-a always,exit -F arch=b64 -S init_module -S delete_module -k module_change
+
 ## Splunk
 #### https://www.splunk.com/
 -a always,exit -F arch=b32 -F path=/usr/bin/splunk -F perm=x -F key=splunk
