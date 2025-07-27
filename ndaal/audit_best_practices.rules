@@ -3990,6 +3990,10 @@
 -a always,exit -F arch=b32 -S execve -F path=/usr/sbin/ansible-vault -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -S execve -F path=/usr/sbin/ansible-vault -F key=T1072_Software_Deployment_Tools
 
+### Monitor file open/access for .ansible directory
+-a always,exit -F arch=b32 -F dir=/root/.ansible/ -S openat,open -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/root/.ansible/ -S openat,open -F perm=wa -F key=T1072_Software_Deployment_Tools
+
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/ansible -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/ansible -F perm=x -F key=T1072_Software_Deployment_Tools
