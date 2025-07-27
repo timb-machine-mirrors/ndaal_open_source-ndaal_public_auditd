@@ -18,6 +18,7 @@
 ├── checkin_git_2025-07-27T06:28:37.sh.backup
 ├── checkin_git_2025-07-27T07:16:52.sh.backup
 ├── checkin_git_2025-07-27T11:01:52.sh.backup
+├── checkin_git_2025-07-27T11:18:05.sh.backup
 ├── checkin_git.sh
 ├── checkin_git.sh.sha3-512
 ├── CODE_OF_CONDUCT_DE.md
@@ -230,7 +231,13 @@
 │   │       │   └── results_json.json
 │   │       ├── ansible_scan_2025-07-27T11:02:05.txt
 │   │       │   └── results_cli.txt
-│   │       └── ansible_scan_2025-07-27T11:02:05.xml
+│   │       ├── ansible_scan_2025-07-27T11:02:05.xml
+│   │       │   └── results_junitxml.xml
+│   │       ├── ansible_scan_2025-07-27T11:18:18.json
+│   │       │   └── results_json.json
+│   │       ├── ansible_scan_2025-07-27T11:18:18.txt
+│   │       │   └── results_cli.txt
+│   │       └── ansible_scan_2025-07-27T11:18:18.xml
 │   │           └── results_junitxml.xml
 │   └── shfmt
 │       ├── shfmt_diff_2025-07-13.txt
@@ -251,6 +258,7 @@
 │       ├── shfmt_diff_2025-07-27T06:28:38.txt
 │       ├── shfmt_diff_2025-07-27T07:16:53.txt
 │       ├── shfmt_diff_2025-07-27T11:01:53.txt
+│       ├── shfmt_diff_2025-07-27T11:18:06.txt
 │       ├── shfmt_json_2025-07-13.json
 │       ├── shfmt_json_2025-07-14.json
 │       ├── shfmt_json_2025-07-16.json
@@ -269,6 +277,7 @@
 │       ├── shfmt_json_2025-07-27T06:28:38.json
 │       ├── shfmt_json_2025-07-27T07:16:53.json
 │       ├── shfmt_json_2025-07-27T11:01:53.json
+│       ├── shfmt_json_2025-07-27T11:18:06.json
 │       ├── shfmt_report_2025-07-13.txt
 │       ├── shfmt_report_2025-07-14.txt
 │       ├── shfmt_report_2025-07-16.txt
@@ -286,7 +295,8 @@
 │       ├── shfmt_report_2025-07-27T06:16:07.txt
 │       ├── shfmt_report_2025-07-27T06:28:38.txt
 │       ├── shfmt_report_2025-07-27T07:16:53.txt
-│       └── shfmt_report_2025-07-27T11:01:53.txt
+│       ├── shfmt_report_2025-07-27T11:01:53.txt
+│       └── shfmt_report_2025-07-27T11:18:06.txt
 ├── example
 │   ├── 10-base-config.rules
 │   ├── 10-no-audit.rules
@@ -356,9 +366,9 @@
 ├── test
 ├── tools
 │   ├── ansible
-│   │   ├── ansible-lint_scan_result_2025-07-27T11:02:41.json
-│   │   ├── ansible-lint_scan_result_2025-07-27T11:02:41.sarif
-│   │   ├── ansible-lint_scan_result_2025-07-27T11:02:41.txt
+│   │   ├── ansible-lint_scan_result_2025-07-27T11:18:49.json
+│   │   ├── ansible-lint_scan_result_2025-07-27T11:18:49.sarif
+│   │   ├── ansible-lint_scan_result_2025-07-27T11:18:49.txt
 │   │   ├── graphs
 │   │   ├── inventory
 │   │   ├── playbooks
@@ -410,4 +420,4 @@
 ├── Vulnerability_Disclosure_Policy.md
 └── Vulnerability_Disclosure_Policy.md.sha3-512
 
-128 directories, 283 files
+131 directories, 290 files

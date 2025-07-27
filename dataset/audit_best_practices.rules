@@ -7170,6 +7170,48 @@
 -a always,exit -F arch=b32 -F dir=/var/log/ceph/ -F perm=wa -F key=Ceph
 -a always,exit -F arch=b64 -F dir=/var/log/ceph/ -F perm=wa -F key=Ceph
 
+# HashiCorp Vault
+## Monitoring Vault CLI and Server Executions
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+
+### Monitoring Changes to Vault Configuration and Data Files
+-a always,exit -F arch=b64 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b32 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/vault/ -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+
+-a always,exit -F arch=b64 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b32 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+
+# OpenBao
+## Monitoring OpenBao CLI and Server Executions
+-a always,exit -F arch=b32 -F path=/usr/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/local/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+
+## Monitoring Changes to OpenBao Configuration and Data Files
+-a always,exit -F arch=b32 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b64 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k openbao_vault
+
+-a always,exit -F arch=b32 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b64 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k openbao_vault
+
 # Axway
 ## https://www.axway.com
 ## Axway Secure Transport
