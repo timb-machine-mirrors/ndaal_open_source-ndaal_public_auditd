@@ -4001,6 +4001,60 @@
 -a always,exit -F arch=b32 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
+## Terraform
+### Monitoring Execution of Terraform Commands
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+### Monitoring Changes to Terraform Configuration and State Files
+-a always,exit -F arch=b32 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+## OpenTofu
+### Monitoring Execution of OpenTofu Commands
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+### Monitoring Changes to OpenTofu Configuration and State Files
+-a always,exit -F arch=b32 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+## Pulumi
+### Monitoring Pulumi CLI Executions
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/pulumi -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/pulumi -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/pulumi        -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/pulumi        -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/pulumi -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/pulumi -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
+### Monitoring Changes to Pulumi Configuration, Project, and State Files
+-a always,exit -F arch=b64 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+
 ## CHEF
 ### T1072_Software_Deployment_Tools
 ### https://www.chef.io/chef/
@@ -4189,6 +4243,10 @@
 
 -a always,exit -F arch=b32 -F euid=0 -S execve -F key=T1169_Sudo
 -a always,exit -F arch=b64 -F euid=0 -S execve -F key=T1169_Sudo
+
+## Monitoring changes to system and network configurations
+-a always,exit -F arch=b64 -S setsockopt,setsockcreate -k network_changes 
+-a always,exit -F arch=b32 -S setsockopt,setsockcreate -k network_changes
 
 ## in memory file execution
 -a always,exit -F arch=b64 -F auid>=500 -F auid!=-1 -S execveat -k Memory-Process-creation
