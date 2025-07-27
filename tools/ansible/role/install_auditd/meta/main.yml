@@ -5,9 +5,9 @@ galaxy_info:
   author: Pierre Gronau
   company: ndaal, Cologne
   description: >
-    This role will install and configure [Auditd](https://linux.die.net/man/8/auditd) on Debian, SUSE, and RHEL machines.
-    Additionally, it will also configure the latest auditd rules.
-    The rules are defined [here](https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules).
+    This role installs and configures Auditd on Debian, SUSE, and RHEL.
+    It also configures the latest auditd rules from
+    https://gitlab.com/ndaal_open_source/ndaal_public_auditd/-/raw/main/dataset/audit_best_practices.rules.
   license: Apache-2.0
   min_ansible_version: '2.9'
   platforms:
@@ -19,9 +19,9 @@ galaxy_info:
         - "10"
     - name: Debian
       versions:
-        - "bullseye"  # Debian 11
-        - "bookworm"  # Debian 12
-        - "trixie"    # Debian 13
+        - bullseye  # Debian 11
+        - bookworm  # Debian 12
+        - trixie    # Debian 13
   galaxy_tags:
     - auditd
     - security

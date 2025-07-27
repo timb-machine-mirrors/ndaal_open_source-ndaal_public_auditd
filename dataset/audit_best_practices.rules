@@ -3958,7 +3958,7 @@
 # Special Software
 
 ## IBM Bigfix BESClient
-### T1017_Application_Deployment_Software
+### T1072_Software_Deployment_Tools
 
 -a always,exit -F arch=b32 -S open -F dir=/opt/BESClient/ -F success=0 -F key=soft_besclient
 -a always,exit -F arch=b64 -S open -F dir=/opt/BESClient/ -F success=0 -F key=soft_besclient
@@ -3967,87 +3967,96 @@
 -a always,exit -F arch=b64 -F dir=/var/opt/BESClient/ -F perm=wa -F key=soft_besclient
 
 ## Ansible
-### T1017_Application_Deployment_Software
+### T1072_Software_Deployment_Tools
 ### https://docs.ansible.com/ansible/latest/reference_appendices/config.html
--a always,exit -F arch=b32 -F path=/etc/ansible/ansible.cfg -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F path=/etc/ansible/ansible.cfg -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F path=/etc/ansible/ansible.cfg -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/ansible/ansible.cfg -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/etc/ansible/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/etc/ansible/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/etc/ansible/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/ansible/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/usr/share/ansible/collections/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/bin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F path=/usr/bin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F path=/usr/bin/ansible -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/ansible -F perm=x -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F path=/usr/sbin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F path=/usr/sbin/ansible -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/ansible -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/ansible-vault -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/ansible-vault -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/ansible-vault -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/ansible-vault -F key=T1072_Software_Deployment_Tools
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F path=/usr/local/bin/ansible -F perm=x -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ansible -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ansible -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ansible-vault -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ansible-vault -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ### Ansible AWX 
--a always,exit -F arch=b32 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/var/lib/awx/projects/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## CHEF
-### T1017_Application_Deployment_Software
+### T1072_Software_Deployment_Tools
 ### https://www.chef.io/chef/
 
--a always,exit -F arch=b32 -F dir=/etc/chef/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/etc/chef/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/etc/chef/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/chef/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## Puppet
-### T1017_Application_Deployment_Software
+### T1072_Software_Deployment_Tools
 ### https://puppet.com
 ### https://github.com/puppetlabs/docs-archive
 ### https://serverfault.com/questions/846267/is-etc-puppetlabs-puppet-puppet-conf-on-puppet4-equivilent-to-etc-puppet-puppe
 
 ### Puppet Node
--a always,exit -F arch=b32 -F dir=/etc/puppet/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/etc/puppet/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/etc/puppet/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/puppet/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 #### GDS specific secrets
--a always,exit -F arch=b32 -F dir=/etc/puppet/ssl/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/etc/puppet/ssl/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/etc/puppet/ssl/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/puppet/ssl/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ### Puppet Server
 #### https://www.puppet.com/docs/puppet/7/server/configuration#webserverconf
--a always,exit -F arch=b32 -F dir=/etc/puppetlabs/puppetserver/conf.d/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/etc/puppetlabs/puppetserver/conf.d/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/etc/puppetlabs/puppetserver/conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/puppetlabs/puppetserver/conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## Salt
-### T1017_Application_Deployment_Software
+### T1072_Software_Deployment_Tools
 ### https://saltproject.io
 ### https://docs.saltproject.io/en/latest/ref/configuration/master.html
 
--a always,exit -F arch=b32 -F dir=/etc/salt/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/etc/salt/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/etc/salt/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/salt/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/usr/local/etc/salt/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/usr/local/etc/salt/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/usr/local/etc/salt/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/usr/local/etc/salt/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## Otter
-### T1017_Application_Deployment_Software
+### T1072_Software_Deployment_Tools
 ### https://inedo.com/otter
 
--a always,exit -F arch=b32 -F dir=/etc/otter/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/etc/otter/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/etc/otter/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/otter/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## Pulumi
-### T1017_Application_Deployment_Software
+### T1072_Software_Deployment_Tools
 ### https://www.pulumi.com/docs/install/
--a always,exit -F arch=b32 -F dir=/usr/bin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/usr/bin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/usr/bin/pulumi/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/usr/bin/pulumi/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/usr/sbin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/usr/sbin/pulumi/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/usr/sbin/pulumi/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 #### macOS
--a always,exit -F arch=b32 -F dir=/usr/local/bin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
--a always,exit -F arch=b64 -F dir=/usr/local/bin/pulumi/ -F perm=wa -F key=T1017_Application_Deployment_Software
+-a always,exit -F arch=b32 -F dir=/usr/local/bin/pulumi/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/usr/local/bin/pulumi/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
 ## Go
 ### T1072_Software_Deployment_Tools

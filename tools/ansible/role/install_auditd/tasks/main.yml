@@ -39,7 +39,11 @@
     current_datetime: "{{ ansible_date_time.iso8601_basic }}"
 
 - name: Backup auditd.conf with timestamp
-  ansible.builtin.command: cp /etc/audit/auditd.conf /etc/audit/auditd.conf_{{ current_datetime }}{{ auditd_conf_backup_extension }}
+  ansible.builtin.command:
+    argv:
+      - cp
+      - /etc/audit/auditd.conf
+      - /etc/audit/auditd.conf_{{ current_datetime }}{{ auditd_conf_backup_extension }}
 
 - name: Set auditd.conf
   ansible.builtin.template:
@@ -49,8 +53,8 @@
 
 - name: Copy syslog.conf to enable auditlog forwarding to syslog
   ansible.builtin.template:
-    src: "syslog.conf.j2"
-    dest: "/etc/audit/plugins.d/syslog.conf"
+    src: syslog.conf.j2
+    dest: /etc/audit/plugins.d/syslog.conf
     owner: root
     group: root
     mode: '0644'

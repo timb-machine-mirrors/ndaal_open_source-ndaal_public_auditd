@@ -6,7 +6,7 @@
     that:
       - auditd_local_events is defined
       - auditd_local_events is string
-      - auditd_local_events in [ "yes", "no" ]
+      - auditd_local_events in [ yes, no ]
     quiet: true
 
 - name: assert | Test if auditd_log_file is set correctly
@@ -22,7 +22,7 @@
     that:
       - auditd_write_logs is defined
       - auditd_write_logs is string
-      - auditd_write_logs in [ "yes", "no" ]
+      - auditd_write_logs in [ yes, no ]
     quiet: true
 
 - name: assert | Test if auditd_log_format is set correctly
@@ -30,7 +30,7 @@
     that:
       - auditd_log_format is defined
       - auditd_log_format is string
-      - auditd_log_format in [ "ENRICHED", "NOLOG", "RAW" ]
+      - auditd_log_format in [ ENRICHED, NOLOG, RAW ]
     quiet: true
 
 - name: assert | Test if auditd_log_group is set correctly
@@ -54,7 +54,7 @@
     that:
       - auditd_flush is defined
       - auditd_flush is string
-      - auditd_flush in [ "none", "incremental", "incremental_async", "data", "sync" ]
+      - auditd_flush in [ none, incremental, incremental_async, data, sync ]
     quiet: true
 
 - name: assert | Test if auditd_freq is set correctly
@@ -79,7 +79,7 @@
     that:
       - auditd_name_format is defined
       - auditd_name_format is string
-      - auditd_name_format in [ "none", "hostname", "fqd", "numeric", "user" ]
+      - auditd_name_format in [ none, hostname, fqd, numeric, user ]
     quiet: true
 
 - name: assert | Test if auditd_disp_qos is set correctly
@@ -87,8 +87,8 @@
     that:
       - auditd_disp_qos is defined
       - auditd_disp_qos is string
-      - auditd_disp_qos in [ "lossy", "lossless" ]
-    fail_msg: "auditd_disp_qos must be one of 'lossy', 'lossless'."
+      - auditd_disp_qos in [ lossy, lossless ]
+    fail_msg: auditd_disp_qos must be one of 'lossy', 'lossless'.
     quiet: true
 
 - name: assert | Test if auditd_dispatcher is set correctly
@@ -112,7 +112,7 @@
     that:
       - auditd_max_log_file_action is defined
       - auditd_max_log_file_action is string
-      - auditd_max_log_file_action in [ "ignore", "syslog", "suspend", "rotate" ]
+      - auditd_max_log_file_action in [ ignore, syslog, suspend, rotate ]
     quiet: true
 
 - name: assert | Test if auditd_verify_email is set correctly
@@ -120,7 +120,7 @@
     that:
       - auditd_verify_email is defined
       - auditd_verify_email is string
-      - auditd_verify_email in [ "yes", "no" ]
+      - auditd_verify_email in [ yes, no ]
     quiet: true
 
 - name: assert | Test if auditd_action_mail_acct is set correctly
@@ -145,7 +145,7 @@
     that:
       - auditd_space_left_action is defined
       - auditd_space_left_action is string
-      - auditd_space_left_action in [ "ignore", "syslog", "rotate", "email", "exec", "suspend", "single", "halt" ]
+      - auditd_space_left_action in [ ignore, syslog, rotate, email, exec, suspend, single, halt ]
     quiet: true
 
 - name: assert | Test if auditd_admin_space_left is set correctly
@@ -162,7 +162,7 @@
     that:
       - auditd_admin_space_left_action is defined
       - auditd_admin_space_left_action is string
-      - auditd_admin_space_left_action in [ "ignore", "syslog", "rotate", "email", "exec", "suspend", "single", "halt" ]
+      - auditd_admin_space_left_action in [ ignore, syslog, rotate, email, exec, suspend, single, halt ]
     quiet: true
 
 - name: assert | Test if auditd_disk_full_action is set correctly
@@ -170,7 +170,7 @@
     that:
       - auditd_disk_full_action is defined
       - auditd_disk_full_action is string
-      - auditd_disk_full_action in [ "ignore", "syslog", "rotate", "exec", "suspend", "single", "halt" ]
+      - auditd_disk_full_action in [ ignore, syslog, rotate, exec, suspend, single, halt ]
     quiet: true
 
 - name: assert | Test if auditd_disk_error_action is set correctly
@@ -178,7 +178,7 @@
     that:
       - auditd_disk_error_action is defined
       - auditd_disk_error_action is string
-      - auditd_disk_error_action in [ "ignore", "syslog", "rotate", "exec", "suspend", "single", "halt" ]
+      - auditd_disk_error_action in [ ignore, syslog, rotate, exec, suspend, single, halt ]
     quiet: true
 
 - name: assert | Test if auditd_tcp_listen_queue is set correctly
