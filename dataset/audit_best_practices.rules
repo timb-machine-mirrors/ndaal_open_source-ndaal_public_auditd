@@ -1189,49 +1189,78 @@
 #### (not system services or anonymous users)
 
 #### Monitoring Execution of KVM/QEMU/Libvirt Tools
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=1000 -F auid!=4294967295 -k kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=1000 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -k kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F auid>=1000 -F auid!=4294967295 -k kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F auid>=1000 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -k kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/libvirtd -F auid>=1000 -F auid!=4294967295 -k kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/libvirtd -F auid>=1000 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/libvirtd -F auid>=500 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/libvirtd -F auid>=500 -F auid!=4294967295 -k kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virt-install -F auid>=1000 -F auid!=4294967295 -k kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virt-install -F auid>=1000 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virt-install -F auid>=500 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virt-install -F auid>=500 -F auid!=4294967295 -k kvm_tool
 
 #### Monitoring Configuration and VM Storage Changes
 ##### /etc/libvirt/ — VM and network configuration files
 -a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/libvirt/      -k kvm_config
 -a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/libvirt/      -k kvm_config
 
-#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F auid>=1000 -F auid!=4294967295 -k kvm_config
-#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F auid>=1000 -F auid!=4294967295 -k kvm_config
+#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F auid>=500 -F auid!=4294967295 -k kvm_config
+#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F auid>=500 -F auid!=4294967295 -k kvm_config
 
 ##### /var/lib/libvirt/ — VM disk images and runtime data
 -a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/libvirt/  -k kvm_storage
 -a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/libvirt/  -k kvm_storage
 
-#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=1000 -F auid!=4294967295 -k kvm_storage
-#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=1000 -F auid!=4294967295 -k kvm_storage
+#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -k kvm_storage
+#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -k kvm_storage
 
 #### (Optional) Monitoring Filesystem Mount/Unmount Events
 -a always,exit -F arch=b32 -S mount -S umount2 -k kvm_mount
 -a always,exit -F arch=b64 -S mount -S umount2 -k kvm_mount
 
-#-a always,exit -F arch=b64 -S mount -S umount2 -F auid>=1000 -F auid!=4294967295 -k kvm_mount
-#-a always,exit -F arch=b32 -S mount -S umount2 -F auid>=1000 -F auid!=4294967295 -k kvm_mount
+#-a always,exit -F arch=b64 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -k kvm_mount
+#-a always,exit -F arch=b32 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -k kvm_mount
 
 #### (Optional) Module Load/Unload for KVM Kernel Modules
 -a always,exit -F arch=b32 -S init_module -S delete_module -k module_change
 -a always,exit -F arch=b64 -S init_module -S delete_module -k module_change
 
-#-a always,exit -F arch=b64 -S init_module -S delete_module -F auid>=1000 -F auid!=4294967295 -k module_change
-#-a always,exit -F arch=b32 -S init_module -S delete_module -F auid>=1000 -F auid!=4294967295 -k module_change
+#-a always,exit -F arch=b64 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -k module_change
+#-a always,exit -F arch=b32 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -k module_change
 # If you want to catch all module loads/unloads (including on boot), omit the auid filters from these rules.
 
-#### 
+### Nutanix AHV (Acropolis Hypervisor)
+#### Monitor Nutanix AHV Management Tool Executions
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acli -F auid>=500 -F auid!=4294967295 -k ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acli -F auid>=500 -F auid!=4294967295 -k ahv_tool
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acropolis -F auid>=500 -F auid!=4294967295 -k ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acropolis -F auid>=500 -F auid!=4294967295 -k ahv_tool
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -k ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -k ahv_tool
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -k ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -k ahv_tool
+
+#### Monitor Configuration and VM Image Storage Changes
+##### /etc/nutanix/ for cluster/hypervisor configuration
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F auid>=500 -F auid!=4294967295 -k ahv_config
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F auid>=500 -F auid!=4294967295 -k ahv_config
+
+##### Common VM disk/data storage for KVM on AHV (adjust if your layout differs)
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -k ahv_vm_storage
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -k ahv_vm_storage
+
+### Monitor Filesystem Mount/Unmount (Optional, may be noisy)
+-a always,exit -F arch=b32 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -k ahv_mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -k ahv_mount
+
+### Monitor Kernel Module Loads/Unloads (Optional)
+-a always,exit -F arch=b32 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -k module_change
+-a always,exit -F arch=b64 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -k module_change
 
 ## Splunk
 #### https://www.splunk.com/
