@@ -1,0 +1,108 @@
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35m.ansible-lint[0m:32
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:5
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:7
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:8
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:10
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:13
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:14
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:15
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:17
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:19
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:21
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:23
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:24
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:25
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:32
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:34
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:38
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:40
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:42
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:45
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/defaults/main/auditd.yml[0m:46
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[line-length]]8;;\[0m[2m:[0m [31mLine too long (121 > 120 characters)[0m
+[35mtools/ansible/role/install_auditd/meta/main.yml[0m:8
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[line-length]]8;;\[0m[2m:[0m [31mLine too long (137 > 120 characters)[0m
+[35mtools/ansible/role/install_auditd/meta/main.yml[0m:10
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/meta/main.yml[0m:22
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/meta/main.yml[0m:23
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/meta/main.yml[0m:24
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/tasks/Suse.yml[0m:7
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[line-length]]8;;\[0m[2m:[0m [31mLine too long (126 > 120 characters)[0m
+[35mtools/ansible/role/install_auditd/tasks/Suse.yml[0m:9
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/tasks/Suse.yml[0m:9
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/tasks/Suse.yml[0m:10
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/tasks/Suse.yml[0m:21
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/tasks/assert.yml[0m:91
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[line-length]]8;;\[0m[2m:[0m [31mLine too long (132 > 120 characters)[0m
+[35mtools/ansible/role/install_auditd/tasks/main.yml[0m:42
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/tasks/main.yml[0m:52
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/tasks/main.yml[0m:53
+[0m
+[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
+[35mtools/ansible/role/install_auditd/vars/main.yml[0m:8
+[0m
