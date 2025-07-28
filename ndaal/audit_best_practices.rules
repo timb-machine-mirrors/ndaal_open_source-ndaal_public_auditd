@@ -451,6 +451,13 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/logwatch -F perm=x -F key=logwatch
 -a always,exit -F arch=b64 -F path=/usr/sbin/logwatch -F perm=x -F key=logwatch
 
+# AIDE
+-a always,exit -F arch=b32 -F path=/etc/aide/aide.conf -F perm=wa -F key=aide
+-a always,exit -F arch=b64 -F path=/etc/aide/aide.conf -F perm=wa -F key=aide
+
+-a always,exit -F arch=b32 -F path=/etc/aide.conf -F perm=wa -F key=aide
+-a always,exit -F arch=b64 -F path=/etc/aide.conf -F perm=wa -F key=aide
+
 # Keep an eye on container
 ## Use these rules if you want to log container events
 ## watch for container creation

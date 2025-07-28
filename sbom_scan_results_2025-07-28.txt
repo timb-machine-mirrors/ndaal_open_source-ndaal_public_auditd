@@ -20,3 +20,15 @@ Legend:
 - '0': Clean (no security findings detected)
 
 
+Info: === OSV-Scanner Scan Results ===
+
+Info: Using existing OSV database
+Scanning dir .
+Starting filesystem walk for root: /
+End status: 13 dirs visited, 68 inodes visited, 0 Extract calls, 8.470221ms elapsed, 8.471ms wall time
+
+Info: --- OSV-Scanner SBOM Scan ---
+Info: Attempting to scan CycloneDX SBOM file...
+Info: CycloneDX SBOM format not supported by this OSV-Scanner version
+
+
