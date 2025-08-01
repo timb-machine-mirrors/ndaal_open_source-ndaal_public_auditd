@@ -134,7 +134,7 @@ printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 CUSTOM_COMMIT_MESSAGE=""
 VERBOSE_MODE="false"
 
-VERSION="0.6.117"
+VERSION="0.6.119"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -1538,6 +1538,9 @@ repos:
 EOF
 
         printf "Info: Created %s\n" "${pre_commit_config_yaml_file}"
+
+		safe_git_commit "${pre_commit_config_yaml_file}" "Created .pre-commit-config.yaml"
+
     fi
 
     # Success case
@@ -1563,6 +1566,8 @@ create_renovate_json_license() {
 # renovate.json.license
 EOF
         printf "Info: Created %s\n" "${renovate_license_file}"
+
+		safe_git_commit "${renovate_license_file}" "Created renovate.json.license"
     fi
 
     # Success case
@@ -1596,6 +1601,8 @@ create_renovate_json() {
 }
 EOF
         printf "Info: Created %s\n" "${renovate_file}"
+
+		safe_git_commit "${renovate_file}" "Created renovate.json"
     fi
 
     # Success case
@@ -1686,6 +1693,8 @@ hadolint*.sarif               filter=lfs diff=lfs merge=lfs -text
 artifact-*.tar.gz             filter=lfs diff=lfs merge=lfs -text
 EOF
         printf "Info: Created %s\n" "${gitattributes_file}"
+
+		safe_git_commit "${gitattributes_file}" "Created .gitattributes"
     fi
 
     # Success case
@@ -1746,6 +1755,8 @@ regexes = [
 paths = ['''(\.)?gitleaks_.*\.toml''', '''security.txt''']
 EOF
         printf "Info: Created %s\n" "${gitleaks_toml_file}"
+
+		safe_git_commit "${gitleaks_toml_file}" "Created .gitleaks.toml"
     fi
 
     # Success case
@@ -1795,6 +1806,8 @@ paths = [
 EOF
 
         printf "Created %s\n" "${gitleaks_file_path}"
+
+		safe_git_commit "${gitleaks_file_path}" "Created .gitleaksignore"
     else
         printf "CREATE_GITLEAKSIGNORE is not set to 'true', skipping .gitleaksignore creation\n"
     fi
@@ -1844,6 +1857,9 @@ tests/
 EOF
 
         printf "Info: Created %s\n" "${semgrep_file_path}"
+
+		safe_git_commit "${semgrep_file_path}" "Created .semgrepignore"
+
     else
         printf "Warning: CREATE_SEMGREPSIGNORE is not set to 'true', skipping .semgrepignore creation\n"
     fi
@@ -1876,6 +1892,9 @@ enable=all
 EOF
 
         printf "Info: Created %s\n" "${shellcheckrc_file_path}"
+
+		safe_git_commit "${shellcheckrc_file_path}" "Created .shellcheckrc"
+
     else
         printf "Warning: CREATE_SHELLCHECKRC is not set to 'true', skipping .shellcheckrc creation\n"
     fi
@@ -1921,6 +1940,9 @@ rules:
 EOF
 
         printf "Info: Created %s\n" "${yamllint_file_path}"
+
+		safe_git_commit "${yamllint_file_path}" "Created .yamllint"
+
     else
         printf "Warning: CREATE_YAMLLINT is not set to 'true', skipping .yamllint creation\n"
     fi
@@ -2214,6 +2236,7 @@ yamllint_analysis() {
 
     printf "\nInfo: yamllint analysis completed!\n"
 
+    safe_git_commit "${config_file}" "Configuration info saved"
     safe_git_commit "${report_file}" "Created SUMMARY yamllint report"
 
     # Return appropriate exit code
@@ -2846,7 +2869,7 @@ shfmt_format() {
 
     # Summary
     {
-        printf "\nInfo: SUMMARY\n"
+        printf "\nInfo: SUMMAR shfmtY\n"
         printf "Info: =======\n"
         printf "Info: Total scripts processed: %d\n" "${#shell_scripts[@]}"
         printf "Info: Backups created: %d\n" "${backup_count}"
@@ -2860,6 +2883,9 @@ shfmt_format() {
     } | tee -a "${report_file}"
 
     printf "\nInfo: shfmt formatting completed!\n"
+
+    safe_git_commit "${diff_file}" "Created DIFF shfmt report"
+    safe_git_commit "${report_file}" "Created SUMMARY shfmt report"
 
     # Return appropriate exit code
     # Only return 1 for fatal errors that prevented the process from running
@@ -3076,7 +3102,10 @@ EOF
                 head -10 "${SCRIPT_PATH}/.ansible-lint"
                 printf "Info: ----------------------------------------\n"
                 printf "Info: ... (showing first 10 lines)\n"
-                return 0
+
+			    safe_git_commit "${SCRIPT_PATH}/.ansible-lint" "Created .ansible-lint"
+
+	            return 0
             else
                 printf "Error: ✗ .ansible-lint file exists but cannot be read\n"
                 return 1
@@ -3128,6 +3157,9 @@ EOF
                 head -10 "${SCRIPT_PATH}/ansible.cfg"
                 printf "Info: ----------------------------------------\n"
                 printf "Info: ... (showing first 10 lines)\n"
+
+			    safe_git_commit "${SCRIPT_PATH}/ansible.cfg" "Created ansible.cfg"
+
                 return 0
             else
                 printf "Error: ✗ ansible.cfg file exists but cannot be read\n"

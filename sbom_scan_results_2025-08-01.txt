@@ -25,7 +25,7 @@ Info: === OSV-Scanner Scan Results ===
 Info: Using existing OSV database
 Scanning dir .
 Starting filesystem walk for root: /
-End status: 13 dirs visited, 73 inodes visited, 0 Extract calls, 7.909271ms elapsed, 7.91ms wall time
+End status: 13 dirs visited, 74 inodes visited, 0 Extract calls, 8.374033ms elapsed, 8.375ms wall time
 
 Info: --- OSV-Scanner SBOM Scan ---
 Info: Attempting to scan CycloneDX SBOM file...
