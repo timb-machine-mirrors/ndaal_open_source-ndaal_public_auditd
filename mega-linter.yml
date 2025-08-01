@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG, Cologne
+# mega-linter.yml
+---
+FLAVOR_SUGGESTIONS: false
+SHOW_ELAPSED_TIME: true
+APPLY_FIXES:
+  - JSON_PRETTIER
+  - MARKDOWN_MARKDOWNLINT
+  - MARKDOWN_MARKDOWN_TABLE_FORMATTER
+DISABLE_LINTERS:
+  - COPYPASTE_JSCPD
+  - PYTHON_PYLINT
+  - PYTHON_BLACK
+  - PYTHON_FLAKE8
+  - PYTHON_ISORT
+  - PYTHON_BANDIT
+  - PYTHON_MYPY
+  - PYTHON_PYRIGHT
+  - PYTHON_RUFF
+  - BASH_SHELLCHECK
+  - YAML_YAMLLINT
+  - REPOSITORY_GITLEAKS
+  - REPOSITORY_SECRETLINT
+  - REPOSITORY_TRIVY
+  - REPOSITORY_DUSTILOCK
+  - REPOSITORY_DEVSKIM
+  - REPOSITORY_GIT_DIFF
+  - REPOSITORY_SYFT
+  - SPELL_CSPELL
+  - RST_RSTCHECK
+  - RST_RSTFMT
+  - RST_RST_LINT
+  - JSON_JSONLINT
+  - GROOVY_NPM_GROOVY_LINT
+  - TERRAFORM_TERRASCAN
+  - TERRAFORM_CHECKOV
+  - TERRAFORM_KICS
+  - HTML_DJLINT
+  - ANSIBLE_ANSIBLE_LINT
+  - REPOSITORY_GRYPE
+  - REPOSITORY_TRUFFLEHOG
+  - POWERSHELL_POWERSHELL
+EXCLUDED_DIRECTORIES:
+  ["venv", ".eggs", "licenses", "virus_total_tool", "megalinter-reports"]
+# yamllint disable-line rule:line-length
+FILTER_REGEX_EXCLUDE: '(\.pylintrc|gitleaks_merged\.toml|bandit\.yml|black\.toml|\.isort\.cfg|pytest\.ini|\.yamllint|\.mega-linter\.yml|merge_.*_configs\.py|create_robots\.sh|check_python_compliance\.sh|check_license\.sh|global_gitleaks_config\.toml|global_yamllint|merged_yamllint|.*@tmp/.*)'
+BASH_SHFMT_ARGUMENTS: -i 4 -bn -ci -fn
+# yamllint disable-line rule:line-length
+HTML_HTMLHINT_ARGUMENTS: --ignore="**/.git/**,**/.venv/**,**/venv/**,**/virus_total_tool/**,**/.eggs/**,**/licenses/**,**/megalinter-reports/**,**/repo_check_results/**,**/bomber.html"
+JSON_ESLINT_PLUGIN_JSONC_ARGUMENTS: >
+  --ignore-pattern '**/bomber*.json'
+  --ignore-pattern '**/venv/**'
+  --ignore-pattern '**/.eggs/**'
+  --ignore-pattern '**/virus_total_tool/**'
+  --ignore-pattern '**/megalinter-reports/**'
+  --ignore-pattern '**/sbom.json'
+  --ignore-pattern '**/repo_check_results/*.json'
+JSON_PRETTIER_FILTER_REGEX_EXCLUDE: "(sbom.json|bomber)"
+REPOSITORY_CHECKOV_ARGUMENTS: >
+  --skip-path venv
+  --skip-path .eggs
+  --skip-path licenses
+  --skip-path virus_total_tool
+  --skip-check CKV_AZURE_10
+  --skip-framework
+  bitbucket_pipelines
+  circleci_pipelines
+  argo_workflows
+  arm
+  bicep
+  cloudformation
+  github_actions
+  gitlab_ci
+  kustomize
+  openapi
+  sca_package
+  sca_image
+  secrets
+  serverless
+SPELL_MISSPELL_FILTER_REGEX_EXCLUDE: 'sbom\.json'
+ANSIBLE_ANSIBLE_LINT_ARGUMENTS: >
+  -r ndaal_hardening_debian11/roles
+SPELL_LYCHEE_ARGUMENTS: >
+  --exclude-mail
+  --require-https
+  --accept 403
+  --exclude "https://.*ndaal.eu/sitemap.xml"
+  --exclude "https://[a-zA-Z0-9_-]*[^.][a-zA-Z]*/"
+  --exclude "https://gitlab.com/.*/settings/integrations"
+  --exclude-path sbom.json
+REPOSITORY_KICS_ARGUMENTS: >
+  --disable-secrets
+REPOSITORY_SEMGREP_ARGUMENTS: >
+  --config auto
