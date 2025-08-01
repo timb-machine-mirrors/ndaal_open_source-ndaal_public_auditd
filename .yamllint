@@ -3,6 +3,18 @@
 # .yamllint
 #
 # YAML 1.2 conformity
+---
+yaml-files:
+    - "*.yaml"
+    - "*.yml"
+    - ".yamllint"
+
+ignore: |
+    venv/
+    virus_total_tool/
+    vt_check/
+    .mega-linter.yml
+    merged-mega-linter.yml
 
 rules:
   truthy:
