@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG, Cologne
+# .yamllint
+#
 # YAML 1.2 conformity
+
 rules:
   truthy:
     allowed-values: ["true", "True", "TRUE", "false", "False", "FALSE"]

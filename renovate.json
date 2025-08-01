@@ -1,0 +1,11 @@
+{
+  "schedule": ["after 10pm every weekday", "before 5am every weekday", "every weekend"],
+  "packageRules": [
+    {
+      "description": "Auto-merge all devDependencies except majors",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    }
+  ]
+}

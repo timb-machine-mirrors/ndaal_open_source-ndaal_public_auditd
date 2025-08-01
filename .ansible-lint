@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG, Cologne
 # .ansible-lint
 ---
 # Use the production profile for the most comprehensive linting

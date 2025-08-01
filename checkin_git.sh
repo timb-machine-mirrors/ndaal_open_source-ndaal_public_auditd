@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 #
+# SPDX-License-Identifier: Apache-2.0
+#
 # Author: Pierre Gronau <Pierre.Gronau@ndaal.eu>
 # Copyright 2025
 # License: All content is licensed under the terms of the <Apache 2.0>
@@ -101,13 +103,8 @@
 # - No elevation of privileges required
 #
 # Dependencies:
-# Required: git, git-lfs, wget, curl, tokei, tree, sha512sum
-# Framework-specific: ansible-lint, checkov, hadolint, scorecard
-# Optional: parallel (for performance optimization), podman/docker (for container scanning)
-#
-# Usage:
-# ./script_name.sh
-# No command line arguments required - configuration is handled via environment variables
+# Required: git, git-lfs, wget, curl, tokei, tree, shasum, sha512sum, sha3sum
+# Framework-specific: ansible-lint, checkov, hadolint, scorecard, yamllint
 #
 # Enable strict mode
 set -o errexit  # Exit on error
@@ -125,7 +122,7 @@ SCRIPT_NAME="$(basename "${0}")"
 readonly SCRIPT_NAME
 printf "Info: Current SCRIPT_NAME: %s\n" "${SCRIPT_NAME}"
 
-SCRIPT_PATH="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
+SCRIPT_PATH="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" > /dev/null 2>&1 && pwd -P)"
 readonly SCRIPT_PATH
 printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
 
@@ -133,88 +130,238 @@ SCRIPT_PATH_WITH_NAME="${SCRIPT_PATH}/${SCRIPT_NAME}"
 readonly SCRIPT_PATH_WITH_NAME
 printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
+# Initialize global variables for command line options
+CUSTOM_COMMIT_MESSAGE=""
+VERBOSE_MODE="false"
+
+VERSION="0.6.117"
+readonly VERSION
+printf "Info: Current VERSION: %s\n" "${VERSION}"
+
+# Function to display help
+show_help() {
+    cat << EOF
+Usage: ${SCRIPT_NAME} [OPTIONS]
+
+DESCRIPTION:
+    Comprehensive repository management, security analysis, and automation script
+    for development projects. Streamlines DevOps workflows by automating security 
+    scanning, code quality checks, infrastructure validation, and repository 
+    maintenance tasks.
+
+OPTIONS:
+    -h, --help              Show this help message and exit
+    -V, --version           Show version information and exit
+    -c, --commit MESSAGE    Use custom commit message instead of default automated message
+    -v, --verbose           Enable verbose mode (detailed debug output)
+
+EXAMPLES:
+    ${SCRIPT_NAME}                              # Run with default settings
+    ${SCRIPT_NAME} --verbose                    # Run with detailed debug output
+    ${SCRIPT_NAME} -c "feat: add new feature"   # Run with custom commit message
+    ${SCRIPT_NAME} --commit "fix: resolve bug" --verbose  # Custom commit with verbose output
+
+FEATURES:
+    • Repository Management & Git Operations with Git LFS support
+    • Security Analysis & Compliance (Checkov, ansible-lint, Hadolint)
+    • Code Quality & Standards (Shellcheck, shfmt, yamllint)
+    • Infrastructure-as-Code Support (Ansible, Terraform, OpenTofu, Pulumi)
+    • SBOM Generation and Vulnerability Scanning
+    • OpenSSF Scorecard Security Assessment
+    • Automated Documentation Generation
+
+DEPENDENCIES:
+    Required: git, git-lfs, wget, curl, tokei, tree, sha512sum, sha3sum
+    Security: ansible-lint, checkov, hadolint, scorecard
+    Optional: parallel (for performance optimization)
+
+AUTHOR:
+    Pierre Gronau <Pierre.Gronau@ndaal.eu>
+
+LICENSE:
+    Apache 2.0
+
+EOF
+}
+
+# Function to display version
+show_version() {
+    printf "%s version %s\n" "${SCRIPT_NAME}" "${VERSION}"
+    printf "Copyright 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG\n"
+    printf "Licensed under the Apache License, Version 2.0\n"
+    printf "\nPlatform: %s\n" "$(uname -s)"
+    printf "Bash version: %s\n" "${BASH_VERSION}"
+
+    # Show dependency status
+    printf "\nDependency Status:\n"
+    local deps=("git" "git-lfs" "wget" "curl" "tokei" "tree" "sha512sum" "sha3sum")
+    for dep in "${deps[@]}"; do
+        if command -v "${dep}" > /dev/null 2>&1; then
+            printf "  ✓ %s: Available\n" "${dep}"
+        else
+            printf "  ✗ %s: Missing\n" "${dep}"
+        fi
+    done
+
+    local optional_deps=("ansible-lint" "checkov" "hadolint" "scorecard" "parallel" "yamllint")
+    printf "\nOptional Dependencies:\n"
+    for dep in "${optional_deps[@]}"; do
+        if command -v "${dep}" > /dev/null 2>&1; then
+            printf "  ✓ %s: Available\n" "${dep}"
+        else
+            printf "  - %s: Not installed\n" "${dep}"
+        fi
+    done
+}
+
+# Parse command line arguments
+parse_arguments() {
+    while [[ $# -gt 0 ]]; do
+        case $1 in
+        -h | --help)
+            show_help
+            exit 0
+            ;;
+        -V | --version)
+            show_version
+            exit 0
+            ;;
+        -c | --commit)
+            if [[ -n "${2:-}" ]] && [[ "${2}" != -* ]]; then
+                CUSTOM_COMMIT_MESSAGE="${2}"
+                printf "Info: Using custom commit message: %s\n" "${CUSTOM_COMMIT_MESSAGE}"
+                shift 2
+            else
+                printf "Error: --commit requires a commit message argument\n" >&2
+                printf "Info: Usage: %s --commit \"your commit message\"\n" "${SCRIPT_NAME}" >&2
+                exit 1
+            fi
+            ;;
+        -v | --verbose)
+            VERBOSE_MODE="true"
+            printf "Info: Verbose mode enabled\n"
+            set -o xtrace # Enable detailed debug output
+            shift
+            ;;
+        -\?*)
+            printf 'Warning: Unknown option (ignored): %s\n' "$1" >&2
+            shift
+            ;;
+        *)
+            printf "Error: Unknown option: %s\n" "${1}" >&2
+            printf "Info: Use --help for usage information.\n" >&2
+            exit 1
+            ;;
+        esac
+    done
+}
+
+# Parse command line arguments
+parse_arguments "$@"
+
+# Print configuration summary
+printf "\nInfo: Configuration Summary:\n"
+printf "Info: Script Version: %s\n" "${VERSION}"
+printf "Info: Verbose Mode: %s\n" "${VERBOSE_MODE}"
+printf "Info: Custom Commit Message: %s\n" "${CUSTOM_COMMIT_MESSAGE:-"(using default)"}"
+printf "\n"
+
 # Enhanced error trapping function with more context and LFS-specific handling
 # shellcheck disable=SC2317
 error_handler() {
-	local line_number="${1}"
-	local error_code="${2}"
-	local last_command="${BASH_COMMAND}"
-	local timestamp
-	timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+    local line_number
+    line_number="${1}"
 
-	# Map error codes to specific messages
-	case "${error_code}" in
-	1) error_message="General errors" ;;
-	2) error_message="Misuse of shell builtins" ;;
-	126) error_message="Command invoked cannot execute" ;;
-	127) error_message="Command not found" ;;
-	128) error_message="Invalid argument to exit" ;;
-	130) error_message="Script terminated by Control-C (SIGINT signal)" ;;
-	255) error_message="Exit status out of range" ;;
-	*)
-		if ((error_code >= 128)); then
-			signal_number=$((error_code - 128))
-			error_message="Fatal error signal ${signal_number} terminated the command"
-		else
-			error_message="Unknown error"
-		fi
-		;;
-	esac
+    local error_code
+    error_code="${2}"
 
-	# Display error with more context
-	printf "[%s] ERROR: %s occurred in %s at line %s (error code: %s)\n" \
-		"${timestamp}" "${error_message}" "${SCRIPT_NAME}" "${line_number}" "${error_code}"
-	printf "[%s] ERROR: Failed command: %s\n" "${timestamp}" "${last_command}"
+    local last_command
+    last_command="${BASH_COMMAND}"
 
-	# Check for LFS-related errors
-	if [[ "${error_code}" -eq 128 && "${last_command}" == *"lfs"* ]]; then
-		printf "[%s] LFS-specific error detected, attempting recovery...\n" "${timestamp}"
+    local error_message
 
-		# Try basic LFS recovery
-		git lfs install --force 2>/dev/null || true
-		git lfs pull 2>/dev/null || true
+    local signal_number
 
-		printf "[%s] LFS recovery attempt completed\n" "${timestamp}"
-	fi
+    local timestamp
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
 
-	# Call cleanup function on error
-	cleanup
+    # Map error codes to specific messages
+    case "${error_code}" in
+    1) error_message="General errors" ;;
+    2) error_message="Misuse of shell builtins" ;;
+    126) error_message="Command invoked cannot execute" ;;
+    127) error_message="Command not found" ;;
+    128) error_message="Invalid argument to exit" ;;
+    130) error_message="Script terminated by Control-C (SIGINT signal)" ;;
+    255) error_message="Exit status out of range" ;;
+    *)
+        if ((error_code >= 128)); then
+            signal_number=$((error_code - 128))
+            error_message="Fatal error signal ${signal_number} terminated the command"
+        else
+            error_message="Unknown error"
+        fi
+        ;;
+    esac
 
-	# Success case
-	return 0
+    # Display error with more context
+    printf "[%s] ERROR: %s occurred in %s at line %s (error code: %s)\n" \
+        "${timestamp}" "${error_message}" "${SCRIPT_NAME}" "${line_number}" "${error_code}"
+    printf "[%s] ERROR: Failed command: %s\n" "${timestamp}" "${last_command}"
+
+    # Check for LFS-related errors
+    if [[ "${error_code}" -eq 128 && "${last_command}" == *"lfs"* ]]; then
+        printf "[%s] LFS-specific error detected, attempting recovery...\n" "${timestamp}"
+
+        # Try basic LFS recovery
+        git lfs install --force 2> /dev/null || true
+        git lfs pull 2> /dev/null || true
+
+        printf "[%s] LFS recovery attempt completed\n" "${timestamp}"
+    fi
+
+    # Call cleanup function on error
+    cleanup
+
+    return "${error_code}"
 }
 
 # Set the error trap
-trap 'error_handler "${LINENO}" "$?" "${BASH_COMMAND}"' ERR
+trap 'error_handler "${LINENO}" "$?"' ERR
 
 cleanup() {
-	trap - SIGINT SIGTERM SIGHUP ERR EXIT
-	printf "%b\n" "\nInfo: Cleanup is running ...\n"
-	# Additional cleanup tasks can be added here if needed
-	rm -f -v ./*.tmp 2>/dev/null || true
-	printf "%b\n" "\nInfo: Cleanup finished ...\n"
-
-	# Success case
-	return 0
+    printf "\nInfo: Cleanup is running ...\n"
+    # Additional cleanup tasks can be added here if needed
+    shopt -s nullglob
+    rm -f -v ./*.tmp 2> /dev/null || true
+    shopt -u nullglob
+    printf "Info: Cleanup finished ...\n"
+    return 0
 }
 
 trap cleanup SIGINT SIGTERM SIGHUP EXIT
 
 # Function to detect operating system and set home directory
 detect_os() {
-	if [[ "$(uname)" == "Darwin" ]]; then
-		HOMEDIR="Users"
-	elif [[ "$(uname)" == "Linux" ]]; then
-		HOMEDIR="home"
-	else
-		printf "Error: Unsupported operating system: %s\n" "$(uname)"
-		exit 1
-	fi
-	readonly HOMEDIR
-	printf "Info: Current HOMEDIR: %s\n" "${HOMEDIR}"
+    local os_type
+    local home_dir
 
-	# Success case
-	return 0
+    os_type="$(uname)"
+
+    if [[ "${os_type}" == "Darwin" ]]; then
+        home_dir="Users"
+    elif [[ "${os_type}" == "Linux" ]]; then
+        home_dir="home"
+    else
+        printf "Error: Unsupported operating system: %s\n" "${os_type}"
+        exit 1
+    fi
+
+    readonly HOMEDIR="${home_dir}"
+    printf "Info: Current HOMEDIR: %s\n" "${HOMEDIR}"
+
+    # Success case
+    return 0
 }
 
 detect_os
@@ -233,9 +380,9 @@ case "${OS}" in
 Linux*) SED_CMD='sed -i' ;;
 Darwin*) SED_CMD='sed -i ""' ;; # macOS requires empty backup extension
 *)
-	printf 'Warning: Unsupported OS: %s\n' "${OS}"
-	exit 1
-	;;
+    printf 'Warning: Unsupported OS: %s\n' "${OS}"
+    exit 1
+    ;;
 esac
 readonly SED_CMD
 printf "Info: Current SED_CMD: %s\n" "${SED_CMD}"
@@ -244,19 +391,25 @@ DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
 printf "Info: Current date: %s\n" "${DIRDATE}"
 
-VERSION="0.5.89"
-readonly VERSION
-printf "Info: Current VERSION: %s\n" "${VERSION}"
-
 DESTINATION="${SCRIPT_PATH}/"
 printf "Info: Destination Directory: %s\n" "${DESTINATION}"
 
-EXECUTIONPATH="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
+EXECUTIONPATH="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" > /dev/null 2>&1 && pwd -P)"
 printf "Info: Current EXECUTIONPATH: %s\n" "${EXECUTIONPATH}"
 
 # Define the path to the SBOM creation script
 SBOM_CREATE="/${HOMEDIR}/${USERSCRIPT}/repos/ndaal_public_sbom_creation_vulnerabilties_scan_with_bash/create_sbom_and_check_for_vulnerabilities.sh"
 printf "Info: Current SBOM_CREATE: %s\n" "${SBOM_CREATE}"
+
+# License information for creating files
+DEFAULT_LICENSE="Apache-2.0"
+readonly DEFAULT_LICENSE
+printf "Info: Current DEFAULT_LICENSE: %s\n" "${DEFAULT_LICENSE}"
+
+# License information for creating files
+DEFAULT_LICENSE_COPYRIGHT_TEXT="2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG, Cologne"
+readonly DEFAULT_LICENSE_COPYRIGHT_TEXT
+printf "Info: Current DEFAULT_LICENSE_COPYRIGHT_TEXT: %s\n" "${DEFAULT_LICENSE_COPYRIGHT_TEXT}"
 
 SCAN_RESULTS_FILES_REMOVE=1
 readonly SCAN_RESULTS_FILES_REMOVE
@@ -298,9 +451,25 @@ REMOVE_EXISTING_GITATTRIBUTES="true"
 readonly REMOVE_EXISTING_GITATTRIBUTES
 printf "Info: Current REMOVE_EXISTING_GITATTRIBUTES: %s\n" "${REMOVE_EXISTING_GITATTRIBUTES}"
 
+CREATE_GITATTRIBUTES="true"
+readonly CREATE_GITATTRIBUTES
+printf "Info: Current CREATE_GITATTRIBUTES: %s\n" "${CREATE_GITATTRIBUTES}"
+
 USE_GITATTRIBUTES="true"
 readonly USE_GITATTRIBUTES
 printf "Info: Current USE_GITATTRIBUTES: %s\n" "${USE_GITATTRIBUTES}"
+
+REMOVE_PRE_COMMIT_CONFIG_YAML="true"
+readonly REMOVE_PRE_COMMIT_CONFIG_YAML
+printf "Info: Current REMOVE_PRE_COMMIT_CONFIG_YAML: %s\n" "${REMOVE_PRE_COMMIT_CONFIG_YAML}"
+
+CREATE_PRE_COMMIT_CONFIG_YAML="true"
+readonly CREATE_PRE_COMMIT_CONFIG_YAML
+printf "Info: Current CREATE_PRE_COMMIT_CONFIG_YAML: %s\n" "${CREATE_PRE_COMMIT_CONFIG_YAML}"
+
+USE_PRE_COMMIT_CONFIG_YAML="true"
+readonly USE_PRE_COMMIT_CONFIG_YAML
+printf "Info: Current USE_PRE_COMMIT_CONFIG_YAML: %s\n" "${USE_PRE_COMMIT_CONFIG_YAML}"
 
 KEEP_EXISTING_ANSIBLE_CFG="true"
 readonly KEEP_EXISTING_ANSIBLE_CFG
@@ -326,23 +495,23 @@ USE_ANSIBLE_LINT="true"
 readonly USE_ANSIBLE_LINT
 printf "Info: Current USE_ANSIBLE_LINT: %s\n" "${USE_ANSIBLE_LINT}"
 
-USE_TERRAFORM_GITIGNORE=0
+USE_TERRAFORM_GITIGNORE="true"
 readonly USE_TERRAFORM_GITIGNORE
 printf "Info: Current USE_TERRAFORM_GITIGNORE: %s\n" "${USE_TERRAFORM_GITIGNORE}"
 
-USE_OPENTOFU_GITIGNORE=0
+USE_OPENTOFU_GITIGNORE="true"
 readonly USE_OPENTOFU_GITIGNORE
 printf "Info: Current USE_OPENTOFU_GITIGNORE: %s\n" "${USE_OPENTOFU_GITIGNORE}"
 
-USE_PULUMI_GITIGNORE=0
+USE_PULUMI_GITIGNORE="true"
 readonly USE_PULUMI_GITIGNORE
 printf "Info: Current USE_PULUMI_GITIGNORE: %s\n" "${USE_PULUMI_GITIGNORE}"
 
-USE_SHELLCHECK=0
+USE_SHELLCHECK="true"
 readonly USE_SHELLCHECK
 printf "Info: Current USE_SHELLCHECK: %s\n" "${USE_SHELLCHECK}"
 
-USE_SHFMT=1
+USE_SHFMT="true"
 readonly USE_SHFMT
 printf "Info: Current USE_SHFMT: %s\n" "${USE_SHFMT}"
 
@@ -350,11 +519,7 @@ INSTALL_GIT_LFS=1
 readonly INSTALL_GIT_LFS
 printf "Info: Current INSTALL_GIT_LFS: %s\n" "${INSTALL_GIT_LFS}"
 
-DEFAULT_LICENSE="Apache-2.0"
-readonly DEFAULT_LICENSE
-printf "Info: Current DEFAULT_LICENSE: %s\n" "${DEFAULT_LICENSE}"
-
-ADD_SPDX_LICENSE_HEADER=1
+ADD_SPDX_LICENSE_HEADER="true"
 readonly ADD_SPDX_LICENSE_HEADER
 printf "Info: Current ADD_SPDX_LICENSE_HEADER: %s\n" "${ADD_SPDX_LICENSE_HEADER}"
 
@@ -417,6 +582,70 @@ printf "Info: Current REMOVE_YAMLLINT: %s\n" "${REMOVE_YAMLLINT}"
 CREATE_YAMLLINT="true"
 readonly CREATE_YAMLLINT
 printf "Info: Current CREATE_YAMLLINT: %s\n" "${CREATE_YAMLLINT}"
+
+USE_YAMLLINT="true"
+readonly USE_YAMLLINT
+printf "Info: Current USE_YAMLLINT: %s\n" "${USE_YAMLLINT}"
+
+USE_YAMLLINT_STRICT="true"
+readonly USE_YAMLLINT_STRICT
+printf "Info: Current USE_YAMLLINT_STRICT: %s\n" "${USE_YAMLLINT_STRICT}"
+
+REMOVE_TERRAFORMRC="true"
+readonly REMOVE_TERRAFORMRC
+printf "Info: Current REMOVE_TERRAFORMRC: %s\n" "${REMOVE_TERRAFORMRC}"
+
+CREATE_TERRAFORMRC="true"
+readonly CREATE_TERRAFORMRC
+printf "Info: Current CREATE_TERRAFORMRC: %s\n" "${CREATE_TERRAFORMRC}"
+
+REMOVE_TERRAFORM_OVERRIDE="true"
+readonly REMOVE_TERRAFORM_OVERRIDE
+printf "Info: Current REMOVE_TERRAFORM_OVERRIDE: %s\n" "${REMOVE_TERRAFORM_OVERRIDE}"
+
+REMOVE_OPENTOFURC="true"
+readonly REMOVE_OPENTOFURC
+printf "Info: Current REMOVE_OPENTOFURC: %s\n" "${REMOVE_OPENTOFURC}"
+
+CREATE_OPENTOFURC="true"
+readonly CREATE_OPENTOFURC
+printf "Info: Current CREATE_OPENTOFURC: %s\n" "${CREATE_OPENTOFURC}"
+
+REMOVE_OPENTOFU_OVERRIDE="true"
+readonly REMOVE_OPENTOFU_OVERRIDE
+printf "Info: Current REMOVE_OPENTOFU_OVERRIDE: %s\n" "${REMOVE_OPENTOFU_OVERRIDE}"
+
+REMOVE_RENOVATE_JSON="true"
+readonly REMOVE_RENOVATE_JSON
+printf "Info: Current REMOVE_RENOVATE_JSON: %s\n" "${REMOVE_RENOVATE_JSON}"
+
+CREATE_RENOVATE_JSON="true"
+readonly CREATE_RENOVATE_JSON
+printf "Info: Current CREATE_RENOVATE_JSON: %s\n" "${CREATE_RENOVATE_JSON}"
+
+USE_RENOVATE_JSON="true"
+readonly USE_RENOVATE_JSON
+printf "Info: Current USE_RENOVATE_JSON: %s\n" "${USE_RENOVATE_JSON}"
+
+REMOVE_RENOVATE_JSON_LICENSE="true"
+readonly REMOVE_RENOVATE_JSON_LICENSE
+printf "Info: Current REMOVE_RENOVATE_JSON_LICENSE: %s\n" "${REMOVE_RENOVATE_JSON_LICENSE}"
+
+CREATE_RENOVATE_JSON_LICENSE="true"
+readonly CREATE_RENOVATE_JSON_LICENSE
+printf "Info: Current CREATE_RENOVATE_JSON_LICENSE: %s\n" "${CREATE_RENOVATE_JSON_LICENSE}"
+
+USE_RENOVATE_JSON_LICENSE="true"
+readonly USE_RENOVATE_JSON_LICENSE
+printf "Info: Current USE_RENOVATE_JSON_LICENSE: %s\n" "${USE_RENOVATE_JSON_LICENSE}"
+
+DO_GIT_PUSH_VERBOSE_FORCE="false"
+readonly DO_GIT_PUSH_VERBOSE_FORCE
+printf "Info: Current DO_GIT_PUSH_VERBOSE_FORCE: %s\n" "${DO_GIT_PUSH_VERBOSE_FORCE}"
+
+EXECUTE_GIT_SCRIPTS="true"
+readonly EXECUTE_GIT_SCRIPTS
+printf "Info: Current EXECUTE_GIT_SCRIPTS: %s\n" "${EXECUTE_GIT_SCRIPTS}"
 
 CREATE_CHECKSUM_B2SUM="true"
 ##readonly CREATE_CHECKSUM_B2SUM
@@ -508,11 +737,11 @@ validate_and_source() {
     local actual_checksum
     local checksum_line
     local checksum_filename
-    
+
     # Assign variables
     script_path="${1}"
     script_name="$(basename "${script_path}")"
-    max_size="1048576"  # 1MB limit
+    max_size="1048576" # 1MB limit
     file_size="0"
     first_line=""
     checksum_file="${script_path}.sha3-512"
@@ -521,69 +750,70 @@ validate_and_source() {
     actual_checksum=""
     checksum_line=""
     checksum_filename=""
-    
+
     # 1. Check if path is provided
     if [ -z "${script_path}" ]; then
         printf "Error: No script path provided\n" >&2
         return 1
     fi
-    
+
     # 2. Check if file exists
     if [ ! -e "${script_path}" ]; then
         printf "Warning: %s not found - continuing without it\n" "${script_name}"
         return 0
     fi
-    
+
     # 3. Check if it's a regular file (not directory, symlink, etc.)
     if [ ! -f "${script_path}" ]; then
         printf "Warning: %s is not a regular file - skipping\n" "${script_name}" >&2
         return 0
     fi
-    
+
     # 4. Check if file is readable
     if [ ! -r "${script_path}" ]; then
         printf "Warning: %s is not readable - skipping\n" "${script_name}" >&2
         return 0
     fi
-    
+
     # 5. Check if file is empty
     if [ ! -s "${script_path}" ]; then
         printf "Warning: %s is empty - skipping\n" "${script_name}" >&2
         return 0
     fi
-    
+
     # 6. Check file size (prevent sourcing extremely large files)
-    if command -v stat >/dev/null 2>&1; then
+    if command -v "stat" > /dev/null 2>&1; then
         # Linux/GNU stat
-        file_size="$(stat -c%s "${script_path}" 2>/dev/null)" || 
-        # macOS/BSD stat  
-        file_size="$(stat -f%z "${script_path}" 2>/dev/null)" || file_size="0"
-        
+        file_size="$(stat -c%s "${script_path}" 2> /dev/null)" \
+            ||
+            # macOS/BSD stat
+            file_size="$(stat -f%z "${script_path}" 2> /dev/null)" || file_size="0"
+
         if [ "${file_size}" -gt "${max_size}" ]; then
             printf "Warning: %s is too large (%d bytes) - skipping\n" "${script_name}" "${file_size}" >&2
             return 0
         fi
     fi
-    
+
     # 7. Path traversal protection
     case "${script_path}" in
-        *../*|*/../*|../*|*/..)
-            printf "Warning: %s contains unsafe path components - skipping\n" "${script_name}" >&2
-            return 0
-            ;;
+    *../* | */../* | ../* | */..)
+        printf "Warning: %s contains unsafe path components - skipping\n" "${script_name}" >&2
+        return 0
+        ;;
     esac
-    
+
     # 8. SHA3-512 checksum validation
     if [ -f "${checksum_file}" ] && [ -r "${checksum_file}" ]; then
         printf "Found checksum file: %s\n" "$(basename "${checksum_file}")"
-        
+
         # Check if sha3sum command is available
-        if ! command -v sha3sum >/dev/null 2>&1; then
+        if ! command -v "sha3sum" > /dev/null 2>&1; then
             printf "Warning: sha3sum command not available - skipping checksum validation\n" >&2
         else
             # Read the expected checksum from the .sha3-512 file
-            checksum_line="$(head -n1 "${checksum_file}" 2>/dev/null)"
-            
+            checksum_line="$(head -n1 "${checksum_file}" 2> /dev/null)"
+
             if [ -z "${checksum_line}" ]; then
                 printf "Warning: Checksum file %s is empty - skipping validation\n" "$(basename "${checksum_file}")" >&2
             else
@@ -591,7 +821,7 @@ validate_and_source() {
                 # Format should be: "checksum  filename" or "checksum *filename"
                 expected_checksum="$(printf "%s" "${checksum_line}" | cut -d' ' -f1)"
                 checksum_filename="$(printf "%s" "${checksum_line}" | cut -d' ' -f2- | sed 's/^\*//g')"
-                
+
                 # Validate checksum format (SHA3-512 should be 128 hex characters)
                 if [ "${#expected_checksum}" -ne 128 ]; then
                     printf "Warning: Invalid SHA3-512 checksum format in %s - skipping validation\n" "$(basename "${checksum_file}")" >&2
@@ -600,8 +830,8 @@ validate_and_source() {
                 else
                     # Calculate actual checksum
                     printf "Calculating SHA3-512 checksum for %s...\n" "${script_name}"
-                    actual_checksum="$(sha3sum -a 512 "${script_path}" 2>/dev/null | cut -d' ' -f1)"
-                    
+                    actual_checksum="$(sha3sum -a 512 "${script_path}" 2> /dev/null | cut -d' ' -f1)"
+
                     if [ -z "${actual_checksum}" ]; then
                         printf "Warning: Failed to calculate checksum for %s - continuing anyway\n" "${script_name}" >&2
                     elif [ "${expected_checksum}" = "${actual_checksum}" ]; then
@@ -618,230 +848,231 @@ validate_and_source() {
     else
         printf "No checksum file found (%s) - skipping checksum validation\n" "$(basename "${checksum_file}")"
     fi
-    
+
     # 9. Basic shell script validation (check shebang or common patterns)
-    first_line="$(head -n1 "${script_path}" 2>/dev/null)"
+    first_line="$(head -n1 "${script_path}" 2> /dev/null)"
     case "${first_line}" in
-        \#!/bin/sh*|\#!/bin/bash*|\#!/usr/bin/env\ bash*|\#!/usr/bin/env\ sh*)
-            # Valid shell script shebang
-            ;;
-        \#*)
-            # Other shebang - might not be shell script
-            printf "Warning: %s may not be a shell script - proceeding anyway\n" "${script_name}"
-            ;;
-        *)
-            # No shebang - could still be valid shell script
-            ;;
+    \#!/bin/sh* | \#!/bin/bash* | \#!/usr/bin/env\ bash* | \#!/usr/bin/env\ sh*)
+        # Valid shell script shebang
+        ;;
+    \#*)
+        # Other shebang - might not be shell script
+        printf "Warning: %s may not be a shell script - proceeding anyway\n" "${script_name}"
+        ;;
+    *)
+        # No shebang - could still be valid shell script
+        ;;
     esac
-    
+
     # 10. Check for common dangerous patterns (basic security)
-    if grep -q -E "(rm\s+-rf|>\s*/dev/|curl.*\|.*sh|wget.*\|.*sh)" "${script_path}" 2>/dev/null; then
+    if grep -q -E "(rm\s+-rf|>\s*/dev/|curl.*\|.*sh|wget.*\|.*sh)" "${script_path}" 2> /dev/null; then
         printf "Warning: %s contains potentially dangerous commands - review before sourcing\n" "${script_name}" >&2
         # Uncomment next line if you want to skip dangerous scripts
         # return 0
     fi
-    
+
     # 11. Attempt to source the file
     printf "Attempting to source %s...\n" "${script_name}"
-    if source "${script_path}" 2>/dev/null; then
+    if source "${script_path}" 2> /dev/null; then
         printf "Successfully sourced %s\n" "${script_name}"
         return 0
     else
         printf "Warning: Error occurred while sourcing %s - continuing\n" "${script_name}" >&2
-        return 0  # Continue execution even on source failure
+        return 0 # Continue execution even on source failure
     fi
 }
 
 # Function to create backup of checkin_git.sh script
 Function_Create_Backup_Checkin_Git() {
-	local script_path
-	script_path="${1:-${SCRIPT_PATH}}"
-	local source_script
-	source_script="${script_path}/checkin_git.sh"
+    local script_path
+    script_path="${1:-${SCRIPT_PATH}}"
+    local source_script
+    source_script="${script_path}/checkin_git.sh"
 
-	# Validate that script_path is set
-	if [[ -z "${script_path}" ]]; then
-		printf "Error: Script path not provided and SCRIPT_PATH not set.\n" >&2
-		return 1
-	fi
+    # Validate that script_path is set
+    if [[ -z "${script_path}" ]]; then
+        printf "Error: Script path not provided and SCRIPT_PATH not set.\n" >&2
+        return 1
+    fi
 
-	# Check if CREATE_BACKUP_CHECKIN_GIT_SH is set to true
-	if [[ "${CREATE_BACKUP_CHECKIN_GIT_SH}" != "true" ]]; then
-		printf "Info: Checkin git script backup is disabled (CREATE_BACKUP_CHECKIN_GIT_SH != true)\n"
-		return 0
-	fi
+    # Check if CREATE_BACKUP_CHECKIN_GIT_SH is set to true
+    if [[ "${CREATE_BACKUP_CHECKIN_GIT_SH}" != "true" ]]; then
+        printf "Info: Checkin git script backup is disabled (CREATE_BACKUP_CHECKIN_GIT_SH != true)\n"
+        return 0
+    fi
 
-	printf "Info: Starting checkin_git.sh backup process...\n"
+    printf "Info: Starting checkin_git.sh backup process...\n"
 
-	# Check if source script exists
-	if [[ ! -f "${source_script}" ]]; then
-		printf "Error: Source script not found: %s\n" "${source_script}" >&2
-		return 1
-	fi
+    # Check if source script exists
+    if [[ ! -f "${source_script}" ]]; then
+        printf "Error: Source script not found: %s\n" "${source_script}" >&2
+        return 1
+    fi
 
-	# Check if source script is readable
-	if [[ ! -r "${source_script}" ]]; then
-		printf "Error: Source script is not readable: %s\n" "${source_script}" >&2
-		return 1
-	fi
+    # Check if source script is readable
+    if [[ ! -r "${source_script}" ]]; then
+        printf "Error: Source script is not readable: %s\n" "${source_script}" >&2
+        return 1
+    fi
 
-	# Generate timestamp
-	local timestamp
-	timestamp="$(date "+%Y-%m-%dT%H:%M:%S")" || {
-		printf "Error: Failed to generate timestamp.\n" >&2
-		return 1
-	}
+    # Generate timestamp
+    local timestamp
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")" || {
+        printf "Error: Failed to generate timestamp.\n" >&2
+        return 1
+    }
 
-	# Define backup filename
-	local backup_script="${script_path}/checkin_git_${timestamp}.sh.backup"
+    # Define backup filename
+    local backup_script
+    backup_script="${script_path}/checkin_git_${timestamp}.sh.backup"
 
-	printf "Info: Creating backup of %s\n" "${source_script}"
-	printf "Info: Backup will be saved as: %s\n" "${backup_script}"
+    printf "Info: Creating backup of %s\n" "${source_script}"
+    printf "Info: Backup will be saved as: %s\n" "${backup_script}"
 
-	# Create backup with copy preserving attributes
-	if cp -f -p -v "${source_script}" "${backup_script}"; then
-		printf "Info: Successfully created backup: %s\n" "${backup_script}"
+    # Create backup with copy preserving attributes
+    if cp -f -p -v "${source_script}" "${backup_script}"; then
+        printf "Info: Successfully created backup: %s\n" "${backup_script}"
 
-		# Verify backup was created and has content
-		if [[ -f "${backup_script}" ]] && [[ -s "${backup_script}" ]]; then
-			local source_size backup_size
-			if command -v "wc" >/dev/null 2>&1; then
-				source_size=$(wc -c <"${source_script}" 2>/dev/null || echo "unknown")
-				backup_size=$(wc -c <"${backup_script}" 2>/dev/null || echo "unknown")
-				printf "Info: Source size: %s bytes, Backup size: %s bytes\n" "${source_size}" "${backup_size}"
+        # Verify backup was created and has content
+        if [[ -f "${backup_script}" ]] && [[ -s "${backup_script}" ]]; then
+            local source_size backup_size
+            if command -v "wc" > /dev/null 2>&1; then
+                source_size=$(wc -c < "${source_script}" 2> /dev/null || echo "unknown")
+                backup_size=$(wc -c < "${backup_script}" 2> /dev/null || echo "unknown")
+                printf "Info: Source size: %s bytes, Backup size: %s bytes\n" "${source_size}" "${backup_size}"
 
-				# Verify sizes match
-				if [[ "${source_size}" != "unknown" ]] && [[ "${backup_size}" != "unknown" ]] && [[ "${source_size}" == "${backup_size}" ]]; then
-					printf "Info: Backup verification successful - sizes match\n"
-				elif [[ "${source_size}" != "unknown" ]] && [[ "${backup_size}" != "unknown" ]]; then
-					printf "Warning: Backup size mismatch - source: %s, backup: %s\n" "${source_size}" "${backup_size}" >&2
-				fi
-			fi
+                # Verify sizes match
+                if [[ "${source_size}" != "unknown" ]] && [[ "${backup_size}" != "unknown" ]] && [[ "${source_size}" == "${backup_size}" ]]; then
+                    printf "Info: Backup verification successful - sizes match\n"
+                elif [[ "${source_size}" != "unknown" ]] && [[ "${backup_size}" != "unknown" ]]; then
+                    printf "Warning: Backup size mismatch - source: %s, backup: %s\n" "${source_size}" "${backup_size}" >&2
+                fi
+            fi
 
-			# Show backup file permissions
-			if command -v "ls" >/dev/null 2>&1; then
-				printf "Info: Backup file details:\n"
-				ls -la "${backup_script}" || printf "Warning: Could not display backup file details.\n" >&2
-			fi
-		else
-			printf "Error: Backup file was not created or is empty: %s\n" "${backup_script}" >&2
-			return 1
-		fi
-	else
-		printf "Error: Failed to create backup of %s\n" "${source_script}" >&2
-		return 1
-	fi
+            # Show backup file permissions
+            if command -v "ls" > /dev/null 2>&1; then
+                printf "Info: Backup file details:\n"
+                ls -la "${backup_script}" || printf "Warning: Could not display backup file details.\n" >&2
+            fi
+        else
+            printf "Error: Backup file was not created or is empty: %s\n" "${backup_script}" >&2
+            return 1
+        fi
+    else
+        printf "Error: Failed to create backup of %s\n" "${source_script}" >&2
+        return 1
+    fi
 
-	printf "Info: Checkin git script backup completed successfully.\n"
+    printf "Info: Checkin git script backup completed successfully.\n"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Function to remove existing backup checkin_git.sh files
 Function_Remove_Existing_Backup_Checkin_Git() {
-	local script_path
-	script_path="${1:-${SCRIPT_PATH}}"
-	local pattern
-	pattern="checkin_git_*.sh*" # Matches both .sh and .sh.backup files
+    local script_path
+    script_path="${1:-${SCRIPT_PATH}}"
+    local pattern
+    pattern="checkin_git_*.sh*" # Matches both .sh and .sh.backup files
 
-	# Validate that script_path is set
-	if [[ -z "${script_path}" ]]; then
-		printf "Error: Script path not provided and SCRIPT_PATH not set.\n" >&2
-		return 1
-	fi
+    # Validate that script_path is set
+    if [[ -z "${script_path}" ]]; then
+        printf "Error: Script path not provided and SCRIPT_PATH not set.\n" >&2
+        return 1
+    fi
 
-	# Check if directory exists
-	if [[ ! -d "${script_path}" ]]; then
-		printf "Error: Script directory does not exist: %s\n" "${script_path}" >&2
-		return 1
-	fi
+    # Check if directory exists
+    if [[ ! -d "${script_path}" ]]; then
+        printf "Error: Script directory does not exist: %s\n" "${script_path}" >&2
+        return 1
+    fi
 
-	# Check if REMOVE_EXISTING_BACKUP_CHECKIN_GIT_SH is set to true
-	if [[ "${REMOVE_EXISTING_BACKUP_CHECKIN_GIT_SH}" != "true" ]]; then
-		printf "Info: Backup checkin git file removal is disabled (REMOVE_EXISTING_BACKUP_CHECKIN_GIT_SH != true)\n"
-		return 0
-	fi
+    # Check if REMOVE_EXISTING_BACKUP_CHECKIN_GIT_SH is set to true
+    if [[ "${REMOVE_EXISTING_BACKUP_CHECKIN_GIT_SH}" != "true" ]]; then
+        printf "Info: Backup checkin git file removal is disabled (REMOVE_EXISTING_BACKUP_CHECKIN_GIT_SH != true)\n"
+        return 0
+    fi
 
-	printf "Info: Starting removal of existing backup checkin_git files...\n"
-	printf "Info: Searching in directory: %s\n" "${script_path}"
-	printf "Info: Pattern: %s\n" "${pattern}"
+    printf "Info: Starting removal of existing backup checkin_git files...\n"
+    printf "Info: Searching in directory: %s\n" "${script_path}"
+    printf "Info: Pattern: %s\n" "${pattern}"
 
-	# Change to script directory to safely use glob patterns
-	local original_pwd="${PWD}"
-	if ! cd "${script_path}"; then
-		printf "Error: Cannot change to directory: %s\n" "${script_path}" >&2
-		return 1
-	fi
+    # Change to script directory to safely use glob patterns
+    local original_pwd="${PWD}"
+    if ! cd "${script_path}"; then
+        printf "Error: Cannot change to directory: %s\n" "${script_path}" >&2
+        return 1
+    fi
 
-	# Find backup files using array to handle spaces in filenames safely
-	local backup_files=()
-	local file_count=0
+    # Find backup files using array to handle spaces in filenames safely
+    local backup_files=()
+    local file_count=0
 
-	# Use nullglob to handle case where no files match
-	shopt -s nullglob
-	backup_files=(${pattern})
-	shopt -u nullglob
+    # Use nullglob to handle case where no files match
+    shopt -s nullglob
+    backup_files=(${pattern})
+    shopt -u nullglob
 
-	file_count=${#backup_files[@]}
+    file_count=${#backup_files[@]}
 
-	if [[ ${file_count} -eq 0 ]]; then
-		printf "Info: No backup checkin_git files found matching pattern: %s\n" "${pattern}"
-		cd "${original_pwd}" || printf "Warning: Could not return to original directory\n" >&2
-		return 0
-	fi
+    if [[ ${file_count} -eq 0 ]]; then
+        printf "Info: No backup checkin_git files found matching pattern: %s\n" "${pattern}"
+        cd "${original_pwd}" || printf "Warning: Could not return to original directory\n" >&2
+        return 0
+    fi
 
-	printf "Info: Found %d backup file(s) to remove:\n" "${file_count}"
+    printf "Info: Found %d backup file(s) to remove:\n" "${file_count}"
 
-	# List files that will be removed
-	local file
-	for file in "${backup_files[@]}"; do
-		if [[ -f "${file}" ]]; then
-			printf "  - %s/%s\n" "${script_path}" "${file}"
-			if command -v "ls" >/dev/null 2>&1; then
-				ls -la "${file}" | awk '{printf "    Size: %s bytes, Modified: %s %s %s\n", $5, $6, $7, $8}'
-			fi
-		fi
-	done
+    # List files that will be removed
+    local file
+    for file in "${backup_files[@]}"; do
+        if [[ -f "${file}" ]]; then
+            printf "  - %s/%s\n" "${script_path}" "${file}"
+            if command -v "ls" > /dev/null 2>&1; then
+                ls -la "${file}" | awk '{printf "    Size: %s bytes, Modified: %s %s %s\n", $5, $6, $7, $8}'
+            fi
+        fi
+    done
 
-	# Remove files with verbose output
-	printf "Info: Removing backup files...\n"
-	local removed_count=0
-	local failed_count=0
+    # Remove files with verbose output
+    printf "Info: Removing backup files...\n"
+    local removed_count=0
+    local failed_count=0
 
-	for file in "${backup_files[@]}"; do
-		if [[ -f "${file}" ]]; then
-			printf "Info: Removing: %s\n" "${file}"
-			if rm -f -v "${file}"; then
-				((removed_count++))
-				printf "Info: Successfully removed: %s\n" "${file}"
-			else
-				((failed_count++))
-				printf "Error: Failed to remove: %s\n" "${file}" >&2
-			fi
-		else
-			printf "Warning: File no longer exists: %s\n" "${file}" >&2
-		fi
-	done
+    for file in "${backup_files[@]}"; do
+        if [[ -f "${file}" ]]; then
+            printf "Info: Removing: %s\n" "${file}"
+            if rm -f -v "${file}"; then
+                ((removed_count++))
+                printf "Info: Successfully removed: %s\n" "${file}"
+            else
+                ((failed_count++))
+                printf "Error: Failed to remove: %s\n" "${file}" >&2
+            fi
+        else
+            printf "Warning: File no longer exists: %s\n" "${file}" >&2
+        fi
+    done
 
-	# Return to original directory
-	cd "${original_pwd}" || {
-		printf "Warning: Could not return to original directory: %s\n" "${original_pwd}" >&2
-	}
+    # Return to original directory
+    cd "${original_pwd}" || {
+        printf "Warning: Could not return to original directory: %s\n" "${original_pwd}" >&2
+    }
 
-	# Report results
-	printf "Info: Removal completed - Removed: %d, Failed: %d, Total found: %d\n" \
-		"${removed_count}" "${failed_count}" "${file_count}"
+    # Report results
+    printf "Info: Removal completed - Removed: %d, Failed: %d, Total found: %d\n" \
+        "${removed_count}" "${failed_count}" "${file_count}"
 
-	if [[ ${failed_count} -gt 0 ]]; then
-		printf "Warning: Some files could not be removed.\n" >&2
-		return 1
-	fi
+    if [[ ${failed_count} -gt 0 ]]; then
+        printf "Warning: Some files could not be removed.\n" >&2
+        return 1
+    fi
 
-	printf "Info: All backup checkin_git files removed successfully.\n"
+    printf "Info: All backup checkin_git files removed successfully.\n"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 Function_Create_Backup_Checkin_Git
@@ -856,8 +1087,8 @@ sourcing_create_checksums_sh() {
         printf "[%s] Info: sourcing_create_checksums_sh is not executed"
         return 0
     fi
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 sourcing_create_checksums_sh
@@ -871,170 +1102,614 @@ check_command() {
     local cmd
     cmd="${1}"
 
-	if ! command -v "${1}" &>/dev/null; then
-		printf "Error: %s is not installed or not in PATH. Please install it and try again.\n" "${1}" >&2
-		return 1
-	fi
+    if ! command -v "${1}" &> /dev/null; then
+        printf "Error: %s is not installed or not in PATH. Please install it and try again.\n" "${1}" >&2
+        return 1
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
+}
+
+# Safe git add and commit function
+safe_git_commit() {
+    local file_path
+    file_path="${1}"
+    local commit_message
+    commit_message="${2:-${CUSTOM_COMMIT_MESSAGE}}"
+
+    # Use default message if no custom message is provided
+    if [[ -z "${commit_message}" ]]; then
+        local timestamp
+        timestamp=$(date "+%Y-%m-%dT%H:%M:%S")
+        commit_message="update: Automated commit at ${timestamp}"
+    fi
+
+    # Check if file exists
+    if [[ ! -f "${file_path}" ]]; then
+        printf "Warning: File does not exist, skipping commit: %s\n" "${file_path}" >&2
+        return 0
+    fi
+
+    # Check if file has content
+    if [[ ! -s "${file_path}" ]]; then
+        printf "Warning: File is empty, skipping commit: %s\n" "${file_path}" >&2
+        return 0
+    fi
+
+    # Try to add the file
+    if ! git add "${file_path}" 2> /dev/null; then
+        printf "Warning: Failed to add file to git: %s\n" "${file_path}" >&2
+        return 0
+    fi
+
+    # Check if there are staged changes
+    if git diff --cached --quiet; then
+        printf "Info: No changes to commit for: %s\n" "${file_path}"
+        return 0
+    fi
+
+    # Try to commit
+    if ! git commit -m "${commit_message}" 2> /dev/null; then
+        printf "Warning: Failed to commit: %s\n" "${commit_message}" >&2
+        return 0
+    fi
+
+    printf "Info: Successfully committed: %s\n" "${file_path}"
+
+    # Success case
+    return 0
+}
+
+remove_pre_commit_config_yaml() {
+    if [[ "${REMOVE_PRE_COMMIT_CONFIG_YAML}" == "true" ]]; then
+        local pre_commit_config_yaml_file
+        pre_commit_config_yaml_file="${SCRIPT_PATH}/.pre-commit-config.yaml"
+        if [[ -f "${pre_commit_config_yaml_file}" ]]; then
+            rm -f -v "${pre_commit_config_yaml_file}"
+            printf "Info: Removed %s\n" "${pre_commit_config_yaml_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${pre_commit_config_yaml_file}"
+        fi
+    fi
+
+    # Success case
+    return 0
+}
+
+remove_renovate_json_license() {
+    if [[ "${REMOVE_RENOVATE_JSON_LICENSE}" == "true" ]]; then
+        local renovate_file
+        renovate_license_file="${SCRIPT_PATH}/renovate.json.license"
+        if [[ -f "${renovate_license_file}" ]]; then
+            rm -f -v "${renovate_license_file}"
+            printf "Info: Removed %s\n" "${renovate_license_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${renovate_license_file}"
+        fi
+        renovate_license_file="${SCRIPT_PATH}/renovate.json5.license"
+        if [[ -f "${renovate_license_file}" ]]; then
+            rm -f -v "${renovate_file}"
+            printf "Info: Removed %s\n" "${renovate_license_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${renovate_license_file}"
+        fi
+        renovate_file="${SCRIPT_PATH}/.renovaterc.license"
+        if [[ -f "${renovate_license_file}" ]]; then
+            rm -f -v "${renovate_license_file}"
+            printf "Info: Removed %s\n" "${renovate_license_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${renovate_license_file}"
+        fi
+    fi
+
+    # Success case
+    return 0
+}
+
+remove_renovate_json() {
+    if [[ "${REMOVE_RENOVATE_JSON}" == "true" ]]; then
+        local renovate_file
+        renovate_file="${SCRIPT_PATH}/renovate.json"
+        if [[ -f "${renovate_file}" ]]; then
+            rm -f -v "${renovate_file}"
+            printf "Info: Removed %s\n" "${renovate_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${renovate_file}"
+        fi
+        renovate_file="${SCRIPT_PATH}/renovate.json5"
+        if [[ -f "${renovate_file}" ]]; then
+            rm -f -v "${renovate_file}"
+            printf "Info: Removed %s\n" "${renovate_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${renovate_file}"
+        fi
+        renovate_file="${SCRIPT_PATH}/.renovaterc"
+        if [[ -f "${renovate_file}" ]]; then
+            rm -f -v "${renovate_file}"
+            printf "Info: Removed %s\n" "${renovate_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${renovate_file}"
+        fi
+    fi
+
+    # Success case
+    return 0
+}
+
+remove_opentofu_override() {
+    if [[ "${REMOVE_OPENTOFU_OVERRIDE}" == "true" ]]; then
+        local opentofu_override_file
+        opentofu_override_file="${SCRIPT_PATH}/override.tf"
+        if [[ -f "${opentofu_override_file}" ]]; then
+            rm -f -v "${opentofu_override_file}"
+            printf "Info: Removed %s\n" "${opentofu_override_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${opentofu_override_file}"
+        fi
+        opentofu_override_file="${SCRIPT_PATH}/override.tf.json"
+        if [[ -f "${opentofu_override_file}" ]]; then
+            rm -f -v "${opentofu_override_file}"
+            printf "Info: Removed %s\n" "${opentofu_override_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${opentofu_override_file}"
+        fi
+    fi
+
+    # Success case
+    return 0
+}
+
+remove_terraform_override() {
+    if [[ "${REMOVE_TERRAFORM_OVERRIDE}" == "true" ]]; then
+        local terraform_override_file
+        terraform_override_file="${SCRIPT_PATH}/override.tofu"
+        if [[ -f "${terraform_override_file}" ]]; then
+            rm -f -v "${terraform_override_file}"
+            printf "Info: Removed %s\n" "${terraform_override_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${terraform_override_file}"
+        fi
+        terraform_override_file="${SCRIPT_PATH}/override.tofu.json"
+        if [[ -f "${terraform_override_file}" ]]; then
+            rm -f -v "${terraform_override_file}"
+            printf "Info: Removed %s\n" "${terraform_override_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${terraform_override_file}"
+        fi
+    fi
+
+    # Success case
+    return 0
+}
+
+remove_opentofurc() {
+    if [[ "${REMOVE_OPENTOFURC}" == "true" ]]; then
+        local opentofurc_file
+        opentofurc_file="${SCRIPT_PATH}/.tofurc"
+        if [[ -f "${opentofurc_file}" ]]; then
+            rm -f -v "${opentofurc_file}"
+            printf "Info: Removed %s\n" "${opentofurc_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${opentofurc_file}"
+        fi
+        opentofurc_file="${SCRIPT_PATH}/tofu.rc"
+        if [[ -f "${opentofurc_file}" ]]; then
+            rm -f -v "${opentofurc_file}"
+            printf "Info: Removed %s\n" "${opentofurc_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${opentofurc_file}"
+        fi
+    fi
+
+    # Success case
+    return 0
+}
+
+remove_terraformrc() {
+    if [[ "${REMOVE_TERRAFORMRC}" == "true" ]]; then
+        local terraformrc_file
+        terraformrc_file="${SCRIPT_PATH}/.terraformrc"
+        if [[ -f "${terraformrc_file}" ]]; then
+            rm -f -v "${terraformrc_file}"
+            printf "Info: Removed %s\n" "${terraformrc_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${terraformrc_file}"
+        fi
+        terraformrc_file="${SCRIPT_PATH}/terraform.rc"
+        if [[ -f "${terraformrc_file}" ]]; then
+            rm -f -v "${terraformrc_file}"
+            printf "Info: Removed %s\n" "${terraformrc_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${terraformrc_file}"
+        fi
+    fi
+
+    # Success case
+    return 0
 }
 
 remove_yamllint() {
-	if [[ "${REMOVE_YAMLLINT}" == "true" ]]; then
-		local yamllint_file
+    if [[ "${REMOVE_YAMLLINT}" == "true" ]]; then
+        local yamllint_file
         yamllint_file="${SCRIPT_PATH}/.yamllint"
-		if [[ -f "${yamllint_file}" ]]; then
-			rm -f -v "${yamllint_file}"
-			printf "Info: Removed %s\n" "${yamllint_file}"
-		else
-			printf "Warning: File %s does not exist\n" "${yamllint_file}"
-		fi
-	fi
+        if [[ -f "${yamllint_file}" ]]; then
+            rm -f -v "${yamllint_file}"
+            printf "Info: Removed %s\n" "${yamllint_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${yamllint_file}"
+        fi
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 remove_gitleaksignore() {
-	if [[ "${REMOVE_GITLEAKSIGNORE}" == "true" ]]; then
-		local gitleaksignore_file
+    if [[ "${REMOVE_GITLEAKSIGNORE}" == "true" ]]; then
+        local gitleaksignore_file
         gitleaksignore_file="${SCRIPT_PATH}/.gitleaksignore"
-		if [[ -f "${gitleaksignore_file}" ]]; then
-			rm -f -v "${gitleaksignore_file}"
-			printf "Info: Removed %s\n" "${gitleaksignore_file}"
-		else
-			printf "Warning: File %s does not exist\n" "${gitleaksignore_file}"
-		fi
-	fi
+        if [[ -f "${gitleaksignore_file}" ]]; then
+            rm -f -v "${gitleaksignore_file}"
+            printf "Info: Removed %s\n" "${gitleaksignore_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${gitleaksignore_file}"
+        fi
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 remove_semgrepignore() {
-	if [[ "${REMOVE_SEMGREPIGNORE}" == "true" ]]; then
-		local semgrepignore_file
+    if [[ "${REMOVE_SEMGREPIGNORE}" == "true" ]]; then
+        local semgrepignore_file
         semgrepignore_file="${SCRIPT_PATH}/.semgrepignore"
-		if [[ -f "${semgrepignore_file}" ]]; then
-			rm -f -v "${semgrepignore_file}"
-			printf "Info: Removed %s\n" "${semgrepignore_file}"
-		else
-			printf "Warning: File %s does not exist\n" "${semgrepignore_file}"
-		fi
-	fi
+        if [[ -f "${semgrepignore_file}" ]]; then
+            rm -f -v "${semgrepignore_file}"
+            printf "Info: Removed %s\n" "${semgrepignore_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${semgrepignore_file}"
+        fi
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 remove_shellcheckrc() {
-	if [[ "${REMOVE_SHELLCHECKRC}" == "true" ]]; then
-		local shellcheckrc_file
+    if [[ "${REMOVE_SHELLCHECKRC}" == "true" ]]; then
+        local shellcheckrc_file
         shellcheckrc_file="${SCRIPT_PATH}/.shellcheckrc"
-		if [[ -f "${shellcheckrc_file}" ]]; then
-			rm -f -v "${shellcheckrc_file}"
-			printf "Info: Removed %s\n" "${shellcheckrc_file}"
-		else
-			printf "Warning: File %s does not exist\n" "${shellcheckrc_file}"
-		fi
-	fi
+        if [[ -f "${shellcheckrc_file}" ]]; then
+            rm -f -v "${shellcheckrc_file}"
+            printf "Info: Removed %s\n" "${shellcheckrc_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${shellcheckrc_file}"
+        fi
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 remove_gitattributes() {
-	if [[ "${REMOVE_EXISTING_GITATTRIBUTES}" == "true" ]]; then
-		local gitattributes_file
+    if [[ "${REMOVE_EXISTING_GITATTRIBUTES}" == "true" ]]; then
+        local gitattributes_file
         gitattributes_file="${SCRIPT_PATH}/.gitattributes"
-		if [[ -f "${gitattributes_file}" ]]; then
-			rm -f -v "${gitattributes_file}"
-			printf "Info: Removed %s\n" "${gitattributes_file}"
-		else
-			printf "Warning: File %s does not exist\n" "${gitattributes_file}"
-		fi
-	fi
+        if [[ -f "${gitattributes_file}" ]]; then
+            rm -f -v "${gitattributes_file}"
+            printf "Info: Removed %s\n" "${gitattributes_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${gitattributes_file}"
+        fi
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 remove_gitignore() {
-	if [[ "${REMOVE_EXISTING_GITIGNORE}" == "true" ]]; then
-		local gitignore_file="${SCRIPT_PATH}/.gitignore"
-		if [[ -f "${gitignore_file}" ]]; then
-			rm -f -v "${gitignore_file}"
-			printf "Info: Removed %s\n" "${gitignore_file}"
-		else
-			printf "Warning: File %s does not exist\n" "${gitignore_file}"
-		fi
-	fi
+    if [[ "${REMOVE_EXISTING_GITIGNORE}" == "true" ]]; then
+        local gitignore_file="${SCRIPT_PATH}/.gitignore"
+        if [[ -f "${gitignore_file}" ]]; then
+            rm -f -v "${gitignore_file}"
+            printf "Info: Removed %s\n" "${gitignore_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${gitignore_file}"
+        fi
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 remove_ansible_cfg() {
-	if [[ "${REMOVE_EXISTING_ANSIBLE_CFG}" == "true" ]]; then
-		local ansible_cfg_file
+    if [[ "${REMOVE_EXISTING_ANSIBLE_CFG}" == "true" ]]; then
+        local ansible_cfg_file
         ansible_cfg_file="${SCRIPT_PATH}/ansible.cfg"
-		if [[ -f "${ansible_cfg_file}" ]]; then
-			rm -f -v "${ansible_cfg_file}"
-			printf "Info: Removed %s\n" "${ansible_cfg_file}"
-		else
-			printf "Warning: File %s does not exist\n" "${ansible_cfg_file}"
-		fi
-	fi
+        if [[ -f "${ansible_cfg_file}" ]]; then
+            rm -f -v "${ansible_cfg_file}"
+            printf "Info: Removed %s\n" "${ansible_cfg_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${ansible_cfg_file}"
+        fi
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 remove_ansible_lint() {
-	if [[ "${REMOVE_EXISTING_ANSIBLE_LINT}" == "true" ]]; then
-		local ansible_lint_file
+    if [[ "${REMOVE_EXISTING_ANSIBLE_LINT}" == "true" ]]; then
+        local ansible_lint_file
         ansible_lint_file="${SCRIPT_PATH}/.ansible-lint"
-		if [[ -f "${ansible_lint_file}" ]]; then
-			rm -f -v "${ansible_lint_file}"
-			printf "Info: Removed %s\n" "${ansible_lint_file}"
-		else
-			printf "Warning: File %s does not exist\n" "${ansible_lint_file}"
-		fi
-	fi
+        if [[ -f "${ansible_lint_file}" ]]; then
+            rm -f -v "${ansible_lint_file}"
+            printf "Info: Removed %s\n" "${ansible_lint_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${ansible_lint_file}"
+        fi
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 remove_gitleaks_toml() {
-	if [[ "${REMOVE_EXISTING_GITLEAKS_TOML}" == "yes" ]]; then
-		local gitleaks_toml_file
+    if [[ "${REMOVE_EXISTING_GITLEAKS_TOML}" == "true" ]]; then
+        local gitleaks_toml_file
         gitleaks_toml_file="${SCRIPT_PATH}/.gitleaks.toml"
-		if [[ -f "${gitleaks_toml_file}" ]]; then
-			rm -f -v "${gitleaks_toml_file}"
-			printf "Info: Removed %s\n" "${gitleaks_toml_file}"
-		else
-			printf "Warning: File %s does not exist\n" "${gitleaks_toml_file}"
-		fi
-	fi
+        if [[ -f "${gitleaks_toml_file}" ]]; then
+            rm -f -v "${gitleaks_toml_file}"
+            printf "Info: Removed %s\n" "${gitleaks_toml_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${gitleaks_toml_file}"
+        fi
+    fi
+}
+
+create_pre_commit_config_yaml() {
+    local pre_commit_config_yaml_file
+    pre_commit_config_yaml_file="${SCRIPT_PATH}/.pre-commit-config.yaml"
+    printf "Info: Current pre_commit_config_yaml_file: %s\n" "${pre_commit_config_yaml_file}"
+    if [[ "${CREATE_PRE_COMMIT_CONFIG_YAML}" == "true" ]]; then
+        if [[ -f "${pre_commit_config_yaml_file}" ]]; then
+            rm -f -v "${pre_commit_config_yaml_file}"
+            printf "Info: Removed %s\n" "${pre_commit_config_yaml_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${pre_commit_config_yaml_file}"
+        fi
+        # Create the new renovate.json.license with the given content
+        printf "Info: Create the new renovate.json.license file with the given content %s\n"
+        cat > "${pre_commit_config_yaml_file}" << EOF
+# SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: debug-statements
+      - id: double-quote-string-fixer
+      - id: name-tests-test
+      - id: requirements-txt-fixer
+
+  - repo: https://github.com/asottile/setup-cfg-fmt
+    rev: v2.8.0
+    hooks:
+      - id: setup-cfg-fmt
+
+  - repo: https://github.com/asottile/reorder-python-imports
+    rev: v3.15.0
+    hooks:
+      - id: reorder-python-imports
+
+  - repo: https://github.com/asottile/add-trailing-comma
+    rev: v3.2.0
+    hooks:
+      - id: add-trailing-comma
+
+  - repo: https://github.com/asottile/pyupgrade
+    rev: v3.20.0
+    hooks:
+      - id: pyupgrade
+        args: [--py39-plus]
+
+  - repo: https://github.com/hhatto/autopep8
+    rev: v2.3.2
+    hooks:
+      - id: autopep8
+
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.3.0
+    hooks:
+      - id: flake8
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.17.0
+    hooks:
+      - id: mypy
+        additional_dependencies: [types-pyyaml]
+        exclude: ^testing/resources/
+EOF
+
+        printf "Info: Created %s\n" "${pre_commit_config_yaml_file}"
+    fi
+
+    # Success case
+    return 0
+}
+
+create_renovate_json_license() {
+    local renovate_license_file
+    renovate_license_file="${SCRIPT_PATH}/renovate.json.license"
+    printf "Info: Current renovate_license_file: %s\n" "${renovate_license_file}"
+    if [[ "${CREATE_RENOVATE_JSON_LICENSE}" == "true" ]]; then
+        if [[ -f "${renovate_license_file}" ]]; then
+            rm -f -v "${renovate_license_file}"
+            printf "Info: Removed %s\n" "${renovate_license_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${renovate_license_file}"
+        fi
+        # Create the new renovate.json.license with the given content
+        printf "Info: Create the new renovate.json.license file with the given content %s\n"
+        cat > "${renovate_license_file}" << EOF
+# SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
+# renovate.json.license
+EOF
+        printf "Info: Created %s\n" "${renovate_license_file}"
+    fi
+
+    # Success case
+    return 0
+}
+
+create_renovate_json() {
+    local renovate_file
+    renovate_file="${SCRIPT_PATH}/renovate.json"
+    printf "Info: Current renovate_file: %s\n" "${renovate_file}"
+    if [[ "${CREATE_GITATTRIBUTES}" == "true" ]]; then
+        if [[ -f "${renovate_file}" ]]; then
+            rm -f -v "${renovate_file}"
+            printf "Info: Removed %s\n" "${renovate_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${renovate_file}"
+        fi
+        # Create the new renovate.json file with the given content
+        printf "Info: Create the new renovate.json file with the given content %s\n"
+        cat > "${renovate_file}" << EOF
+{
+  "schedule": ["after 10pm every weekday", "before 5am every weekday", "every weekend"],
+  "packageRules": [
+    {
+      "description": "Auto-merge all devDependencies except majors",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    }
+  ]
+}
+EOF
+        printf "Info: Created %s\n" "${renovate_file}"
+    fi
+
+    # Success case
+    return 0
+}
+
+create_gitattributes() {
+    local gitattributes_file
+    gitattributes_file="${SCRIPT_PATH}/.gitattributes"
+    printf "Info: Current gitattributes_file: %s\n" "${gitattributes_file}"
+    if [[ "${CREATE_GITATTRIBUTES}" == "true" ]]; then
+        if [[ -f "${gitattributes_file}" ]]; then
+            rm -f -v "${gitattributes_file}"
+            printf "Info: Removed %s\n" "${gitattributes_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${gitattributes_file}"
+        fi
+        # Create the new .gitattributes file with the given content
+        printf "Info: Create the new .gitattributes file with the given content %s\n"
+        cat > "${gitattributes_file}" << EOF
+# SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
+# .gitattributes
+# Automated generated by ndaal - Enhanced LFS Configuration
+
+# SBOM files (Software Bill of Materials)
+sbom.json                     filter=lfs diff=lfs merge=lfs -text
+sbom_cyclonedx-json.json      filter=lfs diff=lfs merge=lfs -text
+sbom_spdx-json_2.2.json       filter=lfs diff=lfs merge=lfs -text
+sbom_spdx-tag-value_2.2.spdx  filter=lfs diff=lfs merge=lfs -text
+sbom_spdx-tag-value_2.3.spdx  filter=lfs diff=lfs merge=lfs -text
+sbom_syft-json.json           filter=lfs diff=lfs merge=lfs -text
+*.spdx.json                   filter=lfs diff=lfs merge=lfs -text
+
+# Security scan results
+*.sarif                       filter=lfs diff=lfs merge=lfs -text
+**/checkov/**/*.json          filter=lfs diff=lfs merge=lfs -text
+**/checkov/**/*.xml           filter=lfs diff=lfs merge=lfs -text
+ansible_scan_*.json           filter=lfs diff=lfs merge=lfs -text
+ansible_scan_*.xml            filter=lfs diff=lfs merge=lfs -text
+hadolint*.json                filter=lfs diff=lfs merge=lfs -text
+hadolint*.sarif               filter=lfs diff=lfs merge=lfs -text
+
+# Office documents
+*.pdf   filter=lfs diff=lfs merge=lfs -text
+*.doc  filter=lfs diff=lfs merge=lfs -text
+*.docx  filter=lfs diff=lfs merge=lfs -text
+*.xls  filter=lfs diff=lfs merge=lfs -text
+*.xlsx  filter=lfs diff=lfs merge=lfs -text
+*.ppt  filter=lfs diff=lfs merge=lfs -text
+*.pptx  filter=lfs diff=lfs merge=lfs -text
+
+# Images
+*.png   filter=lfs diff=lfs merge=lfs -text
+*.jpg   filter=lfs diff=lfs merge=lfs -text
+*.jpeg  filter=lfs diff=lfs merge=lfs -text
+*.gif   filter=lfs diff=lfs merge=lfs -text
+*.tiff  filter=lfs diff=lfs merge=lfs -text
+*.psd   filter=lfs diff=lfs merge=lfs -text
+
+# Audio
+*.mp3   filter=lfs diff=lfs merge=lfs -text
+*.wav   filter=lfs diff=lfs merge=lfs -text
+*.ogg   filter=lfs diff=lfs merge=lfs -text
+*.flac  filter=lfs diff=lfs merge=lfs -text
+
+# Video
+*.mp4   filter=lfs diff=lfs merge=lfs -text
+*.mov   filter=lfs diff=lfs merge=lfs -text
+*.avi   filter=lfs diff=lfs merge=lfs -text
+*.mkv   filter=lfs diff=lfs merge=lfs -text
+
+# Fonts
+*.ttf   filter=lfs diff=lfs merge=lfs -text
+*.otf   filter=lfs diff=lfs merge=lfs -text
+
+# Archive files
+*.zip      filter=lfs diff=lfs merge=lfs -text
+*.tar      filter=lfs diff=lfs merge=lfs -text
+*.tar.gz   filter=lfs diff=lfs merge=lfs -text
+*.tar.bz2  filter=lfs diff=lfs merge=lfs -text
+*.gz       filter=lfs diff=lfs merge=lfs -text
+*.7z       filter=lfs diff=lfs merge=lfs -text
+*.dmg      filter=lfs diff=lfs merge=lfs -text
+*.iso      filter=lfs diff=lfs merge=lfs -text
+
+# Artifact files (version-specific patterns)
+artifact-*.tar.gz             filter=lfs diff=lfs merge=lfs -text
+EOF
+        printf "Info: Created %s\n" "${gitattributes_file}"
+    fi
+
+    # Success case
+    return 0
 }
 
 create_gitleaks_toml() {
-	local gitleaks_toml_file
+    local gitleaks_toml_file
     gitleaks_toml_file="${SCRIPT_PATH}/.gitleaks.toml"
-	printf "Info: Current gitleaks_toml_file: %s\n" "${gitleaks_toml_file}"
-	if [[ "${CREATE_GITLEAKS_TOML}" == "yes" ]]; then
-		if [[ -f "${gitleaks_toml_file}" ]]; then
-			rm -f -v "${gitleaks_toml_file}"
-			printf "Info: Removed %s\n" "${gitleaks_toml_file}"
-		else
-			printf "Warning: File %s does not exist\n" "${gitleaks_toml_file}"
-		fi
-		# Create the new .gitleaks.toml file with the given content
-		printf "Info: Create the new .gitleaks.toml file with the given content %s\n"
-		cat >"${gitleaks_toml_file}" <<'EOF'
-# SPDX-License-Identifier: Apache-2.0
+    printf "Info: Current gitleaks_toml_file: %s\n" "${gitleaks_toml_file}"
+    if [[ "${CREATE_GITLEAKS_TOML}" == "true" ]]; then
+        if [[ -f "${gitleaks_toml_file}" ]]; then
+            rm -f -v "${gitleaks_toml_file}"
+            printf "Info: Removed %s\n" "${gitleaks_toml_file}"
+        else
+            printf "Warning: File %s does not exist\n" "${gitleaks_toml_file}"
+        fi
+        # Create the new .gitleaks.toml file with the given content
+        printf "Info: Create the new .gitleaks.toml file with the given content %s\n"
+        cat > "${gitleaks_toml_file}" << EOF
+# SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
+# .gitleaks.toml
+#
 #---------------------------------------------------------------------------#
 # Authors: André Breuer, Pierre Gronau                                      #
 # Created: 2024-02-01                                                       #
@@ -1070,24 +1745,27 @@ regexes = [
 ]
 paths = ['''(\.)?gitleaks_.*\.toml''', '''security.txt''']
 EOF
-		printf "Info: Created %s\n" "${gitleaks_toml_file}"
-	fi
+        printf "Info: Created %s\n" "${gitleaks_toml_file}"
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 create_gitleaks_ignore() {
     local gitleaks_file_path
     gitleaks_file_path="${SCRIPT_PATH}/.gitleaksignore"
-    
+
     if [ "${CREATE_GITLEAKSIGNORE}" = "true" ]; then
         # Remove existing file first
         rm -f -v "${gitleaks_file_path}"
-        
+
         # Create the .gitleaksignore file with specified content
-        cat > "${gitleaks_file_path}" << 'EOF'
-# SPDX-License-Identifier: Apache-2.0
+        cat > "${gitleaks_file_path}" << EOF
+# SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
+# .gitleaksignore
+
 [allowlist]
 description = "repo specific whitelists"
 regexes = [
@@ -1115,7 +1793,7 @@ PpzyrIfXdA2GuvoDGvic2BwDaGxCqoQxJwZ1uF2vGAt1B1OFFrM=
 paths = [
 ]
 EOF
-        
+
         printf "Created %s\n" "${gitleaks_file_path}"
     else
         printf "CREATE_GITLEAKSIGNORE is not set to 'true', skipping .gitleaksignore creation\n"
@@ -1125,14 +1803,17 @@ EOF
 create_semgrep_ignore() {
     local semgrep_file_path
     semgrep_file_path="${SCRIPT_PATH}/.semgrepignore"
-    
+
     if [ "${CREATE_SEMGREPIGNORE}" = "true" ]; then
         # Remove existing file first
         rm -f -v "${semgrep_file_path}"
-        
+
         # Create the .semgrepignore file with specified content
-        cat > "${semgrep_file_path}" << 'EOF'
-# SPDX-License-Identifier: Apache-2.0
+        cat > "${semgrep_file_path}" << EOF
+# SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
+# .semgrepignore
+
 # Common large paths
 node_modules/
 build/
@@ -1161,7 +1842,7 @@ tests/
 .gitleaksignore
 .gitignore
 EOF
-        
+
         printf "Info: Created %s\n" "${semgrep_file_path}"
     else
         printf "Warning: CREATE_SEMGREPSIGNORE is not set to 'true', skipping .semgrepignore creation\n"
@@ -1171,14 +1852,17 @@ EOF
 create_shellcheckrc() {
     local shellcheckrc_file_path
     shellcheckrc_file_path="${SCRIPT_PATH}/.shellcheckrc"
-    
+
     if [ "${CREATE_SHELLCHECKRC}" = "true" ]; then
         # Remove existing file first
         rm -f -v "${shellcheckrc_file_path}"
-        
+
         # Create the .semgrepignore file with specified content
-        cat > "${shellcheckrc_file_path}" << 'EOF'
-# SPDX-License-Identifier: Apache-2.0
+        cat > "${shellcheckrc_file_path}" << EOF
+# SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
+# .shellcheckrc
+
 # Add the script directory to the search path for source statements
 source-path=SCRIPTDIR
 
@@ -1190,7 +1874,7 @@ enable=all
 # SC2250    require-variable-braces         optional
 # disable=SC2250
 EOF
-        
+
         printf "Info: Created %s\n" "${shellcheckrc_file_path}"
     else
         printf "Warning: CREATE_SHELLCHECKRC is not set to 'true', skipping .shellcheckrc creation\n"
@@ -1200,15 +1884,19 @@ EOF
 create_yamllint() {
     local yamllint_file_path
     yamllint_file_path="${SCRIPT_PATH}/.yamllint"
-    
+
     if [ "${CREATE_YAMLLINT}" = "true" ]; then
         # Remove existing file first
         rm -f -v "${yamllint_file_path}"
-        
+
         # Create the .semgrepignore file with specified content
-        cat > "${yamllint_file_path}" << 'EOF'
-# SPDX-License-Identifier: Apache-2.0
+        cat > "${yamllint_file_path}" << EOF
+# SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
+# .yamllint
+#
 # YAML 1.2 conformity
+
 rules:
   truthy:
     allowed-values: ["true", "True", "TRUE", "false", "False", "FALSE"]
@@ -1231,13 +1919,21 @@ rules:
   new-line-at-end-of-file: enable
   trailing-spaces: enable
 EOF
-        
+
         printf "Info: Created %s\n" "${yamllint_file_path}"
     else
         printf "Warning: CREATE_YAMLLINT is not set to 'true', skipping .yamllint creation\n"
     fi
 }
 
+remove_pre_commit_config_yaml
+remove_renovate_json_license
+remove_renovate_json
+remove_opentofu_override
+remove_terraform_override
+remove_opentofurc
+remove_terraformrc
+remove_yamllint
 remove_gitleaksignore
 remove_semgrepignore
 remove_shellcheckrc
@@ -1247,6 +1943,10 @@ remove_ansible_cfg
 remove_ansible_lint
 remove_gitleaks_toml
 
+create_pre_commit_config_yaml
+create_renovate_json_license
+create_renovate_json
+create_gitattributes
 create_gitleaks_toml
 create_gitleaks_ignore
 create_semgrep_ignore
@@ -1255,581 +1955,930 @@ create_yamllint
 
 #exit 0
 
+# Function to analyze YAML files using yamllint - integrate this into your existing script
+yamllint_analysis() {
+    # Skip if USE_YAMLLINT is not set to true
+    if [[ "${USE_YAMLLINT}" != true ]]; then
+        printf "Info: yamllint analysis skipped (USE_YAMLLINT=%s)\n" "${USE_YAMLLINT:-unset}"
+        return 0
+    fi
+
+    # Check if yamllint is available
+    if ! command -v "yamllint" > /dev/null 2>&1; then
+        printf "Error: yamllint is not installed or not in PATH\n" >&2
+        printf "Error: Please install yamllint before running this function\n" >&2
+        printf "Error: Install with: pip install yamllint\n" >&2
+        return 1
+    fi
+
+    # Check if SCRIPT_PATH is set
+    if [[ -z "${SCRIPT_PATH}" ]]; then
+        printf "Error: SCRIPT_PATH environment variable is not set\n" >&2
+        return 1
+    fi
+
+    # Check if SCRIPT_PATH directory exists
+    if [[ ! -d "${SCRIPT_PATH}" ]]; then
+        printf "Error: SCRIPT_PATH directory does not exist: %s\n" "${SCRIPT_PATH}" >&2
+        return 1
+    fi
+
+    local timestamp
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+    local output_dir
+    output_dir="${SCRIPT_PATH}/documentation/yamllint"
+
+    # Display strict mode status if enabled
+    if [[ "${USE_YAMLLINT_STRICT}" == true ]]; then
+        printf "Info: yamllint strict mode enabled\n"
+    fi
+
+    # Create output directory if it doesn't exist
+    if [[ ! -d "${output_dir}" ]]; then
+        printf "Info: Creating output directory: %s\n" "${output_dir}"
+        mkdir -p -v "${output_dir}" || {
+            printf "Error: Failed to create output directory: %s\n" "${output_dir}" >&2
+            return 1
+        }
+    fi
+
+    # Search recursively for all *.yml and *.yaml files in SCRIPT_PATH
+    printf "Info: Searching for YAML files in: %s\n" "${SCRIPT_PATH}"
+    local yaml_files=()
+    while IFS= read -r -d '' yamlfile; do
+        yaml_files+=("$yamlfile")
+    done < <(find "${SCRIPT_PATH}" -type f \( -name "*.yml" -o -name "*.yaml" \) -print0)
+
+    if [[ ${#yaml_files[@]} -eq 0 ]]; then
+        printf "Info: No YAML files found in: %s\n" "${SCRIPT_PATH}"
+        return 0
+    fi
+
+    printf "Info: Found %d YAML file(s)\n" "${#yaml_files[@]}"
+
+    # Create analysis reports for each file
+    local report_file
+    report_file="${output_dir}/yamllint_report_${timestamp}.txt"
+
+    local valid_count
+    valid_count=0
+
+    local invalid_count
+    invalid_count=0
+
+    local error_count
+    error_count=0
+
+    local parsable_success
+    parsable_success=0
+
+    local json_success
+    json_success=0
+
+    local colored_success
+    colored_success=0
+
+    # Initialize report file
+    {
+        printf "Info: YAMLLINT Analysis Report - %s\n" "$(date)"
+        printf "Info: =======================================\n\n"
+        printf "Info: Script Path: %s\n" "${SCRIPT_PATH}"
+        printf "Info: Output Directory: %s\n" "${output_dir}"
+        printf "Info: Total YAML Files Found: %d\n" "${#yaml_files[@]}"
+        printf "Info: Strict Mode: %s\n" "${USE_YAMLLINT_STRICT:-false}"
+        printf "Info: Additional Reports: Parsable format, JSON format, Colored output\n\n"
+    } > "${report_file}"
+
+    # Check yamllint version and configuration
+    local yamllint_version
+    yamllint_version=$(yamllint --version 2> /dev/null | head -n1)
+    printf "Info: Yamllint Version: %s\n\n" "${yamllint_version:-unknown}" >> "${report_file}"
+
+    for yamlfile in "${yaml_files[@]}"; do
+        printf "Info: Analyzing: %s\n" "${yamlfile}"
+
+        # Create temporary file for output capture
+        local temp_file
+        local lint_status
+        local lint_output
+        temp_file=$(mktemp) || {
+            printf "Error:   ✗ Failed to create temp file for: %s\n" "${yamlfile}" >&2
+            error_count=$((error_count + 1))
+            continue
+        }
+
+        # Run yamllint on the file
+        # Note: In strict mode, yamllint returns non-zero for warnings, but that's successful analysis
+        # We need to prevent set -e from triggering on expected non-zero exit codes
+        if [[ "${USE_YAMLLINT_STRICT}" == true ]]; then
+            yamllint --strict "${yamlfile}" > "${temp_file}" 2>&1 || lint_status=$?
+        else
+            yamllint "${yamlfile}" > "${temp_file}" 2>&1 || lint_status=$?
+        fi
+        # If lint_status is not set, it means the command succeeded (exit code 0)
+        lint_status=${lint_status:-0}
+
+        # Read output from temp file
+        lint_output=$(cat "${temp_file}" 2> /dev/null || echo "")
+        rm -f "${temp_file}"
+
+        # Process results - both 0 and non-zero are successful analysis
+        if [[ ${lint_status} -eq 0 ]]; then
+            printf "Info:   ✓ YAML file is valid\n"
+            printf "Info: VALID: %s\n" "${yamlfile}" >> "${report_file}"
+            if [[ -n "${lint_output}" ]]; then
+                printf "Info: Notes:\n%s\n\n" "${lint_output}" >> "${report_file}"
+            else
+                printf "Info: No issues found\n\n" >> "${report_file}"
+            fi
+            valid_count=$((valid_count + 1))
+        else
+            printf "Warning:   ✗ YAML file has issues\n"
+            printf "INVALID: %s\n" "${yamlfile}" >> "${report_file}"
+            printf "Info: Issues found:\n%s\n\n" "${lint_output}" >> "${report_file}"
+            invalid_count=$((invalid_count + 1))
+        fi
+    done
+
+    # Generate additional report formats
+    printf "Info: Generating additional yamllint reports...\n"
+
+    # Generate parsable format report
+    local parsable_file
+    parsable_file="${output_dir}/yamllint_parsable_${timestamp}.txt"
+    printf "Info: Generating parsable format report...\n"
+    # In strict mode, yamllint returns non-zero for warnings, but that's still successful analysis
+    # We need to prevent set -e from triggering on expected non-zero exit codes
+    if [[ "${USE_YAMLLINT_STRICT}" == true ]]; then
+        yamllint --strict -f parsable "${yaml_files[@]}" > "${parsable_file}" 2>&1 || true
+    else
+        yamllint -f parsable "${yaml_files[@]}" > "${parsable_file}" 2>&1 || true
+    fi
+    if [[ -f "${parsable_file}" ]]; then
+        printf "Info: Parsable report created successfully: %s\n" "${parsable_file}"
+        parsable_success=1
+        # If file is empty, add a note
+        if [[ ! -s "${parsable_file}" ]]; then
+            printf "All YAML files passed yamllint validation - no issues found\n" > "${parsable_file}"
+        fi
+    else
+        printf "Warning: Failed to create parsable report file\n" >&2
+    fi
+
+    # Generate JSON format report
+    local json_file
+    json_file="${output_dir}/yamllint_json_${timestamp}.json"
+    printf "Info: Generating JSON format report...\n"
+    # In strict mode, yamllint returns non-zero for warnings, but that's still successful analysis
+    # We need to prevent set -e from triggering on expected non-zero exit codes
+    if [[ "${USE_YAMLLINT_STRICT}" == true ]]; then
+        yamllint --strict -f json "${yaml_files[@]}" > "${json_file}" 2>&1 || true
+    else
+        yamllint -f json "${yaml_files[@]}" > "${json_file}" 2>&1 || true
+    fi
+    if [[ -f "${json_file}" ]]; then
+        printf "Info: JSON report created successfully: %s\n" "${json_file}"
+        json_success=1
+        # If file is empty (valid YAML), create proper empty JSON array
+        if [[ ! -s "${json_file}" ]]; then
+            printf "[]" > "${json_file}"
+        fi
+    else
+        printf "Warning: Failed to create JSON report file\n" >&2
+    fi
+
+    # Generate colored output report (for human reading)
+    local colored_file
+    colored_file="${output_dir}/yamllint_colored_${timestamp}.txt"
+    printf "Info: Generating colored output report...\n"
+    # In strict mode, yamllint returns non-zero for warnings, but that's still successful analysis
+    # We need to prevent set -e from triggering on expected non-zero exit codes
+    if [[ "${USE_YAMLLINT_STRICT}" == true ]]; then
+        yamllint --strict -f colored "${yaml_files[@]}" > "${colored_file}" 2>&1 || true
+    else
+        yamllint -f colored "${yaml_files[@]}" > "${colored_file}" 2>&1 || true
+    fi
+    if [[ -f "${colored_file}" ]]; then
+        printf "Info: Colored report created successfully: %s\n" "${colored_file}"
+        colored_success=1
+        # If file is empty, add a note
+        if [[ ! -s "${colored_file}" ]]; then
+            printf "Info: All YAML files passed yamllint validation - no issues found\n" > "${colored_file}"
+        fi
+    else
+        printf "Warning: Failed to create colored report file\n" >&2
+    fi
+
+    # Generate configuration info report
+    local config_file
+    config_file="${output_dir}/yamllint_config_${timestamp}.txt"
+    printf "Info: Generating configuration info...\n"
+    {
+        printf "Info: YAMLLINT Configuration Information\n"
+        printf "Info: ==================================\n\n"
+        printf "Info: Version: %s\n" "${yamllint_version:-unknown}"
+        printf "Info: Strict Mode: %s\n" "${USE_YAMLLINT_STRICT:-false}"
+        printf "Info: Timestamp: %s\n\n" "$(date)"
+
+        printf "Info: Default Configuration:\n"
+        printf "Info: ----------------------\n"
+        yamllint --print-config 2> /dev/null || printf "Info: Could not retrieve default configuration\n"
+        printf "\n"
+
+        printf "Info: Help Information:\n"
+        printf "Info: ------------------\n"
+        yamllint --help 2> /dev/null | head -20 | sed 's/^/Info: /' || printf "Info: Could not retrieve help information\n"
+    } > "${config_file}"
+
+    if [[ -f "${config_file}" ]]; then
+        printf "Info: Configuration info saved: %s\n" "${config_file}"
+    fi
+
+    # Summary
+    {
+        printf "\nInfo: SUMMARY yamllint\n"
+        printf "Info: =======\n"
+        printf "Info: Total YAML files analyzed: %d\n" "${#yaml_files[@]}"
+        printf "Info: Valid files: %d\n" "${valid_count}"
+        printf "Info: Files with issues: %d\n" "${invalid_count}"
+        printf "Info: Analysis errors: %d\n" "${error_count}"
+        printf "\nInfo: Reports generated:\n"
+        printf "Info: Main report: %s\n" "${report_file}"
+        [[ ${parsable_success} -eq 1 ]] && printf "Info: Parsable format: %s\n" "${parsable_file}"
+        [[ ${json_success} -eq 1 ]] && printf "Info: JSON format: %s\n" "${json_file}"
+        [[ ${colored_success} -eq 1 ]] && printf "Info: Colored output: %s\n" "${colored_file}"
+        printf "Info: Configuration info: %s\n" "${config_file}"
+        printf "\nInfo: Main report saved to: %s\n" "${report_file}"
+    } | tee -a "${report_file}"
+
+    printf "\nInfo: yamllint analysis completed!\n"
+
+    safe_git_commit "${report_file}" "Created SUMMARY yamllint report"
+
+    # Return appropriate exit code
+    # Success if we found files to analyze OR generated any reports successfully
+    if [[ ${#yaml_files[@]} -gt 0 ]] && [[ ${parsable_success} -eq 1 || ${json_success} -eq 1 || ${colored_success} -eq 1 ]]; then
+        # Success if we found files and generated at least one report
+        printf "Info: Operation completed successfully - analyzed %d YAML file(s)\n" "${#yaml_files[@]}"
+        if [[ ${valid_count} -gt 0 ]]; then
+            printf "Info: %d file(s) passed validation\n" "${valid_count}"
+        fi
+        if [[ ${invalid_count} -gt 0 ]]; then
+            printf "Info: %d file(s) had validation issues (see report for details)\n" "${invalid_count}"
+        fi
+        if [[ ${error_count} -gt 0 ]]; then
+            printf "Info: %d file(s) had analysis errors (see report for details)\n" "${error_count}"
+        fi
+
+        return 0
+    elif [[ ${#yaml_files[@]} -eq 0 ]]; then
+        # No files found - this was handled by early return, but just in case
+        printf "Info: No YAML files found - skipping yamllint analysis\n"
+        return 0
+    else
+        # Only fail if we found files but couldn't generate any reports at all
+        printf "Error: Found %d YAML file(s) but failed to generate any reports\n" "${#yaml_files[@]}" >&2
+        return 1
+    fi
+}
+
+yamllint_analysis
+
 # Function to generate tokei reports
 Function_Generate_Tokei_Reports() {
-	local script_path
-	script_path="${1:-${SCRIPT_PATH}}"
+    local script_path
+    script_path="${1:-${SCRIPT_PATH}}"
 
-	# Validate that script_path is set
-	if [[ -z "${script_path}" ]]; then
-		printf "Error: Script path not provided and SCRIPT_PATH not set.\n" >&2
-		return 1
-	fi
+    # Validate that script_path is set
+    if [[ -z "${script_path}" ]]; then
+        printf "Error: Script path not provided and SCRIPT_PATH not set.\n" >&2
+        return 1
+    fi
 
-	# Check if CREATE_TOKEI_REPORT is set to true
-	if [[ "${CREATE_TOKEI_REPORT}" != "true" ]]; then
-		printf "Info: Tokei report generation is disabled (CREATE_TOKEI_REPORT != true)\n"
-		return 0
-	fi
+    # Check if CREATE_TOKEI_REPORT is set to true
+    if [[ "${CREATE_TOKEI_REPORT}" != "true" ]]; then
+        printf "Info: Tokei report generation is disabled (CREATE_TOKEI_REPORT != true)\n"
+        return 0
+    fi
 
-	printf "Info: Starting tokei report generation...\n"
+    printf "Info: Starting tokei report generation...\n"
 
-	# Check if tokei command is available
-	printf "Info: Checking for tokei command...\n"
-	if ! check_command "tokei"; then
-		printf "Error: Cannot generate tokei reports - tokei not available.\n" >&2
-		printf "Info: Please install tokei (https://github.com/XAMPPRocky/tokei) and try again.\n" >&2
-		return 1
-	fi
+    # Check if tokei command is available
+    printf "Info: Checking for tokei command...\n"
+    if ! check_command "tokei"; then
+        printf "Error: Cannot generate tokei reports - tokei not available.\n" >&2
+        printf "Info: Please install tokei (https://github.com/XAMPPRocky/tokei) and try again.\n" >&2
+        return 1
+    fi
 
-	# Show tokei version for debugging
-	printf "Info: Tokei version information:\n"
-	if ! tokei -V; then
-		printf "Warning: Could not retrieve tokei version.\n" >&2
-	fi
+    # Show tokei version for debugging
+    printf "Info: Tokei version information:\n"
+    if ! tokei -V; then
+        printf "Warning: Could not retrieve tokei version.\n" >&2
+    fi
 
-	# Define report files
-	local content_summary="${script_path}/content_summary.txt"
-	local content_long_list="${script_path}/content_long_list.txt"
+    # Define report files
+    local content_summary
+    content_summary="${script_path}/content_summary.txt"
 
-	# Generate content_summary.txt
-	printf "Info: Updating content_summary.txt\n"
-	if tokei --sort code --no-ignore-parent --no-ignore-vcs --no-ignore-dot >"${content_summary}"; then
-		printf "Info: Successfully generated: %s\n" "${content_summary}"
+    local content_long_list
+    content_long_list="${script_path}/content_long_list.txt"
 
-		# Display the summary if file is not too large
-		local file_size
-		if command -v "wc" >/dev/null 2>&1; then
-			file_size=$(wc -l <"${content_summary}" 2>/dev/null || echo "unknown")
-			printf "Info: Summary contains %s lines\n" "${file_size}"
+    # Generate content_summary.txt
+    printf "Info: Updating content_summary.txt\n"
+    if tokei --sort code --no-ignore-parent --no-ignore-vcs --no-ignore-dot > "${content_summary}"; then
+        printf "Info: Successfully generated: %s\n" "${content_summary}"
 
-			# Show content if reasonable size (less than 50 lines)
-			if [[ "${file_size}" != "unknown" ]] && [[ "${file_size}" -lt 50 ]]; then
-				printf "Info: Content summary:\n"
-				cat "${content_summary}" || {
-					printf "Warning: Could not display content summary.\n" >&2
-				}
-			else
-				printf "Info: Summary file is large (%s lines), skipping display\n" "${file_size}"
-			fi
-		else
-			printf "Info: Displaying content summary:\n"
-			cat "${content_summary}" || {
-				printf "Warning: Could not display content summary.\n" >&2
-			}
-		fi
-	else
-		printf "Error: Failed to generate content_summary.txt.\n" >&2
-		return 1
-	fi
+        # Display the summary if file is not too large
+        local file_size
+        if command -v "wc" > /dev/null 2>&1; then
+            file_size=$(wc -l < "${content_summary}" 2> /dev/null || echo "unknown")
+            printf "Info: Summary contains %s lines\n" "${file_size}"
 
-	# Generate content_long_list.txt
-	printf "Info: Updating content_long_list.txt\n"
-	if tokei --sort code --files --no-ignore-parent --no-ignore-vcs --no-ignore-dot >"${content_long_list}"; then
-		printf "Info: Successfully generated: %s\n" "${content_long_list}"
+            # Show content if reasonable size (less than 50 lines)
+            if [[ "${file_size}" != "unknown" ]] && [[ "${file_size}" -lt 50 ]]; then
+                printf "Info: Content summary:\n"
+                cat "${content_summary}" || {
+                    printf "Warning: Could not display content summary.\n" >&2
+                }
+            else
+                printf "Info: Summary file is large (%s lines), skipping display\n" "${file_size}"
+            fi
+        else
+            printf "Info: Displaying content summary:\n"
+            cat "${content_summary}" || {
+                printf "Warning: Could not display content summary.\n" >&2
+            }
+        fi
+    else
+        printf "Error: Failed to generate content_summary.txt.\n" >&2
+        return 1
+    fi
 
-		# Display file count and first few lines
-		local file_size
-		if command -v "wc" >/dev/null 2>&1; then
-			file_size=$(wc -l <"${content_long_list}" 2>/dev/null || echo "unknown")
-			printf "Info: Long list contains %s lines\n" "${file_size}"
+    # Generate content_long_list.txt
+    printf "Info: Updating content_long_list.txt\n"
+    if tokei --sort code --files --no-ignore-parent --no-ignore-vcs --no-ignore-dot > "${content_long_list}"; then
+        printf "Info: Successfully generated: %s\n" "${content_long_list}"
 
-			# Show first 20 lines if file exists
-			if [[ -f "${content_long_list}" ]]; then
-				printf "Info: First 20 lines of content_long_list.txt:\n"
-				head -n 20 "${content_long_list}" 2>/dev/null || {
-					printf "Warning: Could not display content long list preview.\n" >&2
-				}
-			fi
-		else
-			printf "Info: Displaying full content long list:\n"
-			cat "${content_long_list}" || {
-				printf "Warning: Could not display content long list.\n" >&2
-			}
-		fi
-	else
-		printf "Error: Failed to generate content_long_list.txt.\n" >&2
-		return 1
-	fi
+        # Display file count and first few lines
+        local file_size
+        if command -v "wc" > /dev/null 2>&1; then
+            file_size=$(wc -l < "${content_long_list}" 2> /dev/null || echo "unknown")
+            printf "Info: Long list contains %s lines\n" "${file_size}"
 
-	printf "Info: Tokei report generation completed successfully.\n"
-	printf "Info: Reports saved to:\n"
-	printf "  - Summary: %s\n" "${content_summary}"
-	printf "  - Detailed: %s\n" "${content_long_list}"
+            # Show first 20 lines if file exists
+            if [[ -f "${content_long_list}" ]]; then
+                printf "Info: First 20 lines of content_long_list.txt:\n"
+                head -n 20 "${content_long_list}" 2> /dev/null || {
+                    printf "Warning: Could not display content long list preview.\n" >&2
+                }
+            fi
+        else
+            printf "Info: Displaying full content long list:\n"
+            cat "${content_long_list}" || {
+                printf "Warning: Could not display content long list.\n" >&2
+            }
+        fi
+    else
+        printf "Error: Failed to generate content_long_list.txt.\n" >&2
+        return 1
+    fi
 
-	# Success case
-	return 0
+    printf "Info: Tokei report generation completed successfully.\n"
+    printf "Info: Reports saved to:\n"
+    printf "  - Summary: %s\n" "${content_summary}"
+    printf "  - Detailed: %s\n" "${content_long_list}"
+
+    # Success case
+    return 0
 }
 
 function run_shellcheck_analysis() {
     local timestamp
-	timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
-	local output_dir
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+    local output_dir
     output_dir="${SCRIPT_PATH}/documentation/shellcheck"
 
-	# Success tracking variables
-	local json_success=0
-	local gcc_success=0
-	local checkstyle_success=0
-	local tty_success=0
-	local diff_success=0
-	local console_success=0
+    # Success tracking variables
+    local json_success
+    json_success=0
 
-	# Skip if USE_SHELLCHECK is not set to 1
-	if [[ "${USE_SHELLCHECK}" != "1" ]]; then
-		printf "Info: Shellcheck analysis skipped (USE_SHELLCHECK=%s)\n" "${USE_SHELLCHECK:-unset}"
-		return 0
-	fi
+    local gcc_success
+    gcc_success=0
 
-	# Check if shellcheck is available
-	if ! command -v "shellcheck" >/dev/null 2>&1; then
-		printf "Error: shellcheck is not installed or not in PATH\n" >&2
-		printf "Please install shellcheck before running this function\n" >&2
-		return 1
-	fi
+    local checkstyle_success
+    checkstyle_success=0
 
-	# Validate SCRIPT_PATH
-	if [[ -z "${SCRIPT_PATH}" ]]; then
-		printf "Error: SCRIPT_PATH environment variable is not set\n" >&2
-		return 1
-	fi
+    local tty_success
+    tty_success=0
 
-	if [[ ! -d "${SCRIPT_PATH}" ]]; then
-		printf "Error: SCRIPT_PATH directory does not exist: %s\n" "${SCRIPT_PATH}" >&2
-		return 1
-	fi
+    local diff_success
+    diff_success=0
 
-	# Create output directory
-	if ! mkdir -p -v "${output_dir}"; then
-		printf "Error: Failed to create output directory: %s\n" "${output_dir}" >&2
-		return 1
-	fi
+    local console_success
+    console_success=0
 
-	# Find all .sh files
-	local sh_files
-	mapfile -t sh_files < <(find "${SCRIPT_PATH}" -type f -name "*.sh" 2>/dev/null)
+    # Skip if USE_SHELLCHECK is not set to 1
+    if [[ "${USE_SHELLCHECK}" != "true" ]]; then
+        printf "Info: Shellcheck analysis skipped (USE_SHELLCHECK=%s)\n" "${USE_SHELLCHECK:-unset}"
+        return 0
+    fi
 
-	if [[ ${#sh_files[@]} -eq 0 ]]; then
-		printf "Warning: No .sh files found in %s\n" "${SCRIPT_PATH}" >&2
-		return 0
-	fi
+    # Check if shellcheck is available
+    if ! command -v "shellcheck" > /dev/null 2>&1; then
+        printf "Error: shellcheck is not installed or not in PATH\n" >&2
+        printf "Please install shellcheck before running this function\n" >&2
+        return 1
+    fi
 
-	printf "Info: Found %d shell script(s) to analyze\n" "${#sh_files[@]}"
-	printf "Info: Output directory: %s\n" "${output_dir}"
+    # Validate SCRIPT_PATH
+    if [[ -z "${SCRIPT_PATH}" ]]; then
+        printf "Error: SCRIPT_PATH environment variable is not set\n" >&2
+        return 1
+    fi
 
-	# Define output files
-	local json_file="${output_dir}/shellcheck-report-${timestamp}.json"
-	local gcc_file="${output_dir}/shellcheck-report-${timestamp}.gcc"
-	local checkstyle_file="${output_dir}/shellcheck-report-${timestamp}.xml"
-	local tty_file="${output_dir}/shellcheck-report-${timestamp}.tty"
-	local diff_file="${output_dir}/shellcheck-report-${timestamp}.diff"
-	local txt_file="${output_dir}/shellcheck-report-${timestamp}.txt"
+    if [[ ! -d "${SCRIPT_PATH}" ]]; then
+        printf "Error: SCRIPT_PATH directory does not exist: %s\n" "${SCRIPT_PATH}" >&2
+        return 1
+    fi
 
-	# Run JSON output
-	printf "Info: Generating JSON report...\n"
-	if shellcheck -f json "${sh_files[@]}" >"${json_file}" 2>/dev/null; then
-		if [[ -f "${json_file}" && -s "${json_file}" ]]; then
-			printf "Info: JSON report created successfully: %s\n" "${json_file}"
-			json_success=1
-		else
-			printf "Warning: JSON file was not created or is empty\n" >&2
-		fi
-	else
-		local exit_code=$?
-		printf "Warning: shellcheck JSON generation failed (exit code: %d)\n" "${exit_code}" >&2
-		# shellcheck returns non-zero when it finds issues, which is normal
-		if [[ -f "${json_file}" && -s "${json_file}" ]]; then
-			printf "Info: JSON report created despite warnings: %s\n" "${json_file}"
-			json_success=1
-		fi
-	fi
+    # Create output directory
+    if ! mkdir -p -v "${output_dir}"; then
+        printf "Error: Failed to create output directory: %s\n" "${output_dir}" >&2
+        return 1
+    fi
 
-	# Run GCC output
-	printf "Info: Generating GCC format report...\n"
-	if shellcheck -f gcc "${sh_files[@]}" >"${gcc_file}" 2>/dev/null; then
-		if [[ -f "${gcc_file}" && -s "${gcc_file}" ]]; then
-			printf "Info: GCC report created successfully: %s\n" "${gcc_file}"
-			gcc_success=1
-		else
-			printf "Warning: GCC file was not created or is empty\n" >&2
-		fi
-	else
-		local exit_code=$?
-		printf "Warning: shellcheck GCC generation failed (exit code: %d)\n" "${exit_code}" >&2
-		if [[ -f "${gcc_file}" && -s "${gcc_file}" ]]; then
-			printf "Info: GCC report created despite warnings: %s\n" "${gcc_file}"
-			gcc_success=1
-		fi
-	fi
+    # Find all .sh files
+    local sh_files
+    mapfile -t sh_files < <(find "${SCRIPT_PATH}" -type f -name "*.sh" 2> /dev/null)
 
-	# Run CheckStyle output
-	printf "Info: Generating CheckStyle XML report...\n"
-	if shellcheck -f checkstyle "${sh_files[@]}" >"${checkstyle_file}" 2>/dev/null; then
-		if [[ -f "${checkstyle_file}" && -s "${checkstyle_file}" ]]; then
-			printf "Info: CheckStyle report created successfully: %s\n" "${checkstyle_file}"
-			checkstyle_success=1
-		else
-			printf "Warning: CheckStyle file was not created or is empty\n" >&2
-		fi
-	else
-		local exit_code=$?
-		printf "Warning: shellcheck CheckStyle generation failed (exit code: %d)\n" "${exit_code}" >&2
-		if [[ -f "${checkstyle_file}" && -s "${checkstyle_file}" ]]; then
-			printf "Info: CheckStyle report created despite warnings: %s\n" "${checkstyle_file}"
-			checkstyle_success=1
-		fi
-	fi
+    if [[ ${#sh_files[@]} -eq 0 ]]; then
+        printf "Warning: No .sh files found in %s\n" "${SCRIPT_PATH}" >&2
+        return 0
+    fi
 
-	# Run TTY output
-	printf "Info: Generating TTY format report...\n"
-	if shellcheck -f tty "${sh_files[@]}" >"${tty_file}" 2>/dev/null; then
-		if [[ -f "${tty_file}" && -s "${tty_file}" ]]; then
-			printf "Info: TTY report created successfully: %s\n" "${tty_file}"
-			tty_success=1
-		else
-			printf "Warning: TTY file was not created or is empty\n" >&2
-		fi
-	else
-		local exit_code=$?
-		printf "Warning: shellcheck TTY generation failed (exit code: %d)\n" "${exit_code}" >&2
-		if [[ -f "${tty_file}" && -s "${tty_file}" ]]; then
-			printf "Info: TTY report created despite warnings: %s\n" "${tty_file}"
-			tty_success=1
-		fi
-	fi
+    printf "Info: Found %d shell script(s) to analyze\n" "${#sh_files[@]}"
+    printf "Info: Output directory: %s\n" "${output_dir}"
 
-	# Run diff output
-	printf "Info: Generating diff format report...\n"
-	if shellcheck -f diff "${sh_files[@]}" >"${diff_file}" 2>/dev/null; then
-		if [[ -f "${diff_file}" && -s "${diff_file}" ]]; then
-			printf "Info: Diff report created successfully: %s\n" "${diff_file}"
-			diff_success=1
-		else
-			printf "Warning: Diff file was not created or is empty\n" >&2
-		fi
-	else
-		local exit_code=$?
-		printf "Warning: shellcheck diff generation failed (exit code: %d)\n" "${exit_code}" >&2
-		if [[ -f "${diff_file}" && -s "${diff_file}" ]]; then
-			printf "Info: Diff report created despite warnings: %s\n" "${diff_file}"
-			diff_success=1
-		fi
-	fi
+    # Define output files
+    local json_file
+    json_file="${output_dir}/shellcheck-report-${timestamp}.json"
 
-	# Run default text output for comprehensive reporting
-	printf "Info: Generating text report...\n"
-	if shellcheck "${sh_files[@]}" >"${txt_file}" 2>/dev/null; then
-		if [[ -f "${txt_file}" && -s "${txt_file}" ]]; then
-			printf "Info: Text report created successfully: %s\n" "${txt_file}"
-		else
-			printf "Warning: Text file was not created or is empty\n" >&2
-		fi
-	else
-		local exit_code=$?
-		printf "Warning: shellcheck text generation failed (exit code: %d)\n" "${exit_code}" >&2
-		if [[ -f "${txt_file}" && -s "${txt_file}" ]]; then
-			printf "Info: Text report created despite warnings: %s\n" "${txt_file}"
-		fi
-	fi
+    local gcc_file
+    gcc_file="${output_dir}/shellcheck-report-${timestamp}.gcc"
 
-	# Run console output for immediate feedback
-	printf "Info: Running shellcheck console output...\n"
-	if shellcheck "${sh_files[@]}"; then
-		printf "Info: shellcheck console analysis completed successfully\n"
-		console_success=1
-	else
-		local exit_code=$?
-		case "${exit_code}" in
-		1)
-			printf "Info: shellcheck found linting issues (exit code: %d)\n" "${exit_code}"
-			console_success=1 # This is normal - issues found but analysis succeeded
-			;;
-		2)
-			printf "Warning: shellcheck encountered syntax errors (exit code: %d)\n" "${exit_code}" >&2
-			;;
-		3)
-			printf "Warning: shellcheck encountered file access problems (exit code: %d)\n" "${exit_code}" >&2
-			;;
-		4)
-			printf "Warning: shellcheck encountered unsupported shell dialect (exit code: %d)\n" "${exit_code}" >&2
-			;;
-		*)
-			printf "Warning: shellcheck failed with unexpected exit code: %d\n" "${exit_code}" >&2
-			;;
-		esac
-	fi
+    local checkstyle_file
+    checkstyle_file="${output_dir}/shellcheck-report-${timestamp}.xml"
 
-	# Summary
-	printf "\nInfo: === Shellcheck Analysis Summary ===\n"
-	printf "Info: Files analyzed: %d\n" "${#sh_files[@]}"
-	printf "Info: Reports generated:\n"
-	[[ ${json_success} -eq 1 ]] && printf "  ✓ JSON: %s\n" "${json_file}"
-	[[ ${gcc_success} -eq 1 ]] && printf "  ✓ GCC: %s\n" "${gcc_file}"
-	[[ ${checkstyle_success} -eq 1 ]] && printf "  ✓ CheckStyle: %s\n" "${checkstyle_file}"
-	[[ ${tty_success} -eq 1 ]] && printf "  ✓ TTY: %s\n" "${tty_file}"
-	[[ ${diff_success} -eq 1 ]] && printf "  ✓ Diff: %s\n" "${diff_file}"
-	[[ -f "${txt_file}" && -s "${txt_file}" ]] && printf "  ✓ Text: %s\n" "${txt_file}"
-	[[ ${console_success} -eq 1 ]] && printf "  ✓ Console output completed\n"
+    local tty_file
+    tty_file="${output_dir}/shellcheck-report-${timestamp}.tty"
 
-	local total_success=$((json_success + gcc_success + checkstyle_success + tty_success + diff_success))
-	if [[ ${total_success} -gt 0 ]]; then
-		printf "Info: Analysis completed with %d successful report(s)\n" "${total_success}"
-		return 0
-	else
-		printf "Warning: No reports were generated successfully\n" >&2
-		return 1
-	fi
+    local diff_file
+    diff_file="${output_dir}/shellcheck-report-${timestamp}.diff"
 
-	# Success case
-	return 0
+    local txt_file
+    txt_file="${output_dir}/shellcheck-report-${timestamp}.txt"
+
+    # Run JSON output
+    printf "Info: Generating JSON report...\n"
+    if shellcheck -f json "${sh_files[@]}" > "${json_file}" 2> /dev/null; then
+        if [[ -f "${json_file}" && -s "${json_file}" ]]; then
+            printf "Info: JSON report created successfully: %s\n" "${json_file}"
+            json_success=1
+        else
+            printf "Warning: JSON file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code
+        exit_code=$?
+
+        printf "Warning: shellcheck JSON generation failed (exit code: %d)\n" "${exit_code}" >&2
+        # shellcheck returns non-zero when it finds issues, which is normal
+        if [[ -f "${json_file}" && -s "${json_file}" ]]; then
+            printf "Info: JSON report created despite warnings: %s\n" "${json_file}"
+            json_success=1
+        fi
+    fi
+
+    # Run GCC output
+    printf "Info: Generating GCC format report...\n"
+    if shellcheck -f gcc "${sh_files[@]}" > "${gcc_file}" 2> /dev/null; then
+        if [[ -f "${gcc_file}" && -s "${gcc_file}" ]]; then
+            printf "Info: GCC report created successfully: %s\n" "${gcc_file}"
+            gcc_success=1
+        else
+            printf "Warning: GCC file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code
+        exit_code=$?
+
+        printf "Warning: shellcheck GCC generation failed (exit code: %d)\n" "${exit_code}" >&2
+        if [[ -f "${gcc_file}" && -s "${gcc_file}" ]]; then
+            printf "Info: GCC report created despite warnings: %s\n" "${gcc_file}"
+            gcc_success=1
+        fi
+    fi
+
+    # Run CheckStyle output
+    printf "Info: Generating CheckStyle XML report...\n"
+    if shellcheck -f checkstyle "${sh_files[@]}" > "${checkstyle_file}" 2> /dev/null; then
+        if [[ -f "${checkstyle_file}" && -s "${checkstyle_file}" ]]; then
+            printf "Info: CheckStyle report created successfully: %s\n" "${checkstyle_file}"
+            checkstyle_success=1
+        else
+            printf "Warning: CheckStyle file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code
+        exit_code=$?
+
+        printf "Warning: shellcheck CheckStyle generation failed (exit code: %d)\n" "${exit_code}" >&2
+        if [[ -f "${checkstyle_file}" && -s "${checkstyle_file}" ]]; then
+            printf "Info: CheckStyle report created despite warnings: %s\n" "${checkstyle_file}"
+            checkstyle_success=1
+        fi
+    fi
+
+    # Run TTY output
+    printf "Info: Generating TTY format report...\n"
+    if shellcheck -f tty "${sh_files[@]}" > "${tty_file}" 2> /dev/null; then
+        if [[ -f "${tty_file}" && -s "${tty_file}" ]]; then
+            printf "Info: TTY report created successfully: %s\n" "${tty_file}"
+            tty_success=1
+        else
+            printf "Warning: TTY file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code
+        exit_code=$?
+
+        printf "Warning: shellcheck TTY generation failed (exit code: %d)\n" "${exit_code}" >&2
+        if [[ -f "${tty_file}" && -s "${tty_file}" ]]; then
+            printf "Info: TTY report created despite warnings: %s\n" "${tty_file}"
+            tty_success=1
+        fi
+    fi
+
+    # Run diff output
+    printf "Info: Generating diff format report...\n"
+    if shellcheck -f diff "${sh_files[@]}" > "${diff_file}" 2> /dev/null; then
+        if [[ -f "${diff_file}" && -s "${diff_file}" ]]; then
+            printf "Info: Diff report created successfully: %s\n" "${diff_file}"
+            diff_success=1
+        else
+            printf "Warning: Diff file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code
+        exit_code=$?
+
+        printf "Warning: shellcheck diff generation failed (exit code: %d)\n" "${exit_code}" >&2
+        if [[ -f "${diff_file}" && -s "${diff_file}" ]]; then
+            printf "Info: Diff report created despite warnings: %s\n" "${diff_file}"
+            diff_success=1
+        fi
+    fi
+
+    # Run default text output for comprehensive reporting
+    printf "Info: Generating text report...\n"
+    if shellcheck "${sh_files[@]}" > "${txt_file}" 2> /dev/null; then
+        if [[ -f "${txt_file}" && -s "${txt_file}" ]]; then
+            printf "Info: Text report created successfully: %s\n" "${txt_file}"
+        else
+            printf "Warning: Text file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code
+        exit_code=$?
+
+        printf "Warning: shellcheck text generation failed (exit code: %d)\n" "${exit_code}" >&2
+        if [[ -f "${txt_file}" && -s "${txt_file}" ]]; then
+            printf "Info: Text report created despite warnings: %s\n" "${txt_file}"
+        fi
+    fi
+
+    # Run console output for immediate feedback
+    printf "Info: Running shellcheck console output...\n"
+    if shellcheck "${sh_files[@]}"; then
+        printf "Info: shellcheck console analysis completed successfully\n"
+        console_success=1
+    else
+        local exit_code
+        exit_code=$?
+
+        case "${exit_code}" in
+        1)
+            printf "Info: shellcheck found linting issues (exit code: %d)\n" "${exit_code}"
+            console_success=1 # This is normal - issues found but analysis succeeded
+            ;;
+        2)
+            printf "Warning: shellcheck encountered syntax errors (exit code: %d)\n" "${exit_code}" >&2
+            ;;
+        3)
+            printf "Warning: shellcheck encountered file access problems (exit code: %d)\n" "${exit_code}" >&2
+            ;;
+        4)
+            printf "Warning: shellcheck encountered unsupported shell dialect (exit code: %d)\n" "${exit_code}" >&2
+            ;;
+        *)
+            printf "Warning: shellcheck failed with unexpected exit code: %d\n" "${exit_code}" >&2
+            ;;
+        esac
+    fi
+
+    # Summary
+    printf "\nInfo: === Shellcheck Analysis Summary ===\n"
+    printf "Info: Files analyzed: %d\n" "${#sh_files[@]}"
+    printf "Info: Reports generated:\n"
+    [[ ${json_success} -eq 1 ]] && printf "  ✓ JSON: %s\n" "${json_file}"
+    [[ ${gcc_success} -eq 1 ]] && printf "  ✓ GCC: %s\n" "${gcc_file}"
+    [[ ${checkstyle_success} -eq 1 ]] && printf "  ✓ CheckStyle: %s\n" "${checkstyle_file}"
+    [[ ${tty_success} -eq 1 ]] && printf "  ✓ TTY: %s\n" "${tty_file}"
+    [[ ${diff_success} -eq 1 ]] && printf "  ✓ Diff: %s\n" "${diff_file}"
+    [[ -f "${txt_file}" && -s "${txt_file}" ]] && printf "  ✓ Text: %s\n" "${txt_file}"
+    [[ ${console_success} -eq 1 ]] && printf "  ✓ Console output completed\n"
+
+    local total_success=$((json_success + gcc_success + checkstyle_success + tty_success + diff_success))
+    if [[ ${total_success} -gt 0 ]]; then
+        printf "Info: Analysis completed with %d successful report(s)\n" "${total_success}"
+        return 0
+    else
+        printf "Warning: No reports were generated successfully\n" >&2
+        return 1
+    fi
+
+    # Success case
+    return 0
 }
 
 run_shellcheck_analysis
 
 # Function to format shell scripts using shfmt - integrate this into your existing script
 shfmt_format() {
-	# Skip if USE_SHFMT is not set to 1
-	if [[ "${USE_SHFMT}" != "1" ]]; then
-		printf "Info: shfmt analysis skipped (USE_SHFMT=%s)\n" "${USE_SHFMT:-unset}"
-		return 0
-	fi
+    # Skip if USE_SHFMT is not set to 1
+    if [[ "${USE_SHFMT}" != "true" ]]; then
+        printf "Info: shfmt analysis skipped (USE_SHFMT=%s)\n" "${USE_SHFMT:-unset}"
+        return 0
+    fi
 
-	# Check if shfmt is available
-	if ! command -v "shfmt" >/dev/null 2>&1; then
-		printf "Error: shfmt is not installed or not in PATH\n" >&2
-		printf "Error: Please install shfmt before running this function\n" >&2
-		return 1
-	fi
+    # Check if shfmt is available
+    if ! command -v "shfmt" > /dev/null 2>&1; then
+        printf "Error: shfmt is not installed or not in PATH\n" >&2
+        printf "Error: Please install shfmt before running this function\n" >&2
+        return 1
+    fi
 
-	# Check if SCRIPT_PATH is set
-	if [[ -z "${SCRIPT_PATH}" ]]; then
-		printf "Error: SCRIPT_PATH environment variable is not set\n" >&2
-		return 1
-	fi
+    # Check if SCRIPT_PATH is set
+    if [[ -z "${SCRIPT_PATH}" ]]; then
+        printf "Error: SCRIPT_PATH environment variable is not set\n" >&2
+        return 1
+    fi
 
-	# Check if SCRIPT_PATH directory exists
-	if [[ ! -d "${SCRIPT_PATH}" ]]; then
-		printf "Error: SCRIPT_PATH directory does not exist: %s\n" "${SCRIPT_PATH}" >&2
-		return 1
-	fi
+    # Check if SCRIPT_PATH directory exists
+    if [[ ! -d "${SCRIPT_PATH}" ]]; then
+        printf "Error: SCRIPT_PATH directory does not exist: %s\n" "${SCRIPT_PATH}" >&2
+        return 1
+    fi
 
     local timestamp
-	timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
-	local output_dir
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+    local output_dir
     output_dir="${SCRIPT_PATH}/documentation/shfmt"
 
-	# Create output directory if it doesn't exist
-	if [[ ! -d "${output_dir}" ]]; then
-		printf "Info: Creating output directory: %s\n" "${output_dir}"
-		mkdir -p -v "${output_dir}" || {
-			printf "Error: Failed to create output directory: %s\n" "${output_dir}" >&2
-			return 1
-		}
-	fi
+    # Create output directory if it doesn't exist
+    if [[ ! -d "${output_dir}" ]]; then
+        printf "Info: Creating output directory: %s\n" "${output_dir}"
+        mkdir -p -v "${output_dir}" || {
+            printf "Error: Failed to create output directory: %s\n" "${output_dir}" >&2
+            return 1
+        }
+    fi
 
-	# Search recursively for all *.sh files in SCRIPT_PATH (excluding checkin_git.sh)
-	printf "Info: Searching for shell scripts in: %s\n" "${SCRIPT_PATH}"
-	local shell_scripts=()
-	while IFS= read -r -d '' script; do
-		shell_scripts+=("$script")
-	done < <(find "${SCRIPT_PATH}" -name "*.sh" -type f ! -name "checkin_git.sh" -print0)
+    # Search recursively for all *.sh files in SCRIPT_PATH (excluding checkin_git.sh)
+    printf "Info: Searching for shell scripts in: %s\n" "${SCRIPT_PATH}"
+    local shell_scripts=()
+    while IFS= read -r -d '' script; do
+        shell_scripts+=("$script")
+    done < <(find "${SCRIPT_PATH}" -name "*.sh" -type f ! -name "checkin_git.sh" -print0)
 
-	if [[ ${#shell_scripts[@]} -eq 0 ]]; then
-		printf "Info: No shell scripts found in: %s\n" "${SCRIPT_PATH}"
-		return 0
-	fi
+    if [[ ${#shell_scripts[@]} -eq 0 ]]; then
+        printf "Info: No shell scripts found in: %s\n" "${SCRIPT_PATH}"
+        return 0
+    fi
 
-	printf "Info: Found %d shell script(s)\n" "${#shell_scripts[@]}"
+    printf "Info: Found %d shell script(s)\n" "${#shell_scripts[@]}"
 
-	# Create backup and format reports for each script
-	local report_file="${output_dir}/shfmt_report_${timestamp}.txt"
-	local backup_count=0
-	local format_count=0
-	local error_count=0
-	local diff_success=0
-	local json_success=0
+    # Create backup and format reports for each script
+    local report_file
+    report_file="${output_dir}/shfmt_report_${timestamp}.txt"
 
-	# Initialize report file
-	{
-		printf "SHFMT Format Report - %s\n" "$(date)"
-		printf "==================================\n\n"
-		printf "Script Path: %s\n" "${SCRIPT_PATH}"
-		printf "Output Directory: %s\n" "${output_dir}"
-		printf "Total Scripts Found: %d\n" "${#shell_scripts[@]}"
-		printf "Excluded: checkin_git.sh\n"
-		printf "Additional Reports: Diff format, JSON syntax tree\n\n"
-	} >"${report_file}"
+    local backup_count
+    backup_count=0
 
-	for script in "${shell_scripts[@]}"; do
-		printf "Info: Processing: %s\n" "${script}"
+    local format_count
+    format_count=0
 
-		# Create backup of each *.sh file with .backup extension
-		local backup_file="${script}.backup"
-		if cp "${script}" "${backup_file}"; then
-			printf "Info:   ✓ Backup created: %s\n" "${backup_file}"
-			backup_count=$((backup_count + 1))
+    local error_count
+    error_count=0
 
-			# Add to report
-			printf "BACKUP: %s -> %s\n" "${script}" "${backup_file}" >>"${report_file}"
-		else
-			printf "Error:   ✗ Failed to create backup for: %s\n" "${script}" >&2
-			printf "ERROR: Failed to backup %s\n" "${script}" >>"${report_file}"
-			error_count=$((error_count + 1))
-			continue
-		fi
+    local diff_success
+    diff_success=0
 
-		# Check script before formatting (for report)
-		local check_output
-		local check_status
-		local temp_file
+    local json_success
+    json_success=0
 
-		# Create temporary file for output capture
-		temp_file=$(mktemp) || {
-			printf "Error:   ✗ Failed to create temp file for: %s\n" "${script}" >&2
-			error_count=$((error_count + 1))
-			continue
-		}
+    # Initialize report file
+    {
+        printf "Info: SHFMT Format Report - %s\n" "$(date)"
+        printf "Info: ==================================\n\n"
+        printf "Info: Script Path: %s\n" "${SCRIPT_PATH}"
+        printf "Info: Output Directory: %s\n" "${output_dir}"
+        printf "Info: Total Scripts Found: %d\n" "${#shell_scripts[@]}"
+        printf "Info: Excluded: checkin_git.sh\n"
+        printf "Info: Additional Reports: Diff format, JSON syntax tree\n\n"
+    } > "${report_file}"
 
-		# Run shfmt check with proper error handling
-		if shfmt -d "${script}" >"${temp_file}" 2>&1; then
-			check_status=0
-		else
-			check_status=$?
-		fi
+    for script in "${shell_scripts[@]}"; do
+        printf "Info: Processing: %s\n" "${script}"
 
-		# Read output from temp file
-		check_output=$(cat "${temp_file}" 2>/dev/null || echo "")
-		rm -f -v "${temp_file}"
+        # Create backup of each *.sh file with .backup extension
+        local backup_file="${script}.backup"
+        if cp "${script}" "${backup_file}"; then
+            printf "Info:   ✓ Backup created: %s\n" "${backup_file}"
+            backup_count=$((backup_count + 1))
 
-		if [[ ${check_status} -eq 0 ]]; then
-			if [[ -z "${check_output}" ]]; then
-				printf "Info:   ✓ Script already properly formatted\n"
-				printf "Info: Status: %s - Already formatted\n" "${script}" >>"${report_file}"
-			else
-				printf "Info:   ! Script needs formatting\n"
-				printf "Info: Status: %s - Needs formatting\n" "${script}" >>"${report_file}"
-				printf "Info: Diff:\n%s\n" "${check_output}" >>"${report_file}"
-			fi
-		else
-			printf "Warning:   ✗ Script has syntax errors\n"
-			printf "Error: %s - Syntax error: %s\n" "${script}" "${check_output}" >>"${report_file}"
-			error_count=$((error_count + 1))
-			continue
-		fi
+            # Add to report
+            printf "Info: BACKUP: %s -> %s\n" "${script}" "${backup_file}" >> "${report_file}"
+        else
+            printf "Error:   ✗ Failed to create backup for: %s\n" "${script}" >&2
+            printf "Error: Failed to backup %s\n" "${script}" >> "${report_file}"
+            error_count=$((error_count + 1))
+            continue
+        fi
 
-		# Format with shfmt -w (write changes to file)
-		if shfmt -w "${script}" 2>/dev/null; then
-			printf "Info:   ✓ Formatted successfully\n"
-			printf "Info: formatted: %s\n" "${script}" >>"${report_file}"
-			format_count=$((format_count + 1))
-		else
-			printf "Error:   ✗ Failed to format: %s\n" "${script}" >&2
-			printf "Error: Failed to format %s\n" "${script}" >>"${report_file}"
-			error_count=$((error_count + 1))
-		fi
+        # Check script before formatting (for report)
+        local check_output
+        local check_status
+        local temp_file
 
-		printf "\n" >>"${report_file}"
-	done
+        # Create temporary file for output capture
+        temp_file=$(mktemp) || {
+            printf "Error:   ✗ Failed to create temp file for: %s\n" "${script}" >&2
+            error_count=$((error_count + 1))
+            continue
+        }
 
-	# Generate additional report formats
-	printf "Info: Generating additional shfmt reports...\n"
+        # Run shfmt check with proper error handling
+        if shfmt -d "${script}" > "${temp_file}" 2>&1; then
+            check_status=0
+        else
+            check_status=$?
+        fi
 
-	# Generate diff format report
-	local diff_file="${output_dir}/shfmt_diff_${timestamp}.txt"
-	printf "Info: Generating diff format report...\n"
-	if shfmt -d "${shell_scripts[@]}" >"${diff_file}" 2>/dev/null; then
-		if [[ -f "${diff_file}" && -s "${diff_file}" ]]; then
-			printf "Info: Diff report created successfully: %s\n" "${diff_file}"
-			diff_success=1
-		else
-			printf "Info: Diff file created but empty (all scripts properly formatted)\n"
-			# Empty diff file is actually a good sign - means all scripts are properly formatted
-			printf "All scripts are properly formatted - no differences found\n" >"${diff_file}"
-			diff_success=1
-		fi
-	else
-		local exit_code=$?
-		printf "Warning: shfmt diff generation failed (exit code: %d)\n" "${exit_code}" >&2
-		if [[ -f "${diff_file}" && -s "${diff_file}" ]]; then
-			printf "Info: Diff report created despite warnings: %s\n" "${diff_file}"
-			diff_success=1
-		fi
-	fi
+        # Read output from temp file
+        check_output=$(cat "${temp_file}" 2> /dev/null || echo "")
 
-	# Generate JSON syntax tree report
-	local json_file="${output_dir}/shfmt_json_${timestamp}.json"
-	printf "Info: Generating JSON syntax tree report...\n"
+        rm -f -v "${temp_file}"
 
-	# Create JSON array structure for multiple files
-	printf "[\n" >"${json_file}"
-	local first_file=true
+        if [[ ${check_status} -eq 0 ]]; then
+            if [[ -z "${check_output}" ]]; then
+                printf "Info:   ✓ Script already properly formatted\n"
+                printf "Info: Status: %s - Already formatted\n" "${script}" >> "${report_file}"
+            else
+                printf "Info:   ! Script needs formatting\n"
+                printf "Info: Status: %s - Needs formatting\n" "${script}" >> "${report_file}"
+                printf "Info: Diff:\n%s\n" "${check_output}" >> "${report_file}"
+            fi
+        else
+            printf "Warning:   ✗ Script has syntax errors\n"
+            printf "Error: %s - Syntax error: %s\n" "${script}" "${check_output}" >> "${report_file}"
+            error_count=$((error_count + 1))
+            continue
+        fi
 
-	for script in "${shell_scripts[@]}"; do
-		if [[ "${first_file}" == "false" ]]; then
-			printf ",\n" >>"${json_file}"
-		fi
+        # Format with shfmt -w (write changes to file)
+        if shfmt -w "${script}" 2> /dev/null; then
+            printf "Info:   ✓ Formatted successfully\n"
+            printf "Info: formatted: %s\n" "${script}" >> "${report_file}"
+            format_count=$((format_count + 1))
+        else
+            printf "Error:   ✗ Failed to format: %s\n" "${script}" >&2
+            printf "Error: Failed to format %s\n" "${script}" >> "${report_file}"
+            error_count=$((error_count + 1))
+        fi
 
-		printf "  {\n" >>"${json_file}"
-		printf "    \"file\": \"%s\",\n" "${script}" >>"${json_file}"
-		printf "    \"syntax_tree\": " >>"${json_file}"
+        printf "\n" >> "${report_file}"
+    done
 
-		# Generate JSON for this specific file
-		if shfmt -tojson "${script}" >>"${json_file}" 2>/dev/null; then
-			printf "\n  }" >>"${json_file}"
-			first_file=false
-		else
-			# If JSON generation fails, add error info
-			printf "null,\n" >>"${json_file}"
-			printf "    \"error\": \"Failed to generate JSON syntax tree\"\n" >>"${json_file}"
-			printf "  }" >>"${json_file}"
-			first_file=false
-		fi
-	done
+    # Generate additional report formats
+    printf "Info: Generating additional shfmt reports...\n"
 
-	printf "\n]\n" >>"${json_file}"
+    # Generate diff format report
+    local diff_file
+    diff_file="${output_dir}/shfmt_diff_${timestamp}.txt"
 
-	if [[ -f "${json_file}" && -s "${json_file}" ]]; then
-		printf "Info: JSON syntax tree report created successfully: %s\n" "${json_file}"
-		json_success=1
-	else
-		printf "Warning: JSON syntax tree file was not created or is empty\n" >&2
-	fi
+    printf "Info: Generating diff format report...\n"
+    if shfmt -d "${shell_scripts[@]}" > "${diff_file}" 2> /dev/null; then
+        if [[ -f "${diff_file}" && -s "${diff_file}" ]]; then
+            printf "Info: Diff report created successfully: %s\n" "${diff_file}"
+            diff_success=1
+        else
+            printf "Info: Diff file created but empty (all scripts properly formatted)\n"
+            # Empty diff file is actually a good sign - means all scripts are properly formatted
+            printf "All scripts are properly formatted - no differences found\n" > "${diff_file}"
+            diff_success=1
+        fi
+    else
+        local exit_code
+        exit_code=$?
 
-	# Summary
-	{
-		printf "\nSUMMARY\n"
-		printf "=======\n"
-		printf "Total scripts processed: %d\n" "${#shell_scripts[@]}"
-		printf "Backups created: %d\n" "${backup_count}"
-		printf "Scripts formatted: %d\n" "${format_count}"
-		printf "Errors encountered: %d\n" "${error_count}"
-		printf "\nReports generated:\n"
-		printf "Main report: %s\n" "${report_file}"
-		[[ ${diff_success} -eq 1 ]] && printf "Diff report: %s\n" "${diff_file}"
-		[[ ${json_success} -eq 1 ]] && printf "JSON syntax tree: %s\n" "${json_file}"
-		printf "\nReport saved to: %s\n" "${report_file}"
-	} | tee -a "${report_file}"
+        printf "Warning: shfmt diff generation failed (exit code: %d)\n" "${exit_code}" >&2
+        if [[ -f "${diff_file}" && -s "${diff_file}" ]]; then
+            printf "Info: Diff report created despite warnings: %s\n" "${diff_file}"
+            diff_success=1
+        fi
+    fi
 
-	printf "\nInfo: shfmt formatting completed!\n"
+    # Generate JSON syntax tree report
+    local json_file
+    json_file="${output_dir}/shfmt_json_${timestamp}.json"
 
-	# Return appropriate exit code
-	# Only return 1 for fatal errors that prevented the process from running
-	# Individual script errors are expected and reported, but don't fail the entire operation
-	if [[ ${format_count} -gt 0 || ${diff_success} -eq 1 || ${json_success} -eq 1 ]]; then
-		# Success if we formatted some scripts OR generated reports successfully
-		printf "Info: Operation completed successfully with %d script(s) formatted\n" "${format_count}"
-		if [[ ${error_count} -gt 0 ]]; then
-			printf "Info: %d script(s) had formatting issues (see report for details)\n" "${error_count}"
-		fi
-		return 0
-	else
-		# Only fail if we couldn't do anything useful at all
-		printf "Error: No scripts were processed successfully and no reports generated\n" >&2
-		return 1
-	fi
+    printf "Info: Generating JSON syntax tree report...\n"
 
-	# Success case
-	return 0
+    # Create JSON array structure for multiple files
+    printf "[\n" > "${json_file}"
+    local first_file
+    first_file="true"
+
+    for script in "${shell_scripts[@]}"; do
+        if [[ "${first_file}" == "false" ]]; then
+            printf ",\n" >> "${json_file}"
+        fi
+
+        printf "  {\n" >> "${json_file}"
+        printf "    \"file\": \"%s\",\n" "${script}" >> "${json_file}"
+        printf "    \"syntax_tree\": " >> "${json_file}"
+
+        # Generate JSON for this specific file
+        if shfmt -tojson "${script}" >> "${json_file}" 2> /dev/null; then
+            printf "\n  }" >> "${json_file}"
+            first_file=false
+        else
+            # If JSON generation fails, add error info
+            printf "null,\n" >> "${json_file}"
+            printf "    \"error\": \"Failed to generate JSON syntax tree\"\n" >> "${json_file}"
+            printf "  }" >> "${json_file}"
+            first_file=false
+        fi
+    done
+
+    printf "\n]\n" >> "${json_file}"
+
+    if [[ -f "${json_file}" && -s "${json_file}" ]]; then
+        printf "Info: JSON syntax tree report created successfully: %s\n" "${json_file}"
+        json_success=1
+    else
+        printf "Warning: JSON syntax tree file was not created or is empty\n" >&2
+    fi
+
+    # Summary
+    {
+        printf "\nInfo: SUMMARY\n"
+        printf "Info: =======\n"
+        printf "Info: Total scripts processed: %d\n" "${#shell_scripts[@]}"
+        printf "Info: Backups created: %d\n" "${backup_count}"
+        printf "Info: Scripts formatted: %d\n" "${format_count}"
+        printf "Info: Errors encountered: %d\n" "${error_count}"
+        printf "\nInfo: Reports generated:\n"
+        printf "Info: Main report: %s\n" "${report_file}"
+        [[ ${diff_success} -eq 1 ]] && printf "Info: Diff report: %s\n" "${diff_file}"
+        [[ ${json_success} -eq 1 ]] && printf "Info: JSON syntax tree: %s\n" "${json_file}"
+        printf "\nInfo: Report saved to: %s\n" "${report_file}"
+    } | tee -a "${report_file}"
+
+    printf "\nInfo: shfmt formatting completed!\n"
+
+    # Return appropriate exit code
+    # Only return 1 for fatal errors that prevented the process from running
+    # Individual script errors are expected and reported, but don't fail the entire operation
+    if [[ ${format_count} -gt 0 || ${diff_success} -eq 1 || ${json_success} -eq 1 ]]; then
+        # Success if we formatted some scripts OR generated reports successfully
+        printf "Info: Operation completed successfully with %d script(s) formatted\n" "${format_count}"
+        if [[ ${error_count} -gt 0 ]]; then
+            printf "Info: %d script(s) had formatting issues (see report for details)\n" "${error_count}"
+        fi
+        return 0
+    else
+        # Only fail if we couldn't do anything useful at all
+        printf "Error: No scripts were processed successfully and no reports generated\n" >&2
+        return 1
+    fi
+
+    # Success case
+    return 0
 }
 
 shfmt_format
@@ -1837,114 +2886,119 @@ shfmt_format
 # Function to add SPDX license headers to YAML files
 # Usage: add_spdx_headers "MIT" "/path/to/ansible/roles"
 add_spdx_headers() {
-	local default_license="${1:-}"
-	local ansible_roles_dir="${2:-}"
+    local default_license
+    default_license="${1:-}"
 
-	if [[ "${ADD_SPDX_LICENSE_HEADER}" != "1" ]]; then
-		printf "Info: SPDX header addition is disabled (ADD_SPDX_LICENSE_HEADER != 1)\n"
-		return 0
-	fi
+    local ansible_roles_dir
+    ansible_roles_dir="${2:-}"
 
-	if [[ -z "${default_license}" || -z "${ansible_roles_dir}" ]]; then
-		printf "Usage: add_spdx_headers <license> <directory>\n"
-		return 1
-	fi
+    if [[ "${ADD_SPDX_LICENSE_HEADER}" != "true" ]]; then
+        printf "Info: SPDX header addition is disabled (ADD_SPDX_LICENSE_HEADER != true)\n"
+        return 0
+    fi
 
-	if [[ ! -d "${ansible_roles_dir}" ]]; then
-		printf "Info: Directory '%s' does not exist, skipping SPDX header addition\n" "${ansible_roles_dir}"
-		return 0
-	fi
+    if [[ -z "${default_license}" || -z "${ansible_roles_dir}" ]]; then
+        printf "Usage: add_spdx_headers <license> <directory>\n"
+        return 1
+    fi
 
-	if [[ -z "${SED_CMD:-}" ]]; then
-		printf "Error: SED_CMD not set. Run setup_sed_cmd first.\n"
-		return 1
-	fi
+    if [[ ! -d "${ansible_roles_dir}" ]]; then
+        printf "Info: Directory '%s' does not exist, skipping SPDX header addition\n" "${ansible_roles_dir}"
+        return 0
+    fi
 
-	local header="# SPDX-License-Identifier: ${default_license}"
-	local file
+    if [[ -z "${SED_CMD:-}" ]]; then
+        printf "Error: SED_CMD not set. Run setup_sed_cmd first.\n"
+        return 1
+    fi
 
-	while IFS= read -r -d '' file; do
-		# Read first line
-		local first_line
-		first_line="$(head -n1 "${file}")"
-		if [[ "${first_line}" =~ ^#\ SPDX-License-Identifier:\  ]]; then
-			printf "Info: SPDX header already present in: %s\n" "${file}"
-			continue
-		fi
+    local header
+    header="# SPDX-License-Identifier: ${default_license}"
 
-		# Insert SPDX header as the first line
-		if [[ "$(uname -s)" == "Darwin" ]]; then
-			sed -i '' "1i\\
+    local file
+
+    while IFS= read -r -d '' file; do
+        # Read first line
+        local first_line
+        first_line="$(head -n1 "${file}")"
+        if [[ "${first_line}" =~ ^#\ SPDX-License-Identifier:\  ]]; then
+            printf "Info: SPDX header already present in: %s\n" "${file}"
+            continue
+        fi
+
+        # Insert SPDX header as the first line
+        if [[ "$(uname -s)" == "Darwin" ]]; then
+            sed -i '' "1i\\
 ${header}
 " "${file}"
-		else
-			sed -i "1i\\
+        else
+            sed -i "1i\\
 ${header}
 " "${file}"
-		fi
+        fi
 
-		printf "Info: Added SPDX header to: %s\n" "${file}"
-	done < <(find "${ansible_roles_dir}" -type f \( -iname "*.yml" -o -iname "*.yaml" \) -print0)
+        printf "Info: Added SPDX header to: %s\n" "${file}"
+    done < <(find "${ansible_roles_dir}" -type f \( -iname "*.yml" -o -iname "*.yaml" \) -print0)
 
-	printf "Info: SPDX header processing complete\n"
+    printf "Info: SPDX header processing complete\n"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 add_spdx_headers "${DEFAULT_LICENSE}" "${ANSIBLE_ROLES_DIR}"
 
 keep_empty_directories_with_gitkeep() {
-	if [ "${SET_KEEP_EMPTY_DIRECTORY}" = "true" ]; then
-		if [ ! -d "${SCRIPT_PATH}" ]; then
-			printf "Directory '%s' does not exist.\n" "${SCRIPT_PATH}"
-			return 1
-		fi
+    if [ "${SET_KEEP_EMPTY_DIRECTORY}" = "true" ]; then
+        if [ ! -d "${SCRIPT_PATH}" ]; then
+            printf "Directory '%s' does not exist.\n" "${SCRIPT_PATH}"
+            return 1
+        fi
 
-		# Find empty directories
-		while IFS= read -r -d '' dir; do
-			# Create .gitkeep file in the empty directory
-			printf "Info: Placing .gitkeep in empty directory: %s\n" "${dir}"
-			touch "${dir}/.gitkeep"
-		done < <(find "${SCRIPT_PATH}" -type d -empty -print0)
+        # Find empty directories
+        while IFS= read -r -d '' dir; do
+            # Create .gitkeep file in the empty directory
+            printf "Info: Placing .gitkeep in empty directory: %s\n" "${dir}"
+            touch "${dir}/.gitkeep"
+        done < <(find "${SCRIPT_PATH}" -type d -empty -print0)
 
-		printf "Info: Empty directory check and .gitkeep creation complete.\n"
-	else
-		printf "Info: SET_KEEP_EMPTY_DIRECTORY is not set to 'true', skipping operation.\n"
-	fi
+        printf "Info: Empty directory check and .gitkeep creation complete.\n"
+    else
+        printf "Info: SET_KEEP_EMPTY_DIRECTORY is not set to 'true', skipping operation.\n"
+    fi
 }
 
 #exit 0
 
 check_git_lfs() {
-	# Check if git-lfs is available
-	if ! command -v "git-lfs" >/dev/null 2>&1; then
-		printf "Error: git-lfs is not installed or not in PATH\n" >&2
-		printf "Info: Please install git-lfs before running this function\n" >&2
-		return 1
-	fi
+    # Check if git-lfs is available
+    if ! command -v "git-lfs" > /dev/null 2>&1; then
+        printf "Error: git-lfs is not installed or not in PATH\n" >&2
+        printf "Info: Please install git-lfs before running this function\n" >&2
+        return 1
+    fi
 
-	printf "Git LFS is available and ready to use\n"
-	git-lfs version
+    printf "Git LFS is available and ready to use\n"
+    git-lfs version
 
-	# Initialize git lfs for the current repository only if INSTALL_GIT_LFS=1
-	if [ "${INSTALL_GIT_LFS}" = "1" ]; then
-		printf "Info: Initializing Git LFS for this repository...\n"
+    # Initialize git lfs for the current repository only if INSTALL_GIT_LFS=true
+    if [ "${INSTALL_GIT_LFS}" = "true" ]; then
+        printf "Info: Initializing Git LFS for this repository...\n"
 
-		git lfs install
+        git lfs install
 
-		git config lfs.locksverify true
+        git config lfs.locksverify true
 
-		if [ $? -eq 0 ]; then
-			printf "Info: Git LFS successfully initialized for this repository\n"
-		else
-			printf "Warning: Failed to initialize Git LFS for this repository\n" >&2
-			return 1
-		fi
-	fi
+        if [ $? -eq 0 ]; then
+            printf "Info: Git LFS successfully initialized for this repository\n"
+        else
+            printf "Warning: Failed to initialize Git LFS for this repository\n" >&2
+            return 1
+        fi
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 check_git_lfs
@@ -1952,13 +3006,14 @@ check_git_lfs
 #exit 0
 
 create_ansible_lint_config() {
-	# Check if ANSIBLE_ROLES_DIR exists and .ansible-lint doesn't exist
-	if [[ -d "${ANSIBLE_ROLES_DIR}" ]] && [[ ! -f "${SCRIPT_PATH}/.ansible-lint" ]]; then
-		printf "Info: Creating .ansible-lint configuration file...\n"
+    # Check if ANSIBLE_ROLES_DIR exists and .ansible-lint doesn't exist
+    if [[ -d "${ANSIBLE_ROLES_DIR}" ]] && [[ ! -f "${SCRIPT_PATH}/.ansible-lint" ]]; then
+        printf "Info: Creating .ansible-lint configuration file...\n"
 
-		# Create the .ansible-lint file
-		cat <<EOF >"${SCRIPT_PATH}/.ansible-lint"
+        # Create the .ansible-lint file
+        cat << EOF > "${SCRIPT_PATH}/.ansible-lint"
 # SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
 # .ansible-lint
 ---
 # Use the production profile for the most comprehensive linting
@@ -2009,406 +3064,373 @@ kinds:
 skip_action_validation: false
 EOF
 
-		# Check if the file was created successfully and can be displayed
-		if [[ -f "${SCRIPT_PATH}/.ansible-lint" ]]; then
-			printf "✓ .ansible-lint file created successfully at: %s\n" "${SCRIPT_PATH}/.ansible-lint"
+        # Check if the file was created successfully and can be displayed
+        if [[ -f "${SCRIPT_PATH}/.ansible-lint" ]]; then
+            printf "✓ .ansible-lint file created successfully at: %s\n" "${SCRIPT_PATH}/.ansible-lint"
 
-			# Verify the file can be read with cat
-			if cat "${SCRIPT_PATH}/.ansible-lint" >/dev/null 2>&1; then
-				printf "Info: ✓ File verification: .ansible-lint can be read successfully\n"
-				printf "Info: File contents preview:\n"
-				printf "Info: ----------------------------------------\n"
-				head -10 "${SCRIPT_PATH}/.ansible-lint"
-				printf "Info: ----------------------------------------\n"
-				printf "Info: ... (showing first 10 lines)\n"
-				return 0
-			else
-				printf "Error: ✗ .ansible-lint file exists but cannot be read\n"
-				return 1
-			fi
-		else
-			printf "Error: ✗ Failed to create .ansible-lint file\n"
-			return 1
-		fi
-	else
-		# Provide informative messages about why the file wasn't created
-		if [[ ! -d "${ANSIBLE_ROLES_DIR}" ]]; then
-			printf "Warning: ℹ Skipping .ansible-lint creation: ANSIBLE_ROLES_DIR (%s) does not exist\n" "${ANSIBLE_ROLES_DIR}"
-		fi
+            # Verify the file can be read with cat
+            if cat "${SCRIPT_PATH}/.ansible-lint" > /dev/null 2>&1; then
+                printf "Info: ✓ File verification: .ansible-lint can be read successfully\n"
+                printf "Info: File contents preview:\n"
+                printf "Info: ----------------------------------------\n"
+                head -10 "${SCRIPT_PATH}/.ansible-lint"
+                printf "Info: ----------------------------------------\n"
+                printf "Info: ... (showing first 10 lines)\n"
+                return 0
+            else
+                printf "Error: ✗ .ansible-lint file exists but cannot be read\n"
+                return 1
+            fi
+        else
+            printf "Error: ✗ Failed to create .ansible-lint file\n"
+            return 1
+        fi
+    else
+        # Provide informative messages about why the file wasn't created
+        if [[ ! -d "${ANSIBLE_ROLES_DIR}" ]]; then
+            printf "Warning: ℹ Skipping .ansible-lint creation: ANSIBLE_ROLES_DIR (%s) does not exist\n" "${ANSIBLE_ROLES_DIR}"
+        fi
 
-		if [[ -f "${SCRIPT_PATH}/.ansible-lint" ]]; then
-			printf "Warning:ℹ Skipping .ansible-lint creation: File already exists at %s\n" "${SCRIPT_PATH}/.ansible-lint"
-		fi
+        if [[ -f "${SCRIPT_PATH}/.ansible-lint" ]]; then
+            printf "Warning:ℹ Skipping .ansible-lint creation: File already exists at %s\n" "${SCRIPT_PATH}/.ansible-lint"
+        fi
 
-		return 0
-	fi
+        return 0
+    fi
 }
 
 create_ansible_lint_config
 
 create_ansible_cfg_config() {
-	# Check if ANSIBLE_ROLES_DIR exists and .ansible-lint doesn't exist
-	if [[ -d "${ANSIBLE_ROLES_DIR}" ]] && [[ ! -f "${SCRIPT_PATH}/ansible.cfg" ]]; then
-		printf "Info: Creating ansible.cfg configuration file...\n"
+    # Check if ANSIBLE_ROLES_DIR exists and .ansible-lint doesn't exist
+    if [[ -d "${ANSIBLE_ROLES_DIR}" ]] && [[ ! -f "${SCRIPT_PATH}/ansible.cfg" ]]; then
+        printf "Info: Creating ansible.cfg configuration file...\n"
 
-		# Create the .ansible-lint file
-		cat <<EOF >"${SCRIPT_PATH}/ansible.cfg"
+        # Create the .ansible-lint file
+        cat << EOF > "${SCRIPT_PATH}/ansible.cfg"
 # SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
 # ansible.cfg
 
 [defaults]
 roles_path = tools/ansible/role
 EOF
 
-		# Check if the file was created successfully and can be displayed
-		if [[ -f "${SCRIPT_PATH}/ansible.cfg" ]]; then
-			printf "✓ ansible.cfg file created successfully at: %s\n" "${SCRIPT_PATH}/ansible.cfg"
+        # Check if the file was created successfully and can be displayed
+        if [[ -f "${SCRIPT_PATH}/ansible.cfg" ]]; then
+            printf "✓ ansible.cfg file created successfully at: %s\n" "${SCRIPT_PATH}/ansible.cfg"
 
-			# Verify the file can be read with cat
-			if cat "${SCRIPT_PATH}/ansible.cfg" >/dev/null 2>&1; then
-				printf "Info: ✓ File verification: ansible.cfg can be read successfully\n"
-				printf "Info: File contents preview:\n"
-				printf "Info: ----------------------------------------\n"
-				head -10 "${SCRIPT_PATH}/ansible.cfg"
-				printf "Info: ----------------------------------------\n"
-				printf "Info: ... (showing first 10 lines)\n"
-				return 0
-			else
-				printf "Error: ✗ ansible.cfg file exists but cannot be read\n"
-				return 1
-			fi
-		else
-			printf "Error: ✗ Failed to create ansible.cfg file\n"
-			return 1
-		fi
-	else
-		# Provide informative messages about why the file wasn't created
-		if [[ ! -d "${ANSIBLE_ROLES_DIR}" ]]; then
-			printf "Warning: ℹ Skipping ansible.cfg creation: ANSIBLE_ROLES_DIR (%s) does not exist\n" "${ANSIBLE_ROLES_DIR}"
-		fi
+            # Verify the file can be read with cat
+            if cat "${SCRIPT_PATH}/ansible.cfg" > /dev/null 2>&1; then
+                printf "Info: ✓ File verification: ansible.cfg can be read successfully\n"
+                printf "Info: File contents preview:\n"
+                printf "Info: ----------------------------------------\n"
+                head -10 "${SCRIPT_PATH}/ansible.cfg"
+                printf "Info: ----------------------------------------\n"
+                printf "Info: ... (showing first 10 lines)\n"
+                return 0
+            else
+                printf "Error: ✗ ansible.cfg file exists but cannot be read\n"
+                return 1
+            fi
+        else
+            printf "Error: ✗ Failed to create ansible.cfg file\n"
+            return 1
+        fi
+    else
+        # Provide informative messages about why the file wasn't created
+        if [[ ! -d "${ANSIBLE_ROLES_DIR}" ]]; then
+            printf "Warning: ℹ Skipping ansible.cfg creation: ANSIBLE_ROLES_DIR (%s) does not exist\n" "${ANSIBLE_ROLES_DIR}"
+        fi
 
-		if [[ -f "${SCRIPT_PATH}/ansible.cfg" ]]; then
-			printf "Warning:ℹ Skipping ansible.cfg creation: File already exists at %s\n" "${SCRIPT_PATH}/ansible.cfg"
-		fi
+        if [[ -f "${SCRIPT_PATH}/ansible.cfg" ]]; then
+            printf "Warning:ℹ Skipping ansible.cfg creation: File already exists at %s\n" "${SCRIPT_PATH}/ansible.cfg"
+        fi
 
-		return 0
-	fi
+        return 0
+    fi
 }
 
 create_ansible_cfg_config
 
-# Uncomment the line below to run the example
-# example_usage
-# Safe git add and commit function
-safe_git_commit() {
-	local file_path="${1}"
-	local commit_message="${2}"
-
-	# Check if file exists
-	if [[ ! -f "${file_path}" ]]; then
-		printf "Warning: File does not exist, skipping commit: %s\n" "${file_path}" >&2
-		return 0
-	fi
-
-	# Check if file has content
-	if [[ ! -s "${file_path}" ]]; then
-		printf "Warning: File is empty, skipping commit: %s\n" "${file_path}" >&2
-		return 0
-	fi
-
-	# Try to add the file
-	if ! git add "${file_path}" 2>/dev/null; then
-		printf "Warning: Failed to add file to git: %s\n" "${file_path}" >&2
-		return 0
-	fi
-
-	# Check if there are staged changes
-	if git diff --cached --quiet; then
-		printf "Info: No changes to commit for: %s\n" "${file_path}"
-		return 0
-	fi
-
-	# Try to commit
-	if ! git commit -m "${commit_message}" 2>/dev/null; then
-		printf "Warning: Failed to commit: %s\n" "${commit_message}" >&2
-		return 0
-	fi
-
-	printf "Info: Successfully committed: %s\n" "${file_path}"
-
-	# Success case
-	return 0
-}
-
 # Enhanced LFS verification and troubleshooting function
 Function_Git_LFS_Comprehensive_Status() {
-	printf "\nInfo: === Enhanced Git LFS Comprehensive Status Check ===\n"
+    printf "\nInfo: === Enhanced Git LFS Comprehensive Status Check ===\n"
 
-	# Check if we're in a git repository
-	if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		printf "Error: Not in a git repository\n" >&2
-		return 1
-	fi
+    # Check if we're in a git repository
+    if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
 
-	# Check if git-lfs is installed
-	if ! command -v "git-lfs" >/dev/null 2>&1; then
-		printf "Error: git-lfs is not installed\n" >&2
-		printf "Info: Install it with: brew install git-lfs (macOS) or apt install git-lfs (Ubuntu)\n" >&2
-		return 1
-	fi
+    # Check if git-lfs is installed
+    if ! command -v "git-lfs" > /dev/null 2>&1; then
+        printf "Error: git-lfs is not installed\n" >&2
+        printf "Info: Install it with: brew install git-lfs (macOS) or apt install git-lfs (Ubuntu)\n" >&2
+        return 1
+    fi
 
-	# Check LFS version and compatibility
-	local lfs_version
-	lfs_version=$(git lfs version 2>/dev/null | grep -oE "[0-9]+\.[0-9]+\.[0-9]+" | head -1 || printf "unknown")
-	printf "Info: Git LFS version: %s\n" "${lfs_version}"
+    # Check LFS version and compatibility
+    local lfs_version
+    lfs_version=$(git lfs version 2> /dev/null | grep -oE "[0-9]+\.[0-9]+\.[0-9]+" | head -1 || printf "unknown")
+    printf "Info: Git LFS version: %s\n" "${lfs_version}"
 
-	# Check if LFS is initialized
-	if [[ ! -f ".gitattributes" ]] || ! grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
-		printf "Warning: Git LFS is not initialized or no tracking patterns found\n"
-		printf "Info: Run Function_Create_Git_Attributes to set it up\n"
-		return 1
-	fi
+    # Check if LFS is initialized
+    if [[ ! -f ".gitattributes" ]] || ! grep -q "filter=lfs" ".gitattributes" 2> /dev/null; then
+        printf "Warning: Git LFS is not initialized or no tracking patterns found\n"
+        printf "Info: Run Function_Create_Git_Attributes to set it up\n"
+        return 1
+    fi
 
-	printf "Info: Git LFS is active in this repository\n\n"
+    printf "Info: Git LFS is active in this repository\n\n"
 
-	# === TRACKING VERIFICATION ===
-	printf "Info: === 1. LFS Tracking Patterns Verification ===\n"
-	if [[ -f ".gitattributes" ]]; then
-		local lfs_patterns
-		lfs_patterns="$(grep -c "filter=lfs" ".gitattributes" 2>/dev/null || printf "0")"
-		printf "Found %s LFS tracking patterns:\n" "${lfs_patterns}"
-		grep "filter=lfs" ".gitattributes" | sed 's/^/  /'
-	else
-		printf "Error: No .gitattributes file found\n" >&2
-		return 1
-	fi
+    # === TRACKING VERIFICATION ===
+    printf "Info: === 1. LFS Tracking Patterns Verification ===\n"
+    if [[ -f ".gitattributes" ]]; then
+        local lfs_patterns
+        lfs_patterns="$(grep -c "filter=lfs" ".gitattributes" 2> /dev/null || printf "0")"
+        printf "Found %s LFS tracking patterns:\n" "${lfs_patterns}"
+        grep "filter=lfs" ".gitattributes" | sed 's/^/  /'
+    else
+        printf "Error: No .gitattributes file found\n" >&2
+        return 1
+    fi
 
-	# === FILES STATUS ===
-	printf "\nInfo: === 2. LFS Files Status ===\n"
-	local lfs_files_output
-	lfs_files_output=$(git lfs ls-files 2>/dev/null)
+    # === FILES STATUS ===
+    printf "\nInfo: === 2. LFS Files Status ===\n"
+    local lfs_files_output
+    lfs_files_output=$(git lfs ls-files 2> /dev/null)
 
-	if [[ -z "${lfs_files_output}" ]]; then
-		printf "Info: No LFS files found in current checkout\n"
-	else
-		local total_files
-		total_files=$(printf "%s\n" "${lfs_files_output}" | wc -l | tr -d ' ')
-		printf "Total LFS files in current checkout: %s\n" "${total_files}"
+    if [[ -z "${lfs_files_output}" ]]; then
+        printf "Info: No LFS files found in current checkout\n"
+    else
+        local total_files
+        total_files=$(printf "%s\n" "${lfs_files_output}" | wc -l | tr -d ' ')
 
-		# Check for missing objects (indicated by -) - FIXED
-		local missing_objects
-		missing_objects=$(printf "%s\n" "${lfs_files_output}" | grep " -" || true)
-		if [[ -n "${missing_objects}" ]]; then
-			printf "\nWarnning: ⚠️  Warnning: Missing LFS objects detected:\n"
-			printf "%s\n" "${missing_objects}" | sed "s/^/ /"
-			printf "\nInfo: Run 'git lfs pull' to download missing objects\n"
-		else
-			printf "Info: ✅ All LFS objects are present locally\n"
-		fi
+        printf "Total LFS files in current checkout: %s\n" "${total_files}"
 
-		# Show first 10 files for reference
-		printf "\nInfo: First 10 LFS files:\n"
-		printf "%s\n" "${lfs_files_output}" | head -10 | sed "s/^/ /"
+        # Check for missing objects (indicated by -) - FIXED
+        local missing_objects
+        missing_objects=$(printf "%s\n" "${lfs_files_output}" | grep " -" || true)
+        if [[ -n "${missing_objects}" ]]; then
+            printf "\nWarnning: ⚠️  Warnning: Missing LFS objects detected:\n"
+            printf "%s\n" "${missing_objects}" | sed "s/^/ /"
+            printf "\nInfo: Run 'git lfs pull' to download missing objects\n"
+        else
+            printf "Info: ✅ All LFS objects are present locally\n"
+        fi
 
-		if [[ "${total_files}" -gt 10 ]]; then
-			printf "Info:  ... and %d more files\n" $((total_files - 10))
-		fi
-	fi
+        # Show first 10 files for reference
+        printf "\nInfo: First 10 LFS files:\n"
+        printf "%s\n" "${lfs_files_output}" | head -10 | sed "s/^/ /"
 
-	# === STORAGE ANALYSIS ===
-	printf "\nInfo: === 3. Storage Analysis ===\n"
-	local lfs_files_with_size
-	lfs_files_with_size=$(git lfs ls-files -s 2>/dev/null || true)
-	if [[ -n "${lfs_files_with_size}" ]]; then
-		# Calculate total size with proper validation
-		local total_size_bytes
-		total_size_bytes=$(printf "%s\n" "${lfs_files_with_size}" | awk '{if($2 ~ /^[0-9]+$/) sum+=$2} END {print sum+0}')
+        if [[ "${total_files}" -gt 10 ]]; then
+            printf "Info:  ... and %d more files\n" $((total_files - 10))
+        fi
+    fi
 
-		# FIXED: Validate before any arithmetic operations
-		local total_size_mb=0
-		if [[ -n "${total_size_bytes}" && "${total_size_bytes}" =~ ^[0-9]+$ ]]; then
-			total_size_mb=$((total_size_bytes / 1024 / 1024))
-		fi
+    # === STORAGE ANALYSIS ===
+    printf "\nInfo: === 3. Storage Analysis ===\n"
 
-		printf "Info: Total LFS storage used: %d MB (%s bytes)\n" "${total_size_mb}" "${total_size_bytes:-0}"
+    local lfs_files_with_size
+    lfs_files_with_size=$(git lfs ls-files -s 2> /dev/null || true)
 
-		# Show largest files (top 5) - FIXED
-		printf "\nInfo: Largest LFS files (top 5):\n"
-		printf "%s\n" "${lfs_files_with_size}" | sort -k2 -nr | head -5 | while read -r line; do
-			if [[ -n "$line" ]]; then
-				local oid
-				local size
-				local file
-				oid="$(printf "%s\n" "${line}" | awk "{print \$1}")"
-				size="$(printf "%s\n" "${line}" | awk "{print \$2}")"
-				file="$(printf "%s\n" "${line}" | awk "{print \$3}")"
+    if [[ -n "${lfs_files_with_size}" ]]; then
+        # Calculate total size with proper validation
+        local total_size_bytes
+        total_size_bytes=$(printf "%s\n" "${lfs_files_with_size}" | awk '{if($2 ~ /^[0-9]+$/) sum+=$2} END {print sum+0}')
 
-				# FIXED: Validate size before arithmetic
-				local size_mb=0
-				if [[ -n "${size}" && "${size}" =~ ^[0-9]+$ ]]; then
-					size_mb=$((size / 1024 / 1024))
-				fi
+        # FIXED: Validate before any arithmetic operations
+        local total_size_mb=0
+        if [[ -n "${total_size_bytes}" && "${total_size_bytes}" =~ ^[0-9]+$ ]]; then
+            total_size_mb=$((total_size_bytes / 1024 / 1024))
+        fi
 
-				printf "Info:  %s - %d MB (%s)\n" "${file:-unknown}" "${size_mb}" "${oid:0:10}"
-			fi
-		done
-	else
-		printf "Info: No LFS files with size information available\n"
-	fi
+        printf "Info: Total LFS storage used: %d MB (%s bytes)\n" "${total_size_mb}" "${total_size_bytes:-0}"
 
-	# === CONFIGURATION CHECK ===
-	printf "\nInfo: === 4. LFS Configuration Check ===\n"
+        # Show largest files (top 5) - FIXED
+        printf "\nInfo: Largest LFS files (top 5):\n"
+        printf "%s\n" "${lfs_files_with_size}" | sort -k2 -nr | head -5 | while read -r line; do
+            if [[ -n "$line" ]]; then
+                local oid
+                local size
+                local file
+                oid="$(printf "%s\n" "${line}" | awk "{print \$1}")"
+                size="$(printf "%s\n" "${line}" | awk "{print \$2}")"
+                file="$(printf "%s\n" "${line}" | awk "{print \$3}")"
 
-	# Check for deprecated batch API setting
-	local batch_setting
-	batch_setting=$(git config --get lfs.batch 2>/dev/null || printf "unset")
-	if [[ "${batch_setting}" == "false" ]]; then
-		printf "Warning: ⚠️  WARNING: Deprecated LFS batch API setting detected\n"
-		printf "Info: Remove 'lfs.batch = false' from git config\n"
-	else
-		printf "Info: ✅ LFS batch API configuration: %s\n" "${batch_setting}"
-	fi
+                # FIXED: Validate size before arithmetic
+                local size_mb=0
+                if [[ -n "${size}" && "${size}" =~ ^[0-9]+$ ]]; then
+                    size_mb=$((size / 1024 / 1024))
+                fi
 
-	# Check LFS endpoint
-	local lfs_url
-	lfs_url=$(git config --get lfs.url 2>/dev/null || printf "default")
-	printf "Info: LFS endpoint: %s\n" "${lfs_url}"
+                printf "Info:  %s - %d MB (%s)\n" "${file:-unknown}" "${size_mb}" "${oid:0:10}"
+            fi
+        done
+    else
+        printf "Info: No LFS files with size information available\n"
+    fi
 
-	# === ENVIRONMENT CHECK ===
-	printf "\nInfo: === 5. LFS Environment ===\n"
-	git lfs env 2>/dev/null | head -10 || printf "LFS environment unavailable\n"
+    # === CONFIGURATION CHECK ===
+    printf "\nInfo: === 4. LFS Configuration Check ===\n"
 
-	# === VERIFICATION SUMMARY ===
-	printf "\nInfo: === 6. Verification Summary ===\n"
-	local verification_score=0
-	local total_checks=5
+    # Check for deprecated batch API setting
+    local batch_setting
+    batch_setting=$(git config --get lfs.batch 2> /dev/null || printf "unset")
 
-	# Check 1: LFS installed and working
-	if command -v "git-lfs" >/dev/null 2>&1; then
-		printf "Info: ✅ Git LFS installation: OK\n"
-		verification_score=$((verification_score + 1))
-	else
-		printf "Error: ❌ Git LFS installation: FAILED\n"
-	fi
+    if [[ "${batch_setting}" == "false" ]]; then
+        printf "Warning: ⚠️  WARNING: Deprecated LFS batch API setting detected\n"
+        printf "Info: Remove 'lfs.batch = false' from git config\n"
+    else
+        printf "Info: ✅ LFS batch API configuration: %s\n" "${batch_setting}"
+    fi
 
-	# Check 2: Tracking patterns exist
-	if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
-		printf "Info: ✅ LFS tracking patterns: OK\n"
-		verification_score=$((verification_score + 1))
-	else
-		printf "Error: ❌ LFS tracking patterns: FAILED\n"
-	fi
+    # Check LFS endpoint
+    local lfs_url
+    lfs_url=$(git config --get lfs.url 2> /dev/null || printf "default")
 
-	# Check 3: No missing objects - FIXED
-	if [[ -z "$(git lfs ls-files 2>/dev/null | grep " -" || true)" ]]; then
-		printf "Info: ✅ LFS objects availability: OK\n"
-		verification_score=$((verification_score + 1))
-	else
-		printf "Warning: ⚠️  LFS objects availability: SOME MISSING\n"
-	fi
+    printf "Info: LFS endpoint: %s\n" "${lfs_url}"
 
-	# Check 4: No deprecated config - FIXED
-	if [[ "$(git config --get lfs.batch 2>/dev/null)" != "false" ]]; then
-		printf "Info: ✅ LFS configuration: OK\n"
-		verification_score=$((verification_score + 1))
-	else
-		printf "Warning: ⚠️  LFS configuration: DEPRECATED SETTINGS\n"
-	fi
+    # === ENVIRONMENT CHECK ===
+    printf "\nInfo: === 5. LFS Environment ===\n"
+    git lfs env 2> /dev/null | head -10 || printf "LFS environment unavailable\n"
 
-	# Check 5: LFS environment accessible - FIXED
-	if git lfs env >/dev/null 2>&1; then
-		printf "Info: ✅ LFS environment: OK\n"
-		verification_score=$((verification_score + 1))
-	else
-		printf "Error: ❌ LFS environment: FAILED\n"
-	fi
+    # === VERIFICATION SUMMARY ===
+    printf "\nInfo: === 6. Verification Summary ===\n"
 
-	printf "\nOverall LFS Health Score: %d/%d\n" "${verification_score}" "${total_checks}"
+    local verification_score
+    verification_score=0
 
-	if [[ "${verification_score}" -eq "${total_checks}" ]]; then
-		printf "🎉 Git LFS is fully operational!\n"
-		return 0
-	elif [[ "${verification_score}" -ge 3 ]]; then
-		printf "Warning: ⚠️  Git LFS is mostly operational with some warnings\n"
-		return 0
-	else
-		printf "Error: ❌ Git LFS has significant issues that need attention\n"
-		return 1
-	fi
+    local total_checks
+    total_checks=5
+
+    # Check 1: LFS installed and working
+    if command -v "git-lfs" > /dev/null 2>&1; then
+        printf "Info: ✅ Git LFS installation: OK\n"
+        verification_score=$((verification_score + 1))
+    else
+        printf "Error: ❌ Git LFS installation: FAILED\n"
+    fi
+
+    # Check 2: Tracking patterns exist
+    if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2> /dev/null; then
+        printf "Info: ✅ LFS tracking patterns: OK\n"
+        verification_score=$((verification_score + 1))
+    else
+        printf "Error: ❌ LFS tracking patterns: FAILED\n"
+    fi
+
+    # Check 3: No missing objects - FIXED
+    if [[ -z "$(git lfs ls-files 2> /dev/null | grep " -" || true)" ]]; then
+        printf "Info: ✅ LFS objects availability: OK\n"
+        verification_score=$((verification_score + 1))
+    else
+        printf "Warning: ⚠️  LFS objects availability: SOME MISSING\n"
+    fi
+
+    # Check 4: No deprecated config - FIXED
+    if [[ "$(git config --get lfs.batch 2> /dev/null)" != "false" ]]; then
+        printf "Info: ✅ LFS configuration: OK\n"
+        verification_score=$((verification_score + 1))
+    else
+        printf "Warning: ⚠️  LFS configuration: DEPRECATED SETTINGS\n"
+    fi
+
+    # Check 5: LFS environment accessible - FIXED
+    if git lfs env > /dev/null 2>&1; then
+        printf "Info: ✅ LFS environment: OK\n"
+        verification_score=$((verification_score + 1))
+    else
+        printf "Error: ❌ LFS environment: FAILED\n"
+    fi
+
+    printf "\nOverall LFS Health Score: %d/%d\n" "${verification_score}" "${total_checks}"
+
+    if [[ "${verification_score}" -eq "${total_checks}" ]]; then
+        printf "🎉 Git LFS is fully operational!\n"
+        return 0
+    elif [[ "${verification_score}" -ge 3 ]]; then
+        printf "Warning: ⚠️  Git LFS is mostly operational with some warnings\n"
+        return 0
+    else
+        printf "Error: ❌ Git LFS has significant issues that need attention\n"
+        return 1
+    fi
 }
 
 # Enhanced LFS troubleshooting function
 Function_Git_LFS_Troubleshoot() {
-	printf "\nInfo: === Git LFS Troubleshooting ===\n"
+    printf "\nInfo: === Git LFS Troubleshooting ===\n"
 
-	# Check if we're in a git repository
-	if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		printf "Error: Not in a git repository\n" >&2
-		return 1
-	fi
+    # Check if we're in a git repository
+    if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
 
-	printf "Running comprehensive LFS diagnostics...\n\n"
+    printf "Running comprehensive LFS diagnostics...\n\n"
 
-	# 1. Basic connectivity test
-	printf "Info: 1. Testing LFS connectivity...\n"
-	if git lfs env >/dev/null 2>&1; then
-		printf "   Info: ✅ LFS environment accessible\n"
-	else
-		printf "   Error: ❌ LFS environment issues detected\n"
-		printf "   Suggestion: Check network connectivity and credentials\n"
-	fi
+    # 1. Basic connectivity test
+    printf "Info: 1. Testing LFS connectivity...\n"
+    if git lfs env > /dev/null 2>&1; then
+        printf "   Info: ✅ LFS environment accessible\n"
+    else
+        printf "   Error: ❌ LFS environment issues detected\n"
+        printf "   Suggestion: Check network connectivity and credentials\n"
+    fi
 
-	# 2. Check for authentication issues
-	printf "\nInfo: 2. Testing LFS authentication...\n"
-	if git lfs ls-files >/dev/null 2>&1; then
-		printf "   Info: ✅ LFS authentication working\n"
-	else
-		printf "   Error: ❌ LFS authentication failed\n"
-		printf "   Suggestion: Check git credentials with 'git config --list | grep credential'\n"
-	fi
+    # 2. Check for authentication issues
+    printf "\nInfo: 2. Testing LFS authentication...\n"
+    if git lfs ls-files > /dev/null 2>&1; then
+        printf "   Info: ✅ LFS authentication working\n"
+    else
+        printf "   Error: ❌ LFS authentication failed\n"
+        printf "   Suggestion: Check git credentials with 'git config --list | grep credential'\n"
+    fi
 
-	# 3. Check for missing objects and attempt recovery
-	printf "\nInfo: 3. Checking for missing LFS objects...\n"
-	local missing_objects
-	missing_objects=$(git lfs ls-files 2>/dev/null | grep " -" || true)
+    # 3. Check for missing objects and attempt recovery
+    printf "\nInfo: 3. Checking for missing LFS objects...\n"
+    local missing_objects
+    missing_objects=$(git lfs ls-files 2> /dev/null | grep " -" || true)
 
-	if [[ -n "${missing_objects}" ]]; then
-		local missing_count
-		missing_count=$(printf "%s\n" "${missing_objects}" | wc -l | tr -d ' ')
-		printf "   ⚠️  Found %s missing objects\n" "${missing_count}"
-		printf "   Info: Attempting to download missing objects...\n"
+    if [[ -n "${missing_objects}" ]]; then
+        local missing_count
+        missing_count=$(printf "%s\n" "${missing_objects}" | wc -l | tr -d ' ')
+        printf "   ⚠️  Found %s missing objects\n" "${missing_count}"
+        printf "   Info: Attempting to download missing objects...\n"
 
-		if git lfs pull 2>/dev/null; then
-			printf "   Info: ✅ Successfully downloaded missing objects\n"
-		else
-			printf "   Error: ❌ Failed to download missing objects\n"
-			printf "   Suggestion: Check LFS storage quota and permissions\n"
-		fi
-	else
-		printf "   Info: ✅ No missing objects detected\n"
-	fi
+        if git lfs pull 2> /dev/null; then
+            printf "   Info: ✅ Successfully downloaded missing objects\n"
+        else
+            printf "   Error: ❌ Failed to download missing objects\n"
+            printf "   Suggestion: Check LFS storage quota and permissions\n"
+        fi
+    else
+        printf "   Info: ✅ No missing objects detected\n"
+    fi
 
-	printf "\nInfo: === Troubleshooting Complete ===\n"
+    printf "\nInfo: === Troubleshooting Complete ===\n"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Integration function to add to existing workflow
 Function_Git_LFS_Integration_Check() {
-	printf "\nInfo: === Git LFS Integration Health Check ===\n"
+    printf "\nInfo: === Git LFS Integration Health Check ===\n"
 
-	# Run comprehensive status check
-	if ! Function_Git_LFS_Comprehensive_Status; then
-		printf "\nInfo: 🔧 Running troubleshooting...\n"
-		Function_Git_LFS_Troubleshoot
-		return 1
-	fi
+    # Run comprehensive status check
+    if ! Function_Git_LFS_Comprehensive_Status; then
+        printf "\nInfo: 🔧 Running troubleshooting...\n"
+        Function_Git_LFS_Troubleshoot
+        return 1
+    fi
 
-	printf "\nInfo: ✅ Git LFS integration is healthy!\n"
+    printf "\nInfo: ✅ Git LFS integration is healthy!\n"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # ============================================================================
@@ -2417,154 +3439,144 @@ Function_Git_LFS_Integration_Check() {
 
 # Input validation function for paths
 validate_path() {
-	local path="${1}"
-	local description="${2}"
-	local must_exist="${3:-false}"
+    local path
+    path="${1}"
 
-	# Check if path is empty
-	if [[ -z "${path}" ]]; then
-		printf "Error: %s path cannot be empty\n" "${description}" >&2
-		return 1
-	fi
+    local description
+    description="${2}"
 
-	# Check for path traversal attempts
-	if [[ "${path}" == *".."* || "${path}" == *";"* || "${path}" == *"|"* || "${path}" == *">"* ]]; then
-		printf "Error: %s path contains invalid characters\n" "${description}" >&2
-		return 1
-	fi
+    local must_exist
+    must_exist="${3:-false}"
 
-	# Check if path must exist but does not
-	if [[ "${must_exist}" == "true" && ! -e "${path}" ]]; then
-		printf "Error: %s path does not exist: %s\n" "${description}" "${path}" >&2
-		return 1
-	fi
+    # Check if path is empty
+    if [[ -z "${path}" ]]; then
+        printf "Error: %s path cannot be empty\n" "${description}" >&2
+        return 1
+    fi
 
-	# Check if path is a directory when it should be
-	if [[ "${must_exist}" == "dir" && ! -d "${path}" ]]; then
-		printf "Error: %s is not a directory: %s\n" "${description}" "${path}" >&2
-		return 1
-	fi
+    # Check for path traversal attempts
+    if [[ "${path}" == *".."* || "${path}" == *";"* || "${path}" == *"|"* || "${path}" == *">"* ]]; then
+        printf "Error: %s path contains invalid characters\n" "${description}" >&2
+        return 1
+    fi
 
-	# Check if path is a file when it should be
-	if [[ "${must_exist}" == "file" && ! -f "${path}" ]]; then
-		printf "Error: %s is not a regular file: %s\n" "${description}" "${path}" >&2
-		return 1
-	fi
+    # Check if path must exist but does not
+    if [[ "${must_exist}" == "true" && ! -e "${path}" ]]; then
+        printf "Error: %s path does not exist: %s\n" "${description}" "${path}" >&2
+        return 1
+    fi
 
-	# Check write permissions if needed
-	if [[ "${must_exist}" == "writable" ]]; then
-		if [[ ! -w "${path}" ]]; then
-			printf "Error: %s path is not writable: %s\n" "${description}" "${path}" >&2
-			return 1
-		fi
-	fi
+    # Check if path is a directory when it should be
+    if [[ "${must_exist}" == "dir" && ! -d "${path}" ]]; then
+        printf "Error: %s is not a directory: %s\n" "${description}" "${path}" >&2
+        return 1
+    fi
 
-	# Success case
-	return 0
+    # Check if path is a file when it should be
+    if [[ "${must_exist}" == "file" && ! -f "${path}" ]]; then
+        printf "Error: %s is not a regular file: %s\n" "${description}" "${path}" >&2
+        return 1
+    fi
+
+    # Check write permissions if needed
+    if [[ "${must_exist}" == "writable" ]]; then
+        if [[ ! -w "${path}" ]]; then
+            printf "Error: %s path is not writable: %s\n" "${description}" "${path}" >&2
+            return 1
+        fi
+    fi
+
+    # Success case
+    return 0
 }
 
 # Input validation for version strings
 validate_version() {
-	local version
+    local version
     version="${1}"
 
-	if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-		printf "Error: Invalid version format. Expected format: X.Y.Z (e.g., 1.2.3)\n" >&2
-		return 1
-	fi
+    if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        printf "Error: Invalid version format. Expected format: X.Y.Z (e.g., 1.2.3)\n" >&2
+        return 1
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Input validation for URLs
 validate_url() {
-	local url
-	url="${1}"
-	local description
+    local url
+    url="${1}"
+
+    local description
     description="${2}"
 
-	# Check if URL is empty
-	if [[ -z "${url}" ]]; then
-		printf "Error: %s URL cannot be empty\n" "${description}" >&2
-		return 1
-	fi
+    # Check if URL is empty
+    if [[ -z "${url}" ]]; then
+        printf "Error: %s URL cannot be empty\n" "${description}" >&2
+        return 1
+    fi
 
-	# Basic URL format validation
-	if [[ ! "${url}" =~ ^https?:// ]]; then
-		printf "Error: %s must start with http:// or https://\n" "${description}" >&2
-		return 1
-	fi
+    # Basic URL format validation
+    if [[ ! "${url}" =~ ^https?:// ]]; then
+        printf "Error: %s must start with http:// or https://\n" "${description}" >&2
+        return 1
+    fi
 
-	# Check for malicious URL patterns (basic check)
-	if [[ "${url}" == *"javascript:"* || "${url}" == *"data:"* ]]; then
-		printf "Error: %s contains potentially unsafe URL scheme\n" "${description}" >&2
-		return 1
-	fi
+    # Check for malicious URL patterns (basic check)
+    if [[ "${url}" == *"javascript:"* || "${url}" == *"data:"* ]]; then
+        printf "Error: %s contains potentially unsafe URL scheme\n" "${description}" >&2
+        return 1
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Input validation for commands/arguments
 validate_command() {
-	local cmd="${1}"
+    local cmd
+    cmd="${1}"
 
-	# Check for command injection attempts
-	if [[ "${cmd}" == *";"* || "${cmd}" == *"|"* || "${cmd}" == *"&"* ||
-		"${cmd}" == *">"* || "${cmd}" == *"<"* ]]; then
-		printf "Error: Command contains potentially dangerous characters\n" >&2
-		return 1
-	fi
+    # Check for command injection attempts
+    if [[ "${cmd}" == *";"* || "${cmd}" == *"|"* || "${cmd}" == *"&"* ||
+        "${cmd}" == *">"* || "${cmd}" == *"<"* ]]; then
+        printf "Error: Command contains potentially dangerous characters\n" >&2
+        return 1
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Validate environment variables
 validate_environment() {
-	# Check essential environment variables
-	local essential_vars
-	essential_vars=("SCRIPT_PATH" "HOMEDIR" "USERSCRIPT")
+    # Check essential environment variables
+    local essential_vars
+    essential_vars=("SCRIPT_PATH" "HOMEDIR" "USERSCRIPT")
 
-	for var in "${essential_vars[@]}"; do
-		if [[ -z "${!var}" ]]; then
-			printf "Error: Required environment variable %s is not set\n" "${var}" >&2
-			return 1
-		fi
-	done
+    for var in "${essential_vars[@]}"; do
+        if [[ -z "${!var}" ]]; then
+            printf "Error: Required environment variable %s is not set\n" "${var}" >&2
+            return 1
+        fi
+    done
 
-	# Validate specific paths
-	validate_path "${SCRIPT_PATH}" "Script path" "dir" || return 1
-	validate_path "${DESTINATION}" "Destination" "writable" || return 1
+    # Validate specific paths
+    validate_path "${SCRIPT_PATH}" "Script path" "dir" || return 1
+    validate_path "${DESTINATION}" "Destination" "writable" || return 1
 
-	# Validate version
-	validate_version "${VERSION}" || return 1
+    # Validate version
+    validate_version "${VERSION}" || return 1
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
-# Validate arguments passed to the script
-validate_arguments() {
-	# If your script accepts arguments, validate them here
-	local arg_count
-	arg_count="${#}"
-
-	# Example: If script should not have any arguments
-	if [[ "${arg_count}" -gt 0 ]]; then
-		printf "Error: This script does not accept arguments\n" >&2
-		printf "Usage: %s\n" "${SCRIPT_NAME}" >&2
-		return 1
-	fi
-
-	# Success case
-	return 0
-}
-
-# Validate environment and arguments
+# Validate environment
 validate_environment || exit 1
-validate_arguments "$@" || exit 1
+
 
 # Check for required commands
 check_command "git" || exit 1
@@ -2584,1459 +3596,1978 @@ check_command "hadolint" || exit 1
 
 # Cross-platform directory creation with automatic permissions checking and adjustment
 create_directory() {
-	local dir
+    local dir
     dir="${1}"
-	local perms
-	perms="${2:-755}"
+    local perms
+    perms="${2:-755}"
 
-	printf "Info: Directory will be %s\n" "${dir}"
+    printf "Info: Directory will be %s\n" "${dir}"
 
-	# Validate input
-	if [[ -z "${dir}" ]]; then
-		printf "Error: Directory path cannot be empty\n" >&2
-		return 1
-	fi
+    # Validate input
+    if [[ -z "${dir}" ]]; then
+        printf "Error: Directory path cannot be empty\n" >&2
+        return 1
+    fi
 
-	# If directory already exists, we're done
-	if [[ -d "${dir}" ]]; then
-		printf "Info: Directory %s already exists. No creation needed.\n" "${dir}"
-		return 0
-	fi
+    # If directory already exists, we're done
+    if [[ -d "${dir}" ]]; then
+        printf "Info: Directory %s already exists. No creation needed.\n" "${dir}"
+        return 0
+    fi
 
-	# Function to create directory path recursively with permission fixing
-	create_path_recursively() {
-		local target_path="${1}"
-		local target_perms="${2:-755}"
+    # Function to create directory path recursively with permission fixing
+    create_path_recursively() {
+        local target_path="${1}"
+        local target_perms="${2:-755}"
 
-		# If we've reached root or current directory, stop
-		if [[ "${target_path}" == "/" ]] || [[ "${target_path}" == "." ]] || [[ -z "${target_path}" ]]; then
-			return 0
-		fi
+        # If we've reached root or current directory, stop
+        if [[ "${target_path}" == "/" ]] || [[ "${target_path}" == "." ]] || [[ -z "${target_path}" ]]; then
+            return 0
+        fi
 
-		# If this directory already exists and is writable, we're good
-		if [[ -d "${target_path}" && -w "${target_path}" ]]; then
-			return 0
-		fi
+        # If this directory already exists and is writable, we're good
+        if [[ -d "${target_path}" && -w "${target_path}" ]]; then
+            return 0
+        fi
 
-		# If this directory exists but isn't writable, try to fix it
-		if [[ -d "${target_path}" && ! -w "${target_path}" ]]; then
-			printf "Info: Fixing permissions for existing directory: %s\n" "${target_path}"
+        # If this directory exists but isn't writable, try to fix it
+        if [[ -d "${target_path}" && ! -w "${target_path}" ]]; then
+            printf "Info: Fixing permissions for existing directory: %s\n" "${target_path}"
 
-			# Get current permissions for logging
-			local current_perms
-			if stat --version >/dev/null 2>&1; then
-				current_perms="$(stat -c "%A %a" "${target_path}" 2>/dev/null || printf "unknown")"
-			else
-				current_perms="$(stat -f "%Sp %Mp" "${target_path}" 2>/dev/null || printf "unknown")"
-			fi
-			printf "Info: Current permissions for %s: %s\n" "${target_path}" "${current_perms}"
+            # Get current permissions for logging
+            local current_perms
+            if stat --version > /dev/null 2>&1; then
+                current_perms="$(stat -c "%A %a" "${target_path}" 2> /dev/null || printf "unknown")"
+            else
+                current_perms="$(stat -f "%Sp %Mp" "${target_path}" 2> /dev/null || printf "unknown")"
+            fi
+            printf "Info: Current permissions for %s: %s\n" "${target_path}" "${current_perms}"
 
-			# Try to fix permissions
-			if chmod -v "${target_perms}" "${target_path}" 2>/dev/null; then
-				printf "Info: Successfully adjusted permissions for %s to %s\n" "${target_path}" "${target_perms}"
+            # Try to fix permissions
+            if chmod -v "${target_perms}" "${target_path}" 2> /dev/null; then
+                printf "Info: Successfully adjusted permissions for %s to %s\n" "${target_path}" "${target_perms}"
 
-				# Verify the fix worked
-				if [[ -w "${target_path}" ]]; then
-					printf "Info: Write permission confirmed for %s\n" "${target_path}"
-					return 0
-				else
-					printf "Warning: Permission fix didn't grant write access to %s\n" "${target_path}"
-				fi
-			else
-				printf "Warning: Failed to adjust permissions for %s\n" "${target_path}"
-			fi
-		fi
+                # Verify the fix worked
+                if [[ -w "${target_path}" ]]; then
+                    printf "Info: Write permission confirmed for %s\n" "${target_path}"
+                    return 0
+                else
+                    printf "Warning: Permission fix didn't grant write access to %s\n" "${target_path}"
+                fi
+            else
+                printf "Warning: Failed to adjust permissions for %s\n" "${target_path}"
+            fi
+        fi
 
-		# If directory doesn't exist, ensure parent exists first
-		local parent_path
-		parent_path="$(dirname "${target_path}")"
+        # If directory doesn't exist, ensure parent exists first
+        local parent_path
+        parent_path="$(dirname "${target_path}")"
 
-		# Recursively ensure parent exists and is writable
-		if ! create_path_recursively "${parent_path}" "${target_perms}"; then
-			printf "Error: Failed to create/fix parent path: %s\n" "${parent_path}" >&2
-			return 1
-		fi
+        # Recursively ensure parent exists and is writable
+        if ! create_path_recursively "${parent_path}" "${target_perms}"; then
+            printf "Error: Failed to create/fix parent path: %s\n" "${parent_path}" >&2
+            return 1
+        fi
 
-		# Now try to create this directory
-		printf "Info: Creating directory: %s\n" "${target_path}"
-		if mkdir "${target_path}" 2>/dev/null; then
-			printf "Info: Successfully created directory: %s\n" "${target_path}"
+        # Now try to create this directory
+        printf "Info: Creating directory: %s\n" "${target_path}"
+        if mkdir "${target_path}" 2> /dev/null; then
+            printf "Info: Successfully created directory: %s\n" "${target_path}"
 
-			# Set permissions on newly created directory
-			if chmod -v "${target_perms}" "${target_path}" 2>/dev/null; then
-				printf "Info: Set permissions %s on %s\n" "${target_perms}" "${target_path}"
-			else
-				printf "Warning: Failed to set permissions on %s\n" "${target_path}"
-			fi
+            # Set permissions on newly created directory
+            if chmod -v "${target_perms}" "${target_path}" 2> /dev/null; then
+                printf "Info: Set permissions %s on %s\n" "${target_perms}" "${target_path}"
+            else
+                printf "Warning: Failed to set permissions on %s\n" "${target_path}"
+            fi
 
-			return 0
-		else
-			printf "Error: Failed to create directory: %s\n" "${target_path}" >&2
-			return 1
-		fi
-	}
+            return 0
+        else
+            printf "Error: Failed to create directory: %s\n" "${target_path}" >&2
+            return 1
+        fi
+    }
 
-	# Use the recursive function to create the full path
-	printf "Info: Creating directory path recursively...\n"
-	if ! create_path_recursively "${dir}" "${perms}"; then
-		printf "Error: Failed to create directory path: %s\n" "${dir}" >&2
-		return 1
-	fi
+    # Use the recursive function to create the full path
+    printf "Info: Creating directory path recursively...\n"
+    if ! create_path_recursively "${dir}" "${perms}"; then
+        printf "Error: Failed to create directory path: %s\n" "${dir}" >&2
+        return 1
+    fi
 
-	# Final verification
-	if [[ ! -d "${dir}" ]]; then
-		printf "Error: Directory was not created: %s\n" "${dir}" >&2
-		return 1
-	fi
+    # Final verification
+    if [[ ! -d "${dir}" ]]; then
+        printf "Error: Directory was not created: %s\n" "${dir}" >&2
+        return 1
+    fi
 
-	if [[ ! -w "${dir}" ]]; then
-		printf "Error: Directory is not writable: %s\n" "${dir}" >&2
-		return 1
-	fi
+    if [[ ! -w "${dir}" ]]; then
+        printf "Error: Directory is not writable: %s\n" "${dir}" >&2
+        return 1
+    fi
 
-	# Get final permissions for logging
-	local final_perms
-	if stat --version >/dev/null 2>&1; then
-		final_perms="$(stat -c "%A %a" "${dir}" 2>/dev/null || printf "unknown")"
-	else
-		final_perms="$(stat -f "%Sp %Mp" "${dir}" 2>/dev/null || printf "unknown")"
-	fi
-	printf "Info: Final permissions for %s: %s\n" "${dir}" "${final_perms}"
+    # Get final permissions for logging
+    local final_perms
+    if stat --version > /dev/null 2>&1; then
+        final_perms="$(stat -c "%A %a" "${dir}" 2> /dev/null || printf "unknown")"
+    else
+        final_perms="$(stat -f "%Sp %Mp" "${dir}" 2> /dev/null || printf "unknown")"
+    fi
+    printf "Info: Final permissions for %s: %s\n" "${dir}" "${final_perms}"
 
-	# Placeholder file test
-	printf "Info: Testing directory write access...\n"
-	if touch "${dir}/placeholder.txt" 2>/dev/null; then
-		printf "Info: placeholder.txt created and will be removed from %s\n" "${dir}"
-		if rm -f -v "${dir}/placeholder.txt" 2>/dev/null; then
-			printf "Info: placeholder.txt successfully removed\n"
-		else
-			printf "Warning: Failed to remove placeholder.txt from %s\n" "${dir}"
-		fi
-	else
-		printf "Error: Failed to create test file in %s\n" "${dir}" >&2
-		return 1
-	fi
+    # Placeholder file test
+    printf "Info: Testing directory write access...\n"
+    if touch "${dir}/placeholder.txt" 2> /dev/null; then
+        printf "Info: placeholder.txt created and will be removed from %s\n" "${dir}"
+        if rm -f -v "${dir}/placeholder.txt" 2> /dev/null; then
+            printf "Info: placeholder.txt successfully removed\n"
+        else
+            printf "Warning: Failed to remove placeholder.txt from %s\n" "${dir}"
+        fi
+    else
+        printf "Error: Failed to create test file in %s\n" "${dir}" >&2
+        return 1
+    fi
 
-	printf "Info: Directory creation completed successfully: %s\n" "${dir}"
+    printf "Info: Directory creation completed successfully: %s\n" "${dir}"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # For creating multiple directories:
 create_directories() {
-	local dirs
-	dirs=(
-		"${DESTINATION}.build"
-		"${DESTINATION}.config"
-		"${DESTINATION}dep"
-		"${DESTINATION}documentation"
-		"${DESTINATION}documentation/scorecard"
-		"${DESTINATION}example"
-		"${DESTINATION}res"
-		"${DESTINATION}test"
-		"${DESTINATION}tools"
-	)
+    local dirs
+    dirs=(
+        "${DESTINATION}.build"
+        "${DESTINATION}.config"
+        "${DESTINATION}dep"
+        "${DESTINATION}documentation"
+        "${DESTINATION}documentation/scorecard"
+        "${DESTINATION}example"
+        "${DESTINATION}res"
+        "${DESTINATION}test"
+        "${DESTINATION}tools"
+    )
 
-	for dir in "${dirs[@]}"; do
-		create_directory "${dir}"
-		printf "Info: %s\n" "${dir}"
-	done
+    for dir in "${dirs[@]}"; do
+        create_directory "${dir}"
+        printf "Info: %s\n" "${dir}"
+    done
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Create required directories
 create_directories
 
-# Enhanced Git Pull function with comprehensive LFS support - ALL FIXES APPLIED
-Function_Git_Pull_Repos() {
-	printf "\nInfo: === Starting Enhanced Git Pull Operation with LFS ===\n"
+# Not used Code at the moment
 
-	# Check if we're in a git repository
-	if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		printf "Error: Not in a git repository\n" >&2
-		return 1
-	fi
+# Documentation directory
+DOCUMENTATION_DIR="${SCRIPT_PATH}/documentation/pre-commit"
+readonly DOCUMENTATION_DIR
 
-	# Check if Git LFS is initialized in this repository
-	local lfs_enabled=false
-	if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
-		lfs_enabled=true
-		printf "Info: Git LFS detected in repository\n"
-	fi
+# Function 1: Install pre-commit hooks
+install_precommit() {
+    local timestamp
 
-	# Check remote connection
-	if ! git fetch --dry-run >/dev/null 2>&1; then
-		printf "Error: Cannot connect to remote repository\n" >&2
-		return 1
-	fi
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
 
-	# Save current branch name (handle detached HEAD and empty repos gracefully)
-	local current_branch
-	if current_branch=$(git symbolic-ref --short HEAD 2>/dev/null); then
-		printf "Info: Current branch: %s\n" "${current_branch}"
-	elif current_branch=$(git rev-parse --short HEAD 2>/dev/null); then
-		printf "Info: Detached HEAD at commit: %s\n" "${current_branch}"
-		current_branch="HEAD"
-	else
-		printf "Info: Unable to determine current branch (possibly empty repository)\n"
-		current_branch="main"
-	fi
+    printf "[%s] Checking USE_PRE_COMMIT_CONFIG_YAML status...\n" "${timestamp}"
 
-	# Check for local changes and stash if needed
-	if git diff --quiet; then
-		printf "Info: No local changes to stash\n"
-	else
-		printf "Info: Stashing local changes...\n"
-		if ! git stash push -m "Auto-stash before pull"; then
-			printf "Error: Failed to stash local changes\n" >&2
-			return 1
-		fi
-	fi
-
-	# Perform pull with detailed output
-	printf "\nInfo: Pulling updates from remote...\n"
-	if ! git pull --verbose --no-rebase; then
-		printf "Error: Pull failed\n" >&2
-		git stash pop >/dev/null 2>&1 || true
-		return 1
-	fi
-
-	# Git LFS pull for large files
-	if [[ "${lfs_enabled}" == "true" ]]; then
-		printf "\nInfo: Pulling Git LFS objects...\n"
-		if ! git lfs pull; then
-			printf "Warning: Git LFS pull failed - checking status\n" >&2
-
-			# Diagnostic check for LFS issues - FIXED
-			local missing_objects
-			missing_objects=$(git lfs ls-files 2>/dev/null | grep " -" || true)
-			if [[ -n "${missing_objects}" ]]; then
-				printf "Info: Found missing LFS objects, attempting recovery...\n"
-				git lfs fetch --all || printf "Warning: LFS fetch failed\n"
-			fi
-		else
-			printf "Info: Git LFS pull completed successfully\n"
-		fi
-
-		# Enhanced LFS status check - FIXED
-		printf "\nInfo: Verifying LFS status after pull...\n"
-		local lfs_files_count
-		lfs_files_count=$(git lfs ls-files 2>/dev/null | wc -l | tr -d ' ')
-		printf "Info: Repository contains %s LFS tracked files\n" "${lfs_files_count}"
-
-		# Check for any missing objects - FIXED
-		local missing_objects
-		missing_objects=$(git lfs ls-files 2>/dev/null | grep " -" || true)
-		local missing_count=0
-		if [[ -n "${missing_objects}" ]]; then
-			missing_count=$(printf "%s\n" "${missing_objects}" | wc -l | tr -d " ")
-			missing_count=${missing_count:-0} # Default to 0 if empty
-			printf "Warning: %s LFS objects are still missing after pull\n" "${missing_count}"
-		else
-			printf "Info: All LFS objects are present locally\n"
-		fi
-	fi
-
-	# Restore stashed changes if any
-	if git stash list | grep -q "Auto-stash before pull"; then
-		printf "\nInfo: Restoring local changes...\n"
-		if ! git stash pop; then
-			printf "Warning: Could not automatically restore local changes\n" >&2
-			printf "Info: Your changes are saved in the stash\n"
-		fi
-	fi
-
-	printf "\nInfo: === Enhanced Git Pull Completed Successfully ===\n"
-
-	# Success case
-	return 0
+    if [ "${USE_PRE_COMMIT_CONFIG_YAML}" = "true" ]; then
+        printf "✓ USE_PRE_COMMIT_CONFIG_YAML is true, proceeding with installation\n"
+        install_precommit_impl
+        return "${?}"
+    else
+        printf "✗ USE_PRE_COMMIT_CONFIG_YAML is not true (value: %s), skipping installation\n" "${USE_PRE_COMMIT_CONFIG_YAML:-unset}"
+        log_precommit_operation "INSTALL_HOOKS" "SKIPPED_CONFIG_FALSE"
+        return 0
+    fi
 }
 
-# Enhanced Git Push function with comprehensive LFS verification - ALL FIXES APPLIED
+# Implementation function for installing pre-commit hooks
+install_precommit_impl() {
+    local precommit_installed
+    local install_result
+    local timestamp
+
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+    printf "[%s] Checking if pre-commit is installed...\n" "${timestamp}"
+
+    if command -v "pre-commit" > /dev/null 2>&1; then
+        precommit_installed="true"
+        printf "✓ Pre-commit is installed\n"
+
+        # Set environment variable
+        export USE_PRE_COMMIT_CONFIG_YAML=true
+        printf "✓ Set USE_PRE_COMMIT_CONFIG_YAML=true\n"
+
+        # Install pre-commit hooks
+        printf "Installing pre-commit hooks...\n"
+        pre-commit install --verbose
+        install_result="${?}"
+
+        if [ "${install_result}" -eq 0 ]; then
+            printf "✓ Pre-commit hooks installed successfully\n"
+            log_precommit_operation "INSTALL_HOOKS" "SUCCESS"
+        else
+            printf "✗ Failed to install pre-commit hooks\n"
+            log_precommit_operation "INSTALL_HOOKS" "FAILED"
+            return 1
+        fi
+    else
+        precommit_installed="false"
+        printf "✗ Pre-commit is not installed. Please install it first:\n"
+        printf "pip install pre-commit\n"
+        log_precommit_operation "INSTALL_HOOKS" "PRE_COMMIT_NOT_FOUND"
+        return 1
+    fi
+}
+
+# Function 2: Run pre-commit on all files
+run_precommit() {
+    local timestamp
+
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+    printf "[%s] Checking USE_PRE_COMMIT_CONFIG_YAML status...\n" "${timestamp}"
+
+    if [ "${USE_PRE_COMMIT_CONFIG_YAML}" = "true" ]; then
+        printf "✓ USE_PRE_COMMIT_CONFIG_YAML is true, proceeding with run\n"
+        run_precommit_impl
+        return "${?}"
+    else
+        printf "✗ USE_PRE_COMMIT_CONFIG_YAML is not true (value: %s), skipping run\n" "${USE_PRE_COMMIT_CONFIG_YAML:-unset}"
+        log_precommit_operation "RUN_ALL_FILES" "SKIPPED_CONFIG_FALSE"
+        return 0
+    fi
+}
+
+# Implementation function for running pre-commit
+run_precommit_impl() {
+    local precommit_installed
+    local clean_result
+    local run_result
+    local timestamp
+
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+    printf "[%s] Checking if pre-commit is installed...\n" "${timestamp}"
+
+    if command -v pre-commit > /dev/null 2>&1; then
+        precommit_installed="true"
+        printf "✓ Pre-commit is installed\n"
+
+        # Clean pre-commit cache
+        printf "Cleaning pre-commit cache...\n"
+        pre-commit clean --verbose
+        clean_result="${?}"
+
+        if [ "${clean_result}" -ne 0 ]; then
+            printf "✗ Failed to clean pre-commit cache\n"
+            log_precommit_operation "CLEAN_CACHE" "FAILED"
+            return 1
+        else
+            log_precommit_operation "CLEAN_CACHE" "SUCCESS"
+        fi
+
+        # Run pre-commit on all files
+        printf "Running pre-commit on all files...\n"
+        pre-commit run --all-files --verbose
+        run_result="${?}"
+
+        if [ "${run_result}" -eq 0 ]; then
+            printf "✓ Pre-commit checks completed successfully\n"
+            log_precommit_operation "RUN_ALL_FILES" "SUCCESS"
+        else
+            printf "✗ Pre-commit checks failed\n"
+            log_precommit_operation "RUN_ALL_FILES" "FAILED"
+            return 1
+        fi
+    else
+        precommit_installed="false"
+        printf "✗ Pre-commit is not installed. Please install it first:\n"
+        printf "pip install pre-commit\n"
+        log_precommit_operation "RUN_ALL_FILES" "PRE_COMMIT_NOT_FOUND"
+        return 1
+    fi
+}
+
+# Function 3: Uninstall pre-commit hooks
+uninstall_precommit() {
+    local timestamp
+
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+    printf "[%s] Checking USE_PRE_COMMIT_CONFIG_YAML status...\n" "${timestamp}"
+
+    if [ "${USE_PRE_COMMIT_CONFIG_YAML}" = "true" ]; then
+        printf "✓ USE_PRE_COMMIT_CONFIG_YAML is true, proceeding with uninstallation\n"
+        uninstall_precommit_impl
+        return "${?}"
+    else
+        printf "✗ USE_PRE_COMMIT_CONFIG_YAML is not true (value: %s), skipping uninstallation\n" "${USE_PRE_COMMIT_CONFIG_YAML:-unset}"
+        log_precommit_operation "UNINSTALL_HOOKS" "SKIPPED_CONFIG_FALSE"
+        return 0
+    fi
+}
+
+# Implementation function for uninstalling pre-commit hooks
+uninstall_precommit_impl() {
+    local precommit_installed
+    local uninstall_result
+    local timestamp
+
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+    printf "[%s] Checking if pre-commit is installed...\n" "${timestamp}"
+
+    if command -v pre-commit > /dev/null 2>&1; then
+        precommit_installed="true"
+        printf "✓ Pre-commit is installed\n"
+
+        # Set environment variable to false/unset
+        export USE_PRE_COMMIT_CONFIG_YAML=false
+        printf "✓ Set USE_PRE_COMMIT_CONFIG_YAML=false\n"
+
+        # Uninstall pre-commit hooks
+        printf "Uninstalling pre-commit hooks...\n"
+        pre-commit uninstall --verbose
+        uninstall_result="${?}"
+
+        if [ "${uninstall_result}" -eq 0 ]; then
+            printf "✓ Pre-commit hooks uninstalled successfully\n"
+            log_precommit_operation "UNINSTALL_HOOKS" "SUCCESS"
+        else
+            printf "✗ Failed to uninstall pre-commit hooks\n"
+            log_precommit_operation "UNINSTALL_HOOKS" "FAILED"
+            return 1
+        fi
+    else
+        precommit_installed="false"
+        printf "✗ Pre-commit is not installed\n"
+        log_precommit_operation "UNINSTALL_HOOKS" "PRE_COMMIT_NOT_FOUND"
+        return 1
+    fi
+}
+
+# Optional: Function to check pre-commit status
+check_precommit_status() {
+    local precommit_path
+    local precommit_version
+    local config_exists
+    local hooks_installed
+    local env_var_value
+    local timestamp
+
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+    printf "[%s] Pre-commit status check:\n" "${timestamp}"
+    printf "========================\n"
+
+    if command -v pre-commit > /dev/null 2>&1; then
+        precommit_path="$(which pre-commit)"
+        precommit_version="$(pre-commit --version)"
+
+        printf "✓ Pre-commit binary: %s\n" "${precommit_path}"
+        printf "✓ Pre-commit version: %s\n" "${precommit_version}"
+
+        if [ -f ".pre-commit-config.yaml" ]; then
+            config_exists="true"
+            printf "✓ Configuration file: .pre-commit-config.yaml found\n"
+        else
+            config_exists="false"
+            printf "✗ Configuration file: .pre-commit-config.yaml not found\n"
+        fi
+
+        if [ -d ".git/hooks" ] && [ -f ".git/hooks/pre-commit" ]; then
+            hooks_installed="true"
+            printf "✓ Git hooks: Pre-commit hook is installed\n"
+        else
+            hooks_installed="false"
+            printf "✗ Git hooks: Pre-commit hook is not installed\n"
+        fi
+
+        env_var_value="${USE_PRE_COMMIT_CONFIG_YAML:-'not set'}"
+        printf "✓ USE_PRE_COMMIT_CONFIG_YAML: %s\n" "${env_var_value}"
+
+        log_precommit_operation "STATUS_CHECK" "SUCCESS"
+    else
+        printf "✗ Pre-commit is not installed\n"
+        log_precommit_operation "STATUS_CHECK" "PRE_COMMIT_NOT_FOUND"
+    fi
+
+    printf "✓ Documentation directory: %s\n" "${DOCUMENTATION_DIR}"
+
+    if [ -d "${DOCUMENTATION_DIR}" ]; then
+        printf "✓ Documentation directory exists\n"
+    else
+        printf "✗ Documentation directory does not exist (will be created on first operation)\n"
+    fi
+}
+
+# Function to create pre-commit config directory with verbose output
+create_precommit_config_dir() {
+    local config_dir
+    local timestamp
+    local create_result
+
+    config_dir=".pre-commit"
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+    printf "[%s] Creating pre-commit configuration directory...\n" "${timestamp}"
+
+    create_directory "${config_dir}"
+    create_result="${?}"
+
+    if [ "${create_result}" -eq 0 ]; then
+        printf "✓ Pre-commit configuration directory ready: %s\n" "${config_dir}"
+        return 0
+    else
+        printf "✗ Failed to create pre-commit configuration directory: %s\n" "${config_dir}"
+        return 1
+    fi
+}
+
+# Function to create documentation directory
+create_documentation_dir() {
+    local timestamp
+    local create_result
+
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+    printf "[%s] Creating documentation directory...\n" "${timestamp}"
+
+    create_directory "${DOCUMENTATION_DIR}"
+    create_result="${?}"
+
+    if [ "${create_result}" -eq 0 ]; then
+        printf "✓ Documentation directory ready: %s\n" "${DOCUMENTATION_DIR}"
+        return 0
+    else
+        printf "✗ Failed to create documentation directory: %s\n" "${DOCUMENTATION_DIR}"
+        return 1
+    fi
+}
+
+# Function to log pre-commit operations
+log_precommit_operation() {
+    local operation
+    local status
+    local timestamp
+    local log_file
+    local log_entry
+
+    operation="${1}"
+    status="${2}"
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+    log_file="${DOCUMENTATION_DIR}/precommit-operations.log"
+    log_entry="[${timestamp}] ${operation}: ${status}"
+
+    # Ensure documentation directory exists
+    create_documentation_dir
+
+    printf "%s\n" "${log_entry}" >> "${log_file}"
+    printf "✓ Operation logged to: %s\n" "${log_file}"
+}
+
+# Function to backup pre-commit config to documentation directory
+backup_precommit_config() {
+    local config_file
+    local backup_file
+    local timestamp
+    local backup_result
+
+    config_file=".pre-commit-config.yaml"
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+    backup_file="${DOCUMENTATION_DIR}/pre-commit-config.yaml.backup.${timestamp}"
+
+    printf "[%s] Backing up pre-commit configuration...\n" "${timestamp}"
+
+    # Ensure documentation directory exists
+    create_documentation_dir
+
+    if [ -f "${config_file}" ]; then
+        cp -f -p -v "${config_file}" "${backup_file}"
+        backup_result="${?}"
+
+        if [ "${backup_result}" -eq 0 ]; then
+            printf "✓ Pre-commit configuration backed up to: %s\n" "${backup_file}"
+            log_precommit_operation "BACKUP_CONFIG" "SUCCESS"
+        else
+            printf "✗ Failed to backup pre-commit configuration\n"
+            log_precommit_operation "BACKUP_CONFIG" "FAILED"
+            return 1
+        fi
+    else
+        printf "✗ Pre-commit configuration file not found: %s\n" "${config_file}"
+        log_precommit_operation "BACKUP_CONFIG" "FILE_NOT_FOUND"
+        return 1
+    fi
+}
+
+# Function to save pre-commit status report
+save_precommit_status_report() {
+    local report_file
+    local timestamp
+    local precommit_path
+    local precommit_version
+    local config_exists
+    local hooks_installed
+    local env_var_value
+
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+    report_file="${DOCUMENTATION_DIR}/precommit-status-report.${timestamp}.txt"
+
+    printf "[%s] Generating pre-commit status report...\n" "${timestamp}"
+
+    # Ensure documentation directory exists
+    create_documentation_dir
+
+    # Generate report
+    {
+        printf "Pre-commit Status Report\n"
+        printf "========================\n"
+        printf "Generated: %s\n\n" "${timestamp}"
+
+        if command -v "pre-commit" > /dev/null 2>&1; then
+            precommit_path="$(which "pre-commit")"
+            precommit_version="$(pre-commit --version)"
+
+            printf "✓ Pre-commit binary: %s\n" "${precommit_path}"
+            printf "✓ Pre-commit version: %s\n" "${precommit_version}"
+
+            if [ -f ".pre-commit-config.yaml" ]; then
+                config_exists="true"
+                printf "✓ Configuration file: .pre-commit-config.yaml found\n"
+            else
+                config_exists="false"
+                printf "✗ Configuration file: .pre-commit-config.yaml not found\n"
+            fi
+
+            if [ -d ".git/hooks" ] && [ -f ".git/hooks/pre-commit" ]; then
+                hooks_installed="true"
+                printf "✓ Git hooks: Pre-commit hook is installed\n"
+            else
+                hooks_installed="false"
+                printf "✗ Git hooks: Pre-commit hook is not installed\n"
+            fi
+
+            env_var_value="${USE_PRE_COMMIT_CONFIG_YAML:-'not set'}"
+            printf "✓ USE_PRE_COMMIT_CONFIG_YAML: %s\n" "${env_var_value}"
+        else
+            printf "✗ Pre-commit is not installed\n"
+        fi
+
+        printf "\nDocumentation Directory: %s\n" "${DOCUMENTATION_DIR}"
+    } > "${report_file}"
+
+    printf "✓ Status report saved to: %s\n" "${report_file}"
+    log_precommit_operation "STATUS_REPORT" "SUCCESS"
+}
+
+# Function to create pre-commit documentation template
+create_precommit_documentation() {
+    local doc_file
+    local timestamp
+
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+    doc_file="${DOCUMENTATION_DIR}/README.md"
+
+    printf "[%s] Creating pre-commit documentation...\n" "${timestamp}"
+
+    # Ensure documentation directory exists
+    create_documentation_dir
+
+    if [ ! -f "${doc_file}" ]; then
+        {
+            printf "# Pre-commit Configuration Documentation\n\n"
+            printf "Generated: %s\n\n" "${timestamp}"
+            printf "## Overview\n\n"
+            printf "This directory contains documentation and logs for pre-commit operations.\n\n"
+            printf "## Files\n\n"
+            printf "- \`precommit-operations.log\`: Log of all pre-commit operations\n"
+            printf "- \`pre-commit-config.yaml.backup.*\`: Backup files of pre-commit configurations\n"
+            printf "- \`precommit-status-report.*.txt\`: Status reports generated by check functions\n\n"
+            printf "## Functions Available\n\n"
+            printf "- \`install_precommit\`: Install pre-commit hooks\n"
+            printf "- \`run_precommit\`: Run pre-commit on all files\n"
+            printf "- \`uninstall_precommit\`: Uninstall pre-commit hooks\n"
+            printf "- \`check_precommit_status\`: Check current pre-commit status\n"
+            printf "- \`backup_precommit_config\`: Backup configuration files\n"
+            printf "- \`save_precommit_status_report\`: Generate detailed status report\n\n"
+            printf "## Environment Variables\n\n"
+            printf "- \`USE_PRE_COMMIT_CONFIG_YAML\`: Controls pre-commit configuration usage\n\n"
+        } > "${doc_file}"
+
+        printf "✓ Documentation created: %s\n" "${doc_file}"
+        log_precommit_operation "CREATE_DOCUMENTATION" "SUCCESS"
+    else
+        printf "✓ Documentation already exists: %s\n" "${doc_file}"
+    fi
+}
+
+# Usage examples:
+# install_precommit                    # Checks USE_PRE_COMMIT_CONFIG_YAML=true before proceeding
+# run_precommit                       # Checks USE_PRE_COMMIT_CONFIG_YAML=true before proceeding
+# uninstall_precommit                 # Checks USE_PRE_COMMIT_CONFIG_YAML=true before proceeding
+# install_precommit_impl              # Direct implementation (bypasses config check)
+# run_precommit_impl                  # Direct implementation (bypasses config check)
+# uninstall_precommit_impl            # Direct implementation (bypasses config check)
+# check_precommit_status
+# create_precommit_config_dir
+# backup_precommit_config
+# save_precommit_status_report
+# create_precommit_documentation
+# create_documentation_dir
+# log_precommit_operation "CUSTOM_OPERATION" "STATUS"
+
+# End: Not used Code at the moment
+
+# Enhanced Git Pull function with comprehensive LFS support - ALL FIXES APPLIED
+Function_Git_Pull_Repos() {
+    printf "\nInfo: === Starting Enhanced Git Pull Operation with LFS ===\n"
+
+    # Check if we're in a git repository
+    if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
+
+    # Check if Git LFS is initialized in this repository
+    local lfs_enabled=false
+    if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2> /dev/null; then
+        lfs_enabled=true
+        printf "Info: Git LFS detected in repository\n"
+    fi
+
+    # Check remote connection
+    if ! git fetch --dry-run > /dev/null 2>&1; then
+        printf "Error: Cannot connect to remote repository\n" >&2
+        return 1
+    fi
+
+    # Save current branch name (handle detached HEAD and empty repos gracefully)
+    local current_branch
+    if current_branch=$(git symbolic-ref --short HEAD 2> /dev/null); then
+        printf "Info: Current branch: %s\n" "${current_branch}"
+    elif current_branch=$(git rev-parse --short HEAD 2> /dev/null); then
+        printf "Info: Detached HEAD at commit: %s\n" "${current_branch}"
+        current_branch="HEAD"
+    else
+        printf "Info: Unable to determine current branch (possibly empty repository)\n"
+        current_branch="main"
+    fi
+
+    # Check for local changes and stash if needed
+    if git diff --quiet; then
+        printf "Info: No local changes to stash\n"
+    else
+        printf "Info: Stashing local changes...\n"
+        if ! git stash push -m "Auto-stash before pull"; then
+            printf "Error: Failed to stash local changes\n" >&2
+            return 1
+        fi
+    fi
+
+    # Perform pull with detailed output
+    printf "\nInfo: Pulling updates from remote...\n"
+    if ! git pull --verbose --no-rebase; then
+        printf "Error: Pull failed\n" >&2
+        git stash pop > /dev/null 2>&1 || true
+        return 1
+    fi
+
+    # Git LFS pull for large files
+    if [[ "${lfs_enabled}" == "true" ]]; then
+        printf "\nInfo: Pulling Git LFS objects...\n"
+        if ! git lfs pull; then
+            printf "Warning: Git LFS pull failed - checking status\n" >&2
+
+            # Diagnostic check for LFS issues - FIXED
+            local missing_objects
+            missing_objects=$(git lfs ls-files 2> /dev/null | grep " -" || true)
+            if [[ -n "${missing_objects}" ]]; then
+                printf "Info: Found missing LFS objects, attempting recovery...\n"
+                git lfs fetch --all || printf "Warning: LFS fetch failed\n"
+            fi
+        else
+            printf "Info: Git LFS pull completed successfully\n"
+        fi
+
+        # Enhanced LFS status check - FIXED
+        printf "\nInfo: Verifying LFS status after pull...\n"
+        local lfs_files_count
+        lfs_files_count=$(git lfs ls-files 2> /dev/null | wc -l | tr -d ' ')
+
+        printf "Info: Repository contains %s LFS tracked files\n" "${lfs_files_count}"
+
+        # Check for any missing objects - FIXED
+        local missing_objects
+        missing_objects=$(git lfs ls-files 2> /dev/null | grep " -" || true)
+
+        local missing_count
+        missing_count=0
+
+        if [[ -n "${missing_objects}" ]]; then
+            missing_count=$(printf "%s\n" "${missing_objects}" | wc -l | tr -d " ")
+            missing_count=${missing_count:-0} # Default to 0 if empty
+            printf "Warning: %s LFS objects are still missing after pull\n" "${missing_count}"
+        else
+            printf "Info: All LFS objects are present locally\n"
+        fi
+    fi
+
+    # Restore stashed changes if any
+    if git stash list | grep -q "Auto-stash before pull"; then
+        printf "\nInfo: Restoring local changes...\n"
+        if ! git stash pop; then
+            printf "Warning: Could not automatically restore local changes\n" >&2
+            printf "Info: Your changes are saved in the stash\n"
+        fi
+    fi
+
+    printf "\nInfo: === Enhanced Git Pull Completed Successfully ===\n"
+
+    # Success case
+    return 0
+}
+
+# Enhanced Git Push function with comprehensive LFS verification - CUSTOM COMMIT MSG SUPPORT
 Function_Git_Push_Repos() {
-	printf "\nInfo: === Starting Enhanced Git Push Operation with LFS Verification ===\n"
+    printf "\nInfo: === Starting Enhanced Git Push Operation with LFS Verification ===\n"
 
-	# Check if we're in a git repository
-	if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		printf "Error: Not in a git repository\n" >&2
-		return 1
-	fi
+    # Check if we're in a git repository
+    if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
 
-	# Check if Git LFS is initialized in this repository
-	local lfs_enabled=false
-	if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
-		lfs_enabled=true
-		printf "Info: Git LFS detected in repository\n"
-	fi
+    # Check if Git LFS is initialized in this repository
+    local lfs_enabled=false
+    if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
+        lfs_enabled=true
+        printf "Info: Git LFS detected in repository\n"
+    fi
 
-	# Get current branch name safely
-	local current_branch
-	if current_branch=$(git symbolic-ref --short HEAD 2>/dev/null); then
-		printf "Info: Current branch: %s\n" "${current_branch}"
-	elif current_branch=$(git rev-parse --short HEAD 2>/dev/null); then
-		printf "Info: Detached HEAD at commit: %s\n" "${current_branch}"
-		current_branch="HEAD"
-	else
-		printf "Info: Unable to determine current branch (possibly empty repository)\n"
-		current_branch="main"
-	fi
+    # Get current branch name safely
+    local current_branch
+    if current_branch=$(git symbolic-ref --short HEAD 2>/dev/null); then
+        printf "Info: Current branch: %s\n" "${current_branch}"
+    elif current_branch=$(git rev-parse --short HEAD 2>/dev/null); then
+        printf "Info: Detached HEAD at commit: %s\n" "${current_branch}"
+        current_branch="HEAD"
+    else
+        printf "Info: Unable to determine current branch (possibly empty repository)\n"
+        current_branch="main"
+    fi
 
-	# Check for changes to commit
-	if git diff --quiet && git diff --cached --quiet; then
-		printf "Info: No changes to commit\n"
-		return 0
-	fi
+    # Check for changes to commit
+    if git diff --quiet && git diff --cached --quiet; then
+        printf "Info: No changes to commit\n"
+        return 0
+    fi
 
-	# Pre-commit LFS checks
-	if [[ "${lfs_enabled}" == "true" ]]; then
-		printf "\nInfo: Performing Git LFS pre-commit checks...\n"
+    # Pre-commit LFS checks
+    if [[ "${lfs_enabled}" == "true" ]]; then
+        printf "\nInfo: Performing Git LFS pre-commit checks...\n"
+        printf "Info: Checking for large files (>100MB) that should use LFS...\n"
+        local large_files
+        large_files=$(find . -type f -size +100M -not -path "./.git/*" 2>/dev/null || true)
+        if [[ -n "${large_files}" ]]; then
+            printf "Warning: Found large files that might need LFS tracking:\n"
+            printf "%s\n" "${large_files}"
+            printf "Info: Consider using 'git lfs track' for these file types\n"
+        fi
+        if [[ -f ".gitattributes" ]]; then
+            printf "Info: Current LFS tracking patterns:\n"
+            grep "filter=lfs" ".gitattributes" || printf "Info: No LFS patterns found in .gitattributes\n"
+        fi
+    fi
 
-		# Check for large files that should be tracked by LFS
-		printf "Info: Checking for large files (>100MB) that should use LFS...\n"
-		local large_files
-		large_files=$(find . -type f -size +100M -not -path "./.git/*" 2>/dev/null || true)
+    # Stage changes with detailed output
+    printf "\nInfo: Staging changes...\n"
+    if ! git add --verbose -A; then
+        printf "Error: Failed to stage changes\n" >&2
+        return 1
+    fi
 
-		if [[ -n "${large_files}" ]]; then
-			printf "Warning: Found large files that might need LFS tracking:\n"
-			printf "%s\n" "${large_files}"
-			printf "Info: Consider using 'git lfs track' for these file types\n"
-		fi
+    # Check if any LFS files are being committed
+    if [[ "${lfs_enabled}" == "true" ]]; then
+        printf "\nInfo: Checking for LFS files in commit...\n"
+        local lfs_files_staged
+        lfs_files_staged=$(git lfs ls-files --cached 2>/dev/null || true)
+        if [[ -n "${lfs_files_staged}" ]]; then
+            printf "Info: LFS files staged for commit:\n"
+            printf "%s\n" "${lfs_files_staged}"
+        else
+            printf "Info: No LFS files staged for this commit\n"
+        fi
+    fi
 
-		# Show current LFS tracking patterns
-		if [[ -f ".gitattributes" ]]; then
-			printf "Info: Current LFS tracking patterns:\n"
-			grep "filter=lfs" ".gitattributes" || printf "Info: No LFS patterns found in .gitattributes\n"
-		fi
-	fi
+    # --- PATCH: Use custom commit message if set, or fallback ---
+    local commit_msg
+    if [[ -n "${CUSTOM_COMMIT_MESSAGE:-}" ]]; then
+        printf "Info: Using custom commit message: %s\n" "${CUSTOM_COMMIT_MESSAGE}"
+        commit_msg="${CUSTOM_COMMIT_MESSAGE}"
+    else
+        local timestamp
+        timestamp=$(date "+%Y-%m-%dT%H:%M:%S")
+        commit_msg="update: Automated commit at ${timestamp}"
+    fi
 
-	# Stage changes with detailed output
-	printf "\nInfo: Staging changes...\n"
-	if ! git add --verbose -A; then
-		printf "Error: Failed to stage changes\n" >&2
-		return 1
-	fi
+    # Commit changes
+    printf "\nInfo: Committing changes...\n"
+    if ! git commit -m "${commit_msg}"; then
+        if ! git diff --cached --quiet; then
+            printf "Error: Commit failed\n" >&2
+            return 1
+        fi
+        # No error if there was nothing to commit
+    fi
 
-	# Check if any LFS files are being committed
-	if [[ "${lfs_enabled}" == "true" ]]; then
-		printf "\nInfo: Checking for LFS files in commit...\n"
-		local lfs_files_staged
-		lfs_files_staged=$(git lfs ls-files --cached 2>/dev/null || true)
+    # Pre-push LFS operations
+    if [[ "${lfs_enabled}" == "true" ]]; then
+        printf "\nInfo: Preparing Git LFS objects for push...\n"
+        # Push LFS objects first (recommended workflow)
+        if ! git lfs push --all origin "${current_branch}" 2>/dev/null; then
+            printf "Warning: Git LFS push failed - will try with regular push\n" >&2
+        else
+            printf "Info: Git LFS objects pushed successfully\n"
+        fi
+        local lfs_status
+        lfs_status=$(git lfs status 2>/dev/null || printf "LFS status unavailable")
+        printf "Info: LFS status before push: %s\n" "${lfs_status}"
+    fi
 
-		if [[ -n "${lfs_files_staged}" ]]; then
-			printf "Info: LFS files staged for commit:\n"
-			printf "%s\n" "${lfs_files_staged}"
-		else
-			printf "Info: No LFS files staged for this commit\n"
-		fi
-	fi
+    # Push changes safely
+    printf "\nInfo: Pushing to remote...\n"
+    if ! git push --verbose; then
+        printf "Error: Push failed. Try pulling latest changes first\n" >&2
+        return 1
+    fi
 
-	# Generate meaningful commit message
-	local timestamp
-	timestamp=$(date "+%Y-%m-%dT%H:%M:%S")
-	local commit_msg="update: Automated commit at ${timestamp}"
+    # Post-push LFS verification
+    if [[ "${lfs_enabled}" == "true" ]]; then
+        printf "\nInfo: Verifying Git LFS push...\n"
+        if git lfs ls-files > /dev/null 2>&1; then
+            local lfs_count
+            lfs_count=$(git lfs ls-files | wc -l | tr -d ' ')
+            printf "Info: Repository contains %s LFS tracked files\n" "${lfs_count}"
+        fi
+        if command -v "git-lfs" > /dev/null 2>&1; then
+            git lfs env 2>/dev/null | grep -E "(Endpoint|LFS)" | head -3 || true
+        fi
+    fi
 
-	# Commit changes
-	printf "\nInfo: Committing changes...\n"
-	if ! git commit -m "${commit_msg}"; then
-		if ! git diff --cached --quiet; then
-			printf "Error: Commit failed\n" >&2
-			return 1
-		fi
-		# No error if there was nothing to commit
-	fi
+    printf "\nInfo: === Enhanced Git Push Completed Successfully ===\n"
 
-	# Pre-push LFS operations
-	if [[ "${lfs_enabled}" == "true" ]]; then
-		printf "\nInfo: Preparing Git LFS objects for push...\n"
-
-		# Push LFS objects first (recommended workflow)
-		if ! git lfs push --all origin "${current_branch}" 2>/dev/null; then
-			printf "Warning: Git LFS push failed - will try with regular push\n" >&2
-			# Continue with regular push - it might work anyway
-		else
-			printf "Info: Git LFS objects pushed successfully\n"
-		fi
-
-		# Check LFS status before push
-		local lfs_status
-		lfs_status=$(git lfs status 2>/dev/null || printf "LFS status unavailable")
-		printf "Info: LFS status before push: %s\n" "${lfs_status}"
-	fi
-
-	# Push changes safely
-	printf "\nInfo: Pushing to remote...\n"
-	if ! git push --verbose; then
-		printf "Error: Push failed. Try pulling latest changes first\n" >&2
-		return 1
-	fi
-
-	# Post-push LFS verification
-	if [[ "${lfs_enabled}" == "true" ]]; then
-		printf "\nInfo: Verifying Git LFS push...\n"
-
-		# Verify LFS objects were pushed
-		if git lfs ls-files >/dev/null 2>&1; then
-			local lfs_count
-			lfs_count=$(git lfs ls-files | wc -l | tr -d ' ')
-			printf "Info: Repository contains %s LFS tracked files\n" "${lfs_count}"
-		fi
-
-		# Show LFS storage usage if available
-		if command -v "git-lfs" >/dev/null 2>&1; then
-			git lfs env 2>/dev/null | grep -E "(Endpoint|LFS)" | head -3 || true
-		fi
-	fi
-
-	printf "\nInfo: === Enhanced Git Push Completed Successfully ===\n"
-
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 Function_Git_Push_Repos_Last_Defence() {
-	printf "Info: \n"
-	printf "Info: Git Push to Repos enforcig\n"
-	printf "Info: \n"
-	git add --verbose -A || true
-	git commit -m "update" || true
-	git push origin HEAD:main || true
-	git push --verbose --force || true
+    if [[ "${DO_GIT_PUSH_VERBOSE_FORCE}" == "true" ]]; then
+        printf "Info: Current DO_GIT_PUSH_VERBOSE_FORCE: %s\n" "${DO_GIT_PUSH_VERBOSE_FORCE}"
+        printf "Info: \n"
+        printf "Info: Git Push to Repos enforcing\n"
+        printf "Info: \n"
+        git add --verbose -A || true
+        git commit -m "${CUSTOM_COMMIT_MESSAGE}" || true
+        git push origin HEAD:main || true
+        git push --verbose --force || true
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Enhanced git stash function with pre-checks
 safe_git_stash() {
-	local stash_message
+    local stash_message
     stash_message="${1:-Auto-stash before operation}"
 
-	# Check if we're in a git repository
-	if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		printf "Error: Not in a git repository\n" >&2
-		return 1
-	fi
+    # Check if we're in a git repository
+    if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
 
-	# Check for index lock
-	if [[ -f ".git/index.lock" ]]; then
-		printf "Warning: Index lock detected, removing...\n" >&2
-		rm -f -v ".git/index.lock" || {
-			printf "Error: Could not remove index lock\n" >&2
-			return 1
-		}
-	fi
+    # Check for index lock
+    if [[ -f ".git/index.lock" ]]; then
+        printf "Warning: Index lock detected, removing...\n" >&2
+        rm -f -v ".git/index.lock" || {
+            printf "Error: Could not remove index lock\n" >&2
+            return 1
+        }
+    fi
 
-	# Check if we're in a merge state
-	if [[ -f ".git/MERGE_HEAD" ]]; then
-		printf "Warning: Repository is in merge state, aborting merge...\n" >&2
-		git merge --abort || {
-			printf "Error: Could not abort merge\n" >&2
-			return 1
-		}
-	fi
+    # Check if we're in a merge state
+    if [[ -f ".git/MERGE_HEAD" ]]; then
+        printf "Warning: Repository is in merge state, aborting merge...\n" >&2
+        git merge --abort || {
+            printf "Error: Could not abort merge\n" >&2
+            return 1
+        }
+    fi
 
-	# Check if there are any changes to stash
-	if git diff --quiet && git diff --cached --quiet; then
-		printf "Info: No changes to stash\n"
-		return 0
-	fi
+    # Check if there are any changes to stash
+    if git diff --quiet && git diff --cached --quiet; then
+        printf "Info: No changes to stash\n"
+        return 0
+    fi
 
-	# Attempt to stash with retries
-	local max_retries=3
-	local retry_count=0
+    # Attempt to stash with retries
+    local max_retries
+    max_retries=3
 
-	while [[ ${retry_count} -lt ${max_retries} ]]; do
-		if git stash push -m "${stash_message}" 2>/dev/null; then
-			printf "Info: Successfully stashed changes\n"
-			return 0
-		fi
+    local retry_count
+    retry_count=0
 
-		retry_count=$((retry_count + 1))
-		printf "Warning: Stash attempt %d failed, retrying...\n" "${retry_count}" >&2
+    while [[ ${retry_count} -lt ${max_retries} ]]; do
+        if git stash push -m "${stash_message}" 2> /dev/null; then
+            printf "Info: Successfully stashed changes\n"
+            return 0
+        fi
 
-		# Try to fix common issues between retries
-		git reset --mixed HEAD >/dev/null 2>&1 || true
-		sleep 1
-	done
+        retry_count=$((retry_count + 1))
+        printf "Warning: Stash attempt %d failed, retrying...\n" "${retry_count}" >&2
 
-	printf "Error: Failed to stash after %d attempts\n" "${max_retries}" >&2
-	return 1
+        # Try to fix common issues between retries
+        git reset --mixed HEAD > /dev/null 2>&1 || true
+        sleep 1
+    done
+
+    printf "Error: Failed to stash after %d attempts\n" "${max_retries}" >&2
+    return 1
 }
 
 # Enhanced git pull with comprehensive error handling
 enhanced_git_pull() {
-	printf "\nInfo: === Starting Enhanced Git Pull Operation ===\n"
+    printf "\nInfo: === Starting Enhanced Git Pull Operation ===\n"
 
-	# Pre-flight checks
-	if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		printf "Error: Not in a git repository\n" >&2
-		return 1
-	fi
+    # Pre-flight checks
+    if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
 
-	# Check remote connectivity
-	if ! git ls-remote --exit-code origin >/dev/null 2>&1; then
-		printf "Error: Cannot connect to remote repository\n" >&2
-		return 1
-	fi
+    # Check remote connectivity
+    if ! git ls-remote --exit-code origin > /dev/null 2>&1; then
+        printf "Error: Cannot connect to remote repository\n" >&2
+        return 1
+    fi
 
-	# Get current branch safely
-	local current_branch
-	if current_branch=$(git symbolic-ref --short HEAD 2>/dev/null); then
-		printf "Info: Current branch: %s\n" "${current_branch}"
-	else
-		printf "Warning: Detached HEAD state detected\n" >&2
-		current_branch="HEAD"
-	fi
+    # Get current branch safely
+    local current_branch
+    if current_branch=$(git symbolic-ref --short HEAD 2> /dev/null); then
+        printf "Info: Current branch: %s\n" "${current_branch}"
+    else
+        printf "Warning: Detached HEAD state detected\n" >&2
+        current_branch="HEAD"
+    fi
 
-	# Check for local changes and stash if needed
-	local stash_created=false
-	if ! git diff --quiet || ! git diff --cached --quiet; then
-		printf "Info: Local changes detected, stashing...\n"
-		if safe_git_stash "Auto-stash before pull $(date)"; then
-			stash_created=true
-		else
-			printf "Error: Could not stash local changes\n" >&2
-			return 1
-		fi
-	fi
+    # Check for local changes and stash if needed
+    local stash_created
+    stash_created=false
 
-	# Fetch first to check for conflicts
-	printf "Info: Fetching from remote...\n"
-	if ! git fetch origin; then
-		printf "Error: Fetch failed\n" >&2
-		return 1
-	fi
+    if ! git diff --quiet || ! git diff --cached --quiet; then
+        printf "Info: Local changes detected, stashing...\n"
+        if safe_git_stash "Auto-stash before pull $(date)"; then
+            stash_created=true
+        else
+            printf "Error: Could not stash local changes\n" >&2
+            return 1
+        fi
+    fi
 
-	# Check if we can fast-forward
-	local local_commit remote_commit merge_base
-	local_commit=$(git rev-parse HEAD)
-	remote_commit=$(git rev-parse "origin/${current_branch}" 2>/dev/null || git rev-parse "origin/main" 2>/dev/null || echo "")
+    # Fetch first to check for conflicts
+    printf "Info: Fetching from remote...\n"
+    if ! git fetch origin; then
+        printf "Error: Fetch failed\n" >&2
+        return 1
+    fi
 
-	if [[ -n "${remote_commit}" ]]; then
-		merge_base=$(git merge-base HEAD "${remote_commit}" 2>/dev/null || echo "")
+    # Check if we can fast-forward
+    local local_commit
+    local_commit=$(git rev-parse HEAD)
 
-		if [[ "${local_commit}" == "${remote_commit}" ]]; then
-			printf "Info: Already up to date\n"
-		elif [[ "${local_commit}" == "${merge_base}" ]]; then
-			printf "Info: Can fast-forward merge\n"
-		else
-			printf "Warning: Non-fast-forward merge required\n"
-		fi
-	fi
+    local remote_commit
+    remote_commit=$(git rev-parse "origin/${current_branch}" 2> /dev/null || git rev-parse "origin/main" 2> /dev/null || echo "")
 
-	# Perform the pull
-	printf "Info: Pulling changes...\n"
-	if git pull --no-rebase origin "${current_branch}" 2>/dev/null ||
-		git pull --no-rebase origin main 2>/dev/null; then
-		printf "Info: Pull successful\n"
-	else
-		printf "Error: Pull failed\n" >&2
+    local merge_base
 
-		# Restore stashed changes if we created them
-		if [[ "${stash_created}" == "true" ]]; then
-			printf "Info: Restoring stashed changes...\n"
-			git stash pop || printf "Warning: Could not restore stashed changes\n" >&2
-		fi
-		return 1
-	fi
+    if [[ -n "${remote_commit}" ]]; then
+        merge_base=$(git merge-base HEAD "${remote_commit}" 2> /dev/null || echo "")
 
-	# Handle Git LFS if configured
-	if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
-		printf "Info: Git LFS detected, pulling LFS objects...\n"
-		if ! git lfs pull; then
-			printf "Warning: Git LFS pull failed\n" >&2
-			# Don't fail the entire operation for LFS issues
-		fi
-	fi
+        if [[ "${local_commit}" == "${remote_commit}" ]]; then
+            printf "Info: Already up to date\n"
+        elif [[ "${local_commit}" == "${merge_base}" ]]; then
+            printf "Info: Can fast-forward merge\n"
+        else
+            printf "Warning: Non-fast-forward merge required\n"
+        fi
+    fi
 
-	# Restore stashed changes if we created them
-	if [[ "${stash_created}" == "true" ]]; then
-		printf "Info: Restoring stashed changes...\n"
-		if ! git stash pop; then
-			printf "Warning: Could not automatically restore stashed changes\n" >&2
-			printf "Info: Your changes are saved in the stash. Use 'git stash list' to see them.\n"
-		fi
-	fi
+    # Perform the pull
+    printf "Info: Pulling changes...\n"
+    if git pull --no-rebase origin "${current_branch}" 2> /dev/null \
+        || git pull --no-rebase origin main 2> /dev/null; then
+        printf "Info: Pull successful\n"
+    else
+        printf "Error: Pull failed\n" >&2
 
-	printf "Info: === Enhanced Git Pull Completed ===\n"
+        # Restore stashed changes if we created them
+        if [[ "${stash_created}" == "true" ]]; then
+            printf "Info: Restoring stashed changes...\n"
+            git stash pop || printf "Warning: Could not restore stashed changes\n" >&2
+        fi
+        return 1
+    fi
 
-	# Success case
-	return 0
+    # Handle Git LFS if configured
+    if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2> /dev/null; then
+        printf "Info: Git LFS detected, pulling LFS objects...\n"
+        if ! git lfs pull; then
+            printf "Warning: Git LFS pull failed\n" >&2
+            # Don't fail the entire operation for LFS issues
+        fi
+    fi
+
+    # Restore stashed changes if we created them
+    if [[ "${stash_created}" == "true" ]]; then
+        printf "Info: Restoring stashed changes...\n"
+        if ! git stash pop; then
+            printf "Warning: Could not automatically restore stashed changes\n" >&2
+            printf "Info: Your changes are saved in the stash. Use 'git stash list' to see them.\n"
+        fi
+    fi
+
+    printf "Info: === Enhanced Git Pull Completed ===\n"
+
+    # Success case
+    return 0
 }
 
 # Repository health check function
 check_repo_health() {
-	printf "\nInfo: === Repository Health Check ===\n"
+    printf "\nInfo: === Repository Health Check ===\n"
 
-	local health_score
+    local health_score
     health_score=0
-	local total_checks
+
+    local total_checks
     total_checks=6
 
-	# Check 1: Git repository validity
-	if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		printf "✅ Git repository: Valid\n"
-		health_score=$((health_score + 1))
-	else
-		printf "❌ Git repository: Invalid\n"
-		return 1
-	fi
+    # Check 1: Git repository validity
+    if git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+        printf "✅ Git repository: Valid\n"
+        health_score=$((health_score + 1))
+    else
+        printf "❌ Git repository: Invalid\n"
+        return 1
+    fi
 
-	# Check 2: No index lock
-	if [[ ! -f ".git/index.lock" ]]; then
-		printf "✅ Index lock: None\n"
-		health_score=$((health_score + 1))
-	else
-		printf "⚠️  Index lock: Present (will be removed)\n"
-		rm -f -v ".git/index.lock"
-	fi
+    # Check 2: No index lock
+    if [[ ! -f ".git/index.lock" ]]; then
+        printf "✅ Index lock: None\n"
+        health_score=$((health_score + 1))
+    else
+        printf "⚠️  Index lock: Present (will be removed)\n"
+        rm -f -v ".git/index.lock"
+    fi
 
-	# Check 3: No merge conflicts
-	if [[ ! -f ".git/MERGE_HEAD" ]]; then
-		printf "✅ Merge state: Clean\n"
-		health_score=$((health_score + 1))
-	else
-		printf "⚠️  Merge state: In progress\n"
-	fi
+    # Check 3: No merge conflicts
+    if [[ ! -f ".git/MERGE_HEAD" ]]; then
+        printf "✅ Merge state: Clean\n"
+        health_score=$((health_score + 1))
+    else
+        printf "⚠️  Merge state: In progress\n"
+    fi
 
-	# Check 4: Remote connectivity
-	if git ls-remote --exit-code origin >/dev/null 2>&1; then
-		printf "✅ Remote access: Available\n"
-		health_score=$((health_score + 1))
-	else
-		printf "⚠️  Remote access: Issues detected\n"
-	fi
+    # Check 4: Remote connectivity
+    if git ls-remote --exit-code origin > /dev/null 2>&1; then
+        printf "✅ Remote access: Available\n"
+        health_score=$((health_score + 1))
+    else
+        printf "⚠️  Remote access: Issues detected\n"
+    fi
 
-	# Check 5: Repository integrity
-	if git fsck --quiet >/dev/null 2>&1; then
-		printf "✅ Repository integrity: Good\n"
-		health_score=$((health_score + 1))
-	else
-		printf "⚠️  Repository integrity: Issues detected\n"
-	fi
+    # Check 5: Repository integrity
+    if git fsck --quiet > /dev/null 2>&1; then
+        printf "✅ Repository integrity: Good\n"
+        health_score=$((health_score + 1))
+    else
+        printf "⚠️  Repository integrity: Issues detected\n"
+    fi
 
-	# Check 6: Git LFS (if configured)
-	if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
-		if command -v "git-lfs" >/dev/null 2>&1 && git lfs env >/dev/null 2>&1; then
-			printf "✅ Git LFS: Healthy\n"
-			health_score=$((health_score + 1))
-		else
-			printf "⚠️  Git LFS: Issues detected\n"
-		fi
-	else
-		printf "ℹ️  Git LFS: Not configured\n"
-		health_score=$((health_score + 1)) # Not an error if not used
-	fi
+    # Check 6: Git LFS (if configured)
+    if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2> /dev/null; then
+        if command -v "git-lfs" > /dev/null 2>&1 && git lfs env > /dev/null 2>&1; then
+            printf "✅ Git LFS: Healthy\n"
+            health_score=$((health_score + 1))
+        else
+            printf "⚠️  Git LFS: Issues detected\n"
+        fi
+    else
+        printf "ℹ️  Git LFS: Not configured\n"
+        health_score=$((health_score + 1)) # Not an error if not used
+    fi
 
-	printf "\nHealth Score: %d/%d\n" "${health_score}" "${total_checks}"
+    printf "\nHealth Score: %d/%d\n" "${health_score}" "${total_checks}"
 
-	if [[ "${health_score}" -eq "${total_checks}" ]]; then
-		printf "🎉 Repository is healthy!\n"
-		return 0
-	elif [[ "${health_score}" -ge $((total_checks - 1)) ]]; then
-		printf "✅ Repository is mostly healthy\n"
-		return 0
-	else
-		printf "⚠️  Repository needs attention\n"
-		return 1
-	fi
+    if [[ "${health_score}" -eq "${total_checks}" ]]; then
+        printf "🎉 Repository is healthy!\n"
+        return 0
+    elif [[ "${health_score}" -ge $((total_checks - 1)) ]]; then
+        printf "✅ Repository is mostly healthy\n"
+        return 0
+    else
+        printf "⚠️  Repository needs attention\n"
+        return 1
+    fi
 }
 
 # New function to show Git LFS status and information
 Function_Git_LFS_Status() {
-	printf "\nInfo: === Git LFS Status ===\n"
+    printf "\nInfo: === Git LFS Status ===\n"
 
-	# Check if we're in a git repository
-	if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-		printf "Error: Not in a git repository\n" >&2
-		return 1
-	fi
+    # Check if we're in a git repository
+    if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+        printf "Error: Not in a git repository\n" >&2
+        return 1
+    fi
 
-	# Check if git-lfs is installed
-	if ! command -v "git-lfs" >/dev/null 2>&1; then
-		printf "Warning: git-lfs is not installed\n" >&2
-		return 1
-	fi
+    # Check if git-lfs is installed
+    if ! command -v "git-lfs" > /dev/null 2>&1; then
+        printf "Warning: git-lfs is not installed\n" >&2
+        return 1
+    fi
 
-	# Check if LFS is initialized
-	if [[ ! -f ".gitattributes" ]] || ! grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
-		printf "Info: Git LFS is not initialized in this repository\n"
-		printf "Info: Run Function_Git_LFS_Init to set it up\n"
-		return 0
-	fi
+    # Check if LFS is initialized
+    if [[ ! -f ".gitattributes" ]] || ! grep -q "filter=lfs" ".gitattributes" 2> /dev/null; then
+        printf "Info: Git LFS is not initialized in this repository\n"
+        printf "Info: Run Function_Git_LFS_Init to set it up\n"
+        return 0
+    fi
 
-	printf "Info: Git LFS is active in this repository\n\n"
+    printf "Info: Git LFS is active in this repository\n\n"
 
-	# Show LFS version
-	printf "Info: === LFS Version ===\n"
-	git lfs version 2>/dev/null || printf "LFS version unavailable\n"
+    # Show LFS version
+    printf "Info: === LFS Version ===\n"
+    git lfs version 2> /dev/null || printf "LFS version unavailable\n"
 
-	# Show tracked patterns
-	printf "\nInfo: === LFS Tracked Patterns ===\n"
-	if [[ -f ".gitattributes" ]]; then
-		grep "filter=lfs" ".gitattributes" || printf "No LFS patterns found\n"
-	else
-		printf "No .gitattributes file found\n"
-	fi
+    # Show tracked patterns
+    printf "\nInfo: === LFS Tracked Patterns ===\n"
+    if [[ -f ".gitattributes" ]]; then
+        grep "filter=lfs" ".gitattributes" || printf "No LFS patterns found\n"
+    else
+        printf "No .gitattributes file found\n"
+    fi
 
-	# Show LFS files
-	printf "\nInfo: === LFS Files (first 20) ===\n"
-	git lfs ls-files 2>/dev/null | head -20 || printf "No LFS files found\n"
+    # Show LFS files
+    printf "\nInfo: === LFS Files (first 20) ===\n"
+    git lfs ls-files 2> /dev/null | head -20 || printf "No LFS files found\n"
 
-	# Show LFS status
-	printf "\nInfo: === LFS Status ===\n"
-	git lfs status 2>/dev/null || printf "LFS status unavailable\n"
+    # Show LFS status
+    printf "\nInfo: === LFS Status ===\n"
+    git lfs status 2> /dev/null || printf "LFS status unavailable\n"
 
-	# Show LFS environment
-	printf "\nInfo: === LFS Environment ===\n"
-	git lfs env 2>/dev/null | head -10 || printf "LFS environment unavailable\n"
+    # Show LFS environment
+    printf "\nInfo: === LFS Environment ===\n"
+    git lfs env 2> /dev/null | head -10 || printf "LFS environment unavailable\n"
 
-	# Show storage usage if available
-	printf "\nInfo: === LFS Storage ===\n"
-	local lfs_files_count
-	lfs_files_count=$(git lfs ls-files 2>/dev/null | wc -l | tr -d ' ')
-	printf "Total LFS files tracked: %s\n" "${lfs_files_count}"
+    # Show storage usage if available
+    printf "\nInfo: === LFS Storage ===\n"
 
-	# Success case
-	return 0
+    local lfs_files_count
+    lfs_files_count=$(git lfs ls-files 2> /dev/null | wc -l | tr -d ' ')
+
+    printf "Total LFS files tracked: %s\n" "${lfs_files_count}"
+
+    # Success case
+    return 0
 }
 
 Function_Modify_Structure_Ansible() {
-	printf "Info: Starting to modify structure_ansible.txt ...\n"
+    printf "Info: Starting to modify structure_ansible.txt ...\n"
 
-	# Define the file path
-	file="${ANSIBLE_ROLES_DIR}/structure_ansible.txt"
-	printf "Info: Current file: %s\n" "${file}"
+    # Define the file path
+    file="${ANSIBLE_ROLES_DIR}/structure_ansible.txt"
+    printf "Info: Current file: %s\n" "${file}"
 
-	# Check if the file exists
-	if [ -f "${file}" ]; then
-		printf "Info: File found: %s\n" "${file}"
+    # Check if the file exists
+    if [ -f "${file}" ]; then
+        printf "Info: File found: %s\n" "${file}"
 
-		# Remove the first line
-		eval "${SED_CMD} '1d' \"\${file}\""
-		printf "Info: Removed the first line of structure_ansible.txt.\n"
+        # Remove the first line
+        eval "${SED_CMD} '1d' \"\${file}\""
+        printf "Info: Removed the first line of structure_ansible.txt.\n"
 
-		# Insert the new first line and an empty line after it
-		if [ "${OS}" = "Darwin" ]; then
-			# BSD sed (macOS) requires a literal newline after the i\ command
-			eval "${SED_CMD} '1i\\
+        # Insert the new first line and an empty line after it
+        if [ "${OS}" = "Darwin" ]; then
+            # BSD sed (macOS) requires a literal newline after the i\ command
+            eval "${SED_CMD} '1i\\
 …/tools/ansible/\\
 ' \"\${file}\""
-		else
-			# GNU sed (Linux) allows \n in the argument
-			eval "${SED_CMD} '1i …/tools/ansible/\\
+        else
+            # GNU sed (Linux) allows \n in the argument
+            eval "${SED_CMD} '1i …/tools/ansible/\\
 ' \"\${file}\""
-		fi
-		printf "Info: Inserted new first line and empty line into structure_ansible.txt.\n"
+        fi
+        printf "Info: Inserted new first line and empty line into structure_ansible.txt.\n"
 
-		printf "Info: Modified structure_ansible.txt successfully.\n"
-	else
-		printf "Warning: File not found: %s\n" "${file}"
-		return 1
-	fi
+        printf "Info: Modified structure_ansible.txt successfully.\n"
+    else
+        printf "Warning: File not found: %s\n" "${file}"
+        return 1
+    fi
 
-	# Commit the structure_ansible.txt file
-	if [ -f "structure_ansible.txt" ]; then
-		git add "structure_ansible.txt"
-		if git commit -m "Updated/created structure_ansible.txt"; then
-			printf "Info: Successfully committed structure_ansible.txt\n"
-		else
-			printf "Error: Commit failed or no changes to commit\n"
-		fi
-	else
-		printf "Warning: structure_ansible.txt file not found, skipping git operations\n"
-	fi
+    # Commit the structure_ansible.txt file
+    if [ -f "structure_ansible.txt" ]; then
+        git add "structure_ansible.txt"
+        if git commit -m "Updated/created structure_ansible.txt"; then
+            printf "Info: Successfully committed structure_ansible.txt\n"
+        else
+            printf "Error: Commit failed or no changes to commit\n"
+        fi
+    else
+        printf "Warning: structure_ansible.txt file not found, skipping git operations\n"
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 Function_Modify_Structure_OpenTofu() {
-	printf "Info: Starting to modify structure_opentofu.txt ...\n"
+    printf "Info: Starting to modify structure_opentofu.txt ...\n"
 
-	# Define the file path
-	file="${OPENTOFU_ROLES_DIR}/structure_opentofu.txt"
-	printf "Info: Current file: %s\n" "${file}"
+    # Define the file path
+    local file
+    file="${OPENTOFU_ROLES_DIR}/structure_opentofu.txt"
 
-	# Check if the file exists
-	if [ -f "${file}" ]; then
-		printf "Info: File found: %s\n" "${file}"
+    printf "Info: Current file: %s\n" "${file}"
 
-		# Remove the first line
-		eval "${SED_CMD} '1d' \"\${file}\""
-		printf "Info: Removed the first line of structure_opentofu.txt.\n"
+    # Check if the file exists
+    if [ -f "${file}" ]; then
+        printf "Info: File found: %s\n" "${file}"
 
-		# Insert the new first line and an empty line after it
-		if [ "${OS}" = "Darwin" ]; then
-			# BSD sed (macOS) requires a literal newline after the i\ command
-			eval "${SED_CMD} '1i\\
+        # Remove the first line
+        eval "${SED_CMD} '1d' \"\${file}\""
+        printf "Info: Removed the first line of structure_opentofu.txt.\n"
+
+        # Insert the new first line and an empty line after it
+        if [ "${OS}" = "Darwin" ]; then
+            # BSD sed (macOS) requires a literal newline after the i\ command
+            eval "${SED_CMD} '1i\\
 …/tools/opentofu/\\
 ' \"\${file}\""
-		else
-			# GNU sed (Linux) allows \n in the argument
-			eval "${SED_CMD} '1i …/tools/opentofu/\\
+        else
+            # GNU sed (Linux) allows \n in the argument
+            eval "${SED_CMD} '1i …/tools/opentofu/\\
 ' \"\${file}\""
-		fi
-		printf "Info: Inserted new first line and empty line into structure_opentofu.txt.\n"
+        fi
+        printf "Info: Inserted new first line and empty line into structure_opentofu.txt.\n"
 
-		printf "Info: Modified structure_opentofu.txt successfully.\n"
-	else
-		printf "Warning: File not found: %s\n" "${file}"
-		return 1
-	fi
+        printf "Info: Modified structure_opentofu.txt successfully.\n"
+    else
+        printf "Warning: File not found: %s\n" "${file}"
+        return 1
+    fi
 
-	# Safe commit for structure file
-	safe_git_commit "${file}" "Updated/created structure_opentofu.txt"
+    # Safe commit for structure file
+    safe_git_commit "${file}" "Updated/created structure_opentofu.txt"
 
-	# Always proceed, never exit nonzero
-	return 0
+    # Always proceed, never exit nonzero
+    return 0
 }
 
 Function_Modify_Structure_Terraform() {
-	printf "Info: Starting to modify structure_terraform.txt ...\n"
+    printf "Info: Starting to modify structure_terraform.txt ...\n"
 
-	# Define the file path
-	file="${TERRAFORM_ROLES_DIR}/structure_terraform.txt"
-	printf "Info: Current file: %s\n" "${file}"
+    # Define the file path
+    local file
+    file="${TERRAFORM_ROLES_DIR}/structure_terraform.txt"
 
-	# Check if the file exists
-	if [ -f "${file}" ]; then
-		printf "Info: File found: %s\n" "${file}"
+    printf "Info: Current file: %s\n" "${file}"
 
-		# Remove the first line
-		eval "${SED_CMD} '1d' \"\${file}\""
-		printf "Info: Removed the first line of structure_terraform.txt.\n"
+    # Check if the file exists
+    if [ -f "${file}" ]; then
+        printf "Info: File found: %s\n" "${file}"
 
-		# Insert the new first line and an empty line after it
-		if [ "${OS}" = "Darwin" ]; then
-			# BSD sed (macOS) requires a literal newline after the i\ command
-			eval "${SED_CMD} '1i\\
+        # Remove the first line
+        eval "${SED_CMD} '1d' \"\${file}\""
+        printf "Info: Removed the first line of structure_terraform.txt.\n"
+
+        # Insert the new first line and an empty line after it
+        if [ "${OS}" = "Darwin" ]; then
+            # BSD sed (macOS) requires a literal newline after the i\ command
+            eval "${SED_CMD} '1i\\
 …/tools/terraform/\\
 ' \"\${file}\""
-		else
-			# GNU sed (Linux) allows \n in the argument
-			eval "${SED_CMD} '1i …/tools/terraform/\\
+        else
+            # GNU sed (Linux) allows \n in the argument
+            eval "${SED_CMD} '1i …/tools/terraform/\\
 ' \"\${file}\""
-		fi
-		printf "Info: Inserted new first line and empty line into structure_terraform.txt.\n"
+        fi
+        printf "Info: Inserted new first line and empty line into structure_terraform.txt.\n"
 
-		printf "Info: Modified structure_terraform.txt successfully.\n"
-	else
-		printf "Warning: File not found: %s\n" "${file}"
-		return 1
-	fi
+        printf "Info: Modified structure_terraform.txt successfully.\n"
+    else
+        printf "Warning: File not found: %s\n" "${file}"
+        return 1
+    fi
 
-	# Safe commit for structure file
-	safe_git_commit "${file}" "Updated/created structure_terraform.txt"
+    # Safe commit for structure file
+    safe_git_commit "${file}" "Updated/created structure_terraform.txt"
 
-	# Always proceed, never exit nonzero
-	return 0
+    # Always proceed, never exit nonzero
+    return 0
 }
 
 Function_Modify_Structure_Pulumi() {
-	printf "Info: Starting to modify structure_pulumi.txt ...\n"
+    printf "Info: Starting to modify structure_pulumi.txt ...\n"
 
-	# Define the file path
-	file="${PULUMI_ROLES_DIR}/structure_pulumi.txt"
-	printf "Info: Current file: %s\n" "${file}"
+    # Define the file path
+    local file
+    file="${PULUMI_ROLES_DIR}/structure_pulumi.txt"
 
-	# Check if the file exists
-	if [ -f "${file}" ]; then
-		printf "Info: File found: %s\n" "${file}"
+    printf "Info: Current file: %s\n" "${file}"
 
-		# Remove the first line
-		eval "${SED_CMD} '1d' \"\${file}\""
-		printf "Info: Removed the first line of structure_pulumi.txt.\n"
+    # Check if the file exists
+    if [ -f "${file}" ]; then
+        printf "Info: File found: %s\n" "${file}"
 
-		# Insert the new first line and an empty line after it
-		if [ "${OS}" = "Darwin" ]; then
-			# BSD sed (macOS) requires a literal newline after the i\ command
-			eval "${SED_CMD} '1i\\
+        # Remove the first line
+        eval "${SED_CMD} '1d' \"\${file}\""
+        printf "Info: Removed the first line of structure_pulumi.txt.\n"
+
+        # Insert the new first line and an empty line after it
+        if [ "${OS}" = "Darwin" ]; then
+            # BSD sed (macOS) requires a literal newline after the i\ command
+            eval "${SED_CMD} '1i\\
 …/tools/pulumi/\\
 ' \"\${file}\""
-		else
-			# GNU sed (Linux) allows \n in the argument
-			eval "${SED_CMD} '1i …/tools/pulumi/\\
+        else
+            # GNU sed (Linux) allows \n in the argument
+            eval "${SED_CMD} '1i …/tools/pulumi/\\
 ' \"\${file}\""
-		fi
-		printf "Info: Inserted new first line and empty line into structure_pulumi.txt.\n"
+        fi
+        printf "Info: Inserted new first line and empty line into structure_pulumi.txt.\n"
 
-		printf "Info: Modified structure_pulumi.txt successfully.\n"
-	else
-		printf "Warning: File not found: %s\n" "${file}"
-		return 1
-	fi
+        printf "Info: Modified structure_pulumi.txt successfully.\n"
+    else
+        printf "Warning: File not found: %s\n" "${file}"
+        return 1
+    fi
 
-	# Safe commit for structure file
-	safe_git_commit "${file}" "Updated/created structure_pulumi.txt"
+    # Safe commit for structure file
+    safe_git_commit "${file}" "Updated/created structure_pulumi.txt"
 
-	# Always proceed, never exit nonzero
-	return 0
+    # Always proceed, never exit nonzero
+    return 0
 }
 
 # Analyze Ansible roles using Checkov security scanner
 Function_Check_With_Checkov() {
-	printf "\nInfo: === Starting Ansible Security Analysis with Checkov ===\n"
+    printf "\nInfo: === Starting Ansible Security Analysis with Checkov ===\n"
 
-	# Check if checkov is available
-	if ! command -v "checkov" >/dev/null 2>&1; then
-		printf "Error: checkov is not installed. Please install it using:\n"
-		printf "Info: pip install checkov\n"
-		return 1
-	fi
+    # Check if checkov is available
+    if ! command -v "checkov" > /dev/null 2>&1; then
+        printf "Error: checkov is not installed. Please install it using:\n"
+        printf "Info: pip install checkov\n"
+        return 1
+    fi
 
-	# Define output directory for reports
-	local CHECKOV_OUTPUT_DIR="${SCRIPT_PATH}/documentation/security/checkov"
-	readonly CHECKOV_OUTPUT_DIR
-	printf "Info: Current CHECKOV_OUTPUT_DIR: %s\n" "${CHECKOV_OUTPUT_DIR}"
+    # Define output directory for reports
+    local CHECKOV_OUTPUT_DIR
+    CHECKOV_OUTPUT_DIR="${SCRIPT_PATH}/documentation/security/checkov"
+    readonly CHECKOV_OUTPUT_DIR
+    printf "Info: Current CHECKOV_OUTPUT_DIR: %s\n" "${CHECKOV_OUTPUT_DIR}"
 
-	DIRECTORY="${CHECKOV_OUTPUT_DIR}"
-	printf "Info: %s\n" "${DIRECTORY}"
+    DIRECTORY="${CHECKOV_OUTPUT_DIR}"
+    printf "Info: %s\n" "${DIRECTORY}"
 
-	create_directory "${DIRECTORY}"
+    create_directory "${DIRECTORY}"
 
-	# Define Ansible roles directory
-	if [ ! -d "${ANSIBLE_ROLES_DIR}" ]; then
-		printf "Error: Ansible roles directory not found at %s\n" "${ANSIBLE_ROLES_DIR}"
-		return 1
-	fi
+    # Define Ansible roles directory
+    if [ ! -d "${ANSIBLE_ROLES_DIR}" ]; then
+        printf "Error: Ansible roles directory not found at %s\n" "${ANSIBLE_ROLES_DIR}"
+        return 1
+    fi
 
-	printf "Info: Scanning Ansible roles in %s\n" "${ANSIBLE_ROLES_DIR}"
+    printf "Info: Scanning Ansible roles in %s\n" "${ANSIBLE_ROLES_DIR}"
 
-	# Run Checkov with various output formats
-	local exit_code=0
-	local timestamp
-	timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+    # Run Checkov with various output formats
+    local exit_code
+    exit_code=0
 
-	# Define output files
-	local json_file="${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.json"
-	local txt_file="${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.txt"
-	local xml_file="${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.xml"
+    local timestamp
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
 
-	# JSON output (for automation)
-	printf "\n--- Generating JSON Report ---\n"
-	if checkov --quiet \
-		--directory "${ANSIBLE_ROLES_DIR}" \
-		--framework ansible \
-		--output json \
-		--output-file "${json_file}" 2>/dev/null; then
-		printf "Info: JSON report generated successfully\n"
-	else
-		printf "Warning: Checkov found issues or failed to generate JSON report\n" >&2
-		exit_code=1
-	fi
+    # Define output files
+    local json_file
+    json_file="${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.json"
 
-	# CLI output (for human reading)
-	printf "\n--- Generating CLI Report ---\n"
-	if checkov --quiet \
-		--directory "${ANSIBLE_ROLES_DIR}" \
-		--framework ansible \
-		--output cli \
-		--output-file "${txt_file}" 2>/dev/null; then
-		printf "Info: CLI report generated successfully\n"
-	else
-		printf "Warning: Checkov found issues or failed to generate CLI report\n" >&2
-		exit_code=1
-	fi
+    local txt_file
+    txt_file="${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.txt"
 
-	# JUnit output (for CI integration)
-	printf "\n--- Generating JUnit Report ---\n"
-	if checkov --quiet \
-		--directory "${ANSIBLE_ROLES_DIR}" \
-		--framework ansible \
-		--output junitxml \
-		--output-file "${xml_file}" 2>/dev/null; then
-		printf "Info: JUnit report generated successfully\n"
-	else
-		printf "Warning: Checkov found issues or failed to generate JUnit report\n" >&2
-		exit_code=1
-	fi
+    local xml_file
+    xml_file="${CHECKOV_OUTPUT_DIR}/ansible_scan_${timestamp}.xml"
 
-	# Display summary
-	if [ ${exit_code} -eq 0 ]; then
-		printf "\nInfo: === Ansible Security Analysis Completed: No Issues Found ===\n"
-	else
-		printf "\nInfo: === Ansible Security Analysis Completed: Issues Found ===\n"
-		printf "Info: Reports are available in: %s\n" "${CHECKOV_OUTPUT_DIR}"
-		printf "Info: Review the following files:\n"
-		printf "Info: JSON Report: ansible_scan_%s.json\n" "${timestamp}"
-		printf "Info: Text Report: ansible_scan_%s.txt\n" "${timestamp}"
-		printf "Info: JUnit Report: ansible_scan_%s.xml\n" "${timestamp}"
-	fi
+    # JSON output (for automation)
+    printf "\n--- Generating JSON Report ---\n"
+    if checkov --quiet \
+        --directory "${ANSIBLE_ROLES_DIR}" \
+        --framework ansible \
+        --output json \
+        --output-file "${json_file}" 2> /dev/null; then
+        printf "Info: JSON report generated successfully\n"
+    else
+        printf "Warning: Checkov found issues or failed to generate JSON report\n" >&2
+        exit_code=1
+    fi
 
-	# Safe commits for generated files
-	safe_git_commit "${txt_file}" "Created Checkov text report"
-	safe_git_commit "${json_file}" "Created Checkov JSON report"
-	safe_git_commit "${xml_file}" "Created Checkov XML report"
+    # CLI output (for human reading)
+    printf "\n--- Generating CLI Report ---\n"
+    if checkov --quiet \
+        --directory "${ANSIBLE_ROLES_DIR}" \
+        --framework ansible \
+        --output cli \
+        --output-file "${txt_file}" 2> /dev/null; then
+        printf "Info: CLI report generated successfully\n"
+    else
+        printf "Warning: Checkov found issues or failed to generate CLI report\n" >&2
+        exit_code=1
+    fi
 
-	return ${exit_code}
+    # JUnit output (for CI integration)
+    printf "\n--- Generating JUnit Report ---\n"
+    if checkov --quiet \
+        --directory "${ANSIBLE_ROLES_DIR}" \
+        --framework ansible \
+        --output junitxml \
+        --output-file "${xml_file}" 2> /dev/null; then
+        printf "Info: JUnit report generated successfully\n"
+    else
+        printf "Warning: Checkov found issues or failed to generate JUnit report\n" >&2
+        exit_code=1
+    fi
+
+    # Display summary
+    if [ ${exit_code} -eq 0 ]; then
+        printf "\nInfo: === Ansible Security Analysis Completed: No Issues Found ===\n"
+    else
+        printf "\nInfo: === Ansible Security Analysis Completed: Issues Found ===\n"
+        printf "Info: Reports are available in: %s\n" "${CHECKOV_OUTPUT_DIR}"
+        printf "Info: Review the following files:\n"
+        printf "Info: Text Report: ansible_scan_%s.txt\n" "${timestamp}"
+        printf "Info: JSON Report: ansible_scan_%s.json\n" "${timestamp}"
+        printf "Info: JUnit Report: ansible_scan_%s.xml\n" "${timestamp}"
+    fi
+
+    # Safe commits for generated files
+    safe_git_commit "${txt_file}" "Created Checkov text report"
+    safe_git_commit "${json_file}" "Created Checkov JSON report"
+    safe_git_commit "${xml_file}" "Created Checkov XML report"
+
+    return ${exit_code}
 }
 
 # Improved ansible-lint execution with proper error handling and validation
 Function_Run_Ansible_Lint() {
-	printf "Info: Starting ansible-lint analysis...\n"
+    printf "Info: Starting ansible-lint analysis...\n"
 
-	# Check if ansible-lint is available
-	if ! command -v "ansible-lint" >/dev/null 2>&1; then
-		printf "Error: ansible-lint is not installed or not in PATH\n" >&2
-		printf "Info: Install with: pip install ansible-lint\n" >&2
-		return 1
-	fi
+    # Check if ansible-lint is available
+    if ! command -v "ansible-lint" > /dev/null 2>&1; then
+        printf "Error: ansible-lint is not installed or not in PATH\n" >&2
+        printf "Info: Install with: pip install ansible-lint\n" >&2
+        return 1
+    fi
 
-	# Validate required variables
-	if [[ -z "${ANSIBLE_LINT_FILE}" ]]; then
-		printf "Error: ANSIBLE_LINT_FILE variable is not set\n" >&2
-		return 1
-	fi
+    # Validate required variables
+    if [[ -z "${ANSIBLE_LINT_FILE}" ]]; then
+        printf "Error: ANSIBLE_LINT_FILE variable is not set\n" >&2
+        return 1
+    fi
 
-	# Validate path
-	validate_path "$(dirname "${ANSIBLE_LINT_FILE}")" "Ansible lint output directory" "dir" || return 1
+    # Validate path
+    validate_path "$(dirname "${ANSIBLE_LINT_FILE}")" "Ansible lint output directory" "dir" || return 1
 
-	# Generate timestamp once for consistency across all files
+    # Generate timestamp once for consistency across all files
     local timestamp
-	timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
-	readonly timestamp
-	printf "Info: Using timestamp: %s\n" "${timestamp}"
+    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+    readonly timestamp
+    printf "Info: Using timestamp: %s\n" "${timestamp}"
 
-	# Define output files
-	local sarif_file="${ANSIBLE_LINT_FILE}_${timestamp}.sarif"
-	local txt_file="${ANSIBLE_LINT_FILE}_${timestamp}.txt"
-	local json_file="${ANSIBLE_LINT_FILE}_${timestamp}.json"
+    # Define output files
+    local sarif_file="${ANSIBLE_LINT_FILE}_${timestamp}.sarif"
+    local txt_file="${ANSIBLE_LINT_FILE}_${timestamp}.txt"
+    local json_file="${ANSIBLE_LINT_FILE}_${timestamp}.json"
 
-	# Clean up any existing files from today
-	printf "Info: Cleaning up existing ansible-lint files for %s\n" "${timestamp}"
-	rm -f -v "${sarif_file}" "${txt_file}" "${json_file}"
+    # Clean up any existing files from today
+    printf "Info: Cleaning up existing ansible-lint files for %s\n" "${timestamp}"
+    rm -f -v "${sarif_file}" "${txt_file}" "${json_file}"
 
-	# Track success/failure for each format
-	local sarif_success=0
-	local txt_success=0
-	local json_success=0
-	local console_success=0
+    # Track success/failure for each format
+    local sarif_success
+    sarif_success=0
 
-	# Run SARIF output
-	printf "Info: Generating SARIF report...\n"
-	if ansible-lint --sarif-file="${sarif_file}" 2>/dev/null; then
-		if [[ -f "${sarif_file}" && -s "${sarif_file}" ]]; then
-			printf "Info: SARIF report created successfully: %s\n" "${sarif_file}"
-			sarif_success=1
-		else
-			printf "Warning: SARIF file was not created or is empty\n" >&2
-		fi
-	else
-		local exit_code=$?
-		printf "Warning: ansible-lint SARIF generation failed (exit code: %d)\n" "${exit_code}" >&2
-		# ansible-lint returns non-zero when it finds issues, which is normal
-		if [[ -f "${sarif_file}" && -s "${sarif_file}" ]]; then
-			printf "Info: SARIF report created despite warnings: %s\n" "${sarif_file}"
-			sarif_success=1
-		fi
-	fi
+    local txt_success
+    txt_success=0
 
-	# Run TXT output
-	printf "Info: Generating text report...\n"
-	if ansible-lint -f full >"${txt_file}" 2>/dev/null; then
-		if [[ -f "${txt_file}" && -s "${txt_file}" ]]; then
-			printf "Info: Text report created successfully: %s\n" "${txt_file}"
-			txt_success=1
-		else
-			printf "Warning: Text file was not created or is empty\n" >&2
-		fi
-	else
-		local exit_code=$?
-		printf "Warning: ansible-lint text generation failed (exit code: %d)\n" "${exit_code}" >&2
-		if [[ -f "${txt_file}" && -s "${txt_file}" ]]; then
-			printf "Info: Text report created despite warnings: %s\n" "${txt_file}"
-			txt_success=1
-		fi
-	fi
+    local json_success
+    json_success=0
 
-	# Run JSON output
-	printf "Info: Generating JSON report...\n"
-	if ansible-lint -f json >"${json_file}" 2>/dev/null; then
-		if [[ -f "${json_file}" && -s "${json_file}" ]]; then
-			printf "Info: JSON report created successfully: %s\n" "${json_file}"
-			json_success=1
-		else
-			printf "Warning: JSON file was not created or is empty\n" >&2
-		fi
-	else
-		local exit_code=$?
-		printf "Warning: ansible-lint JSON generation failed (exit code: %d)\n" "${exit_code}" >&2
-		if [[ -f "${json_file}" && -s "${json_file}" ]]; then
-			printf "Info: JSON report created despite warnings: %s\n" "${json_file}"
-			json_success=1
-		fi
-	fi
+    local console_success
+    console_success=0
 
-	# Run console output for immediate feedback
-	printf "Info: Running ansible-lint console output...\n"
-	if ansible-lint -f full; then
-		printf "Info: ansible-lint console analysis completed successfully\n"
-		console_success=1
-	else
-		local exit_code=$?
-		case "${exit_code}" in
-		1)
-			printf "Info: ansible-lint found linting issues (exit code: %d)\n" "${exit_code}"
-			console_success=1 # This is normal - issues found but analysis succeeded
-			;;
-		2)
-			printf "Warning: ansible-lint encountered errors (exit code: %d)\n" "${exit_code}" >&2
-			;;
-		*)
-			printf "Warning: ansible-lint failed with unexpected exit code: %d\n" "${exit_code}" >&2
-			;;
-		esac
-	fi
+    # Run SARIF output
+    printf "Info: Generating SARIF report...\n"
+    if ansible-lint --sarif-file="${sarif_file}" 2> /dev/null; then
+        if [[ -f "${sarif_file}" && -s "${sarif_file}" ]]; then
+            printf "Info: SARIF report created successfully: %s\n" "${sarif_file}"
+            sarif_success=1
+        else
+            printf "Warning: SARIF file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code=$?
+        printf "Warning: ansible-lint SARIF generation failed (exit code: %d)\n" "${exit_code}" >&2
+        # ansible-lint returns non-zero when it finds issues, which is normal
+        if [[ -f "${sarif_file}" && -s "${sarif_file}" ]]; then
+            printf "Info: SARIF report created despite warnings: %s\n" "${sarif_file}"
+            sarif_success=1
+        fi
+    fi
 
-	# Validate output files and set appropriate permissions
-	local files_created=0
-	for file in "${sarif_file}" "${txt_file}" "${json_file}"; do
-		if [[ -f "${file}" && -s "${file}" ]]; then
-			# Set read permissions for generated reports
-			chmod -v 644 "${file}" 2>/dev/null || {
-				printf "Warning: Could not set permissions for %s\n" "${file}" >&2
-			}
-			files_created=$((files_created + 1))
-		fi
-	done
+    # Run TXT output
+    printf "Info: Generating text report...\n"
+    if ansible-lint -f full > "${txt_file}" 2> /dev/null; then
+        if [[ -f "${txt_file}" && -s "${txt_file}" ]]; then
+            printf "Info: Text report created successfully: %s\n" "${txt_file}"
+            txt_success=1
+        else
+            printf "Warning: Text file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code=$?
+        printf "Warning: ansible-lint text generation failed (exit code: %d)\n" "${exit_code}" >&2
+        if [[ -f "${txt_file}" && -s "${txt_file}" ]]; then
+            printf "Info: Text report created despite warnings: %s\n" "${txt_file}"
+            txt_success=1
+        fi
+    fi
 
-	# Summary report
-	printf "\nInfo: === Ansible-Lint Analysis Summary ===\n"
-	printf "Timestamp: %s\n" "${timestamp}"
-	printf "Reports generated: %d/3\n" "${files_created}"
-	printf "SARIF report: %s\n" "$([ ${sarif_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
-	printf "Text report: %s\n" "$([ ${txt_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
-	printf "JSON report: %s\n" "$([ ${json_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
-	printf "Console output: %s\n" "$([ ${console_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
+    # Run JSON output
+    printf "Info: Generating JSON report...\n"
+    if ansible-lint -f json > "${json_file}" 2> /dev/null; then
+        if [[ -f "${json_file}" && -s "${json_file}" ]]; then
+            printf "Info: JSON report created successfully: %s\n" "${json_file}"
+            json_success=1
+        else
+            printf "Warning: JSON file was not created or is empty\n" >&2
+        fi
+    else
+        local exit_code
+        exit_code=$?
 
-	# Safe commits for generated files
-	safe_git_commit "${sarif_file}" "Created ansible-lint SARIF report"
-	safe_git_commit "${txt_file}" "Created ansible-lint text report"
-	safe_git_commit "${json_file}" "Created ansible-lint JSON report"
+        printf "Warning: ansible-lint JSON generation failed (exit code: %d)\n" "${exit_code}" >&2
+        if [[ -f "${json_file}" && -s "${json_file}" ]]; then
+            printf "Info: JSON report created despite warnings: %s\n" "${json_file}"
+            json_success=1
+        fi
+    fi
 
-	# Check if at least one report was generated successfully
-	if [[ ${files_created} -gt 0 ]]; then
-		printf "Info: Ansible-lint analysis completed with %d report(s) generated\n" "${files_created}"
-		return 0
-	else
-		printf "Error: No ansible-lint reports were generated successfully\n" >&2
-		return 1
-	fi
+    # Run console output for immediate feedback
+    printf "Info: Running ansible-lint console output...\n"
+    if ansible-lint -f full; then
+        printf "Info: ansible-lint console analysis completed successfully\n"
+        console_success=1
+    else
+        local exit_code=$?
+        case "${exit_code}" in
+        1)
+            printf "Info: ansible-lint found linting issues (exit code: %d)\n" "${exit_code}"
+            console_success=1 # This is normal - issues found but analysis succeeded
+            ;;
+        2)
+            printf "Warning: ansible-lint encountered errors (exit code: %d)\n" "${exit_code}" >&2
+            ;;
+        *)
+            printf "Warning: ansible-lint failed with unexpected exit code: %d\n" "${exit_code}" >&2
+            ;;
+        esac
+    fi
+
+    # Validate output files and set appropriate permissions
+    local files_created=0
+    for file in "${sarif_file}" "${txt_file}" "${json_file}"; do
+        if [[ -f "${file}" && -s "${file}" ]]; then
+            # Set read permissions for generated reports
+            chmod -v 644 "${file}" 2> /dev/null || {
+                printf "Warning: Could not set permissions for %s\n" "${file}" >&2
+            }
+            files_created=$((files_created + 1))
+        fi
+    done
+
+    # Summary report
+    printf "\nInfo: === Ansible-Lint Analysis Summary ===\n"
+    printf "Timestamp: %s\n" "${timestamp}"
+    printf "Reports generated: %d/3\n" "${files_created}"
+    printf "Text report: %s\n" "$([ ${txt_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
+    printf "SARIF report: %s\n" "$([ ${sarif_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
+    printf "JSON report: %s\n" "$([ ${json_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
+    printf "Console output: %s\n" "$([ ${console_success} -eq 1 ] && printf "✓ Success" || printf "✗ Failed")"
+
+    # Safe commits for generated files
+    safe_git_commit "${txt_file}" "Created ansible-lint text report"
+    safe_git_commit "${sarif_file}" "Created ansible-lint SARIF report"
+    safe_git_commit "${json_file}" "Created ansible-lint JSON report"
+
+    # Check if at least one report was generated successfully
+    if [[ ${files_created} -gt 0 ]]; then
+        printf "Info: Ansible-lint analysis completed with %d report(s) generated\n" "${files_created}"
+        return 0
+    else
+        printf "Error: No ansible-lint reports were generated successfully\n" >&2
+        return 1
+    fi
 }
 
 Function_Create_Default_Information_for_Repos() {
-	# Define variables for paths
-	local STRUCTURE_FILE="${ANSIBLE_ROLES_DIR}/structure_ansible.txt"
-	printf "Info: %s\n" "${STRUCTURE_FILE}"
+    # Define variables for paths
+    local STRUCTURE_FILE="${ANSIBLE_ROLES_DIR}/structure_ansible.txt"
+    printf "Info: %s\n" "${STRUCTURE_FILE}"
 
-	local ANSIBLE_LINT_FILE="${ANSIBLE_ROLES_DIR}/ansible-lint_scan_result"
-	printf "Info: %s\n" "${ANSIBLE_LINT_FILE}"
-	rm -f -v "${ANSIBLE_LINT_FILE}"*
+    local ANSIBLE_LINT_FILE="${ANSIBLE_ROLES_DIR}/ansible-lint_scan_result"
+    printf "Info: %s\n" "${ANSIBLE_LINT_FILE}"
+    rm -f -v "${ANSIBLE_LINT_FILE}"*
 
-	# Check if the directory ${ANSIBLE_ROLES_DIR} exists
-	if [ -d "${ANSIBLE_ROLES_DIR}" ]; then
-		printf "Info: Updating structure_ansible.txt\n"
+    # Check if the directory ${ANSIBLE_ROLES_DIR} exists
+    if [ -d "${ANSIBLE_ROLES_DIR}" ]; then
+        printf "Info: Updating structure_ansible.txt\n"
 
-		# Generate directory structure and handle errors from 'tree'
-		tree "${ANSIBLE_ROLES_DIR}" -o "${STRUCTURE_FILE}" || {
-			printf "Error: Failed to generate structure_ansible.txt.\n" >&2
-			return 1
-		}
+        # Generate directory structure and handle errors from 'tree'
+        tree "${ANSIBLE_ROLES_DIR}" -o "${STRUCTURE_FILE}" || {
+            printf "Error: Failed to generate structure_ansible.txt.\n" >&2
+            return 1
+        }
 
-		# Check if the file structure_ansible.txt exists and display its contents
-		if [ -f "${STRUCTURE_FILE}" ]; then
-			cat "${STRUCTURE_FILE}"
-			# Call modification function if the file exists
-			Function_Modify_Structure_Ansible || {
-				printf "Error: Function_Modify_Structure_Ansible failed.\n" >&2
-				return 1
-			}
+        # Check if the file structure_ansible.txt exists and display its contents
+        if [ -f "${STRUCTURE_FILE}" ]; then
+            cat "${STRUCTURE_FILE}"
+            # Call modification function if the file exists
+            Function_Modify_Structure_Ansible || {
+                printf "Error: Function_Modify_Structure_Ansible failed.\n" >&2
+                return 1
+            }
 
-			DIRECTORY="${ANSIBLE_ROLES_DIR}/graphs"
-			printf "Info: %s\n" "${DIRECTORY}"
+            DIRECTORY="${ANSIBLE_ROLES_DIR}/graphs"
+            printf "Info: %s\n" "${DIRECTORY}"
 
-			create_directory "${DIRECTORY}"
+            create_directory "${DIRECTORY}"
 
-			DIRECTORY="${ANSIBLE_ROLES_DIR}/playbooks"
-			printf "Info: %s\n" "${DIRECTORY}"
+            DIRECTORY="${ANSIBLE_ROLES_DIR}/playbooks"
+            printf "Info: %s\n" "${DIRECTORY}"
 
-			create_directory "${DIRECTORY}"
+            create_directory "${DIRECTORY}"
 
-			DIRECTORY="${ANSIBLE_ROLES_DIR}/inventory"
-			printf "Info: %s\n" "${DIRECTORY}"
+            DIRECTORY="${ANSIBLE_ROLES_DIR}/inventory"
+            printf "Info: %s\n" "${DIRECTORY}"
 
-			create_directory "${DIRECTORY}"
+            create_directory "${DIRECTORY}"
 
-			printf "Info: Processing ansible-lint ...\n"
+            printf "Info: Processing ansible-lint ...\n"
 
-			Function_Run_Ansible_Lint
+            Function_Run_Ansible_Lint
 
-		else
-			printf "Error: structure_ansible.txt does not exist.\n" >&2
-			return 1
-		fi
-	else
-		printf "Warning: Directory %s/tools/ansible not found. Skipping Ansible structure.\n" "${SCRIPT_PATH}" >&2
-	fi
+        else
+            printf "Error: structure_ansible.txt does not exist.\n" >&2
+            return 1
+        fi
+    else
+        printf "Warning: Directory %s/tools/ansible not found. Skipping Ansible structure.\n" "${SCRIPT_PATH}" >&2
+    fi
 
-	local STRUCTURE_FILE="${OPENTOFU_ROLES_DIR}/structure_opentofu.txt"
-	printf "Info: %s\n" "${STRUCTURE_FILE}"
+    local STRUCTURE_FILE="${OPENTOFU_ROLES_DIR}/structure_opentofu.txt"
+    printf "Info: %s\n" "${STRUCTURE_FILE}"
 
-	local OPENTOFU_LINT_FILE="${OPENTOFU_ROLES_DIR}/opentofu-lint_scan_result"
-	printf "Info: %s\n" "${OPENTOFU_LINT_FILE}"
-	rm -f -v "${OPENTOFU_LINT_FILE}"*
+    local OPENTOFU_LINT_FILE="${OPENTOFU_ROLES_DIR}/opentofu-lint_scan_result"
+    printf "Info: %s\n" "${OPENTOFU_LINT_FILE}"
+    rm -f -v "${OPENTOFU_LINT_FILE}"*
 
-	# Check if the directory ${OPENTOFU_ROLES_DIR} exists
-	if [ -d "${OPENTOFU_ROLES_DIR}" ]; then
-		printf "Info: Updating structure_ansible.txt\n"
+    # Check if the directory ${OPENTOFU_ROLES_DIR} exists
+    if [ -d "${OPENTOFU_ROLES_DIR}" ]; then
+        printf "Info: Updating structure_ansible.txt\n"
 
-		# Generate directory structure and handle errors from 'tree'
-		tree "${OPENTOFU_ROLES_DIR}" -o "${STRUCTURE_FILE}" || {
-			printf "Error: Failed to generate structure_opentofu.txt.\n" >&2
-			return 1
-		}
+        # Generate directory structure and handle errors from 'tree'
+        tree "${OPENTOFU_ROLES_DIR}" -o "${STRUCTURE_FILE}" || {
+            printf "Error: Failed to generate structure_opentofu.txt.\n" >&2
+            return 1
+        }
 
-		# Check if the file structure_ansible.txt exists and display its contents
-		if [ -f "${STRUCTURE_FILE}" ]; then
-			cat "${STRUCTURE_FILE}"
-			# Call modification function if the file exists
-			Function_Modify_Structure_OpenTofu || {
-				printf "Error: Function_Modify_Structure_OpenTofu failed.\n" >&2
-				return 1
-			}
+        # Check if the file structure_ansible.txt exists and display its contents
+        if [ -f "${STRUCTURE_FILE}" ]; then
+            cat "${STRUCTURE_FILE}"
+            # Call modification function if the file exists
+            Function_Modify_Structure_OpenTofu || {
+                printf "Error: Function_Modify_Structure_OpenTofu failed.\n" >&2
+                return 1
+            }
 
-		else
-			printf "Error: structure_opentofu.txt does not exist.\n" >&2
-			return 1
-		fi
-	else
-		printf "Warning: Directory %s/tools/opentofu not found. Skipping OpenTofu structure.\n" "${SCRIPT_PATH}" >&2
-	fi
+        else
+            printf "Error: structure_opentofu.txt does not exist.\n" >&2
+            return 1
+        fi
+    else
+        printf "Warning: Directory %s/tools/opentofu not found. Skipping OpenTofu structure.\n" "${SCRIPT_PATH}" >&2
+    fi
 
-	local STRUCTURE_FILE="${TERRAFORM_ROLES_DIR}/structure_terraform.txt"
-	printf "Info: %s\n" "${STRUCTURE_FILE}"
+    local STRUCTURE_FILE="${TERRAFORM_ROLES_DIR}/structure_terraform.txt"
+    printf "Info: %s\n" "${STRUCTURE_FILE}"
 
-	local TERRAFORM_LINT_FILE="${TERRAFORM_ROLES_DIR}/terraform-lint_scan_result"
-	printf "Info: %s\n" "${TERRAFORM_LINT_FILE}"
-	rm -f -v "${TERRAFORM_LINT_FILE}"*
+    local TERRAFORM_LINT_FILE="${TERRAFORM_ROLES_DIR}/terraform-lint_scan_result"
+    printf "Info: %s\n" "${TERRAFORM_LINT_FILE}"
+    rm -f -v "${TERRAFORM_LINT_FILE}"*
 
-	# Check if the directory ${TERRAFORM_ROLES_DIR} exists
-	if [ -d "${TERRAFORM_ROLES_DIR}" ]; then
-		printf "Info: Updating structure_terraform.txt\n"
+    # Check if the directory ${TERRAFORM_ROLES_DIR} exists
+    if [ -d "${TERRAFORM_ROLES_DIR}" ]; then
+        printf "Info: Updating structure_terraform.txt\n"
 
-		# Generate directory structure and handle errors from 'tree'
-		tree "${TERRAFORM_ROLES_DIR}" -o "${STRUCTURE_FILE}" || {
-			printf "Error: Failed to generate structure_terraform.txt.\n" >&2
-			return 1
-		}
+        # Generate directory structure and handle errors from 'tree'
+        tree "${TERRAFORM_ROLES_DIR}" -o "${STRUCTURE_FILE}" || {
+            printf "Error: Failed to generate structure_terraform.txt.\n" >&2
+            return 1
+        }
 
-		# Check if the file structure_ansible.txt exists and display its contents
-		if [ -f "${STRUCTURE_FILE}" ]; then
-			cat "${STRUCTURE_FILE}"
-			# Call modification function if the file exists
-			Function_Modify_Structure_Terraform || {
-				printf "Error: Function_Modify_Structure_Terraform failed.\n" >&2
-				return 1
-			}
+        # Check if the file structure_ansible.txt exists and display its contents
+        if [ -f "${STRUCTURE_FILE}" ]; then
+            cat "${STRUCTURE_FILE}"
+            # Call modification function if the file exists
+            Function_Modify_Structure_Terraform || {
+                printf "Error: Function_Modify_Structure_Terraform failed.\n" >&2
+                return 1
+            }
 
-		else
-			printf "Error: structure_terraform.txt does not exist.\n" >&2
-			return 1
-		fi
-	else
-		printf "Warning: Directory %s/tools/terraform not found. Skipping OpenTofu structure.\n" "${SCRIPT_PATH}" >&2
-	fi
+        else
+            printf "Error: structure_terraform.txt does not exist.\n" >&2
+            return 1
+        fi
+    else
+        printf "Warning: Directory %s/tools/terraform not found. Skipping OpenTofu structure.\n" "${SCRIPT_PATH}" >&2
+    fi
 
-	local STRUCTURE_FILE="${PULUMI_ROLES_DIR}/structure_pulumi.txt"
-	printf "Info: %s\n" "${STRUCTURE_FILE}"
+    local STRUCTURE_FILE
+    STRUCTURE_FILE="${PULUMI_ROLES_DIR}/structure_pulumi.txt"
+    printf "Info: %s\n" "${STRUCTURE_FILE}"
 
-	local PULUMI_LINT_FILE="${PULUMI_ROLES_DIR}/pulumi-lint_scan_result"
-	printf "Info: %s\n" "${PULUMI_LINT_FILE}"
-	rm -f -v "${PULUMI_LINT_FILE}"*
+    local PULUMI_LINT_FILE
+    PULUMI_LINT_FILE="${PULUMI_ROLES_DIR}/pulumi-lint_scan_result"
+    printf "Info: %s\n" "${PULUMI_LINT_FILE}"
 
-	# Check if the directory ${PULUMI_ROLES_DIR} exists
-	if [ -d "${PULUMI_ROLES_DIR}" ]; then
-		printf "Info: Updating structure_pulumi.txt\n"
+    rm -f -v "${PULUMI_LINT_FILE}"*
 
-		# Generate directory structure and handle errors from 'tree'
-		tree "${PULUMI_ROLES_DIR}" -o "${STRUCTURE_FILE}" || {
-			printf "Error: Failed to generate structure_pulumi.txt.\n" >&2
-			return 1
-		}
+    # Check if the directory ${PULUMI_ROLES_DIR} exists
+    if [ -d "${PULUMI_ROLES_DIR}" ]; then
+        printf "Info: Updating structure_pulumi.txt\n"
 
-		# Check if the file structure_ansible.txt exists and display its contents
-		if [ -f "${STRUCTURE_FILE}" ]; then
-			cat "${STRUCTURE_FILE}"
-			# Call modification function if the file exists
-			Function_Modify_Structure_Pulumi || {
-				printf "Error: Function_Modify_Structure_Pulumi failed.\n" >&2
-				return 1
-			}
+        # Generate directory structure and handle errors from 'tree'
+        tree "${PULUMI_ROLES_DIR}" -o "${STRUCTURE_FILE}" || {
+            printf "Error: Failed to generate structure_pulumi.txt.\n" >&2
+            return 1
+        }
 
-		else
-			printf "Error: structure_pulumi.txt does not exist.\n" >&2
-			return 1
-		fi
-	else
-		printf "Warning: Directory %s/tools/pulumi not found. Skipping Pulumi structure.\n" "${SCRIPT_PATH}" >&2
-	fi
+        # Check if the file structure_ansible.txt exists and display its contents
+        if [ -f "${STRUCTURE_FILE}" ]; then
+            cat "${STRUCTURE_FILE}"
+            # Call modification function if the file exists
+            Function_Modify_Structure_Pulumi || {
+                printf "Error: Function_Modify_Structure_Pulumi failed.\n" >&2
+                return 1
+            }
 
-	# Update structure.txt (global, not Ansible-specific)
-	printf "Info: Updating structure.txt\n"
-	tree -o "${SCRIPT_PATH}/structure.txt" || {
-		printf "Error: Failed to generate structure.txt.\n" >&2
-		return 1
-	}
-	cat "${SCRIPT_PATH}/structure.txt" || return 1
+        else
+            printf "Error: structure_pulumi.txt does not exist.\n" >&2
+            return 1
+        fi
+    else
+        printf "Warning: Directory %s/tools/pulumi not found. Skipping Pulumi structure.\n" "${SCRIPT_PATH}" >&2
+    fi
 
-	Function_Generate_Tokei_Reports
+    # Update structure.txt (global, not Ansible-specific)
+    printf "Info: Updating structure.txt\n"
+    tree -o "${SCRIPT_PATH}/structure.txt" || {
+        printf "Error: Failed to generate structure.txt.\n" >&2
+        return 1
+    }
+    cat "${SCRIPT_PATH}/structure.txt" || return 1
 
-	# Success case
-	return 0
+    Function_Generate_Tokei_Reports
+
+    # Success case
+    return 0
 }
 
 # Initialize repository with standard community health files and policies
 Function_Create_Default_Files_for_Repos() {
-	printf "Info: Create Default Files for Repos\n"
+    printf "Info: Create Default Files for Repos\n"
 
-	# Validate URLs before downloading
-	validate_url "https://ndaal.eu/.well-known/security.txt" "Security.txt URL" || return 1
+    # Validate URLs before downloading
+    validate_url "https://ndaal.eu/.well-known/security.txt" "Security.txt URL" || return 1
 
-	wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://ndaal.eu/.well-known/security.txt" || true
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://ndaal.eu/.well-known/security.txt" || true
 
-	# Validate file exists after download
-	validate_path "security.txt" "Downloaded security.txt" "file" || {
-		printf "Warning: Failed to download security.txt\n" >&2
-	}
+    # Validate file exists after download
+    validate_path "security.txt" "Downloaded security.txt" "file" || {
+        printf "Warning: Failed to download security.txt\n" >&2
+    }
 
-	cp -f -p -v "security.txt" "SECURITY.md"
+    cp -f -p -v "security.txt" "SECURITY.md"
 
-	validate_url "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/raw/main/.gitignore" "Gitignore URL" || return 1
-	wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/raw/main/.gitignore" || true
+    validate_url "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/raw/main/.gitignore" "Gitignore URL" || return 1
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/ndaal_open_source/ndaal_public_git_ignore/-/raw/main/.gitignore" || true
 
-	printf "Info: Create CODE_OF_CONDUCT Files for Repos\n"
+    printf "Info: Create CODE_OF_CONDUCT Files for Repos\n"
 
-	validate_url "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.txt" "CODE_OF_CONDUCT.txt URL"
-	wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT.txt" "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.txt"
+    validate_url "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.txt" "CODE_OF_CONDUCT.txt URL"
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT.txt" "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.txt"
 
-	validate_url "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md" "CODE_OF_CONDUCT.md URL"
-	wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT.md" "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md"
+    validate_url "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md" "CODE_OF_CONDUCT.md URL"
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT.md" "https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md"
 
-	validate_url "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.txt" "CODE_OF_CONDUCT_DE.txt URL"
-	wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT_DE.txt" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.txt"
+    validate_url "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.txt" "CODE_OF_CONDUCT_DE.txt URL"
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT_DE.txt" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.txt"
 
-	validate_url "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.md" "CODE_OF_CONDUCT_DE.md URL"
-	wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT_DE.md" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.md"
+    validate_url "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.md" "CODE_OF_CONDUCT_DE.md URL"
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "CODE_OF_CONDUCT_DE.md" "https://www.contributor-covenant.org/de/version/2/1/code_of_conduct/code_of_conduct.md"
 
-	printf "%s\n" "Info: Create robots.txt for Repos"
-	validate_url "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt" "robots.txt URL"
-	wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt"
-	wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "${DESTINATION}/documentation/robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt"
+    printf "%s\n" "Info: Create robots.txt for Repos"
+    validate_url "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt" "robots.txt URL"
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt"
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "${DESTINATION}/documentation/robots.txt" "https://gitlab.com/vPierre/ndaal_public_robots_txt/-/raw/main/robots.txt"
 
-	printf "%s\n" "Info: Create Vulnerability Disclosure Policy.md for Repos"
-	wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "Vulnerability_Disclosure_Policy.md" "https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy/-/raw/main/Vulnerability_Disclosure_Policy.md?ref_type=heads"
+    printf "%s\n" "Info: Create Vulnerability Disclosure Policy.md for Repos"
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate --output-document "Vulnerability_Disclosure_Policy.md" "https://gitlab.com/vPierre/ndaal_public_vulnerability_disclosure_policy/-/raw/main/Vulnerability_Disclosure_Policy.md?ref_type=heads"
 
-	printf "%s\n" "Info: Create License Files for Repos"
-	wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/vPierre/initial_laptop_setup/-/raw/main/LICENSE" || true
+    printf "%s\n" "Info: Create License Files for Repos"
+    wget --secure-protocol=auto --https-only --continue --verbose --tries=10 --check-certificate "https://gitlab.com/vPierre/initial_laptop_setup/-/raw/main/LICENSE" || true
 
-	printf "%s\n" "Info: Find files containing control characters and remove these control characters ..."
+    printf "%s\n" "Info: Find files containing control characters and remove these control characters ..."
 
-	# Remove control characters from .md and .txt files in current directory (non-recursive)
-	for file in ./*.md ./*.txt; do
-		if [ -f "${file}" ]; then
-			eval "LC_ALL=C ${SED_CMD} 's/[[:cntrl:]]//g' \"${file}\""
-		fi
-	done
+    # Remove control characters from .md and .txt files in current directory (non-recursive)
+    for file in ./*.md ./*.txt; do
+        if [ -f "${file}" ]; then
+            eval "LC_ALL=C ${SED_CMD} 's/[[:cntrl:]]//g' \"${file}\""
+        fi
+    done
 
-	printf "%s\n" "Info: Find files containing control characters ..."
+    printf "%s\n" "Info: Find files containing control characters ..."
 
-	# Find files (non-recursive) that still contain control characters
-	for file in ./*.md ./*.txt; do
-		if [ -f "${file}" ]; then
-			LC_ALL=C grep -q '[[:cntrl:]]' "${file}" && printf "%s\n" "${file}"
-		fi
-	done
+    # Find files (non-recursive) that still contain control characters
+    for file in ./*.md ./*.txt; do
+        if [ -f "${file}" ]; then
+            LC_ALL=C grep -q '[[:cntrl:]]' "${file}" && printf "%s\n" "${file}"
+        fi
+    done
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Enhanced Function_Create_Git_Attributes with comprehensive LFS verification
 Function_Create_Git_Attributes() {
-	printf "Info: Starting enhanced .gitattributes creation process...\n"
+    # Check if USE_GITATTRIBUTES is set to "true"
+    if [[ "${USE_GITATTRIBUTES}" == "true" ]]; then
+        # Define all local variables first
+        local timestamp
+        local gitattributes_file
+        local lfs_patterns
+        local missing_patterns
+        local common_patterns
+        local line_count
+        local lfs_patterns_count
+        local pattern
 
-	# Validate SCRIPT_PATH is set and not empty
-	if [[ -z "${SCRIPT_PATH:-}" ]]; then
-		printf "Error: SCRIPT_PATH environment variable is not set\n" >&2
-		return 1
-	fi
+        # Assign values to variables
+        timestamp="$(date +%Y%m%d_%H%M%S)"
 
-	# Validate SCRIPT_PATH exists and is a directory
-	validate_path "${SCRIPT_PATH}" "Script path" "dir" || return 1
+        printf "Info: Starting enhanced .gitattributes creation process at %s...\n" "${timestamp}"
 
-	# Define the target file path
-	local gitattributes_file="${SCRIPT_PATH}/.gitattributes"
-	printf "Info: Target file: %s\n" "${gitattributes_file}"
+        # Validate SCRIPT_PATH is set and not empty
+        if [[ -z "${SCRIPT_PATH:-}" ]]; then
+            printf "Error: SCRIPT_PATH environment variable is not set\n" >&2
+            return 1
+        fi
 
-	# Additional security: ensure we're not being tricked with path traversal
-	if [[ "${gitattributes_file}" != "${SCRIPT_PATH}/.gitattributes" ]]; then
-		printf "Error: Path validation failed - potential security issue\n" >&2
-		return 1
-	fi
+        # Validate SCRIPT_PATH exists and is a directory
+        validate_path "${SCRIPT_PATH}" "Script path" "dir" || return 1
 
-	# Check if .gitattributes already exists
-	if [[ -f "${gitattributes_file}" ]]; then
-		printf "Info: .gitattributes already exists at %s\n" "${gitattributes_file}"
+        # Assign the target file path
+        gitattributes_file="${SCRIPT_PATH}/.gitattributes"
+        printf "Info: Target file: %s\n" "${gitattributes_file}"
 
-		# Check if it already contains LFS configuration
-		if grep -q "filter=lfs" "${gitattributes_file}" 2>/dev/null; then
-			printf "Info: Existing .gitattributes already contains Git LFS configuration\n"
+        # Additional security: ensure we're not being tricked with path traversal
+        if [[ "${gitattributes_file}" != "${SCRIPT_PATH}/.gitattributes" ]]; then
+            printf "Error: Path validation failed - potential security issue\n" >&2
+            return 1
+        fi
 
-			# Verification of existing configuration
-			printf "Info: Verifying existing LFS configuration...\n"
-			local lfs_patterns
-			lfs_patterns=$(grep "filter=lfs" "${gitattributes_file}" | wc -l | tr -d ' ')
-			printf "Info: Found %s LFS tracking patterns\n" "${lfs_patterns}"
+        # Check if .gitattributes already exists
+        if [[ -f "${gitattributes_file}" ]]; then
+            printf "Info: .gitattributes already exists at %s\n" "${gitattributes_file}"
 
-			# Check if common patterns are missing
-			local missing_patterns=()
-			local common_patterns=("*.pdf" "*.zip" "*.tar.gz" "sbom*.json")
+            # Check if it already contains LFS configuration
+            if grep -q "filter=lfs" "${gitattributes_file}" 2> /dev/null; then
+                printf "Info: Existing .gitattributes already contains Git LFS configuration\n"
 
-			for pattern in "${common_patterns[@]}"; do
-				if ! grep -q "${pattern}.*filter=lfs" "${gitattributes_file}" 2>/dev/null; then
-					missing_patterns+=("${pattern}")
-				fi
-			done
+                # Verification of existing configuration
+                printf "Info: Verifying existing LFS configuration...\n"
+                lfs_patterns=$(grep "filter=lfs" "${gitattributes_file}" | wc -l | tr -d ' ')
+                printf "Info: Found %s LFS tracking patterns\n" "${lfs_patterns}"
 
-			if [[ "${#missing_patterns[@]}" -gt 0 ]]; then
-				printf "Info: Updating .gitattributes with missing patterns...\n"
-				for pattern in "${missing_patterns[@]}"; do
-					printf "%s filter=lfs diff=lfs merge=lfs -text\n" "${pattern}" >>"${gitattributes_file}"
-				done
-			fi
+                # Check if common patterns are missing
+                missing_patterns=()
+                common_patterns=("*.pdf" "*.zip" "*.tar.gz" "sbom*.json")
 
-			return 0
-		else
-			printf "Warning: Existing .gitattributes found but no LFS configuration detected\n"
-			printf "Info: Backing up existing file and creating new one\n"
-			cp -f -p -v "${gitattributes_file}" "${gitattributes_file}.backup.$(date +%Y%m%d_%H%M%S)"
-		fi
-	fi
+                for pattern in "${common_patterns[@]}"; do
+                    if ! grep -q "${pattern}.*filter=lfs" "${gitattributes_file}" 2> /dev/null; then
+                        missing_patterns+=("${pattern}")
+                    fi
+                done
 
-	# Check if the directory is writable
-	if [[ ! -w "${SCRIPT_PATH}" ]]; then
-		printf "Error: Cannot write to directory %s\n" "${SCRIPT_PATH}" >&2
-		return 1
-	fi
+                if [[ "${#missing_patterns[@]}" -gt 0 ]]; then
+                    printf "Info: Updating .gitattributes with missing patterns...\n"
+                    for pattern in "${missing_patterns[@]}"; do
+                        printf "%s filter=lfs diff=lfs merge=lfs -text\n" "${pattern}" >> "${gitattributes_file}"
+                    done
+                fi
 
-	# Create the enhanced .gitattributes file
-	printf "Info: Creating enhanced .gitattributes with comprehensive LFS configuration...\n"
+                return 0
+            else
+                printf "Warning: Existing .gitattributes found but no LFS configuration detected\n"
+                printf "Info: Backing up existing file and creating new one\n"
+                cp -f -p -v "${gitattributes_file}" "${gitattributes_file}.backup.${timestamp}"
+            fi
+        fi
 
-	cat >"${gitattributes_file}" <<'EOF'
+        # Check if the directory is writable
+        if [[ ! -w "${SCRIPT_PATH}" ]]; then
+            printf "Error: Cannot write to directory %s\n" "${SCRIPT_PATH}" >&2
+            return 1
+        fi
+
+        # Create the enhanced .gitattributes file
+        printf "Info: Creating enhanced .gitattributes with comprehensive LFS configuration...\n"
+
+        cat > "${gitattributes_file}" << EOF
+# SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
+# .gitattributes
 # Automated generated by ndaal - Enhanced LFS Configuration
 
 # SBOM files (Software Bill of Materials)
@@ -4104,385 +5635,389 @@ hadolint*.sarif               filter=lfs diff=lfs merge=lfs -text
 artifact-*.tar.gz             filter=lfs diff=lfs merge=lfs -text
 EOF
 
-	# Verify file creation and content
-	if [[ ! -f "${gitattributes_file}" ]]; then
-		printf "Error: Failed to create .gitattributes file\n" >&2
-		return 1
-	fi
+        # Verify file creation and content
+        if [[ ! -f "${gitattributes_file}" ]]; then
+            printf "Error: Failed to create .gitattributes file\n" >&2
+            return 1
+        fi
 
-	# Set appropriate permissions
-	chmod -v 644 "${gitattributes_file}" || printf "Warning: Failed to set permissions for .gitattributes\n"
+        # Set appropriate permissions
+        chmod -v 644 "${gitattributes_file}" || printf "Warning: Failed to set permissions for .gitattributes\n"
 
-	# Comprehensive verification
-	printf "\nInfo: Verifying .gitattributes configuration...\n"
-	local line_count
-	line_count=$(wc -l <"${gitattributes_file}" 2>/dev/null || printf "0")
+        # Comprehensive verification
+        printf "\nInfo: Verifying .gitattributes configuration...\n"
+        line_count=$(wc -l < "${gitattributes_file}" 2> /dev/null || printf "0")
 
-	if [[ "${line_count}" -lt 40 ]]; then
-		printf "Error: .gitattributes file appears incomplete (only %s lines)\n" "${line_count}" >&2
-		return 1
-	fi
+        if [[ "${line_count}" -lt 40 ]]; then
+            printf "Error: .gitattributes file appears incomplete (only %s lines)\n" "${line_count}" >&2
+            return 1
+        fi
 
-	local lfs_patterns_count
-	lfs_patterns_count=$(grep -c "filter=lfs" "${gitattributes_file}" 2>/dev/null || printf "0")
-	printf "Info: Successfully configured %s LFS tracking patterns\n" "${lfs_patterns_count}"
+        lfs_patterns_count=$(grep -c "filter=lfs" "${gitattributes_file}" 2> /dev/null || printf "0")
+        printf "Info: Successfully configured %s LFS tracking patterns\n" "${lfs_patterns_count}"
 
-	# Show sample configuration
-	printf "Info: Sample LFS patterns configured:\n"
-	grep "filter=lfs" "${gitattributes_file}" | head -5 | sed 's/^/  /'
-	if [[ "${lfs_patterns_count}" -gt 5 ]]; then
-		printf "  ... and %d more patterns\n" $((lfs_patterns_count - 5))
-	fi
+        # Show sample configuration
+        printf "Info: Sample LFS patterns configured:\n"
+        grep "filter=lfs" "${gitattributes_file}" | head -5 | sed 's/^/  /'
+        if [[ "${lfs_patterns_count}" -gt 5 ]]; then
+            printf "  ... and %d more patterns\n" $((lfs_patterns_count - 5))
+        fi
 
-	# Immediate LFS initialization if not already done
-	if ! git lfs version >/dev/null 2>&1; then
-		printf "Warning: Git LFS not available - patterns configured but LFS not functional\n"
-	else
-		printf "Info: Initializing Git LFS for this repository...\n"
-		git lfs install 2>/dev/null || printf "Warning: LFS install failed\n"
+        # Immediate LFS initialization if not already done
+        if ! git lfs version > /dev/null 2>&1; then
+            printf "Warning: Git LFS not available - patterns configured but LFS not functional\n"
+        else
+            printf "Info: Initializing Git LFS for this repository...\n"
+            git lfs install 2> /dev/null || printf "Warning: LFS install failed\n"
 
-		# Verify LFS status
-		printf "Info: Checking LFS status after configuration...\n"
-		if git lfs env >/dev/null 2>&1; then
-			printf "Success: Git LFS is properly configured\n"
-		else
-			printf "Warning: Git LFS configuration may have issues\n"
-		fi
-	fi
+            # Verify LFS status
+            printf "Info: Checking LFS status after configuration...\n"
+            if git lfs env > /dev/null 2>&1; then
+                printf "Success: Git LFS is properly configured\n"
+            else
+                printf "Warning: Git LFS configuration may have issues\n"
+            fi
+        fi
 
-	# Commit the .gitattributes file
-	if [ -f ".gitattributes" ]; then
-		git add ".gitattributes"
-		if git commit -m "Updated/created comprehensive Git LFS configuration"; then
-			printf "Info: Successfully committed .gitattributes\n"
-		else
-			printf "Error: Commit failed or no changes to commit\n"
-		fi
-	else
-		printf "Warning: .gitattributes file not found, skipping git operations\n"
-	fi
+        # Commit the .gitattributes file
+        if [ -f ".gitattributes" ]; then
+            git add ".gitattributes"
+            if git commit -m "Updated/created comprehensive Git LFS configuration"; then
+                printf "Info: Successfully committed .gitattributes\n"
+            else
+                printf "Error: Commit failed or no changes to commit\n"
+            fi
+        else
+            printf "Warning: .gitattributes file not found, skipping git operations\n"
+        fi
 
-	printf "\nInfo: Enhanced .gitattributes creation completed successfully\n"
-	printf "Info: File location: %s\n" "${gitattributes_file}"
-	printf "Info: Total LFS patterns: %s\n" "${lfs_patterns_count}"
+        printf "\nInfo: Enhanced .gitattributes creation completed successfully\n"
+        printf "Info: File location: %s\n" "${gitattributes_file}"
+        printf "Info: Total LFS patterns: %s\n" "${lfs_patterns_count}"
 
-	# Success case
-	return 0
+        safe_git_commit "${gitattributes_file}" "Created .gitattributes"
+
+        # Success case
+        return 0
+    else
+        printf "Info: CREATE_GITATTRIBUTES is not set to 'true', skipping .gitattributes creation\n"
+        return 0
+    fi
 }
 
 Function_Remove_Unwished_Files() {
-	printf "%s\n" "\nInfo: Remove Unwished Files"
-	printf "%s\n" "Info: Currently, files with these extensions are considered temporary files:"
-	printf "%s\n" "Info: thumbs.db, .bak, ~, .tmp, .temp, .DS_Store, .crdownload, .part, .cache, .dmp, .download, .partial,"
-	printf "%s\n" "Info: .swp, .log, .old, .$$$, .wbk, .xlk, .~lock, .lck, .err, .chk, .sik, .crash, .temp$, .bup, .save"
-	printf "%s\n" "Warning: Some of these files may be important for recovery or debugging."
-	printf "%s\n\n" "Info: Always ensure you have backups before performing any mass deletion of files."
+    printf "%s\n" "\nInfo: Remove Unwished Files"
+    printf "%s\n" "Info: Currently, files with these extensions are considered temporary files:"
+    printf "%s\n" "Info: thumbs.db, .bak, ~, .tmp, .temp, .DS_Store, .crdownload, .part, .cache, .dmp, .download, .partial,"
+    printf "%s\n" "Info: .swp, .log, .old, .$$$, .wbk, .xlk, .~lock, .lck, .err, .chk, .sik, .crash, .temp$, .bup, .save"
+    printf "%s\n" "Warning: Some of these files may be important for recovery or debugging."
+    printf "%s\n\n" "Info: Always ensure you have backups before performing any mass deletion of files."
 
-	printf "%s\n" "Info: remove .DS_Store (macOS desktop services store)"
-	find "." -name ".DS_Store" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove thumbs.db and Thumbs.db (Windows thumbnail cache)"
-	find "." -name "thumbs.db" -exec rm -rf {} \; || true
-	find "." -name "Thumbs.db" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .crdownload (Chrome download temp files)"
-	find "." -name ".crdownload" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .download (Generic download temp files)"
-	find "." -name ".download" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .partial (Firefox/Mozilla partial download files)"
-	find "." -name ".partial" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .cache (Generic cache files)"
-	find "." -name ".cache" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .dmp (Memory dump files)"
-	find "." -name ".dmp" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .tmp and .temp (Generic temporary files)"
-	find "." -name ".tmp" -exec rm -rf {} \; || true
-	find "." -name ".temp" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .bak (Generic backup files)"
-	find "." -name ".bak" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .backup (Generic backup files)"
-	find "." -name ".backup" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .log (Log files, use with caution)"
-	find "." -name ".log" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .swp (Vim swap files)"
-	find "." -name "*.swp" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .old (Old version files)"
-	find "." -name "*.old" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .$$$ (Temporary files used by some programs)"
-	find "." -name "*.$$$" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .wbk (Word backup files)"
-	find "." -name "*.wbk" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .xlk (Excel backup files)"
-	find "." -name "*.xlk" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .~lock (LibreOffice lock files)"
-	find "." -name ".~lock*" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .lck (Generic lock files)"
-	find "." -name "*.lck" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .err (Error log files)"
-	find "." -name "*.err" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .chk (Checkpoint files)"
-	find "." -name "*.chk" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .sik (Backup files used by some Adobe products)"
-	find "." -name "*.sik" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .crash (Crash dump files)"
-	find "." -name "*.crash" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .temp$ (Another variant of temp files)"
-	find "." -name "*.temp$" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .bup (Backup files)"
-	find "." -name "*.bup" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .save (Saved versions of files)"
-	find "." -name "*.save" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .DocumentRevisions-V100 (macOS Files)"
-	find "." -name ".DocumentRevisions-V100" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .fseventsd (macOS Files)"
-	find "." -name ".fseventsd" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .Spotlight-V100 (macOS Files)"
-	find "." -name ".Spotlight-V100" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .Trashes (macOS Files)"
-	find "." -name ".Trashes" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .DocumentRevisions-V100 (macOS Files)"
-	find "." -name ".DocumentRevisions-V100" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .TemporaryItems (macOS Files)"
-	find "." -name ".TemporaryItems" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .VolumeIcon.icns (macOS Files)"
-	find "." -name ".VolumeIcon.icns" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .com.apple.timemachine.donotpresent (macOS Files)"
-	find "." -name ".com.apple.timemachine.donotpresent" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .AppleDouble (macOS Files)"
-	find "." -name ".AppleDouble" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .LSOverride (macOS Files)"
-	find "." -name ".LSOverride" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove ._ (macOS Files)"
-	find "." -name "._" -exec rm -rf {} \; || true
-	find . -name ".TemporaryItems" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .VolumeIcon.icns (macOS Files)"
-	find "." -name ".VolumeIcon.icns" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .com.apple.timemachine.donotpresent (macOS Files)"
-	find "." -name ".com.apple.timemachine.donotpresent" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .AppleDouble (macOS Files)"
-	find "." -name ".AppleDouble" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove .LSOverride (macOS Files)"
-	find "." -name ".LSOverride" -exec rm -rf {} \; || true
-	printf "%s\n" "Info: remove ._ (macOS Files)"
-	find "." -name "._" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .DS_Store (macOS desktop services store)"
+    find "." -name ".DS_Store" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove thumbs.db and Thumbs.db (Windows thumbnail cache)"
+    find "." -name "thumbs.db" -exec rm -rf {} \; || true
+    find "." -name "Thumbs.db" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .crdownload (Chrome download temp files)"
+    find "." -name ".crdownload" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .download (Generic download temp files)"
+    find "." -name ".download" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .partial (Firefox/Mozilla partial download files)"
+    find "." -name ".partial" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .cache (Generic cache files)"
+    find "." -name ".cache" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .dmp (Memory dump files)"
+    find "." -name ".dmp" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .tmp and .temp (Generic temporary files)"
+    find "." -name ".tmp" -exec rm -rf {} \; || true
+    find "." -name ".temp" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .bak (Generic backup files)"
+    find "." -name ".bak" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .backup (Generic backup files)"
+    find "." -name ".backup" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .log (Log files, use with caution)"
+    find "." -name ".log" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .swp (Vim swap files)"
+    find "." -name "*.swp" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .old (Old version files)"
+    find "." -name "*.old" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .$$$ (Temporary files used by some programs)"
+    find "." -name "*.$$$" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .wbk (Word backup files)"
+    find "." -name "*.wbk" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .xlk (Excel backup files)"
+    find "." -name "*.xlk" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .~lock (LibreOffice lock files)"
+    find "." -name ".~lock*" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .lck (Generic lock files)"
+    find "." -name "*.lck" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .err (Error log files)"
+    find "." -name "*.err" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .chk (Checkpoint files)"
+    find "." -name "*.chk" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .sik (Backup files used by some Adobe products)"
+    find "." -name "*.sik" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .crash (Crash dump files)"
+    find "." -name "*.crash" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .temp$ (Another variant of temp files)"
+    find "." -name "*.temp$" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .bup (Backup files)"
+    find "." -name "*.bup" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .save (Saved versions of files)"
+    find "." -name "*.save" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .DocumentRevisions-V100 (macOS Files)"
+    find "." -name ".DocumentRevisions-V100" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .fseventsd (macOS Files)"
+    find "." -name ".fseventsd" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .Spotlight-V100 (macOS Files)"
+    find "." -name ".Spotlight-V100" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .Trashes (macOS Files)"
+    find "." -name ".Trashes" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .DocumentRevisions-V100 (macOS Files)"
+    find "." -name ".DocumentRevisions-V100" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .TemporaryItems (macOS Files)"
+    find "." -name ".TemporaryItems" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .VolumeIcon.icns (macOS Files)"
+    find "." -name ".VolumeIcon.icns" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .com.apple.timemachine.donotpresent (macOS Files)"
+    find "." -name ".com.apple.timemachine.donotpresent" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .AppleDouble (macOS Files)"
+    find "." -name ".AppleDouble" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .LSOverride (macOS Files)"
+    find "." -name ".LSOverride" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove ._ (macOS Files)"
+    find "." -name "._" -exec rm -rf {} \; || true
+    find . -name ".TemporaryItems" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .VolumeIcon.icns (macOS Files)"
+    find "." -name ".VolumeIcon.icns" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .com.apple.timemachine.donotpresent (macOS Files)"
+    find "." -name ".com.apple.timemachine.donotpresent" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .AppleDouble (macOS Files)"
+    find "." -name ".AppleDouble" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove .LSOverride (macOS Files)"
+    find "." -name ".LSOverride" -exec rm -rf {} \; || true
+    printf "%s\n" "Info: remove ._ (macOS Files)"
+    find "." -name "._" -exec rm -rf {} \; || true
 
-	printf "\nInfo: Removal process completed. Please review any error messages carefully.\n"
+    printf "\nInfo: Removal process completed. Please review any error messages carefully.\n"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Function to detect bash version and platform
 detect_environment() {
-	local bash_major_version
-	local platform
+    local bash_major_version
+    local platform
 
-	# Get bash major version
-	if [[ -n "${BASH_VERSION}" ]]; then
-		bash_major_version="${BASH_VERSION%%.*}"
-	else
-		printf "Warning: Unable to determine bash version, assuming bash 3 compatibility mode\n" >&2
-		bash_major_version="3"
-	fi
+    # Get bash major version
+    if [[ -n "${BASH_VERSION}" ]]; then
+        bash_major_version="${BASH_VERSION%%.*}"
+    else
+        printf "Warning: Unable to determine bash version, assuming bash 3 compatibility mode\n" >&2
+        bash_major_version="3"
+    fi
 
-	# Detect platform
-	case "$(uname -s)" in
-	Darwin*)
-		platform="macOS"
-		;;
-	Linux*)
-		platform="Linux"
-		;;
-	*)
-		platform="Unknown"
-		printf "Warning: Unknown platform detected, proceeding with caution\n" >&2
-		;;
-	esac
+    # Detect platform
+    case "$(uname -s)" in
+    Darwin*)
+        platform="macOS"
+        ;;
+    Linux*)
+        platform="Linux"
+        ;;
+    *)
+        platform="Unknown"
+        printf "Warning: Unknown platform detected, proceeding with caution\n" >&2
+        ;;
+    esac
 
-	printf "Info: Detected platform: %s\n" "${platform}"
-	printf "Info: Detected bash version: %s.x\n" "${bash_major_version}"
+    printf "Info: Detected platform: %s\n" "${platform}"
+    printf "Info: Detected bash version: %s.x\n" "${bash_major_version}"
 
-	# Export for use by other functions and make them read-only
-	export DETECTED_BASH_MAJOR="${bash_major_version}"
-	export DETECTED_PLATFORM="${platform}"
-	#readonly DETECTED_BASH_MAJOR
-	#readonly DETECTED_PLATFORM
+    # Export for use by other functions and make them read-only
+    export DETECTED_BASH_MAJOR="${bash_major_version}"
+    export DETECTED_PLATFORM="${platform}"
+    #readonly DETECTED_BASH_MAJOR
+    #readonly DETECTED_PLATFORM
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Optional: Function to test environment detection
 test_environment() {
-	printf "Info: === Environment Detection Test ===\n"
-	detect_environment
-	printf "Info: Bash version: %s\n" "${BASH_VERSION}"
-	printf "Info: Detected major version: %s\n" "${DETECTED_BASH_MAJOR}"
-	printf "Info: Platform: %s\n" "${DETECTED_PLATFORM}"
-	printf "Info: uname -s: %s\n" "$(uname -s)"
-	printf "Info: Environment variables readonly status:\n"
-	printf "Info:   DETECTED_BASH_MAJOR: %s\n" "$(readonly -p | grep DETECTED_BASH_MAJOR >/dev/null && echo "Read-only" || echo "Writable")"
-	printf "Info:   DETECTED_PLATFORM: %s\n" "$(readonly -p | grep DETECTED_PLATFORM >/dev/null && echo "Read-only" || echo "Writable")"
+    printf "Info: === Environment Detection Test ===\n"
+    detect_environment
+    printf "Info: Bash version: %s\n" "${BASH_VERSION}"
+    printf "Info: Detected major version: %s\n" "${DETECTED_BASH_MAJOR}"
+    printf "Info: Platform: %s\n" "${DETECTED_PLATFORM}"
+    printf "Info: uname -s: %s\n" "$(uname -s)"
+    printf "Info: Environment variables readonly status:\n"
+    printf "Info:   DETECTED_BASH_MAJOR: %s\n" "$(readonly -p | grep DETECTED_BASH_MAJOR > /dev/null && echo "Read-only" || echo "Writable")"
+    printf "Info:   DETECTED_PLATFORM: %s\n" "$(readonly -p | grep DETECTED_PLATFORM > /dev/null && echo "Read-only" || echo "Writable")"
 
-	# Test associative array support
-	if [[ "${DETECTED_BASH_MAJOR}" -ge 4 ]]; then
-		printf "Info: Associative arrays: Supported\n"
-		declare -A test_array=([key]="value")
-		readonly test_array
-		printf "Info: Test array value: %s\n" "${test_array[key]}"
-		printf "Info: Test array readonly status: %s\n" "$(readonly -p | grep test_array >/dev/null && echo "Read-only" || echo "Writable")"
-	else
-		printf "Warning: Associative arrays: Not supported\n"
-	fi
+    # Test associative array support
+    if [[ "${DETECTED_BASH_MAJOR}" -ge 4 ]]; then
+        printf "Info: Associative arrays: Supported\n"
+        declare -A test_array=([key]="value")
+        readonly test_array
+        printf "Info: Test array value: %s\n" "${test_array[key]}"
+        printf "Info: Test array readonly status: %s\n" "$(readonly -p | grep test_array > /dev/null && echo "Read-only" || echo "Writable")"
+    else
+        printf "Warning: Associative arrays: Not supported\n"
+    fi
 
-	# Test parallel availability
-	if command -v "parallel" >/dev/null 2>&1; then
-		printf "Info: GNU Parallel: Available\n"
-		printf "Info: Parallel version: %s\n" "$(parallel --version 2>/dev/null | head -n1 || echo 'Version detection failed')"
-	else
-		printf "Info: GNU Parallel: Not available\n"
-	fi
+    # Test parallel availability
+    if command -v "parallel" > /dev/null 2>&1; then
+        printf "Info: GNU Parallel: Available\n"
+        printf "Info: Parallel version: %s\n" "$(parallel --version 2> /dev/null | head -n1 || echo 'Version detection failed')"
+    else
+        printf "Info: GNU Parallel: Not available\n"
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Function to remove hash files of a specific type (bash 3 compatible)
 remove_hash_files_by_type() {
-	local file_pattern="${1}"
-	local description="${2}"
+    local file_pattern="${1}"
+    local description="${2}"
 
-	printf "Info: remove %s (%s)\n" "${file_pattern}" "${description}"
+    printf "Info: remove %s (%s)\n" "${file_pattern}" "${description}"
 
-	# Count files first to provide feedback (cross-platform compatible)
-	local file_count
-	file_count=$(find "." -name "${file_pattern}" -type f 2>/dev/null | wc -l | tr -d ' ')
+    # Count files first to provide feedback (cross-platform compatible)
+    local file_count
+    file_count=$(find "." -name "${file_pattern}" -type f 2> /dev/null | wc -l | tr -d ' ')
 
-	if [ "${file_count}" -gt 0 ]; then
-		printf "Info: Found %s %s files to remove\n" "${file_count}" "${file_pattern}"
-		if find "." -name "${file_pattern}" -type f -print0 | xargs -0 rm -f 2>/dev/null; then
-			printf "Info: Removed %s files\n" "${file_pattern}"
-		else
-			printf "Warning: Some %s files could not be removed\n" "${file_pattern}" >&2
-			return 1
-		fi
-	else
-		printf "Info: No %s files found\n" "${file_pattern}"
-	fi
+    if [ "${file_count}" -gt 0 ]; then
+        printf "Info: Found %s %s files to remove\n" "${file_count}" "${file_pattern}"
+        if find "." -name "${file_pattern}" -type f -print0 | xargs -0 rm -f 2> /dev/null; then
+            printf "Info: Removed %s files\n" "${file_pattern}"
+        else
+            printf "Warning: Some %s files could not be removed\n" "${file_pattern}" >&2
+            return 1
+        fi
+    else
+        printf "Info: No %s files found\n" "${file_pattern}"
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Modern bash function (bash 4+) with advanced features
 Function_Remove_Hash_Files_Modern() {
-	printf "%s\n" "Info: Removing hash and checksum files (modern bash mode)"
-	printf "%s\n" "Warning: Some of these files may be important for verification or integrity checks."
-	printf "%s\n" "Info: Always ensure you have backups before performing any mass deletion of files."
-	printf "%s\n\n" ""
+    printf "%s\n" "Info: Removing hash and checksum files (modern bash mode)"
+    printf "%s\n" "Warning: Some of these files may be important for verification or integrity checks."
+    printf "%s\n" "Info: Always ensure you have backups before performing any mass deletion of files."
+    printf "%s\n\n" ""
 
-	# Define hash file types using associative array (bash 4+ feature)
-	if [[ "${DETECTED_BASH_MAJOR}" -ge 4 ]]; then
-		# Alternative: declare -Ar hash_types=(...) combines declaration and readonly
-		declare -A hash_types=(
-			["*.md4"]="MD4 hash files"
-			["*.md5"]="MD5 hash files"
-			["*.md6"]="MD6 hash files"
-			["*.md6-128"]="MD6-128 hash files"
-			["*.md6-256"]="MD6-256 hash files"
-			["*.md6-512"]="MD6-512 hash files"
-			["*.xor8"]="XOR8 hash files"
-			["*.whirlpool"]="whirlpool hash files"
-			["*.WHIRLPOOL"]="whirlpool hash files"
-			["*.sha-3-512"]="SHA-3 512-bit hash files"
-			["*.sha3-512"]="SHA-3 512-bit hash files"
-			["*.sha512"]="SHA-512 hash files"
-			["*.sha1"]="SHA-1 hash files"
-			["*.sha256"]="SHA-256 hash files"
-			["*.twoxhash"]="TwoX hash files"
-			["*.k12"]="KangarooTwelve hash files"
-			["*.blake2"]="BLAKE2 hash files"
-			["*.blake2b"]="BLAKE2b hash files"
-			["*.blake3"]="BLAKE3 hash files"
-			["*.crc8"]="CRC8 checksum files"
-			["*.crc16"]="CRC16 checksum files"
-			["*.crc32"]="CRC32 checksum files"
-			["*.crc32c"]="CRC32C checksum files"
-			["*.crc64"]="CRC64 checksum files"
-		)
-		# Make the array read-only to prevent accidental modification
-		readonly hash_types
-	fi
+    # Define hash file types using associative array (bash 4+ feature)
+    if [[ "${DETECTED_BASH_MAJOR}" -ge 4 ]]; then
+        # Alternative: declare -Ar hash_types=(...) combines declaration and readonly
+        declare -A hash_types=(
+            ["*.md4"]="MD4 hash files"
+            ["*.md5"]="MD5 hash files"
+            ["*.md6"]="MD6 hash files"
+            ["*.md6-128"]="MD6-128 hash files"
+            ["*.md6-256"]="MD6-256 hash files"
+            ["*.md6-512"]="MD6-512 hash files"
+            ["*.xor8"]="XOR8 hash files"
+            ["*.whirlpool"]="whirlpool hash files"
+            ["*.WHIRLPOOL"]="whirlpool hash files"
+            ["*.sha-3-512"]="SHA-3 512-bit hash files"
+            ["*.sha3-512"]="SHA-3 512-bit hash files"
+            ["*.sha512"]="SHA-512 hash files"
+            ["*.sha1"]="SHA-1 hash files"
+            ["*.sha256"]="SHA-256 hash files"
+            ["*.twoxhash"]="TwoX hash files"
+            ["*.k12"]="KangarooTwelve hash files"
+            ["*.blake2"]="BLAKE2 hash files"
+            ["*.blake2b"]="BLAKE2b hash files"
+            ["*.blake3"]="BLAKE3 hash files"
+            ["*.crc8"]="CRC8 checksum files"
+            ["*.crc16"]="CRC16 checksum files"
+            ["*.crc32"]="CRC32 checksum files"
+            ["*.crc32c"]="CRC32C checksum files"
+            ["*.crc64"]="CRC64 checksum files"
+        )
+        # Make the array read-only to prevent accidental modification
+        readonly hash_types
+    fi
 
-	# Check if parallel is available
-	if command -v "parallel" >/dev/null 2>&1; then
-		printf "%s\n" "Info: Using GNU Parallel for parallel hash file removal (modern mode)"
+    # Check if parallel is available
+    if command -v "parallel" > /dev/null 2>&1; then
+        printf "%s\n" "Info: Using GNU Parallel for parallel hash file removal (modern mode)"
 
-		export -f remove_hash_files_by_type
-		export PARALLEL_SHELL="/bin/bash"
+        export -f remove_hash_files_by_type
+        export PARALLEL_SHELL="/bin/bash"
 
-		if [[ "${DETECTED_BASH_MAJOR}" -ge 4 ]]; then
-			# Use associative array for bash 4+
-			for pattern in "${!hash_types[@]}"; do
-				printf "%s:%s\n" "${pattern}" "${hash_types[${pattern}]}"
-			done | parallel -j+0 --will-cite --colsep ':' 'remove_hash_files_by_type {1} {2}'
-		else
-			# Fallback for bash 3 even in "modern" function
-			Function_Remove_Hash_Files_Bash3
-			return $?
-		fi
+        if [[ "${DETECTED_BASH_MAJOR}" -ge 4 ]]; then
+            # Use associative array for bash 4+
+            for pattern in "${!hash_types[@]}"; do
+                printf "%s:%s\n" "${pattern}" "${hash_types[${pattern}]}"
+            done | parallel -j+0 --will-cite --colsep ':' 'remove_hash_files_by_type {1} {2}'
+        else
+            # Fallback for bash 3 even in "modern" function
+            Function_Remove_Hash_Files_Bash3
+            return $?
+        fi
 
-		local parallel_exit_code=$?
-		if [ ${parallel_exit_code} -ne 0 ]; then
-			printf "Warning: Some hash files may not have been removed during parallel processing.\n" >&2
-			return ${parallel_exit_code}
-		else
-			printf "Info: Parallel hash file removal completed successfully.\n"
-		fi
-	else
-		printf "%s\n" "Info: GNU Parallel not found, using sequential processing"
+        local parallel_exit_code=$?
+        if [ ${parallel_exit_code} -ne 0 ]; then
+            printf "Warning: Some hash files may not have been removed during parallel processing.\n" >&2
+            return ${parallel_exit_code}
+        else
+            printf "Info: Parallel hash file removal completed successfully.\n"
+        fi
+    else
+        printf "%s\n" "Info: GNU Parallel not found, using sequential processing"
 
-		if [[ "${DETECTED_BASH_MAJOR}" -ge 4 ]]; then
-			for pattern in "${!hash_types[@]}"; do
-				remove_hash_files_by_type "${pattern}" "${hash_types[${pattern}]}"
-			done
-		else
-			Function_Remove_Hash_Files_Bash3
-			return $?
-		fi
+        if [[ "${DETECTED_BASH_MAJOR}" -ge 4 ]]; then
+            for pattern in "${!hash_types[@]}"; do
+                remove_hash_files_by_type "${pattern}" "${hash_types[${pattern}]}"
+            done
+        else
+            Function_Remove_Hash_Files_Bash3
+            return $?
+        fi
 
-		printf "Info: Sequential hash file removal completed.\n"
-	fi
+        printf "Info: Sequential hash file removal completed.\n"
+    fi
 
-	printf "%s\n" "Info: Hash file removal process finished."
+    printf "%s\n" "Info: Hash file removal process finished."
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Bash 3 compatible function
 Function_Remove_Hash_Files_Bash3() {
-	printf "%s\n" "Info: Removing hash and checksum files (bash 3 compatible mode)"
-	printf "%s\n" "Warning: Some of these files may be important for verification or integrity checks."
-	printf "%s\n" "Info: Always ensure you have backups before performing any mass deletion of files."
-	printf "%s\n\n" ""
+    printf "%s\n" "Info: Removing hash and checksum files (bash 3 compatible mode)"
+    printf "%s\n" "Warning: Some of these files may be important for verification or integrity checks."
+    printf "%s\n" "Info: Always ensure you have backups before performing any mass deletion of files."
+    printf "%s\n\n" ""
 
-	# Check if parallel is available
-	if command -v "parallel" >/dev/null 2>&1; then
-		printf "%s\n" "Info: Using GNU Parallel for parallel hash file removal (bash 3 mode)"
+    # Check if parallel is available
+    if command -v "parallel" > /dev/null 2>&1; then
+        printf "%s\n" "Info: Using GNU Parallel for parallel hash file removal (bash 3 mode)"
 
-		export -f remove_hash_files_by_type
-		export PARALLEL_SHELL="/bin/bash"
+        export -f remove_hash_files_by_type
+        export PARALLEL_SHELL="/bin/bash"
 
-		# Create temporary file with hash types (bash 3 compatible approach)
-		local temp_file
-		if [[ "${DETECTED_PLATFORM}" == "macOS" ]]; then
-			# macOS doesn't have mktemp in the same location sometimes
-			temp_file=$(mktemp -v /tmp/hash_types.XXXXXX 2>/dev/null || echo "/tmp/hash_types.$$")
-		else
-			temp_file=$(mktemp -v 2>/dev/null || echo "/tmp/hash_types.$$")
-		fi
+        # Create temporary file with hash types (bash 3 compatible approach)
+        local temp_file
+        if [[ "${DETECTED_PLATFORM}" == "macOS" ]]; then
+            # macOS doesn't have mktemp in the same location sometimes
+            temp_file=$(mktemp -v /tmp/hash_types.XXXXXX 2> /dev/null || echo "/tmp/hash_types.$$")
+        else
+            temp_file=$(mktemp -v 2> /dev/null || echo "/tmp/hash_types.$$")
+        fi
 
-		# Write hash types to temp file
-		cat >"${temp_file}" <<'EOF'
+        # Write hash types to temp file
+        cat > "${temp_file}" << EOF
 *.md4:MD4 hash files
 *.md5:MD5 hash files
 *.md6:MD6 hash files
@@ -4509,230 +6044,230 @@ Function_Remove_Hash_Files_Bash3() {
 *.crc64:CRC64 checksum files
 EOF
 
-		# Process all hash types in parallel
-		cat "${temp_file}" | parallel -j+0 --will-cite --colsep ':' 'remove_hash_files_by_type {1} {2}'
+        # Process all hash types in parallel
+        cat "${temp_file}" | parallel -j+0 --will-cite --colsep ':' 'remove_hash_files_by_type {1} {2}'
 
-		local parallel_exit_code=$?
-		rm -f -v "${temp_file}" 2>/dev/null || true
+        local parallel_exit_code=$?
+        rm -f -v "${temp_file}" 2> /dev/null || true
 
-		if [ ${parallel_exit_code} -ne 0 ]; then
-			printf "Warning: Some hash files may not have been removed during parallel processing.\n" >&2
-			return ${parallel_exit_code}
-		else
-			printf "Info: Parallel hash file removal completed successfully.\n"
-		fi
-	else
-		printf "%s\n" "Info: GNU Parallel not found, using sequential processing"
+        if [ ${parallel_exit_code} -ne 0 ]; then
+            printf "Warning: Some hash files may not have been removed during parallel processing.\n" >&2
+            return ${parallel_exit_code}
+        else
+            printf "Info: Parallel hash file removal completed successfully.\n"
+        fi
+    else
+        printf "%s\n" "Info: GNU Parallel not found, using sequential processing"
 
-		# Process each hash type sequentially (explicit calls for maximum compatibility)
-		remove_hash_files_by_type "*.md4" "MD4 hash files" || return $?
-		remove_hash_files_by_type "*.md5" "MD5 hash files" || return $?
-		remove_hash_files_by_type "*.md6" "MD6 hash files" || return $?
-		remove_hash_files_by_type "*.md6-128" "MD6-128 hash files" || return $?
-		remove_hash_files_by_type "*.md6-256" "MD6-256 hash files" || return $?
-		remove_hash_files_by_type "*.md6-512" "MD6-512 hash files" || return $?
-		remove_hash_files_by_type "*.xor8" "XOR8 hash files" || return $?
-		remove_hash_files_by_type "*.whirlpool" "whirlpool hash files" || return $?
-		remove_hash_files_by_type "*.WHIRLPOOL" "whirlpool hash files" || return $?
-		remove_hash_files_by_type "*.sha-3-512" "SHA-3 512-bit hash files" || return $?
-		remove_hash_files_by_type "*.sha3-512" "SHA-3 512-bit hash files" || return $?
-		remove_hash_files_by_type "*.sha512" "SHA-512 hash files" || return $?
-		remove_hash_files_by_type "*.sha1" "SHA-1 hash files" || return $?
-		remove_hash_files_by_type "*.sha256" "SHA-256 hash files" || return $?
-		remove_hash_files_by_type "*.twoxhash" "TwoX hash files" || return $?
-		remove_hash_files_by_type "*.k12" "KangarooTwelve hash files" || return $?
-		remove_hash_files_by_type "*.blake2" "BLAKE2 hash files" || return $?
-		remove_hash_files_by_type "*.blake2b" "BLAKE2b hash files" || return $?
-		remove_hash_files_by_type "*.blake3" "BLAKE3 hash files" || return $?
-		remove_hash_files_by_type "*.crc32" "CRC32 checksum files" || return $?
+        # Process each hash type sequentially (explicit calls for maximum compatibility)
+        remove_hash_files_by_type "*.md4" "MD4 hash files" || return $?
+        remove_hash_files_by_type "*.md5" "MD5 hash files" || return $?
+        remove_hash_files_by_type "*.md6" "MD6 hash files" || return $?
+        remove_hash_files_by_type "*.md6-128" "MD6-128 hash files" || return $?
+        remove_hash_files_by_type "*.md6-256" "MD6-256 hash files" || return $?
+        remove_hash_files_by_type "*.md6-512" "MD6-512 hash files" || return $?
+        remove_hash_files_by_type "*.xor8" "XOR8 hash files" || return $?
+        remove_hash_files_by_type "*.whirlpool" "whirlpool hash files" || return $?
+        remove_hash_files_by_type "*.WHIRLPOOL" "whirlpool hash files" || return $?
+        remove_hash_files_by_type "*.sha-3-512" "SHA-3 512-bit hash files" || return $?
+        remove_hash_files_by_type "*.sha3-512" "SHA-3 512-bit hash files" || return $?
+        remove_hash_files_by_type "*.sha512" "SHA-512 hash files" || return $?
+        remove_hash_files_by_type "*.sha1" "SHA-1 hash files" || return $?
+        remove_hash_files_by_type "*.sha256" "SHA-256 hash files" || return $?
+        remove_hash_files_by_type "*.twoxhash" "TwoX hash files" || return $?
+        remove_hash_files_by_type "*.k12" "KangarooTwelve hash files" || return $?
+        remove_hash_files_by_type "*.blake2" "BLAKE2 hash files" || return $?
+        remove_hash_files_by_type "*.blake2b" "BLAKE2b hash files" || return $?
+        remove_hash_files_by_type "*.blake3" "BLAKE3 hash files" || return $?
+        remove_hash_files_by_type "*.crc32" "CRC32 checksum files" || return $?
 
-		printf "Info: Sequential hash file removal completed.\n"
-	fi
+        printf "Info: Sequential hash file removal completed.\n"
+    fi
 
-	printf "%s\n" "Info: Hash file removal process finished."
+    printf "%s\n" "Info: Hash file removal process finished."
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Simple fallback function that mimics your original code exactly
 Function_Remove_Hash_Files_Fallback() {
-	printf "%s\n" "Info: Removing hash and checksum files (fallback mode)"
-	printf "%s\n" "Warning: Some of these files may be important for verification or integrity checks."
-	printf "%s\n" "Info: Always ensure you have backups before performing any mass deletion of files."
-	printf "%s\n\n" ""
+    printf "%s\n" "Info: Removing hash and checksum files (fallback mode)"
+    printf "%s\n" "Warning: Some of these files may be important for verification or integrity checks."
+    printf "%s\n" "Info: Always ensure you have backups before performing any mass deletion of files."
+    printf "%s\n\n" ""
 
-	# Your original code with minimal changes
-	printf "%s\n" "Info: remove *.md5 (MD5 hash files)"
-	find "." -name "*.md5" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    # Your original code with minimal changes
+    printf "%s\n" "Info: remove *.md5 (MD5 hash files)"
+    find "." -name "*.md5" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.md6 (MD6 hash files)"
-	find "." -name "*.md6" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.md6 (MD6 hash files)"
+    find "." -name "*.md6" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.md6-128 (MD6-128 hash files)"
-	find "." -name "*.md6-128" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.md6-128 (MD6-128 hash files)"
+    find "." -name "*.md6-128" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.md6-256 (MD6-256 hash files)"
-	find "." -name "*.md6-256" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.md6-256 (MD6-256 hash files)"
+    find "." -name "*.md6-256" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.md6-512 (MD6-512 hash files)"
-	find "." -name "*.md6-512" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.md6-512 (MD6-512 hash files)"
+    find "." -name "*.md6-512" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.whirlpool (whirlpool hash files)"
-	find "." -name "*.whirlpool" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.whirlpool (whirlpool hash files)"
+    find "." -name "*.whirlpool" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.whirlpool (whirlpool hash files)"
-	find "." -name "*.WHIRLPOOL" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.whirlpool (whirlpool hash files)"
+    find "." -name "*.WHIRLPOOL" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.xor8 (whirlpool hash files)"
-	find "." -name "*.xor8" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.xor8 (whirlpool hash files)"
+    find "." -name "*.xor8" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.sha-3-512 (SHA-3 512-bit hash files)"
-	find "." -name "*.sha-3-512" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.sha-3-512 (SHA-3 512-bit hash files)"
+    find "." -name "*.sha-3-512" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.sha3-512 (SHA-3 512-bit hash files)"
-	find "." -name "*.sha3-512" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.sha3-512 (SHA-3 512-bit hash files)"
+    find "." -name "*.sha3-512" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.sha512 (SHA-512 hash files)"
-	find "." -name "*.sha512" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.sha512 (SHA-512 hash files)"
+    find "." -name "*.sha512" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.sha1 (SHA-1 hash files)"
-	find "." -name "*.sha1" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.sha1 (SHA-1 hash files)"
+    find "." -name "*.sha1" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.sha256 (SHA-256 hash files)"
-	find "." -name "*.sha256" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.sha256 (SHA-256 hash files)"
+    find "." -name "*.sha256" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.twoxhash (TwoX hash files)"
-	find "." -name "*.twoxhash" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.twoxhash (TwoX hash files)"
+    find "." -name "*.twoxhash" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.k12 (KangarooTwelve hash files)"
-	find "." -name "*.k12" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.k12 (KangarooTwelve hash files)"
+    find "." -name "*.k12" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.blake2 (BLAKE2 hash files)"
-	find "." -name "*.blake2" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.blake2 (BLAKE2 hash files)"
+    find "." -name "*.blake2" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.blake2b (BLAKE2b hash files)"
-	find "." -name "*.blake2b" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.blake2b (BLAKE2b hash files)"
+    find "." -name "*.blake2b" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.blake3 (BLAKE3 hash files)"
-	find "." -name "*.blake3" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.blake3 (BLAKE3 hash files)"
+    find "." -name "*.blake3" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.crc8 (CRC8 checksum files)"
-	find "." -name "*.crc8" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.crc8 (CRC8 checksum files)"
+    find "." -name "*.crc8" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.crc16 (CRC16 checksum files)"
-	find "." -name "*.crc16" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.crc16 (CRC16 checksum files)"
+    find "." -name "*.crc16" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.crc32 (CRC32 checksum files)"
-	find "." -name "*.crc32" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.crc32 (CRC32 checksum files)"
+    find "." -name "*.crc32" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.crc32c (CRC32C checksum files)"
-	find "." -name "*.crc32c" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.crc32c (CRC32C checksum files)"
+    find "." -name "*.crc32c" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: remove *.crc64 (CRC64 checksum files)"
-	find "." -name "*.crc64" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+    printf "%s\n" "Info: remove *.crc64 (CRC64 checksum files)"
+    find "." -name "*.crc64" -type f -print0 | xargs -0 rm -f 2> /dev/null || true
 
-	printf "%s\n" "Info: Hash file removal process finished."
+    printf "%s\n" "Info: Hash file removal process finished."
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Main wrapper function that detects environment and calls appropriate function
 Function_Remove_Hash_Files() {
-	# Detect environment first
-	detect_environment || {
-		printf "Error: Failed to detect environment\n" >&2
-		return 1
-	}
+    # Detect environment first
+    detect_environment || {
+        printf "Error: Failed to detect environment\n" >&2
+        return 1
+    }
 
-	# Choose function based on bash version and capabilities
-	local exit_code
-	if [[ "${DETECTED_BASH_MAJOR}" -ge 4 ]]; then
-		printf "Info: Using modern bash function (bash %s+)\n" "${DETECTED_BASH_MAJOR}"
-		Function_Remove_Hash_Files_Modern
-		exit_code=$?
-	elif [[ "${DETECTED_BASH_MAJOR}" -eq 3 ]]; then
-		printf "Info: Using bash 3 compatible function\n"
-		Function_Remove_Hash_Files_Bash3
-		exit_code=$?
-	else
-		printf "Warning: Unknown or very old bash version, using fallback mode\n" >&2
-		Function_Remove_Hash_Files_Fallback
-		exit_code=$?
-	fi
+    # Choose function based on bash version and capabilities
+    local exit_code
+    if [[ "${DETECTED_BASH_MAJOR}" -ge 4 ]]; then
+        printf "Info: Using modern bash function (bash %s+)\n" "${DETECTED_BASH_MAJOR}"
+        Function_Remove_Hash_Files_Modern
+        exit_code=$?
+    elif [[ "${DETECTED_BASH_MAJOR}" -eq 3 ]]; then
+        printf "Info: Using bash 3 compatible function\n"
+        Function_Remove_Hash_Files_Bash3
+        exit_code=$?
+    else
+        printf "Warning: Unknown or very old bash version, using fallback mode\n" >&2
+        Function_Remove_Hash_Files_Fallback
+        exit_code=$?
+    fi
 
-	printf "Info: Hash removal completed with exit code: %d\n" "${exit_code}"
-	return ${exit_code}
+    printf "Info: Hash removal completed with exit code: %d\n" "${exit_code}"
+    return ${exit_code}
 }
 
 # Helper function to create checksums
 create_checksum() {
-	local file="${1}"
-	sha512sum "${file}" | awk '{print $1}' >"${file}.sha512"
+    local file="${1}"
+    sha512sum "${file}" | awk '{print $1}' > "${file}.sha512"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # Function to generate SHA3-512 hash for a single file
 generate_sha3_hash() {
-	local file="${1}"
+    local file="${1}"
 
-	# Check if file exists
-	if [[ ! -f "${file}" ]]; then
-		printf "Error: File '%s' does not exist.\n" "${file}" >&2
-		return 1
-	fi
+    # Check if file exists
+    if [[ ! -f "${file}" ]]; then
+        printf "Error: File '%s' does not exist.\n" "${file}" >&2
+        return 1
+    fi
 
-	# Generate the hash file
-	local hash_file="${file}.sha3-512"
-	printf "Info: Generating SHA3-512 hash for '%s'...\n" "${file}"
+    # Generate the hash file
+    local hash_file="${file}.sha3-512"
+    printf "Info: Generating SHA3-512 hash for '%s'...\n" "${file}"
 
-	if sha3sum --algorithm 512 "${file}" | awk '{print $1}' >"${hash_file}"; then
-		printf "Info: SHA3-512 hash successfully generated: '%s'\n" "${hash_file}"
-		return 0
-	else
-		printf "Error: Failed to generate SHA3-512 hash for '%s'\n" "${file}" >&2
-		return 1
-	fi
+    if sha3sum --algorithm 512 "${file}" | awk '{print $1}' > "${hash_file}"; then
+        printf "Info: SHA3-512 hash successfully generated: '%s'\n" "${hash_file}"
+        return 0
+    else
+        printf "Error: Failed to generate SHA3-512 hash for '%s'\n" "${file}" >&2
+        return 1
+    fi
 }
 
 Function_Create_Checksums_for_Scripts() {
-	printf "%s\n" "Info: Create checksums files"
+    printf "%s\n" "Info: Create checksums files"
 
-	# Check if sha3sum is available before proceeding
-	printf "%s\n" "Info: Checking for sha3sum command availability..."
-	if ! check_command "sha3sum"; then
-		printf "Error: Cannot create SHA3-512 checksums - sha3sum not available.\n" >&2
-		printf "Info: Please install sha3sum and try again.\n" >&2
-		return 1
-	fi
+    # Check if sha3sum is available before proceeding
+    printf "%s\n" "Info: Checking for sha3sum command availability..."
+    if ! check_command "sha3sum"; then
+        printf "Error: Cannot create SHA3-512 checksums - sha3sum not available.\n" >&2
+        printf "Info: Please install sha3sum and try again.\n" >&2
+        return 1
+    fi
 
-	printf "%s\n" "Info: sha3sum found, proceeding with SHA3-512 checksum creation..."
+    printf "%s\n" "Info: sha3sum found, proceeding with SHA3-512 checksum creation..."
 
-	# Create SHA3-512 checksums for .sh and .cfg files
-	if check_command "parallel"; then
-		printf "%s\n" "Info: Using GNU Parallel for parallel processing"
+    # Create SHA3-512 checksums for .sh and .cfg files
+    if check_command "parallel"; then
+        printf "%s\n" "Info: Using GNU Parallel for parallel processing"
 
-		# Export the function for parallel to use
-		export -f generate_sha3_hash
-		export -f check_command
-		export PARALLEL_SHELL="/bin/bash"
+        # Export the function for parallel to use
+        export -f generate_sha3_hash
+        export -f check_command
+        export PARALLEL_SHELL="/bin/bash"
 
-		find "${DESTINATION}" -type f \( -name "*.sh" -o -name "*.cfg" \) -print0 |
-			parallel -0 --will-cite -j+0 generate_sha3_hash
+        find "${DESTINATION}" -type f \( -name "*.sh" -o -name "*.cfg" \) -print0 \
+            | parallel -0 --will-cite -j+0 generate_sha3_hash
 
-		parallel_exit_code=$?
-		if [ ${parallel_exit_code} -ne 0 ]; then
-			printf "Warning: Some files may have failed during parallel processing.\n" >&2
-		fi
-	else
-		printf "%s\n" "Info: GNU Parallel not found, using sequential processing with xargs"
+        parallel_exit_code=$?
+        if [ ${parallel_exit_code} -ne 0 ]; then
+            printf "Warning: Some files may have failed during parallel processing.\n" >&2
+        fi
+    else
+        printf "%s\n" "Info: GNU Parallel not found, using sequential processing with xargs"
 
-		# Use xargs with proper SHA3-512 generation
-		find "${DESTINATION}" -type f \( -name "*.sh" -o -name "*.cfg" \) -print0 |
-			xargs -0 -I {} bash -c '
+        # Use xargs with proper SHA3-512 generation
+        find "${DESTINATION}" -type f \( -name "*.sh" -o -name "*.cfg" \) -print0 \
+            | xargs -0 -I {} bash -c '
             file="{}"
             if [[ -f "${file}" ]]; then
                 printf "Info: Generating SHA3-512 hash for %s...\n" "${file}"
@@ -4744,54 +6279,54 @@ Function_Create_Checksums_for_Scripts() {
             fi
         '
 
-		xargs_exit_code=$?
-		if [ ${xargs_exit_code} -ne 0 ]; then
-			printf "Warning: Some files may have failed during sequential processing.\n" >&2
-		fi
-	fi
+        xargs_exit_code=$?
+        if [ ${xargs_exit_code} -ne 0 ]; then
+            printf "Warning: Some files may have failed during sequential processing.\n" >&2
+        fi
+    fi
 
-	printf "%s\n" "Info: SHA3-512 checksum creation completed."
+    printf "%s\n" "Info: SHA3-512 checksum creation completed."
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 Function_Create_Checksums_for_Markdown() {
-	printf "%s\n" "Info: Create checksums files for Markdown files"
-	printf "%s\n" "Info: Processing directory: ${DESTINATION}"
+    printf "%s\n" "Info: Create checksums files for Markdown files"
+    printf "%s\n" "Info: Processing directory: ${DESTINATION}"
 
-	# Check if sha3sum is available before proceeding
-	printf "%s\n" "Info: Checking for sha3sum command availability..."
-	if ! check_command "sha3sum"; then
-		printf "Error: Cannot create SHA3-512 checksums - sha3sum not available.\n" >&2
-		printf "Info: Please install sha3sum and try again.\n" >&2
-		return 1
-	fi
+    # Check if sha3sum is available before proceeding
+    printf "%s\n" "Info: Checking for sha3sum command availability..."
+    if ! check_command "sha3sum"; then
+        printf "Error: Cannot create SHA3-512 checksums - sha3sum not available.\n" >&2
+        printf "Info: Please install sha3sum and try again.\n" >&2
+        return 1
+    fi
 
-	printf "%s\n" "Info: sha3sum found, proceeding with SHA3-512 checksum creation for Markdown files..."
+    printf "%s\n" "Info: sha3sum found, proceeding with SHA3-512 checksum creation for Markdown files..."
 
-	# Create SHA3-512 checksums for .md files
-	if check_command "parallel"; then
-		printf "%s\n" "Info: Using GNU Parallel for parallel processing"
+    # Create SHA3-512 checksums for .md files
+    if check_command "parallel"; then
+        printf "%s\n" "Info: Using GNU Parallel for parallel processing"
 
-		# Export the function for parallel to use
-		export -f generate_sha3_hash
-		export -f check_command
-		export PARALLEL_SHELL="/bin/bash"
+        # Export the function for parallel to use
+        export -f generate_sha3_hash
+        export -f check_command
+        export PARALLEL_SHELL="/bin/bash"
 
-		find "${DESTINATION}" -type f -name "*.md" -print0 |
-			parallel -0 --will-cite -j+0 generate_sha3_hash
+        find "${DESTINATION}" -type f -name "*.md" -print0 \
+            | parallel -0 --will-cite -j+0 generate_sha3_hash
 
-		parallel_exit_code=$?
-		if [ ${parallel_exit_code} -ne 0 ]; then
-			printf "Warning: Some Markdown files may have failed during parallel processing.\n" >&2
-		fi
-	else
-		printf "%s\n" "Info: GNU Parallel not found, using sequential processing with xargs"
+        parallel_exit_code=$?
+        if [ ${parallel_exit_code} -ne 0 ]; then
+            printf "Warning: Some Markdown files may have failed during parallel processing.\n" >&2
+        fi
+    else
+        printf "%s\n" "Info: GNU Parallel not found, using sequential processing with xargs"
 
-		# Use xargs with proper SHA3-512 generation
-		find "${DESTINATION}" -type f -name "*.md" -print0 |
-			xargs -0 -I {} bash -c '
+        # Use xargs with proper SHA3-512 generation
+        find "${DESTINATION}" -type f -name "*.md" -print0 \
+            | xargs -0 -I {} bash -c '
             file="{}"
             if [[ -f "${file}" ]]; then
                 printf "Info: Generating SHA3-512 hash for %s...\n" "${file}"
@@ -4803,56 +6338,56 @@ Function_Create_Checksums_for_Markdown() {
             fi
         '
 
-		xargs_exit_code=$?
-		if [ ${xargs_exit_code} -ne 0 ]; then
-			printf "Warning: Some Markdown files may have failed during sequential processing.\n" >&2
-		fi
-	fi
+        xargs_exit_code=$?
+        if [ ${xargs_exit_code} -ne 0 ]; then
+            printf "Warning: Some Markdown files may have failed during sequential processing.\n" >&2
+        fi
+    fi
 
-	printf "%s\n" "Info: SHA3-512 checksum creation for Markdown files completed."
+    printf "%s\n" "Info: SHA3-512 checksum creation for Markdown files completed."
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 Function_Remove_Hash_Files
 
 Function_Create_Checksums_for_reStructuredText() {
-	printf "%s\n" "Info: Create checksums files for reStructuredText files"
-	printf "%s\n" "Info: Processing directory: ${DESTINATION}"
+    printf "%s\n" "Info: Create checksums files for reStructuredText files"
+    printf "%s\n" "Info: Processing directory: ${DESTINATION}"
 
-	# Check if sha3sum is available before proceeding
-	printf "%s\n" "Info: Checking for sha3sum command availability..."
-	if ! check_command "sha3sum"; then
-		printf "Error: Cannot create SHA3-512 checksums - sha3sum not available.\n" >&2
-		printf "Info: Please install sha3sum and try again.\n" >&2
-		return 1
-	fi
+    # Check if sha3sum is available before proceeding
+    printf "%s\n" "Info: Checking for sha3sum command availability..."
+    if ! check_command "sha3sum"; then
+        printf "Error: Cannot create SHA3-512 checksums - sha3sum not available.\n" >&2
+        printf "Info: Please install sha3sum and try again.\n" >&2
+        return 1
+    fi
 
-	printf "%s\n" "Info: sha3sum found, proceeding with SHA3-512 checksum creation for reStructuredText files..."
+    printf "%s\n" "Info: sha3sum found, proceeding with SHA3-512 checksum creation for reStructuredText files..."
 
-	# Create SHA3-512 checksums for .rst files
-	if check_command "parallel"; then
-		printf "%s\n" "Info: Using GNU Parallel for parallel processing"
+    # Create SHA3-512 checksums for .rst files
+    if check_command "parallel"; then
+        printf "%s\n" "Info: Using GNU Parallel for parallel processing"
 
-		# Export the function for parallel to use
-		export -f generate_sha3_hash
-		export -f check_command
-		export PARALLEL_SHELL="/bin/bash"
+        # Export the function for parallel to use
+        export -f generate_sha3_hash
+        export -f check_command
+        export PARALLEL_SHELL="/bin/bash"
 
-		find "${DESTINATION}" -type f -name "*.rst" -print0 |
-			parallel -0 --will-cite -j+0 generate_sha3_hash
+        find "${DESTINATION}" -type f -name "*.rst" -print0 \
+            | parallel -0 --will-cite -j+0 generate_sha3_hash
 
-		parallel_exit_code=$?
-		if [ ${parallel_exit_code} -ne 0 ]; then
-			printf "Warning: Some Markdown files may have failed during parallel processing.\n" >&2
-		fi
-	else
-		printf "%s\n" "Info: GNU Parallel not found, using sequential processing with xargs"
+        parallel_exit_code=$?
+        if [ ${parallel_exit_code} -ne 0 ]; then
+            printf "Warning: Some Markdown files may have failed during parallel processing.\n" >&2
+        fi
+    else
+        printf "%s\n" "Info: GNU Parallel not found, using sequential processing with xargs"
 
-		# Use xargs with proper SHA3-512 generation
-		find "${DESTINATION}" -type f -name "*.md" -print0 |
-			xargs -0 -I {} bash -c '
+        # Use xargs with proper SHA3-512 generation
+        find "${DESTINATION}" -type f -name "*.md" -print0 \
+            | xargs -0 -I {} bash -c '
             file="{}"
             if [[ -f "${file}" ]]; then
                 printf "Info: Generating SHA3-512 hash for %s...\n" "${file}"
@@ -4864,364 +6399,364 @@ Function_Create_Checksums_for_reStructuredText() {
             fi
         '
 
-		xargs_exit_code=$?
-		if [ ${xargs_exit_code} -ne 0 ]; then
-			printf "Warning: Some Markdown files may have failed during sequential processing.\n" >&2
-		fi
-	fi
+        xargs_exit_code=$?
+        if [ ${xargs_exit_code} -ne 0 ]; then
+            printf "Warning: Some Markdown files may have failed during sequential processing.\n" >&2
+        fi
+    fi
 
-	printf "%s\n" "Info: SHA3-512 checksum creation for reStructuredText files completed."
+    printf "%s\n" "Info: SHA3-512 checksum creation for reStructuredText files completed."
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 create_sbom() {
-	local SBOM_CREATE="${1}" # Accept the script path as a parameter
+    local SBOM_CREATE="${1}" # Accept the script path as a parameter
 
-	# Check if the script exists before executing
-	if [ -f "${SBOM_CREATE}" ]; then
-		printf "Info: Executing create_sbom_and_check_for_vulnerabilities.sh...\n"
+    # Check if the script exists before executing
+    if [ -f "${SBOM_CREATE}" ]; then
+        printf "Info: Executing create_sbom_and_check_for_vulnerabilities.sh...\n"
 
-		# Execute the script
-		if ! bash "${SBOM_CREATE}" "${EXECUTIONPATH}"; then
-			printf "Error: Failed to execute create_sbom_and_check_for_vulnerabilities.sh\n"
-			return 1
-		fi
+        # Execute the script
+        if ! bash "${SBOM_CREATE}" "${EXECUTIONPATH}"; then
+            printf "Error: Failed to execute create_sbom_and_check_for_vulnerabilities.sh\n"
+            return 1
+        fi
 
-		# Print the destination directory
-		printf "Info: Destination Directory: %s\n" "${DESTINATION}"
+        # Print the destination directory
+        printf "Info: Destination Directory: %s\n" "${DESTINATION}"
 
-		# Check if sbom.json exists in the DESTINATION directory
-		if [ -f "${DESTINATION}/sbom.json" ]; then
-			printf "Info: sbom.json exists in the destination directory: %s\n" "${DESTINATION}"
-			# Success case
-			return 0
-		else
-			printf "Warning: sbom.json does not exist in the destination directory: %s\n" "${DESTINATION}"
-			return 1
-		fi
-	else
-		printf "Error: create_sbom_and_check_for_vulnerabilities.sh does not exist at %s.\n" "${SBOM_CREATE}"
-		return 1
-	fi
+        # Check if sbom.json exists in the DESTINATION directory
+        if [ -f "${DESTINATION}/sbom.json" ]; then
+            printf "Info: sbom.json exists in the destination directory: %s\n" "${DESTINATION}"
+            # Success case
+            return 0
+        else
+            printf "Warning: sbom.json does not exist in the destination directory: %s\n" "${DESTINATION}"
+            return 1
+        fi
+    else
+        printf "Error: create_sbom_and_check_for_vulnerabilities.sh does not exist at %s.\n" "${SBOM_CREATE}"
+        return 1
+    fi
 }
 
 clean_scan_results() {
-	# Only proceed if removal is enabled
-	if [[ "${SCAN_RESULTS_FILES_REMOVE:-0}" -eq 1 ]]; then
-		# Store original directory for potential error recovery
-		local original_dir="${PWD}"
+    # Only proceed if removal is enabled
+    if [[ "${SCAN_RESULTS_FILES_REMOVE:-0}" -eq 1 ]]; then
+        # Store original directory for potential error recovery
+        local original_dir="${PWD}"
 
-		# Verify and change directory with error handling
-		if ! cd "${SCRIPT_PATH:?Error: SCRIPT_PATH environment variable not set}"; then
-			printf "Error: Failed to change to directory %s\n" "${SCRIPT_PATH}" >&2
-			return 1
-		fi
-		printf "Info: Changed to directory: %s\n" "${SCRIPT_PATH}"
+        # Verify and change directory with error handling
+        if ! cd "${SCRIPT_PATH:?Error: SCRIPT_PATH environment variable not set}"; then
+            printf "Error: Failed to change to directory %s\n" "${SCRIPT_PATH}" >&2
+            return 1
+        fi
+        printf "Info: Changed to directory: %s\n" "${SCRIPT_PATH}"
 
-		# Find and delete files safely
-		local files_to_remove=(sbom_scan_results_*.txt)
+        # Find and delete files safely
+        local files_to_remove=(sbom_scan_results_*.txt)
 
-		# Check if any files exist before attempting removal
-		if [[ "${#files_to_remove[@]}" -gt 0 ]] && [[ -e "${files_to_remove[0]}" ]]; then
-			printf "Removing files:\n"
-			# Use verbose deletion with confirmation
-			if ! rm -f -v "${files_to_remove[@]}"; then
-				printf "Error: Failed to remove some files\n" >&2
-				cd "${original_dir}" || true # Attempt to return to original directory
-				return 1
-			fi
-		else
-			printf "Info: No files matching sbom_scan_results_*.txt found\n"
-		fi
+        # Check if any files exist before attempting removal
+        if [[ "${#files_to_remove[@]}" -gt 0 ]] && [[ -e "${files_to_remove[0]}" ]]; then
+            printf "Removing files:\n"
+            # Use verbose deletion with confirmation
+            if ! rm -f -v "${files_to_remove[@]}"; then
+                printf "Error: Failed to remove some files\n" >&2
+                cd "${original_dir}" || true # Attempt to return to original directory
+                return 1
+            fi
+        else
+            printf "Info: No files matching sbom_scan_results_*.txt found\n"
+        fi
 
-		# Return to original directory
-		if ! cd "${original_dir}"; then
-			printf "Error: Failed to return to original directory %s\n" "${original_dir}" >&2
-			return 1
-		fi
-	else
-		printf "Debug: File cleanup disabled (SCAN_RESULTS_FILES_REMOVE=%s)\n" "${SCAN_RESULTS_FILES_REMOVE:-unset}"
-	fi
+        # Return to original directory
+        if ! cd "${original_dir}"; then
+            printf "Error: Failed to return to original directory %s\n" "${original_dir}" >&2
+            return 1
+        fi
+    else
+        printf "Debug: File cleanup disabled (SCAN_RESULTS_FILES_REMOVE=%s)\n" "${SCAN_RESULTS_FILES_REMOVE:-unset}"
+    fi
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 package_sbom() {
-	# Verify and change directory
-	if ! cd "${SCRIPT_PATH:?Error: SCRIPT_PATH environment variable not set}"; then
-		printf "Error: Failed to change to directory %s\n" "${SCRIPT_PATH}" >&2
-		return 1
-	fi
-	printf "Info: Changed to directory: %s\n" "${SCRIPT_PATH}"
+    # Verify and change directory
+    if ! cd "${SCRIPT_PATH:?Error: SCRIPT_PATH environment variable not set}"; then
+        printf "Error: Failed to change to directory %s\n" "${SCRIPT_PATH}" >&2
+        return 1
+    fi
+    printf "Info: Changed to directory: %s\n" "${SCRIPT_PATH}"
 
-	# Check for SBOM file existence
-	if [[ ! -f "sbom.json" ]]; then
-		printf "Error: sbom.json not found in %s\n" "${PWD}" >&2
-		return 1
-	fi
+    # Check for SBOM file existence
+    if [[ ! -f "sbom.json" ]]; then
+        printf "Error: sbom.json not found in %s\n" "${PWD}" >&2
+        return 1
+    fi
 
-	# Explicitly check if VERSION is set and non-empty
-	local version
-	if [[ -n "${VERSION}" ]]; then
-		version="${VERSION}"
-	else
-		version="0.0.1"
-	fi
+    # Explicitly check if VERSION is set and non-empty
+    local version
+    if [[ -n "${VERSION}" ]]; then
+        version="${VERSION}"
+    else
+        version="0.0.1"
+    fi
 
-	# Clean up any existing artifact files with safe removal
-	printf "Info: Cleaning up existing artifact files...\n"
-	find . -name "artifact-*.tar.gz*" -type f -exec rm -f -v {} \; 2>/dev/null || true
+    # Clean up any existing artifact files with safe removal
+    printf "Info: Cleaning up existing artifact files...\n"
+    find . -name "artifact-*.tar.gz*" -type f -exec rm -f -v {} \; 2> /dev/null || true
 
-	local output_file="artifact-${version}.tar.gz.spdx.json"
-	readonly output_file
-	printf "Info: output_file: %s\n" "${output_file}"
+    local output_file="artifact-${version}.tar.gz.spdx.json"
+    readonly output_file
+    printf "Info: output_file: %s\n" "${output_file}"
 
-	# Create archive with verification
-	if ! tar -czf "${output_file}" "sbom.json"; then
-		printf "Error: Failed to create archive %s\n" "${output_file}" >&2
-		return 1
-	fi
+    # Create archive with verification
+    if ! tar -czf "${output_file}" "sbom.json"; then
+        printf "Error: Failed to create archive %s\n" "${output_file}" >&2
+        return 1
+    fi
 
-	# Verify result file
-	if [[ ! -f "${output_file}" ]]; then
-		printf "Error: Output file %s not created\n" "${output_file}" >&2
-		return 1
-	fi
+    # Verify result file
+    if [[ ! -f "${output_file}" ]]; then
+        printf "Error: Output file %s not created\n" "${output_file}" >&2
+        return 1
+    fi
 
-	if [[ ! -r "${output_file}" ]]; then
-		printf "Error: Output file %s is not readable\n" "${output_file}" >&2
-		return 1
-	fi
+    if [[ ! -r "${output_file}" ]]; then
+        printf "Error: Output file %s is not readable\n" "${output_file}" >&2
+        return 1
+    fi
 
-	# Verify file integrity
-	if ! tar -tzf "${output_file}" >/dev/null 2>&1; then
-		printf "Error: Created archive %s is corrupt\n" "${output_file}" >&2
-		return 1
-	fi
+    # Verify file integrity
+    if ! tar -tzf "${output_file}" > /dev/null 2>&1; then
+        printf "Error: Created archive %s is corrupt\n" "${output_file}" >&2
+        return 1
+    fi
 
-	printf "Info: Created valid archive %s (%s)\n" "${output_file}" "$(du -h "${output_file}" | cut -f1)"
+    printf "Info: Created valid archive %s (%s)\n" "${output_file}" "$(du -h "${output_file}" | cut -f1)"
 
-	local OUTPUT_FILE_CLEAN_NAME="${output_file%.spdx.json}"
-	readonly OUTPUT_FILE_CLEAN_NAME
-	printf "Info: OUTPUT_FILE_CLEAN_NAME: %s\n" "${OUTPUT_FILE_CLEAN_NAME}"
+    local OUTPUT_FILE_CLEAN_NAME="${output_file%.spdx.json}"
+    readonly OUTPUT_FILE_CLEAN_NAME
+    printf "Info: OUTPUT_FILE_CLEAN_NAME: %s\n" "${OUTPUT_FILE_CLEAN_NAME}"
 
-	cp -f -p -v "${output_file}" "${OUTPUT_FILE_CLEAN_NAME}"
+    cp -f -p -v "${output_file}" "${OUTPUT_FILE_CLEAN_NAME}"
 
-	# Verify output file
-	if [[ ! -f "${SCRIPT_PATH}/${OUTPUT_FILE_CLEAN_NAME}" ]]; then
-		printf "Error: Output file not copied\n" >&2
-		return 1
-	fi
+    # Verify output file
+    if [[ ! -f "${SCRIPT_PATH}/${OUTPUT_FILE_CLEAN_NAME}" ]]; then
+        printf "Error: Output file not copied\n" >&2
+        return 1
+    fi
 
-	if [[ ! -r "${SCRIPT_PATH}/${OUTPUT_FILE_CLEAN_NAME}" ]]; then
-		printf "Error: Output file is not readable\n" >&2
-		return 1
-	fi
+    if [[ ! -r "${SCRIPT_PATH}/${OUTPUT_FILE_CLEAN_NAME}" ]]; then
+        printf "Error: Output file is not readable\n" >&2
+        return 1
+    fi
 
-	# Safe commit for package file
-	safe_git_commit "${OUTPUT_FILE_CLEAN_NAME}" "Updated ${OUTPUT_FILE_CLEAN_NAME}"
+    # Safe commit for package file
+    safe_git_commit "${OUTPUT_FILE_CLEAN_NAME}" "Updated ${OUTPUT_FILE_CLEAN_NAME}"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 hadolint_lint_and_report() {
-	local output_dir="${DESTINATION}documentation/hadolint"
-	printf "Info: Directory is %s\n" "${output_dir}"
-	create_directory "${output_dir}"
+    local output_dir="${DESTINATION}documentation/hadolint"
+    printf "Info: Directory is %s\n" "${output_dir}"
+    create_directory "${output_dir}"
 
-	# Find Dockerfiles safely
-	local dockerfiles=()
-	while IFS= read -r -d '' file; do
-		dockerfiles+=("${file}")
-	done < <(find . -type f -iname 'Dockerfile*' -print0)
+    # Find Dockerfiles safely
+    local dockerfiles=()
+    while IFS= read -r -d '' file; do
+        dockerfiles+=("${file}")
+    done < <(find . -type f -iname 'Dockerfile*' -print0)
 
-	if [ "${#dockerfiles[@]}" -eq 0 ]; then
-		printf "Info: No Dockerfiles found. Skipping Hadolint analysis.\n"
-		return 0
-	fi
+    if [ "${#dockerfiles[@]}" -eq 0 ]; then
+        printf "Info: No Dockerfiles found. Skipping Hadolint analysis.\n"
+        return 0
+    fi
 
-	printf "Info: Found %d Dockerfile(s). Running Hadolint...\n" "${#dockerfiles[@]}"
-	local container_engine=""
+    printf "Info: Found %d Dockerfile(s). Running Hadolint...\n" "${#dockerfiles[@]}"
+    local container_engine=""
 
-	# Try Podman first
-	if command -v "podman" >/dev/null 2>&1; then
-		if podman info >/dev/null 2>&1; then
-			container_engine="podman"
-			printf "Info: Using container engine: %s\n" "${container_engine}"
-		else
-			printf "Warning: Podman installed but cannot connect. Trying Docker...\n"
-		fi
-	fi
+    # Try Podman first
+    if command -v "podman" > /dev/null 2>&1; then
+        if podman info > /dev/null 2>&1; then
+            container_engine="podman"
+            printf "Info: Using container engine: %s\n" "${container_engine}"
+        else
+            printf "Warning: Podman installed but cannot connect. Trying Docker...\n"
+        fi
+    fi
 
-	# If Podman not usable, try Docker
-	if [[ -z "${container_engine}" ]] && command -v "docker" >/dev/null 2>&1; then
-		if docker info >/dev/null 2>&1; then
-			container_engine="docker"
-			printf "Info: Using container engine: %s\n" "${container_engine}"
-		else
-			printf "Warning: Docker installed but cannot connect. Skipping Hadolint analysis.\n"
-		fi
-	fi
+    # If Podman not usable, try Docker
+    if [[ -z "${container_engine}" ]] && command -v "docker" > /dev/null 2>&1; then
+        if docker info > /dev/null 2>&1; then
+            container_engine="docker"
+            printf "Info: Using container engine: %s\n" "${container_engine}"
+        else
+            printf "Warning: Docker installed but cannot connect. Skipping Hadolint analysis.\n"
+        fi
+    fi
 
-	if [[ -z "${container_engine}" ]]; then
-		printf "Warning: Neither Podman nor Docker is available or connectable. Skipping Hadolint analysis.\n"
-		return 0
-	fi
+    if [[ -z "${container_engine}" ]]; then
+        printf "Warning: Neither Podman nor Docker is available or connectable. Skipping Hadolint analysis.\n"
+        return 0
+    fi
 
-	# Define output files
-	local txt_file="${output_dir}/hadolint.txt"
-	local json_file="${output_dir}/hadolint.json"
-	local sarif_file="${output_dir}/hadolint.sarif"
+    # Define output files
+    local txt_file="${output_dir}/hadolint.txt"
+    local json_file="${output_dir}/hadolint.json"
+    local sarif_file="${output_dir}/hadolint.sarif"
 
-	# TTY output (aggregate all into one file)
-	{
-		for file in "${dockerfiles[@]}"; do
-			printf "\nInfo: === Hadolint TTY Output for: %s ===\n" "${file}"
-			if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format tty - <"${file}"; then
-				printf "Warning: Hadolint failed for %s (TTY output)\n" "${file}"
-			fi
-		done
-	} >"${txt_file}" || true
+    # TTY output (aggregate all into one file)
+    {
+        for file in "${dockerfiles[@]}"; do
+            printf "\nInfo: === Hadolint TTY Output for: %s ===\n" "${file}"
+            if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format tty - < "${file}"; then
+                printf "Warning: Hadolint failed for %s (TTY output)\n" "${file}"
+            fi
+        done
+    } > "${txt_file}" || true
 
-	# JSON output (all Dockerfiles in one report)
-	if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format json "${dockerfiles[@]}" \
-		>"${json_file}" 2>/dev/null; then
-		printf "Warning: Hadolint failed to generate JSON report.\n"
-	fi
+    # JSON output (all Dockerfiles in one report)
+    if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format json "${dockerfiles[@]}" \
+        > "${json_file}" 2> /dev/null; then
+        printf "Warning: Hadolint failed to generate JSON report.\n"
+    fi
 
-	# SARIF output (all Dockerfiles in one report)
-	if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format sarif "${dockerfiles[@]}" \
-		>"${sarif_file}" 2>/dev/null; then
-		printf "Warning: Hadolint failed to generate SARIF report.\n"
-	fi
+    # SARIF output (all Dockerfiles in one report)
+    if ! "${container_engine}" run --rm -i hadolint/hadolint hadolint --no-fail --no-color --verbose --format sarif "${dockerfiles[@]}" \
+        > "${sarif_file}" 2> /dev/null; then
+        printf "Warning: Hadolint failed to generate SARIF report.\n"
+    fi
 
-	printf "Info: Hadolint reports generated (if any):\n"
-	printf "  - TTY:   %s\n" "${txt_file}"
-	printf "  - JSON:  %s\n" "${json_file}"
-	printf "  - SARIF: %s\n" "${sarif_file}"
+    printf "Info: Hadolint reports generated (if any):\n"
+    printf "  - TTY:   %s\n" "${txt_file}"
+    printf "  - JSON:  %s\n" "${json_file}"
+    printf "  - SARIF: %s\n" "${sarif_file}"
 
-	# Safe commits for generated files
-	safe_git_commit "${sarif_file}" "Created Hadolint SARIF report"
-	safe_git_commit "${txt_file}" "Created Hadolint text report"
-	safe_git_commit "${json_file}" "Created Hadolint JSON report"
+    # Safe commits for generated files
+    safe_git_commit "${sarif_file}" "Created Hadolint SARIF report"
+    safe_git_commit "${txt_file}" "Created Hadolint text report"
+    safe_git_commit "${json_file}" "Created Hadolint JSON report"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 hadolint_lint_and_report
 
 # Run security analysis using OpenSSF Scorecard
 run_scorecard() {
-	# Configuration
-	local SCORECARD_FILE="scorecard.md"
-	local MIN_SCORECARD_VERSION="4.0.0" # Minimum required scorecard version
-	local FORMATS=("default" "json" "probe")
+    # Configuration
+    local SCORECARD_FILE="scorecard.md"
+    local MIN_SCORECARD_VERSION="4.0.0" # Minimum required scorecard version
+    local FORMATS=("default" "json" "probe")
 
-	printf "\nInfo: === Starting Security Scorecard Analysis ===\n\n"
-	printf "Info: Output will be saved to: %s\n" "${SCORECARD_FILE}"
+    printf "\nInfo: === Starting Security Scorecard Analysis ===\n\n"
+    printf "Info: Output will be saved to: %s\n" "${SCORECARD_FILE}"
 
-	# Verify scorecard installation and version
-	if ! command -v "scorecard" >/dev/null 2>&1; then
-		printf "Error: scorecard command not found in PATH\n" >&2
-		printf "Info: Please install OpenSSF Scorecard: https://github.com/ossf/scorecard#installation\n" >&2
-		return 1
-	fi
+    # Verify scorecard installation and version
+    if ! command -v "scorecard" > /dev/null 2>&1; then
+        printf "Error: scorecard command not found in PATH\n" >&2
+        printf "Info: Please install OpenSSF Scorecard: https://github.com/ossf/scorecard#installation\n" >&2
+        return 1
+    fi
 
-	# Check scorecard version
-	local current_version
-	current_version=$(scorecard --version 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || printf "0.0.0\n")
-	printf "Info: Found scorecard version %s (minimum required: %s)\n" "${current_version}" "${MIN_SCORECARD_VERSION}"
+    # Check scorecard version
+    local current_version
+    current_version=$(scorecard --version 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || printf "0.0.0\n")
+    printf "Info: Found scorecard version %s (minimum required: %s)\n" "${current_version}" "${MIN_SCORECARD_VERSION}"
 
-	# Verify directory change
-	if ! cd "${SCRIPT_PATH:?Error: SCRIPT_PATH not set}"; then
-		printf "Error: Failed to change directory to %s\n" "${SCRIPT_PATH}" >&2
-		return 1
-	fi
-	printf "Info: Changed to directory: %s\n" "${SCRIPT_PATH}"
+    # Verify directory change
+    if ! cd "${SCRIPT_PATH:?Error: SCRIPT_PATH not set}"; then
+        printf "Error: Failed to change directory to %s\n" "${SCRIPT_PATH}" >&2
+        return 1
+    fi
+    printf "Info: Changed to directory: %s\n" "${SCRIPT_PATH}"
 
-	if [ -f "${SCRIPT_PATH}/scorecard.md" ]; then
-		rm -f -v "${SCRIPT_PATH}/scorecard.md"
-	fi
+    if [ -f "${SCRIPT_PATH}/scorecard.md" ]; then
+        rm -f -v "${SCRIPT_PATH}/scorecard.md"
+    fi
 
-	if [ -f "${SCRIPT_PATH}/scorecard.txt" ]; then
-		rm -f -v "${SCRIPT_PATH}/scorecard.txt"
-	fi
+    if [ -f "${SCRIPT_PATH}/scorecard.txt" ]; then
+        rm -f -v "${SCRIPT_PATH}/scorecard.txt"
+    fi
 
-	if [ -f "${SCORECARD_FILE}" ]; then
-		rm -f -v "${SCORECARD_FILE}"
-	fi
+    if [ -f "${SCORECARD_FILE}" ]; then
+        rm -f -v "${SCORECARD_FILE}"
+    fi
 
-	# Run scorecard analysis with different output formats
-	printf "\nInfo: Executing security analysis...\n"
+    # Run scorecard analysis with different output formats
+    printf "\nInfo: Executing security analysis...\n"
 
-	# Generate detailed report with all check details
-	printf "\nInfo: === Generating Detailed Report ===\n"
-	if ! scorecard --format default --local . --show-details --output "${SCORECARD_FILE}"; then
-		printf "Error: Scorecard failed. Check Dockerfile syntax, especially for unpinned dependencies and formatting errors.\n"
-		exit 1
-	fi
+    # Generate detailed report with all check details
+    printf "\nInfo: === Generating Detailed Report ===\n"
+    if ! scorecard --format default --local . --show-details --output "${SCORECARD_FILE}"; then
+        printf "Error: Scorecard failed. Check Dockerfile syntax, especially for unpinned dependencies and formatting errors.\n"
+        exit 1
+    fi
 
-	# Optional: Generate JSON for automation
-	printf "\nInfo: === Generating JSON Data ===\n"
-	scorecard --format json --local . --show-details --output "${SCRIPT_PATH}/documentation/scorecard/scorecard.json" || {
-		printf "Warning: JSON report generation failed (non-critical)\n" >&2
-	}
+    # Optional: Generate JSON for automation
+    printf "\nInfo: === Generating JSON Data ===\n"
+    scorecard --format json --local . --show-details --output "${SCRIPT_PATH}/documentation/scorecard/scorecard.json" || {
+        printf "Warning: JSON report generation failed (non-critical)\n" >&2
+    }
 
-	# Display results in console (summary view)
-	printf "\nInfo: === Console Output (Summary) ===\n"
-	scorecard --format default --local . || {
-		printf "Error: Failed to display summary\n" >&2
-		# Don't return error here as we already have the detailed report
-	}
+    # Display results in console (summary view)
+    printf "\nInfo: === Console Output (Summary) ===\n"
+    scorecard --format default --local . || {
+        printf "Error: Failed to display summary\n" >&2
+        # Don't return error here as we already have the detailed report
+    }
 
-	# Verify output file
-	if [[ ! -f "${SCORECARD_FILE}" ]]; then
-		printf "Error: Output file scorecard not created\n" >&2
-		return 1
-	fi
+    # Verify output file
+    if [[ ! -f "${SCORECARD_FILE}" ]]; then
+        printf "Error: Output file scorecard not created\n" >&2
+        return 1
+    fi
 
-	if [[ ! -r "${SCORECARD_FILE}" ]]; then
-		printf "Error: Output file scorecard is not readable\n" >&2
-		return 1
-	fi
+    if [[ ! -r "${SCORECARD_FILE}" ]]; then
+        printf "Error: Output file scorecard is not readable\n" >&2
+        return 1
+    fi
 
-	DIRECTORY="${DESTINATION}documentation"
-	printf "Info: %s\n" "${DIRECTORY}"
+    DIRECTORY="${DESTINATION}documentation"
+    printf "Info: %s\n" "${DIRECTORY}"
 
-	create_directory "${DIRECTORY}"
+    create_directory "${DIRECTORY}"
 
-	DIRECTORY="${DESTINATION}documentation/scorecard"
-	printf "Info: %s\n" "${DIRECTORY}"
+    DIRECTORY="${DESTINATION}documentation/scorecard"
+    printf "Info: %s\n" "${DIRECTORY}"
 
-	create_directory "${DIRECTORY}"
+    create_directory "${DIRECTORY}"
 
-	if [ -f "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}" ]; then
-		rm -f -v "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}"
-	fi
+    if [ -f "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}" ]; then
+        rm -f -v "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}"
+    fi
 
-	printf "Info: %s\n" "${SCRIPT_PATH}/${SCORECARD_FILE}"
-	cp -f -p -v "${SCRIPT_PATH}/${SCORECARD_FILE}" "${SCRIPT_PATH}/documentation/scorecard/"
+    printf "Info: %s\n" "${SCRIPT_PATH}/${SCORECARD_FILE}"
+    cp -f -p -v "${SCRIPT_PATH}/${SCORECARD_FILE}" "${SCRIPT_PATH}/documentation/scorecard/"
 
-	# Verify output file
-	if [[ ! -f "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}" ]]; then
-		printf "Error: Output file scorecard not copied\n" >&2
-		return 1
-	fi
+    # Verify output file
+    if [[ ! -f "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}" ]]; then
+        printf "Error: Output file scorecard not copied\n" >&2
+        return 1
+    fi
 
-	if [[ ! -r "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}" ]]; then
-		printf "Error: Output file scorecard is not readable\n" >&2
-		return 1
-	fi
+    if [[ ! -r "${SCRIPT_PATH}/documentation/scorecard/${SCORECARD_FILE}" ]]; then
+        printf "Error: Output file scorecard is not readable\n" >&2
+        return 1
+    fi
 
-	printf "Info: Scorecard operations completed\n"
+    printf "Info: Scorecard operations completed\n"
 
-	# Success case
-	return 0
+    # Success case
+    return 0
 }
 
 # ============================================================================
@@ -5230,20 +6765,20 @@ run_scorecard() {
 
 printf "Info: Want to change to the desired Directory: %s\n" "${DESTINATION}"
 if [[ -z "${DESTINATION}" ]]; then
-	printf "Error: DESTINATION not set\n" >&2
-	exit 1
+    printf "Error: DESTINATION not set\n" >&2
+    exit 1
 fi
 if [[ ! -d "${DESTINATION}" ]]; then
-	printf "Error: DESTINATION directory does not exist: %s\n" "${DESTINATION}" >&2
-	exit 1
+    printf "Error: DESTINATION directory does not exist: %s\n" "${DESTINATION}" >&2
+    exit 1
 fi
 if [[ "${DESTINATION}" == *".."* ]]; then
-	printf "Error: Unsafe DESTINATION path: %s\n" "${DESTINATION}" >&2
-	exit 1
+    printf "Error: Unsafe DESTINATION path: %s\n" "${DESTINATION}" >&2
+    exit 1
 fi
 if ! cd "${DESTINATION}"; then
-	printf "Error: Cannot change to DESTINATION: %s\n" "${DESTINATION}" >&2
-	exit 1
+    printf "Error: Cannot change to DESTINATION: %s\n" "${DESTINATION}" >&2
+    exit 1
 fi
 printf "Info: Changed to the desired Directory: %s\n" "${PWD}"
 
@@ -5252,35 +6787,87 @@ printf "Info: Defining a read-only array of required files:\n"
 
 # Define a read-only array of required files
 declare -r required_files=(
-	"git_credential.sh"
-	"git_config.sh"
+    "git_credential.sh"
+    "git_config.sh"
 )
+
+setup_git_scripts() {
+    # Check if git scripts should be executed
+    if [ "${EXECUTE_GIT_SCRIPTS}" != "true" ]; then
+        printf "Info: EXECUTE_GIT_SCRIPTS is not set to 'true'. Skipping git setup.\n"
+        return 0
+    fi
+
+    printf "Info: Setting up git scripts...\n"
+
+    # Check if the destination directory exists
+    if [ -d "${DESTINATION}/tools" ]; then
+        # Loop through the array and copy the files
+        for file in "${required_files[@]}"; do
+            if ! cp -f -p -v "/${HOMEDIR}/${USERSCRIPT}/repos/scripts/${file}" "${DESTINATION}/tools"; then
+                printf "Warning: Failed to copy %s\n" "${file}"
+            fi
+        done
+    else
+        printf "Error: Directory %s/tools does not exist. Skipping file copy.\n" "${DESTINATION}"
+    fi
+
+    git --no-pager config --list
+
+    # Check if the git_credential.sh script exists before executing
+    if [ -f "${DESTINATION}/tools/git_credential.sh" ]; then
+        printf "Info: Executing git_credential.sh...\n"
+        if ! "${DESTINATION}/tools/git_credential.sh"; then
+            printf "Warning: git_credential.sh execution failed\n"
+        fi
+    else
+        printf "Error: git_credential.sh does not exist at %s.\n" "${DESTINATION}/tools/git_credential.sh"
+    fi
+
+    # Check if the git_config.sh script exists before executing
+    if [ -f "${DESTINATION}/tools/git_config.sh" ]; then
+        printf "Info: Executing git_config.sh...\n"
+        if ! "${DESTINATION}/tools/git_config.sh"; then
+            printf "Warning: git_config.sh execution failed\n"
+        fi
+    else
+        printf "Error: git_config.sh does not exist at %s.\n" "${DESTINATION}/tools/git_config.sh"
+    fi
+
+    git --no-pager config --list
+
+    # Success case
+    return 0
+}
+
+# Call the function
+setup_git_scripts
 
 # Check if the destination directory exists
 if [ -d "${DESTINATION}/tools" ]; then
-	# Loop through the array and copy the files
-	for file in "${required_files[@]}"; do
-		cp -f -p -v "/${HOMEDIR}/${USERSCRIPT}/repos/scripts/${file}" "${DESTINATION}/tools" || true
-	done
+    # Loop through the array and copy the files
+    for file in "${required_files[@]}"; do
+        cp -f -p -v "/${HOMEDIR}/${USERSCRIPT}/repos/scripts/${file}" "${DESTINATION}/tools" || true
+    done
 else
-	printf "Error: Directory %s/tools does not exist. Skipping file copy.\n" "${DESTINATION}"
+    printf "Error: Directory %s/tools does not exist. Skipping file copy.\n" "${DESTINATION}"
 fi
 
 git --no-pager config --list
 # Check if the git_credential.sh script exists before executing
 if [ -f "${DESTINATION}tools/git_credential.sh" ]; then
-	printf "Info: Executing git_credential.sh...\n"
-	"${DESTINATION}tools/git_credential.sh" || true
+    printf "Info: Executing git_credential.sh...\n"
+    "${DESTINATION}tools/git_credential.sh" || true
 else
-	printf "Error: git_credential.sh does not exist at %s.\n" "${DESTINATION}tools/git_credential.sh"
+    printf "Error: git_credential.sh does not exist at %s.\n" "${DESTINATION}tools/git_credential.sh"
 fi
 
 # Check if the git_config.sh script exists before executing
 if [ -f "${DESTINATION}tools/git_config.sh" ]; then
-	printf "Info: Executing git_config.sh...\n"
-	"${DESTINATION}tools/git_config.sh" || true
+    printf "Info: Executing git_config.sh...\n"
+    "${DESTINATION}tools/git_config.sh" || true
 else
-	printf "Error: git_config.sh does not exist at %s.\n" "${DESTINATION}tools/git_config.sh"
+    printf "Error: git_config.sh does not exist at %s.\n" "${DESTINATION}tools/git_config.sh"
 fi
 git --no-pager config --list
 
@@ -5289,82 +6876,82 @@ printf "Info: Performing comprehensive Git LFS health check...\n"
 
 # LFS health check function
 check_lfs_health() {
-	local health_score=0
-	local total_checks=4
+    local health_score=0
+    local total_checks=4
 
-	printf "\nInfo: === Git LFS Health Check ===\n"
+    printf "\nInfo: === Git LFS Health Check ===\n"
 
-	# Check 1: LFS installed - FIXED
-	if command -v "git-lfs" >/dev/null 2>&1; then
-		printf "Info: ✅ Git LFS installation: OK\n"
-		health_score=$((health_score + 1))
-	else
-		printf "Error: ❌ Git LFS installation: MISSING\n"
-		printf "   Install with: brew install git-lfs (macOS) or apt install git-lfs (Ubuntu)\n"
-	fi
+    # Check 1: LFS installed - FIXED
+    if command -v "git-lfs" > /dev/null 2>&1; then
+        printf "Info: ✅ Git LFS installation: OK\n"
+        health_score=$((health_score + 1))
+    else
+        printf "Error: ❌ Git LFS installation: MISSING\n"
+        printf "   Install with: brew install git-lfs (macOS) or apt install git-lfs (Ubuntu)\n"
+    fi
 
-	# Check 2: .gitattributes exists - FIXED
-	if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
-		printf "Info: ✅ LFS configuration: OK\n"
-		health_score=$((health_score + 1))
-	else
-		printf "Warning: ⚠️  LFS configuration: MISSING (will be created)\n"
-	fi
+    # Check 2: .gitattributes exists - FIXED
+    if [[ -f ".gitattributes" ]] && grep -q "filter=lfs" ".gitattributes" 2> /dev/null; then
+        printf "Info: ✅ LFS configuration: OK\n"
+        health_score=$((health_score + 1))
+    else
+        printf "Warning: ⚠️  LFS configuration: MISSING (will be created)\n"
+    fi
 
-	# Check 3: LFS environment - FIXED
-	if git lfs env >/dev/null 2>&1; then
-		printf "Info: ✅ LFS environment: OK\n"
-		health_score=$((health_score + 1))
-	else
-		printf "Warning: ⚠️  LFS environment: ISSUES DETECTED\n"
-	fi
+    # Check 3: LFS environment - FIXED
+    if git lfs env > /dev/null 2>&1; then
+        printf "Info: ✅ LFS environment: OK\n"
+        health_score=$((health_score + 1))
+    else
+        printf "Warning: ⚠️  LFS environment: ISSUES DETECTED\n"
+    fi
 
-	# Check 4: No missing objects - FIXED
-	local missing_objects
-	missing_objects=$(git lfs ls-files 2>/dev/null | grep " -" || true)
-	if [[ -z "${missing_objects}" ]]; then
-		printf "Info: ✅ LFS objects: ALL PRESENT\n"
-		health_score=$((health_score + 1))
-	else
-		local missing_count
-		missing_count=$(printf "%s\n" "${missing_objects}" | wc -l | tr -d " ")
-		printf "Warning: ⚠️  LFS objects: %s MISSING\n" "${missing_count}"
-	fi
+    # Check 4: No missing objects - FIXED
+    local missing_objects
+    missing_objects=$(git lfs ls-files 2> /dev/null | grep " -" || true)
+    if [[ -z "${missing_objects}" ]]; then
+        printf "Info: ✅ LFS objects: ALL PRESENT\n"
+        health_score=$((health_score + 1))
+    else
+        local missing_count
+        missing_count=$(printf "%s\n" "${missing_objects}" | wc -l | tr -d " ")
+        printf "Warning: ⚠️  LFS objects: %s MISSING\n" "${missing_count}"
+    fi
 
-	printf "\nLFS Health Score: %d/%d\n" "${health_score}" "${total_checks}"
+    printf "\nLFS Health Score: %d/%d\n" "${health_score}" "${total_checks}"
 
-	if [[ "${health_score}" -ge 2 ]]; then
-		printf "Info: ✅ Git LFS is healthy enough to proceed\n"
-		return 0
-	else
-		printf "Warning: ⚠️  Git LFS needs attention but continuing...\n"
-		# Changed: Don't return 1 here since we want to continue
-		return 0
-	fi
+    if [[ "${health_score}" -ge 2 ]]; then
+        printf "Info: ✅ Git LFS is healthy enough to proceed\n"
+        return 0
+    else
+        printf "Warning: ⚠️  Git LFS needs attention but continuing...\n"
+        # Changed: Don't return 1 here since we want to continue
+        return 0
+    fi
 }
 
 printf "Info: Want to change to the desired Directory: %s\n" "${SCRIPT_PATH}"
 if [[ -z "${SCRIPT_PATH}" ]]; then
-	printf "Error: SCRIPT_PATH not set\n" >&2
-	exit 1
+    printf "Error: SCRIPT_PATH not set\n" >&2
+    exit 1
 fi
 if [[ ! -d "${SCRIPT_PATH}" ]]; then
-	printf "Error: SCRIPT_PATH directory does not exist: %s\n" "${SCRIPT_PATH}" >&2
-	exit 1
+    printf "Error: SCRIPT_PATH directory does not exist: %s\n" "${SCRIPT_PATH}" >&2
+    exit 1
 fi
 if [[ "${SCRIPT_PATH}" == *".."* ]]; then
-	printf "Error: Unsafe SCRIPT_PATH: %s\n" "${SCRIPT_PATH}" >&2
-	exit 1
+    printf "Error: Unsafe SCRIPT_PATH: %s\n" "${SCRIPT_PATH}" >&2
+    exit 1
 fi
 if ! cd "${SCRIPT_PATH}"; then
-	printf "Error: Cannot change to SCRIPT_PATH: %s\n" "${SCRIPT_PATH}" >&2
-	exit 1
+    printf "Error: Cannot change to SCRIPT_PATH: %s\n" "${SCRIPT_PATH}" >&2
+    exit 1
 fi
 printf "Info: Changed to the desired Directory: %s\n" "${PWD}"
 
 # Run the health check with proper error handling
 if ! check_lfs_health; then
-	printf "Warning: LFS health check failed, but continuing with script execution...\n"
+    printf "Warning: LFS health check failed, but continuing with script execution...\n"
 fi
 
 # Run the repo health check
@@ -5383,30 +6970,30 @@ Function_Git_LFS_Integration_Check || printf "Warning: LFS integration issues de
 
 # Monitor LFS usage throughout the script
 monitor_lfs_usage() {
-	# Only proceed if Git LFS is configured
-	if [[ ! -f ".gitattributes" ]] || ! grep -q "filter=lfs" ".gitattributes" 2>/dev/null; then
-		return 0
-	fi
+    # Only proceed if Git LFS is configured
+    if [[ ! -f ".gitattributes" ]] || ! grep -q "filter=lfs" ".gitattributes" 2> /dev/null; then
+        return 0
+    fi
 
-	# Get basic LFS file count safely
-	local lfs_files_count
-	lfs_files_count=$(git lfs ls-files 2>/dev/null | wc -l | tr -d ' ' 2>/dev/null || printf "0")
+    # Get basic LFS file count safely
+    local lfs_files_count
+    lfs_files_count=$(git lfs ls-files 2> /dev/null | wc -l | tr -d ' ' 2> /dev/null || printf "0")
 
-	# Validate the count is numeric
-	if [[ ! "$lfs_files_count" =~ ^[0-9]+$ ]]; then
-		printf "Info: LFS Status - unable to determine file count\n"
-		return 0
-	fi
+    # Validate the count is numeric
+    if [[ ! "$lfs_files_count" =~ ^[0-9]+$ ]]; then
+        printf "Info: LFS Status - unable to determine file count\n"
+        return 0
+    fi
 
-	# If no LFS files, report and exit
-	if [[ "${lfs_files_count}" -eq 0 ]]; then
-		printf "Info: LFS Status - 0 files tracked\n"
-		return 0
-	fi
+    # If no LFS files, report and exit
+    if [[ "${lfs_files_count}" -eq 0 ]]; then
+        printf "Info: LFS Status - 0 files tracked\n"
+        return 0
+    fi
 
-	# Calculate storage using awk to completely avoid bash arithmetic issues
-	local storage_info
-	storage_info=$(git lfs ls-files -s 2>/dev/null | awk '
+    # Calculate storage using awk to completely avoid bash arithmetic issues
+    local storage_info
+    storage_info=$(git lfs ls-files -s 2> /dev/null | awk '
         BEGIN { 
             total_bytes = 0
             file_count = 0
@@ -5421,55 +7008,55 @@ monitor_lfs_usage() {
             total_mb = total_bytes / 1024 / 1024
             printf "%.1f %d", total_mb, total_bytes
         }
-    ' 2>/dev/null || printf "0.0 0")
+    ' 2> /dev/null || printf "0.0 0")
 
-	# Extract values safely
-	local lfs_size_mb lfs_size_bytes
-	read -r lfs_size_mb lfs_size_bytes <<<"${storage_info}"
+    # Extract values safely
+    local lfs_size_mb lfs_size_bytes
+    read -r lfs_size_mb lfs_size_bytes <<< "${storage_info}"
 
-	# Display status with validated values
-	printf "Info: LFS Status - %s files, %s MB total\n" "${lfs_files_count}" "${lfs_size_mb:-0.0}"
+    # Display status with validated values
+    printf "Info: LFS Status - %s files, %s MB total\n" "${lfs_files_count}" "${lfs_size_mb:-0.0}"
 
-	# Check for missing objects using safe counting
-	local missing_count
-	missing_count=$(git lfs ls-files 2>/dev/null | grep -c " -" 2>/dev/null || printf "0")
+    # Check for missing objects using safe counting
+    local missing_count
+    missing_count=$(git lfs ls-files 2> /dev/null | grep -c " -" 2> /dev/null || printf "0")
 
-	# Validate missing count and report if needed
-	if [[ "$missing_count" =~ ^[0-9]+$ ]] && [[ "${missing_count}" -gt 0 ]]; then
-		printf "Warning: %s LFS objects are missing locally\n" "${missing_count}"
-	fi
+    # Validate missing count and report if needed
+    if [[ "$missing_count" =~ ^[0-9]+$ ]] && [[ "${missing_count}" -gt 0 ]]; then
+        printf "Warning: %s LFS objects are missing locally\n" "${missing_count}"
+    fi
 }
 
 # Run LFS monitoring
 monitor_lfs_usage
 
 if [ -d "${SCRIPT_PATH}/.vagrant" ]; then
-	printf "Warning: Removing directory: %s\n" "${SCRIPT_PATH}/.vagrant"
-	rm -f -r -v "${SCRIPT_PATH}/.vagrant"
+    printf "Warning: Removing directory: %s\n" "${SCRIPT_PATH}/.vagrant"
+    rm -f -r -v "${SCRIPT_PATH}/.vagrant"
 fi
 
 if [ -d "${SCRIPT_PATH}/.ansible" ]; then
-	printf "Warning: Removing directory: %s\n" "${SCRIPT_PATH}/.ansible"
-	rm -f -r -v "${SCRIPT_PATH}/.ansible"
+    printf "Warning: Removing directory: %s\n" "${SCRIPT_PATH}/.ansible"
+    rm -f -r -v "${SCRIPT_PATH}/.ansible"
 fi
 
 # Run infrastructure security checks
 printf "\nInfo: Running infrastructure security analysis...\n"
 
 if [ -d "${ANSIBLE_ROLES_DIR}" ]; then
-	Function_Check_With_Checkov
+    Function_Check_With_Checkov
 fi
 
 if [ -d "${PULUMI_ROLES_DIR}" ]; then
-	Function_Check_With_Checkov
+    Function_Check_With_Checkov
 fi
 
 if [ -d "${TERRAFORM_ROLES_DIR}" ]; then
-	Function_Check_With_Checkov
+    Function_Check_With_Checkov
 fi
 
 if [ -d "${OPENTOFU_ROLES_DIR}" ]; then
-	Function_Check_With_Checkov
+    Function_Check_With_Checkov
 fi
 
 # Enhanced .gitattributes creation with LFS verification
@@ -5497,9 +7084,9 @@ status="${?}"
 
 # Optionally, you can handle the return status here
 if [ "${status}" -eq 0 ]; then
-	printf "Info: SBOM creation was successful.\n"
+    printf "Info: SBOM creation was successful.\n"
 else
-	printf "Error: SBOM creation failed.\n"
+    printf "Error: SBOM creation failed.\n"
 fi
 
 package_sbom
@@ -5512,7 +7099,7 @@ cleanup
 
 script_name1="$(basename "${0}")"
 printf "\nInfo: script_name1: %s\n" "${script_name1}"
-script_path1="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
+script_path1="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" > /dev/null 2>&1 && pwd -P)"
 printf "Info: script_path1: %s\n" "${script_path1}"
 script_path_with_name1="${script_path1}/${script_name1}"
 printf "Info: Script path with name: %s\n" "${script_path_with_name1}"

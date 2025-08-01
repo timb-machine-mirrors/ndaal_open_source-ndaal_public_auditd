@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG, Cologne
+# .shellcheckrc
+
 # Add the script directory to the search path for source statements
 source-path=SCRIPTDIR
 
