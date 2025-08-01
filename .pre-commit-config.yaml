@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG, Cologne
 # .pre-commit-config.yaml
+---
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
