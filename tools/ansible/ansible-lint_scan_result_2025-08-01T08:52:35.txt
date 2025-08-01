@@ -1,3 +1,0 @@
-[31m[34m]8;;https://ansible.readthedocs.io/projects/lint/rules/yaml/\yaml[quoted-strings]]8;;\[0m[2m:[0m [31mString value is redundantly quoted with any quotes[0m
-[35m.ansible-lint[0m:33
-[0m
