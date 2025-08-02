@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG, Cologne
+# .pylintrc
+
+[MASTER]
+ignore=venv,migrations,tests
+init-hook='import sys; sys.path.append(".")'
+
+[MESSAGES CONTROL]
+disable=
+    C0114,  # fehlendes Modul-Docstring
+    C0115,  # fehlende Klassen-Docstring
+    C0116,  # fehlende Methodendocstring
+    R0903,  # zu wenige öffentliche Methoden in Klasse
+    R0801,  # Duplizierter Code
+
+[FORMAT]
+max-line-length=100
+indent-string='    '
+good-names=i,j,k,ex,Run,_,df
+
+[BASIC]
+argument-naming-style=snake_case
+variable-naming-style=snake_case
+function-naming-style=snake_case
+const-naming-style=UPPER_CASE
+
+[TYPECHECK]
+ignore-missing-imports=yes
+
+[DESIGN]
+max-args=6
+max-locals=15
+max-branches=10
+max-statements=50
+
+[REPORTS]
+output-format=colorized
+reports=no
+
+[SIMILARITIES]
+min-similarity-lines=10
+
+[LOGGING]
+logging-modules=logging
+
+[EXCEPTIONS]
+overgeneral-exceptions=Exception
+
+[REFACTORING]
+max-nested-blocks=5
