@@ -133,8 +133,10 @@ printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 # Initialize global variables for command line options
 CUSTOM_COMMIT_MESSAGE=""
 VERBOSE_MODE="false"
+QUIET_MODE="false"
+LOG_FILE=""
 
-VERSION="0.6.127"
+VERSION="0.6.135"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -154,12 +156,17 @@ OPTIONS:
     -V, --version           Show version information and exit
     -c, --commit MESSAGE    Use custom commit message instead of default automated message
     -v, --verbose           Enable verbose mode (detailed debug output)
+    -q, --quiet             Suppress all console output (quiet mode)
+    -l, --log FILE          Write all output to specified log file
 
 EXAMPLES:
     ${SCRIPT_NAME}                              # Run with default settings
     ${SCRIPT_NAME} --verbose                    # Run with detailed debug output
     ${SCRIPT_NAME} -c "feat: add new feature"   # Run with custom commit message
     ${SCRIPT_NAME} --commit "fix: resolve bug" --verbose  # Custom commit with verbose output
+    ${SCRIPT_NAME} --quiet                      # Run silently with no console output
+    ${SCRIPT_NAME} --log /path/to/logfile.log   # Log all output to file
+    ${SCRIPT_NAME} --quiet --log output.log     # Silent mode with logging to file
 
 FEATURES:
     • Repository Management & Git Operations with Git LFS support
@@ -180,20 +187,19 @@ AUTHOR:
 
 LICENSE:
     Apache 2.0
-
 EOF
 }
 
 # Function to display version
 show_version() {
-	printf "%s version %s\n" "${SCRIPT_NAME}" "${VERSION}"
-	printf "Copyright 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG\n"
-	printf "Licensed under the Apache License, Version 2.0\n"
-	printf "\nPlatform: %s\n" "$(uname -s)"
-	printf "Bash version: %s\n" "${BASH_VERSION}"
+	printf "%s Info: version %s\n" "${SCRIPT_NAME}" "${VERSION}"
+	printf "Info: Copyright 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG\n"
+	printf "Info: Licensed under the Apache License, Version 2.0\n"
+	printf "\nInfo: Platform: %s\n" "$(uname -s)"
+	printf "Info: Bash version: %s\n" "${BASH_VERSION}"
 
 	# Show dependency status
-	printf "\nDependency Status:\n"
+	printf "\nInfo: Dependency Status:\n"
 	local deps=("git" "git-lfs" "wget" "curl" "tokei" "tree" "sha512sum" "sha3sum")
 	for dep in "${deps[@]}"; do
 		if command -v "${dep}" >/dev/null 2>&1; then
@@ -203,8 +209,26 @@ show_version() {
 		fi
 	done
 
-	local optional_deps=("ansible-lint" "checkov" "hadolint" "scorecard" "parallel" "yamllint")
-	printf "\nOptional Dependencies:\n"
+	local optional_deps=(
+		"ansible-lint"
+		"checkov"
+		"hadolint"
+		"scorecard"
+		"parallel"
+		"yamllint"
+		"shellcheck"
+		"shfmt"
+		"b2sum"
+		"b3sum"
+		"k12sum"
+		"md5sum"
+		"sha1sum"
+		"twoxhash"
+		"crc32csum"
+		"crc32csum"
+		"csum"
+		)
+	printf "\nInfo: Optional Dependencies:\n"
 	for dep in "${optional_deps[@]}"; do
 		if command -v "${dep}" >/dev/null 2>&1; then
 			printf "  ✓ %s: Available\n" "${dep}"
@@ -243,6 +267,22 @@ parse_arguments() {
 			set -o xtrace # Enable detailed debug output
 			shift
 			;;
+		-q | --quiet)
+			QUIET_MODE="true"
+			printf "Info: Quiet mode enabled\n"
+			shift
+			;;
+		-l | --log)
+			if [[ -n "${2:-}" ]] && [[ "${2}" != -* ]]; then
+				LOG_FILE="${2}"
+				printf "Info: Log file set to: %s\n" "${LOG_FILE}"
+				shift 2
+			else
+				printf "Error: --log requires a log file path argument\n" >&2
+				printf "Info: Usage: %s --log \"path/to/logfile.log\"\n" "${SCRIPT_NAME}" >&2
+				exit 1
+			fi
+			;;
 		-\?*)
 			printf 'Warning: Unknown option (ignored): %s\n' "$1" >&2
 			shift
@@ -256,13 +296,121 @@ parse_arguments() {
 	done
 }
 
+# Function to set up logging and output redirection
+setup_logging() {
+	# Validate log file path if provided
+	if [[ -n "${LOG_FILE}" ]]; then
+		# Check for path traversal attempts
+		if [[ "${LOG_FILE}" == *".."* ]]; then
+			printf "Error: Log file path contains unsafe components: %s\n" "${LOG_FILE}" >&2
+			exit 1
+		fi
+
+		# Ensure log directory exists
+		local log_dir="$(dirname "${LOG_FILE}")"
+		if [[ ! -d "${log_dir}" ]]; then
+			printf "Info: Creating log directory: %s\n" "${log_dir}"
+			if ! mkdir -p "${log_dir}"; then
+				printf "Error: Cannot create log directory: %s\n" "${log_dir}" >&2
+				exit 1
+			fi
+		fi
+
+		# Check if log file is writable
+		if ! touch "${LOG_FILE}" 2>/dev/null; then
+			printf "Error: Cannot write to log file: %s\n" "${LOG_FILE}" >&2
+			exit 1
+		fi
+
+		# Clear the log file and add header
+		{
+			printf "=== Script Execution Log ===\n"
+			printf "Script: %s\n" "${SCRIPT_NAME}"
+			printf "Version: %s\n" "${VERSION}"
+			printf "Start Time: %s\n" "$(date "+%Y-%m-%d %H:%M:%S")"
+			printf "Working Directory: %s\n" "${PWD}"
+			printf "Arguments: %s\n" "$*"
+			printf "Quiet Mode: %s\n" "${QUIET_MODE}"
+			printf "Verbose Mode: %s\n" "${VERBOSE_MODE}"
+			printf "================================\n\n"
+		} >"${LOG_FILE}"
+
+		printf "Info: Log file initialized: %s\n" "${LOG_FILE}"
+	fi
+
+	# Set up output redirection based on mode
+	if [[ -n "${LOG_FILE}" && "${QUIET_MODE}" == "true" ]]; then
+		# Quiet mode with log file: redirect all output to log file only
+		printf "Info: Redirecting all output to log file (quiet mode)\n"
+		exec >>"${LOG_FILE}" 2>&1
+	elif [[ -n "${LOG_FILE}" && "${QUIET_MODE}" != "true" ]]; then
+		# Log file without quiet mode: output to both console and log file
+		printf "Info: Enabling output to both console and log file\n"
+		exec > >(tee -a "${LOG_FILE}") 2>&1
+	elif [[ -z "${LOG_FILE}" && "${QUIET_MODE}" == "true" ]]; then
+		# Quiet mode without log file: suppress all output
+		printf "Info: Suppressing all console output (quiet mode)\n"
+		exec >/dev/null 2>&1
+	fi
+	# If neither quiet nor log file specified, output normally to console
+}
+
+# Function to validate log file configuration
+validate_log_configuration() {
+	# Validate log file path if provided
+	if [[ -n "${LOG_FILE}" ]]; then
+		# Convert to absolute path for safety
+		LOG_FILE="$(realpath "${LOG_FILE}" 2>/dev/null || echo "${LOG_FILE}")"
+
+		# Additional security checks
+		case "${LOG_FILE}" in
+		*/dev/*)
+			printf "Error: Log file cannot be in /dev directory: %s\n" "${LOG_FILE}" >&2
+			exit 1
+			;;
+		*/proc/*)
+			printf "Error: Log file cannot be in /proc directory: %s\n" "${LOG_FILE}" >&2
+			exit 1
+			;;
+		*/sys/*)
+			printf "Error: Log file cannot be in /sys directory: %s\n" "${LOG_FILE}" >&2
+			exit 1
+			;;
+		esac
+
+		# Check for write permissions to parent directory
+		local log_dir="$(dirname "${LOG_FILE}")"
+		if [[ ! -w "${log_dir}" ]] && [[ ! -w "${LOG_FILE}" ]]; then
+			printf "Error: No write permission to log file or directory: %s\n" "${LOG_FILE}" >&2
+			exit 1
+		fi
+	fi
+
+	# Validate that quiet mode and verbose mode aren't both enabled
+	if [[ "${QUIET_MODE}" == "true" && "${VERBOSE_MODE}" == "true" ]]; then
+		printf "Error: Cannot enable both quiet mode and verbose mode simultaneously\n" >&2
+		exit 1
+	fi
+
+	# Success case
+	return 0
+}
+
 # Parse command line arguments
 parse_arguments "$@"
 
-# Print configuration summary
+# Validate configuration before setting up logging
+validate_log_configuration
+
+# Set up logging and output redirection
+setup_logging "$@"
+
+# Print configuration summary (will be affected by logging setup)
 printf "\nInfo: Configuration Summary:\n"
 printf "Info: Script Version: %s\n" "${VERSION}"
 printf "Info: Verbose Mode: %s\n" "${VERBOSE_MODE}"
+printf "Info: Quiet Mode: %s\n" "${QUIET_MODE}"
+printf "Info: Log File: %s\n" "${LOG_FILE:-"(none)"}"
 printf "Info: Custom Commit Message: %s\n" "${CUSTOM_COMMIT_MESSAGE:-"(using default)"}"
 printf "\n"
 
@@ -668,6 +816,18 @@ USE_MEGA_LINTER_YML="true"
 readonly USE_MEGA_LINTER_YML
 printf "Info: Current USE_MEGA_LINTER_YML: %s\n" "${USE_MEGA_LINTER_YML}"
 
+REMOVE_PYLINTRC="true"
+readonly REMOVE_PYLINTRC
+printf "Info: Current REMOVE_PYLINTRC: %s\n" "${REMOVE_PYLINTRC}"
+
+CREATE_PYLINTRC="true"
+readonly CREATE_PYLINTRC
+printf "Info: Current CREATE_PYLINTRC: %s\n" "${CREATE_PYLINTRC}"
+
+USE_PYLINTRC="true"
+readonly USE_PYLINTRC
+printf "Info: Current USE_PYLINTRC: %s\n" "${USE_PYLINTRC}"
+
 DO_GIT_PUSH_VERBOSE_FORCE="false"
 readonly DO_GIT_PUSH_VERBOSE_FORCE
 printf "Info: Current DO_GIT_PUSH_VERBOSE_FORCE: %s\n" "${DO_GIT_PUSH_VERBOSE_FORCE}"
@@ -675,6 +835,18 @@ printf "Info: Current DO_GIT_PUSH_VERBOSE_FORCE: %s\n" "${DO_GIT_PUSH_VERBOSE_FO
 EXECUTE_GIT_SCRIPTS="true"
 readonly EXECUTE_GIT_SCRIPTS
 printf "Info: Current EXECUTE_GIT_SCRIPTS: %s\n" "${EXECUTE_GIT_SCRIPTS}"
+
+USE_PARALLEL="true"
+readonly USE_PARALLEL
+printf "Info: Current USE_PARALLEL: %s\n" "${USE_PARALLEL}"
+
+USE_SCORECARD="true"
+readonly USE_SCORECARD
+printf "Info: Current USE_SCORECARD: %s\n" "${USE_SCORECARD}"
+
+USE_CHECKOV="true"
+readonly USE_CHECKOV
+printf "Info: Current USE_CHECKOV: %s\n" "${USE_CHECKOV}"
 
 # https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work
 DEFINE_GIT_USER_SIGNINGKEY="0A46826A!"
@@ -1148,7 +1320,7 @@ check_command() {
 	return 0
 }
 
-# Safe git add and commit function
+# Safe git add and commit function with logging support
 safe_git_commit() {
 	local file_path
 	file_path="${1}"
@@ -1198,12 +1370,27 @@ safe_git_commit() {
 	return 0
 }
 
-
 declare_git_user_signingkey() {
 	if [[ "${USE_GIT_USER_SIGNING}" == "true" ]]; then
-    
-	git config --global user.signingkey "${DEFINE_GIT_USER_SIGNINGKEY}"
 
+		git config --global user.signingkey "${DEFINE_GIT_USER_SIGNINGKEY}"
+
+	fi
+
+	# Success case
+	return 0
+}
+
+remove_pylintrc() {
+	if [[ "${REMOVE_PYLINTRC}" == "true" ]]; then
+		local pylintrc_file
+		pylintrc_file="${SCRIPT_PATH}/resources/pylintrc"
+		if [[ -f "${pylintrc_file}" ]]; then
+			rm -f -v "${pylintrc_file}"
+			printf "Info: Removed %s\n" "${pylintrc_file}"
+		else
+			printf "Warning: File %s does not exist\n" "${pylintrc_file}"
+		fi
 	fi
 
 	# Success case
@@ -1550,20 +1737,97 @@ remove_gitleaks_toml() {
 	fi
 }
 
-create_mega_linter_yml() {
-	local remove_mega_linter_yml
-	remove_mega_linter_yml="${SCRIPT_PATH}/mega-linter.yml"
-	printf "Info: Current remove_mega_linter_yml: %s\n" "${remove_mega_linter_yml}"
-	if [[ "${CREATE_PRE_COMMIT_CONFIG_YAML}" == "true" ]]; then
-		if [[ -f "${remove_mega_linter_yml}" ]]; then
-			rm -f -v "${remove_mega_linter_yml}"
-			printf "Info: Removed %s\n" "${remove_mega_linter_yml}"
+create_pylintrc() {
+	local create_pylintrc
+	create_pylintrc="${SCRIPT_PATH}/.pylintrc"
+	printf "Info: Current create_pylintrc: %s\n" "${create_pylintrc}"
+	if [[ "${CREATE_PYLINTRC}" == "true" ]]; then
+		if [[ -f "${create_pylintrc}" ]]; then
+			rm -f -v "${create_pylintrc}"
+			printf "Info: Removed %s\n" "${create_pylintrc}"
 		else
-			printf "Warning: File %s does not exist\n" "${remove_mega_linter_yml}"
+			printf "Warning: File %s does not exist\n" "${create_pylintrc}"
+		fi
+		# Create the new proxy.config.json with the given content
+		printf "Info: Create the new .pylintrc file with the given content %s\n"
+		cat >"${create_pylintrc}" <<EOF
+# SPDX-License-Identifier: ${DEFAULT_LICENSE}
+# SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
+# .pylintrc
+
+[MASTER]
+ignore=venv,migrations,tests
+init-hook='import sys; sys.path.append(".")'
+
+[MESSAGES CONTROL]
+disable=
+    C0114,  # fehlendes Modul-Docstring
+    C0115,  # fehlende Klassen-Docstring
+    C0116,  # fehlende Methodendocstring
+    R0903,  # zu wenige öffentliche Methoden in Klasse
+    R0801,  # Duplizierter Code
+
+[FORMAT]
+max-line-length=100
+indent-string='    '
+good-names=i,j,k,ex,Run,_,df
+
+[BASIC]
+argument-naming-style=snake_case
+variable-naming-style=snake_case
+function-naming-style=snake_case
+const-naming-style=UPPER_CASE
+
+[TYPECHECK]
+ignore-missing-imports=yes
+
+[DESIGN]
+max-args=6
+max-locals=15
+max-branches=10
+max-statements=50
+
+[REPORTS]
+output-format=colorized
+reports=no
+
+[SIMILARITIES]
+min-similarity-lines=10
+
+[LOGGING]
+logging-modules=logging
+
+[EXCEPTIONS]
+overgeneral-exceptions=Exception
+
+[REFACTORING]
+max-nested-blocks=5
+EOF
+
+		printf "Info: Created %s\n" "${create_pylintrc}"
+
+		safe_git_commit "${create_pylintrc}" "Created .pylintrc"
+
+	fi
+
+	# Success case
+	return 0
+}
+
+create_mega_linter_yml() {
+	local create_mega_linter_yml
+	create_mega_linter_yml="${SCRIPT_PATH}/mega-linter.yml"
+	printf "Info: Current create_mega_linter_yml: %s\n" "${create_mega_linter_yml}"
+	if [[ "${CREATE_PRE_COMMIT_CONFIG_YAML}" == "true" ]]; then
+		if [[ -f "${create_mega_linter_yml}" ]]; then
+			rm -f -v "${create_mega_linter_yml}"
+			printf "Info: Removed %s\n" "${create_mega_linter_yml}"
+		else
+			printf "Warning: File %s does not exist\n" "${create_mega_linter_yml}"
 		fi
 		# Create the new proxy.config.json with the given content
 		printf "Info: Create the new mega-linter.yml file with the given content %s\n"
-		cat >"${remove_mega_linter_yml}" <<EOF
+		cat >"${create_mega_linter_yml}" <<EOF
 # SPDX-License-Identifier: ${DEFAULT_LICENSE}
 # SPDX-FileCopyrightText: ${DEFAULT_LICENSE_COPYRIGHT_TEXT}
 # mega-linter.yml
@@ -1661,9 +1925,9 @@ REPOSITORY_SEMGREP_ARGUMENTS: >
   --config auto
 EOF
 
-		printf "Info: Created %s\n" "${remove_mega_linter_yml}"
+		printf "Info: Created %s\n" "${create_mega_linter_yml}"
 
-		safe_git_commit "${remove_mega_linter_yml}" "Created mega-linter.yml"
+		safe_git_commit "${create_mega_linter_yml}" "Created mega-linter.yml"
 
 	fi
 
@@ -2376,8 +2640,9 @@ EOF
 	fi
 }
 
-remove_mega_linter_yml
+remove_pylintrc
 remove_proxy_config_json
+remove_mega_linter_yml
 remove_pre_commit_config_yaml
 remove_renovate_json_license
 remove_renovate_json
@@ -2395,8 +2660,9 @@ remove_ansible_cfg
 remove_ansible_lint
 remove_gitleaks_toml
 
-create_mega_linter_yml
+create_pylintrc
 create_proxy_config_json
+create_mega_linter_yml
 create_pre_commit_config_yaml
 create_renovate_json_license
 create_renovate_json
@@ -4062,6 +4328,30 @@ check_command "ansible-lint" || exit 1
 check_command "checkov" || exit 1
 # https://github.com/hadolint/hadolint
 check_command "hadolint" || exit 1
+
+if "${USE_PARALLEL}" = true; then
+    check_command "parallel" || exit 1
+fi
+
+if "${USE_YAMLLINT}" = true; then
+    check_command "yamllint" || exit 1
+fi
+
+if "${USE_SCORECARD}" = true; then
+    check_command "scorecard" || exit 1
+fi
+
+if "${USE_CHECKOV}" = true; then
+    check_command "checkov" || exit 1
+fi
+
+if "${USE_SHELLCHECK}" = true; then
+    check_command "shellcheck" || exit 1
+fi
+
+if "${USE_SHFMT}" = true; then
+    check_command "shfmt" || exit 1
+fi
 
 # Cross-platform directory creation with automatic permissions checking and adjustment
 create_directory() {
@@ -7025,7 +7315,16 @@ package_sbom() {
 		return 1
 	fi
 
-	# Safe commit for package file
+	safe_git_commit "sbom.json" "Updated sbom.json"
+	safe_git_commit "sbom_spdx-tag-value_2.3.spdx" "Updated sbom_spdx-tag-value_2.3.spdx"
+	safe_git_commit "sbom_spdx-tag-value_2.2.spdx" "Updated sbom_spdx-tag-value_2.2.spdx"
+	safe_git_commit "sbom_spdx-json_2.3.json" "Updated sbom_spdx-json_2.3.json"
+	safe_git_commit "sbom_spdx-json_2.2.json" "Updated sbom_spdx-json_2.2.json"
+	safe_git_commit "sbom_cyclonedx-json.json" "Updated sbom_cyclonedx-json.json"
+	safe_git_commit "sbom_syft-json.json" "Updated sbom_syft-json.json"
+	safe_git_commit "sbom_syft-table.table" "Updated sbom_syft-table.table"
+
+	safe_git_commit "${output_file}" "Updated ${output_file}"
 	safe_git_commit "${OUTPUT_FILE_CLEAN_NAME}" "Updated ${OUTPUT_FILE_CLEAN_NAME}"
 
 	# Success case
@@ -7566,6 +7865,9 @@ package_sbom
 # Enhanced Git Push with comprehensive LFS verification
 Function_Git_Push_Repos
 Function_Git_Push_Repos_Last_Defence
+
+# Finalize logging before cleanup
+finalize_logging
 
 cleanup
 

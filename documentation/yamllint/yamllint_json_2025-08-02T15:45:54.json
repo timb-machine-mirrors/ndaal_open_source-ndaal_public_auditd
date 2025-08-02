@@ -1,0 +1,5 @@
+usage: yamllint [-h] [-] [-c CONFIG_FILE | -d CONFIG_DATA] [--list-files]
+                [-f {parsable,standard,colored,github,auto}] [-s]
+                [--no-warnings] [-v]
+                [FILE_OR_DIR ...]
+yamllint: error: argument -f/--format: invalid choice: 'json' (choose from parsable, standard, colored, github, auto)

@@ -1,0 +1,50 @@
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 26:
+    trap - SIGINT SIGTERM ERR EXIT
+    ^----------------------------^ SC2317 (info): Command appears to be unreachable. Check usage (or ignore if invoked indirectly).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 30:
+if [[ "$(uname)" == "Darwin" ]]; then
+         ^---^ SC2312 (info): Consider invoking this command separately to avoid masking its return value (or use '|| true' to ignore).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 33:
+elif [[ "$(uname)" == "Linux" ]]; then
+           ^---^ SC2312 (info): Consider invoking this command separately to avoid masking its return value (or use '|| true' to ignore).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 37:
+  echo "Unsupported operating system: $(uname)"
+                                        ^---^ SC2312 (info): Consider invoking this command separately to avoid masking its return value (or use '|| true' to ignore).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 54:
+readonly VERSION
+         ^-----^ SC2034 (warning): VERSION appears unused. Verify use (or export if used externally).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 63:
+readonly SCRIPT_PATH_WITH_NAME
+         ^-------------------^ SC2034 (warning): SCRIPT_PATH_WITH_NAME appears unused. Verify use (or export if used externally).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 66:
+printf "Info: ${DIRECTORY}"
+       ^------------------^ SC2059 (info): Don't use variables in the printf format string. Use printf '..%s..' "$foo".
+
+
+In /Users/cloud/repos/ndaal_public_auditd/checkin_git.sh line 3180:
+	else
+        ^-- SC1009 (info): The mentioned syntax error was in this else clause.
+
+
+In /Users/cloud/repos/ndaal_public_auditd/checkin_git.sh line 3185:
+		# shellcheck returns non-zero when it finds issues, which is normal
+                ^-- SC1073 (error): Couldn't parse this shellcheck directive. Fix to allow more checks.
+                                    ^-- SC1072 (error): Expected '=' after directive key. Fix any mentioned problems and try again.
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2034 -- SCRIPT_PATH_WITH_NAME appears unu...
+  https://www.shellcheck.net/wiki/SC2059 -- Don't use variables in the printf...
+  https://www.shellcheck.net/wiki/SC2312 -- Consider invoking this command se...
