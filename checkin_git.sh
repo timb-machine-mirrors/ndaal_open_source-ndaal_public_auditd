@@ -136,7 +136,7 @@ VERBOSE_MODE="false"
 QUIET_MODE="false"
 LOG_FILE=""
 
-VERSION="0.6.135"
+VERSION="0.6.139"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -227,7 +227,7 @@ show_version() {
 		"crc32csum"
 		"crc32csum"
 		"csum"
-		)
+	)
 	printf "\nInfo: Optional Dependencies:\n"
 	for dep in "${optional_deps[@]}"; do
 		if command -v "${dep}" >/dev/null 2>&1; then
@@ -390,6 +390,33 @@ validate_log_configuration() {
 	if [[ "${QUIET_MODE}" == "true" && "${VERBOSE_MODE}" == "true" ]]; then
 		printf "Error: Cannot enable both quiet mode and verbose mode simultaneously\n" >&2
 		exit 1
+	fi
+
+	# Success case
+	return 0
+}
+
+# Function to finalize logging (call at end of script)
+finalize_logging() {
+	if [[ -n "${LOG_FILE}" ]]; then
+		local end_time
+		end_time="$(date "+%Y-%m-%d %H:%M:%S")"
+
+		# Add final log entry
+		{
+			printf "\nInfo: === Script Execution Summary ===\n"
+			printf "Info: Script: %s\n" "${SCRIPT_NAME}"
+			printf "Info: Version: %s\n" "${VERSION}"
+			printf "Info: Completion Time: %s\n" "${end_time}"
+			printf "Info: Final Status: SUCCESS\n"
+			printf "Info: Log File: %s\n" "${LOG_FILE}"
+			printf "Info: ============================\n"
+		} >>"${LOG_FILE}" 2>/dev/null || true
+
+		# If not in quiet mode, inform user where log was saved
+		if [[ "${QUIET_MODE}" != "true" ]]; then
+			printf "Info: Complete execution log saved to: %s\n" "${LOG_FILE}" >&2
+		fi
 	fi
 
 	# Success case
@@ -857,78 +884,6 @@ USE_GIT_USER_SIGNING="false"
 readonly USE_GIT_USER_SIGNING
 printf "Info: Current USE_GIT_USER_SIGNING: %s\n" "${USE_GIT_USER_SIGNING}"
 
-CREATE_CHECKSUM_B2SUM="true"
-##readonly CREATE_CHECKSUM_B2SUM
-printf "Info: Current CREATE_CHECKSUM_B2SUM: %s\n" "${CREATE_CHECKSUM_B2SUM}"
-
-CREATE_CHECKSUM_B3SUM="true"
-##readonly CREATE_CHECKSUM_B3SUM
-printf "Info: Current CREATE_CHECKSUM_B3SUM: %s\n" "${CREATE_CHECKSUM_B3SUM}"
-
-CREATE_CHECKSUM_K12SUM="true"
-##readonly CREATE_CHECKSUM_K12SUM
-printf "Info: Current CREATE_CHECKSUM_K12SUM: %s\n" "${CREATE_CHECKSUM_K12SUM}"
-
-CREATE_CHECKSUM_MD5SUM="true"
-##readonly CREATE_CHECKSUM_MD5SUM
-printf "Info: Current CREATE_CHECKSUM_MD5SUM: %s\n" "${CREATE_CHECKSUM_MD5SUM}"
-
-CREATE_CHECKSUM_SHA1SUM="true"
-##readonly CREATE_CHECKSUM_SHA1SUM
-printf "Info: Current CREATE_CHECKSUM_SHA1SUM: %s\n" "${CREATE_CHECKSUM_SHA1SUM}"
-
-CREATE_CHECKSUM_SHA256SUM="true"
-##readonly CREATE_CHECKSUM_SHA256SUM
-printf "Info: Current CREATE_CHECKSUM_SHA256SUM: %s\n" "${CREATE_CHECKSUM_SHA256SUM}"
-
-CREATE_CHECKSUM_SHA3SUM="true"
-##readonly CREATE_CHECKSUM_SHA3SUM
-printf "Info: Current CREATE_CHECKSUM_SHA3SUM: %s\n" "${CREATE_CHECKSUM_SHA3SUM}"
-
-CREATE_CHECKSUM_TWOX="true"
-##readonly CREATE_CHECKSUM_TWOX
-printf "Info: Current CREATE_CHECKSUM_TWOX: %s\n" "${CREATE_CHECKSUM_TWOX}"
-
-CREATE_CHECKSUM_CRC8="true"
-##readonly CREATE_CHECKSUM_CRC8
-printf "Info: Current CREATE_CHECKSUM_CRC8: %s\n" "${CREATE_CHECKSUM_CRC8}"
-
-CREATE_CHECKSUM_CRC16="true"
-##readonly CREATE_CHECKSUM_CRC16
-printf "Info: Current CREATE_CHECKSUM_CRC16: %s\n" "${CREATE_CHECKSUM_CRC16}"
-
-CREATE_CHECKSUM_CRC32="true"
-##readonly CREATE_CHECKSUM_CRC32
-printf "Info: Current CREATE_CHECKSUM_CRC32: %s\n" "${CREATE_CHECKSUM_CRC32}"
-
-CREATE_CHECKSUM_CRC32C="true"
-##readonly CREATE_CHECKSUM_CRC32C
-printf "Info: Current CREATE_CHECKSUM_CRC32C: %s\n" "${CREATE_CHECKSUM_CRC32C}"
-
-CREATE_CHECKSUM_CRC64="true"
-##readonly CREATE_CHECKSUM_CRC64
-printf "Info: Current CREATE_CHECKSUM_CRC64: %s\n" "${CREATE_CHECKSUM_CRC64}"
-
-CREATE_CHECKSUM_MD6128SUM="true"
-##readonly CREATE_CHECKSUM_MD6128SUM
-printf "Info: Current CREATE_CHECKSUM_MD6128SUM: %s\n" "${CREATE_CHECKSUM_MD6128SUM}"
-
-CREATE_CHECKSUM_MD6256SUM="true"
-##readonly CREATE_CHECKSUM_MD6256SUM
-printf "Info: Current CREATE_CHECKSUM_MD6256SUM: %s\n" "${CREATE_CHECKSUM_MD6256SUM}"
-
-CREATE_CHECKSUM_MD6512SUM="true"
-##readonly CREATE_CHECKSUM_MD6512SUM
-printf "Info: Current CREATE_CHECKSUM_MD6512SUM: %s\n" "${CREATE_CHECKSUM_MD6512SUM}"
-
-CREATE_CHECKSUM_XOR8="true"
-##readonly CREATE_CHECKSUM_XOR8
-printf "Info: Current CREATE_CHECKSUM_XOR8: %s\n" "${CREATE_CHECKSUM_XOR8}"
-
-CREATE_CHECKSUM_WHIRLPOOL="true"
-##readonly CREATE_CHECKSUM_WHIRLPOOL
-printf "Info: Current CREATE_CHECKSUM_WHIRLPOOL: %s\n" "${CREATE_CHECKSUM_WHIRLPOOL}"
-
 SOURCE_CREATE_CHECKSUMS_SH="false"
 ##readonly SOURCE_CREATE_CHECKSUMS_SH
 printf "Info: Current SOURCE_CREATE_CHECKSUMS_SH: %s\n" "${SOURCE_CREATE_CHECKSUMS_SH}"
@@ -1302,9 +1257,41 @@ sourcing_create_checksums_sh() {
 
 sourcing_create_checksums_sh
 
-#exit 0
+showing_checksums_settings() {
+	if [ "${SOURCE_CREATE_CHECKSUMS_SH}" = "true" ]; then
+		printf "Info: Current CREATE_CHECKSUM_B2SUM: %s\n" "${CREATE_CHECKSUM_B2SUM}"
+		printf "Info: Current CREATE_CHECKSUM_B3SUM: %s\n" "${CREATE_CHECKSUM_B3SUM}"
+		printf "Info: Current CREATE_CHECKSUM_K12SUM: %s\n" "${CREATE_CHECKSUM_K12SUM}"
+		printf "Info: Current CREATE_CHECKSUM_MD5SUM: %s\n" "${CREATE_CHECKSUM_MD5SUM}"
+		printf "Info: Current CREATE_CHECKSUM_SHA1SUM: %s\n" "${CREATE_CHECKSUM_SHA1SUM}"
+		printf "Info: Current CREATE_CHECKSUM_SHA256SUM: %s\n" "${CREATE_CHECKSUM_SHA256SUM}"
+		printf "Info: Current CREATE_CHECKSUM_SHA3SUM: %s\n" "${CREATE_CHECKSUM_SHA3SUM}"
+		printf "Info: Current CREATE_CHECKSUM_TWOX: %s\n" "${CREATE_CHECKSUM_TWOX}"
+		printf "Info: Current CREATE_CHECKSUM_CRC8: %s\n" "${CREATE_CHECKSUM_CRC8}"
+		printf "Info: Current CREATE_CHECKSUM_CRC16: %s\n" "${CREATE_CHECKSUM_CRC16}"
+		printf "Info: Current CREATE_CHECKSUM_CRC32: %s\n" "${CREATE_CHECKSUM_CRC32}"
+		printf "Info: Current CREATE_CHECKSUM_CRC32C: %s\n" "${CREATE_CHECKSUM_CRC32C}"
+		printf "Info: Current CREATE_CHECKSUM_CRC64: %s\n" "${CREATE_CHECKSUM_CRC64}"
+		printf "Info: Current CREATE_CHECKSUM_MD6128SUM: %s\n" "${CREATE_CHECKSUM_MD6128SUM}"
+		printf "Info: Current CREATE_CHECKSUM_MD6256SUM: %s\n" "${CREATE_CHECKSUM_MD6256SUM}"
+		printf "Info: Current CREATE_CHECKSUM_MD6512SUM: %s\n" "${CREATE_CHECKSUM_MD6512SUM}"
+		printf "Info: Current CREATE_CHECKSUM_XOR8: %s\n" "${CREATE_CHECKSUM_XOR8}"
+		printf "Info: Current CREATE_CHECKSUM_WHIRLPOOL: %s\n" "${CREATE_CHECKSUM_WHIRLPOOL}"
+	fi
+	# Success case
+	return 0
+}
 
-#Function_Create_Checksums_for_all_Files
+executig_checksums_all_files() {
+	if [ "${SOURCE_CREATE_CHECKSUMS_SH}" = "true" ]; then
+		Function_Create_Checksums_for_all_Files
+	fi
+	# Success case
+	return 0
+}
+
+showing_checksums_settings
+executig_checksums_all_files
 
 # Function to check if a command is available
 check_command() {
@@ -4330,27 +4317,27 @@ check_command "checkov" || exit 1
 check_command "hadolint" || exit 1
 
 if "${USE_PARALLEL}" = true; then
-    check_command "parallel" || exit 1
+	check_command "parallel" || exit 1
 fi
 
 if "${USE_YAMLLINT}" = true; then
-    check_command "yamllint" || exit 1
+	check_command "yamllint" || exit 1
 fi
 
 if "${USE_SCORECARD}" = true; then
-    check_command "scorecard" || exit 1
+	check_command "scorecard" || exit 1
 fi
 
 if "${USE_CHECKOV}" = true; then
-    check_command "checkov" || exit 1
+	check_command "checkov" || exit 1
 fi
 
 if "${USE_SHELLCHECK}" = true; then
-    check_command "shellcheck" || exit 1
+	check_command "shellcheck" || exit 1
 fi
 
 if "${USE_SHFMT}" = true; then
-    check_command "shfmt" || exit 1
+	check_command "shfmt" || exit 1
 fi
 
 # Cross-platform directory creation with automatic permissions checking and adjustment
@@ -6686,6 +6673,9 @@ Function_Remove_Hash_Files_Modern() {
 			["*.xor8"]="XOR8 hash files"
 			["*.whirlpool"]="whirlpool hash files"
 			["*.WHIRLPOOL"]="whirlpool hash files"
+			["*.sha2-256"]="SHA2 256-bit hash files"
+			["*.sha2-384"]="SHA2 384-bit hash files"
+			["*.sha2-512"]="SHA2 512-bit hash files"
 			["*.sha-3-512"]="SHA-3 512-bit hash files"
 			["*.sha3-512"]="SHA-3 512-bit hash files"
 			["*.sha512"]="SHA-512 hash files"
@@ -6786,6 +6776,9 @@ Function_Remove_Hash_Files_Bash3() {
 *.xor8:XOR8 hash files
 *.whirlpool:whirlpool hash files
 *.WHIRLPOOL:whirlpool hash files
+*.sha2-256:SHA2 256-bit hash files
+*.sha2-384:SHA2 384-bit hash files
+*.sha2-512:SHA2 512-bit hash files
 *.sha-3-512:SHA-3 512-bit hash files
 *.sha3-512:SHA-3 512-bit hash files
 *.sha512:SHA-512 hash files
@@ -6828,6 +6821,9 @@ EOF
 		remove_hash_files_by_type "*.xor8" "XOR8 hash files" || return $?
 		remove_hash_files_by_type "*.whirlpool" "whirlpool hash files" || return $?
 		remove_hash_files_by_type "*.WHIRLPOOL" "whirlpool hash files" || return $?
+		remove_hash_files_by_type "*.sha2-256" "SHA2 256-bit hash files" || return $?
+		remove_hash_files_by_type "*.sha2-384" "SHA2 384-bit hash files" || return $?
+		remove_hash_files_by_type "*.sha2-512" "SHA2 512-bit hash files" || return $?
 		remove_hash_files_by_type "*.sha-3-512" "SHA-3 512-bit hash files" || return $?
 		remove_hash_files_by_type "*.sha3-512" "SHA-3 512-bit hash files" || return $?
 		remove_hash_files_by_type "*.sha512" "SHA-512 hash files" || return $?
