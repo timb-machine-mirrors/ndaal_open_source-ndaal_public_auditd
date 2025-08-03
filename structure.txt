@@ -1,9 +1,8 @@
 .
 ├── _
 ├── ansible.cfg
-├── ansible.cfg.sha3-512
-├── artifact-0.6.135.tar.gz
-├── artifact-0.6.135.tar.gz.spdx.json
+├── artifact-0.6.139.tar.gz
+├── artifact-0.6.139.tar.gz.spdx.json
 ├── artifact-latest.tar.gz -> artifact-0.4.45-20250705-2036-d49202e.tar.gz
 ├── checkin_git_2025-07-22T11:19:58.sh.backup
 ├── checkin_git_2025-07-22T12:36:47.sh.backup
@@ -31,12 +30,11 @@
 ├── checkin_git_2025-08-02T19:27:01.sh.backup
 ├── checkin_git_2025-08-02T19:27:53.sh.backup
 ├── checkin_git.sh
-├── checkin_git.sh.sha3-512
+├── checkin_git.sh_2025-08-03T17:09:38.backup
+├── checkin_git.sh_2025-08-03T17:14:16.backup
 ├── CODE_OF_CONDUCT_DE.md
-├── CODE_OF_CONDUCT_DE.md.sha3-512
 ├── CODE_OF_CONDUCT_DE.txt
 ├── CODE_OF_CONDUCT.md
-├── CODE_OF_CONDUCT.md.sha3-512
 ├── CODE_OF_CONDUCT.txt
 ├── content_long_list.txt
 ├── content_summary.txt
@@ -44,12 +42,10 @@
 │   └── audit_best_practices.rules
 ├── dep
 ├── documentation
-│   ├── hadolint
 │   ├── robots.txt
 │   ├── scorecard
 │   │   ├── scorecard.json
-│   │   ├── scorecard.md
-│   │   └── scorecard.md.sha3-512
+│   │   └── scorecard.md
 │   ├── security
 │   │   └── checkov
 │   │       ├── ansible_scan_2025-05-09.json
@@ -314,39 +310,19 @@
 │   │       │   └── results_json.json
 │   │       ├── ansible_scan_2025-08-02T19:34:20.txt
 │   │       │   └── results_cli.txt
-│   │       └── ansible_scan_2025-08-02T19:34:20.xml
-│   │           └── results_junitxml.xml
+│   │       ├── ansible_scan_2025-08-02T19:34:20.xml
+│   │       │   └── results_junitxml.xml
+│   │       ├── ansible_scan_2025-08-03T17:15:53.json
+│   │       │   └── results_json.json
+│   │       ├── ansible_scan_2025-08-03T17:15:53.txt
+│   │       │   └── results_cli.txt
+│   │       ├── ansible_scan_2025-08-03T17:15:53.xml
+│   │       │   └── results_junitxml.xml
+│   │       ├── ansible_scan_2025-08-03T17:28:46.json
+│   │       │   └── results_json.json
+│   │       └── ansible_scan_2025-08-03T17:28:46.txt
+│   │           └── results_cli.txt
 │   ├── shellcheck
-│   │   ├── shellcheck-report-2025-08-01T08:06:08.diff
-│   │   ├── shellcheck-report-2025-08-01T08:06:08.gcc
-│   │   ├── shellcheck-report-2025-08-01T08:06:08.json
-│   │   ├── shellcheck-report-2025-08-01T08:06:08.tty
-│   │   ├── shellcheck-report-2025-08-01T08:06:08.txt
-│   │   ├── shellcheck-report-2025-08-01T08:06:08.xml
-│   │   ├── shellcheck-report-2025-08-01T08:34:34.diff
-│   │   ├── shellcheck-report-2025-08-01T08:34:34.gcc
-│   │   ├── shellcheck-report-2025-08-01T08:34:34.json
-│   │   ├── shellcheck-report-2025-08-01T08:34:34.tty
-│   │   ├── shellcheck-report-2025-08-01T08:34:34.txt
-│   │   ├── shellcheck-report-2025-08-01T08:34:34.xml
-│   │   ├── shellcheck-report-2025-08-01T08:47:39.diff
-│   │   ├── shellcheck-report-2025-08-01T08:47:39.gcc
-│   │   ├── shellcheck-report-2025-08-01T08:47:39.json
-│   │   ├── shellcheck-report-2025-08-01T08:47:39.tty
-│   │   ├── shellcheck-report-2025-08-01T08:47:39.txt
-│   │   ├── shellcheck-report-2025-08-01T08:47:39.xml
-│   │   ├── shellcheck-report-2025-08-01T09:18:35.diff
-│   │   ├── shellcheck-report-2025-08-01T09:18:35.gcc
-│   │   ├── shellcheck-report-2025-08-01T09:18:35.json
-│   │   ├── shellcheck-report-2025-08-01T09:18:35.tty
-│   │   ├── shellcheck-report-2025-08-01T09:18:35.txt
-│   │   ├── shellcheck-report-2025-08-01T09:18:35.xml
-│   │   ├── shellcheck-report-2025-08-01T17:07:12.diff
-│   │   ├── shellcheck-report-2025-08-01T17:07:12.gcc
-│   │   ├── shellcheck-report-2025-08-01T17:07:12.json
-│   │   ├── shellcheck-report-2025-08-01T17:07:12.tty
-│   │   ├── shellcheck-report-2025-08-01T17:07:12.txt
-│   │   ├── shellcheck-report-2025-08-01T17:07:12.xml
 │   │   ├── shellcheck-report-2025-08-02T15:46:53.diff
 │   │   ├── shellcheck-report-2025-08-02T15:46:53.gcc
 │   │   ├── shellcheck-report-2025-08-02T15:46:53.json
@@ -370,144 +346,69 @@
 │   │   ├── shellcheck-report-2025-08-02T19:29:42.json
 │   │   ├── shellcheck-report-2025-08-02T19:29:42.tty
 │   │   ├── shellcheck-report-2025-08-02T19:29:42.txt
-│   │   └── shellcheck-report-2025-08-02T19:29:42.xml
+│   │   ├── shellcheck-report-2025-08-02T19:29:42.xml
+│   │   ├── shellcheck-report-2025-08-03T17:10:50.diff
+│   │   ├── shellcheck-report-2025-08-03T17:10:50.gcc
+│   │   ├── shellcheck-report-2025-08-03T17:10:50.json
+│   │   ├── shellcheck-report-2025-08-03T17:10:50.tty
+│   │   ├── shellcheck-report-2025-08-03T17:10:50.txt
+│   │   ├── shellcheck-report-2025-08-03T17:10:50.xml
+│   │   ├── shellcheck-report-2025-08-03T17:18:00.diff
+│   │   ├── shellcheck-report-2025-08-03T17:18:00.gcc
+│   │   ├── shellcheck-report-2025-08-03T17:18:00.json
+│   │   ├── shellcheck-report-2025-08-03T17:18:00.tty
+│   │   ├── shellcheck-report-2025-08-03T17:18:00.txt
+│   │   └── shellcheck-report-2025-08-03T17:18:00.xml
 │   ├── shfmt
-│   │   ├── shfmt_diff_2025-07-13.txt
-│   │   ├── shfmt_diff_2025-07-14.txt
-│   │   ├── shfmt_diff_2025-07-16.txt
-│   │   ├── shfmt_diff_2025-07-17.txt
-│   │   ├── shfmt_diff_2025-07-18.txt
-│   │   ├── shfmt_diff_2025-07-22T11:19:58.txt
-│   │   ├── shfmt_diff_2025-07-22T12:36:47.txt
-│   │   ├── shfmt_diff_2025-07-24T18:16:25.txt
-│   │   ├── shfmt_diff_2025-07-25T03:33:33.txt
-│   │   ├── shfmt_diff_2025-07-25T11:16:39.txt
-│   │   ├── shfmt_diff_2025-07-25T11:19:49.txt
-│   │   ├── shfmt_diff_2025-07-25T12:11:22.txt
-│   │   ├── shfmt_diff_2025-07-26T11:11:26.txt
-│   │   ├── shfmt_diff_2025-07-27T05:55:25.txt
-│   │   ├── shfmt_diff_2025-07-27T06:16:07.txt
-│   │   ├── shfmt_diff_2025-07-27T06:28:38.txt
-│   │   ├── shfmt_diff_2025-07-27T07:16:53.txt
-│   │   ├── shfmt_diff_2025-07-27T11:01:53.txt
-│   │   ├── shfmt_diff_2025-07-27T11:18:06.txt
-│   │   ├── shfmt_diff_2025-07-27T11:39:42.txt
-│   │   ├── shfmt_diff_2025-07-28T22:38:06.txt
-│   │   ├── shfmt_diff_2025-08-01T08:06:15.txt
-│   │   ├── shfmt_diff_2025-08-01T08:34:42.txt
-│   │   ├── shfmt_diff_2025-08-01T08:49:17.txt
-│   │   ├── shfmt_diff_2025-08-01T09:20:14.txt
-│   │   ├── shfmt_diff_2025-08-01T17:08:53.txt
 │   │   ├── shfmt_diff_2025-08-02T15:49:21.txt
 │   │   ├── shfmt_diff_2025-08-02T15:53:52.txt
 │   │   ├── shfmt_diff_2025-08-02T19:31:08.txt
 │   │   ├── shfmt_diff_2025-08-02T19:33:19.txt
-│   │   ├── shfmt_json_2025-07-13.json
-│   │   ├── shfmt_json_2025-07-14.json
-│   │   ├── shfmt_json_2025-07-16.json
-│   │   ├── shfmt_json_2025-07-17.json
-│   │   ├── shfmt_json_2025-07-18.json
-│   │   ├── shfmt_json_2025-07-22T11:19:58.json
-│   │   ├── shfmt_json_2025-07-22T12:36:47.json
-│   │   ├── shfmt_json_2025-07-24T18:16:25.json
-│   │   ├── shfmt_json_2025-07-25T03:33:33.json
-│   │   ├── shfmt_json_2025-07-25T11:16:39.json
-│   │   ├── shfmt_json_2025-07-25T11:19:49.json
-│   │   ├── shfmt_json_2025-07-25T12:11:22.json
-│   │   ├── shfmt_json_2025-07-26T11:11:26.json
-│   │   ├── shfmt_json_2025-07-27T05:55:25.json
-│   │   ├── shfmt_json_2025-07-27T06:16:07.json
-│   │   ├── shfmt_json_2025-07-27T06:28:38.json
-│   │   ├── shfmt_json_2025-07-27T07:16:53.json
-│   │   ├── shfmt_json_2025-07-27T11:01:53.json
-│   │   ├── shfmt_json_2025-07-27T11:18:06.json
-│   │   ├── shfmt_json_2025-07-27T11:39:42.json
-│   │   ├── shfmt_json_2025-07-28T22:38:06.json
-│   │   ├── shfmt_json_2025-08-01T08:06:15.json
-│   │   ├── shfmt_json_2025-08-01T08:34:42.json
-│   │   ├── shfmt_json_2025-08-01T08:49:17.json
-│   │   ├── shfmt_json_2025-08-01T09:20:14.json
-│   │   ├── shfmt_json_2025-08-01T17:08:53.json
+│   │   ├── shfmt_diff_2025-08-03T17:14:03.txt
+│   │   ├── shfmt_diff_2025-08-03T17:26:33.txt
 │   │   ├── shfmt_json_2025-08-02T15:49:21.json
 │   │   ├── shfmt_json_2025-08-02T15:53:52.json
 │   │   ├── shfmt_json_2025-08-02T19:31:08.json
 │   │   ├── shfmt_json_2025-08-02T19:33:19.json
-│   │   ├── shfmt_report_2025-07-13.txt
-│   │   ├── shfmt_report_2025-07-14.txt
-│   │   ├── shfmt_report_2025-07-16.txt
-│   │   ├── shfmt_report_2025-07-17.txt
-│   │   ├── shfmt_report_2025-07-18.txt
-│   │   ├── shfmt_report_2025-07-22T11:19:58.txt
-│   │   ├── shfmt_report_2025-07-22T12:36:47.txt
-│   │   ├── shfmt_report_2025-07-24T18:16:25.txt
-│   │   ├── shfmt_report_2025-07-25T03:33:33.txt
-│   │   ├── shfmt_report_2025-07-25T11:16:39.txt
-│   │   ├── shfmt_report_2025-07-25T11:19:49.txt
-│   │   ├── shfmt_report_2025-07-25T12:11:22.txt
-│   │   ├── shfmt_report_2025-07-26T11:11:26.txt
-│   │   ├── shfmt_report_2025-07-27T05:55:25.txt
-│   │   ├── shfmt_report_2025-07-27T06:16:07.txt
-│   │   ├── shfmt_report_2025-07-27T06:28:38.txt
-│   │   ├── shfmt_report_2025-07-27T07:16:53.txt
-│   │   ├── shfmt_report_2025-07-27T11:01:53.txt
-│   │   ├── shfmt_report_2025-07-27T11:18:06.txt
-│   │   ├── shfmt_report_2025-07-27T11:39:42.txt
-│   │   ├── shfmt_report_2025-07-28T22:38:06.txt
-│   │   ├── shfmt_report_2025-08-01T08:06:15.txt
-│   │   ├── shfmt_report_2025-08-01T08:34:42.txt
-│   │   ├── shfmt_report_2025-08-01T08:49:17.txt
-│   │   ├── shfmt_report_2025-08-01T09:20:14.txt
-│   │   ├── shfmt_report_2025-08-01T17:08:53.txt
+│   │   ├── shfmt_json_2025-08-03T17:14:03.json
+│   │   ├── shfmt_json_2025-08-03T17:26:33.json
 │   │   ├── shfmt_report_2025-08-02T15:49:21.txt
 │   │   ├── shfmt_report_2025-08-02T15:53:52.txt
 │   │   ├── shfmt_report_2025-08-02T19:31:08.txt
-│   │   └── shfmt_report_2025-08-02T19:33:19.txt
+│   │   ├── shfmt_report_2025-08-02T19:33:19.txt
+│   │   ├── shfmt_report_2025-08-03T17:14:03.txt
+│   │   └── shfmt_report_2025-08-03T17:26:33.txt
 │   └── yamllint
-│       ├── yamllint_colored_2025-08-01T08:06:02.txt
-│       ├── yamllint_colored_2025-08-01T08:34:27.txt
-│       ├── yamllint_colored_2025-08-01T08:46:43.txt
-│       ├── yamllint_colored_2025-08-01T09:17:46.txt
-│       ├── yamllint_colored_2025-08-01T17:06:18.txt
 │       ├── yamllint_colored_2025-08-02T15:45:54.txt
 │       ├── yamllint_colored_2025-08-02T15:48:27.txt
 │       ├── yamllint_colored_2025-08-02T19:27:02.txt
 │       ├── yamllint_colored_2025-08-02T19:27:55.txt
-│       ├── yamllint_config_2025-08-01T08:06:02.txt
-│       ├── yamllint_config_2025-08-01T08:34:27.txt
-│       ├── yamllint_config_2025-08-01T08:46:43.txt
-│       ├── yamllint_config_2025-08-01T09:17:46.txt
-│       ├── yamllint_config_2025-08-01T17:06:18.txt
+│       ├── yamllint_colored_2025-08-03T17:09:43.txt
+│       ├── yamllint_colored_2025-08-03T17:14:27.txt
 │       ├── yamllint_config_2025-08-02T15:45:54.txt
 │       ├── yamllint_config_2025-08-02T15:48:27.txt
 │       ├── yamllint_config_2025-08-02T19:27:02.txt
 │       ├── yamllint_config_2025-08-02T19:27:55.txt
-│       ├── yamllint_json_2025-08-01T08:06:02.json
-│       ├── yamllint_json_2025-08-01T08:34:27.json
-│       ├── yamllint_json_2025-08-01T08:46:43.json
-│       ├── yamllint_json_2025-08-01T09:17:46.json
-│       ├── yamllint_json_2025-08-01T17:06:18.json
+│       ├── yamllint_config_2025-08-03T17:09:43.txt
+│       ├── yamllint_config_2025-08-03T17:14:27.txt
 │       ├── yamllint_json_2025-08-02T15:45:54.json
 │       ├── yamllint_json_2025-08-02T15:48:27.json
 │       ├── yamllint_json_2025-08-02T19:27:02.json
 │       ├── yamllint_json_2025-08-02T19:27:55.json
-│       ├── yamllint_parsable_2025-08-01T08:06:02.txt
-│       ├── yamllint_parsable_2025-08-01T08:34:27.txt
-│       ├── yamllint_parsable_2025-08-01T08:46:43.txt
-│       ├── yamllint_parsable_2025-08-01T09:17:46.txt
-│       ├── yamllint_parsable_2025-08-01T17:06:18.txt
+│       ├── yamllint_json_2025-08-03T17:09:43.json
+│       ├── yamllint_json_2025-08-03T17:14:27.json
 │       ├── yamllint_parsable_2025-08-02T15:45:54.txt
 │       ├── yamllint_parsable_2025-08-02T15:48:27.txt
 │       ├── yamllint_parsable_2025-08-02T19:27:02.txt
 │       ├── yamllint_parsable_2025-08-02T19:27:55.txt
-│       ├── yamllint_report_2025-08-01T08:06:02.txt
-│       ├── yamllint_report_2025-08-01T08:34:27.txt
-│       ├── yamllint_report_2025-08-01T08:46:43.txt
-│       ├── yamllint_report_2025-08-01T09:17:46.txt
-│       ├── yamllint_report_2025-08-01T17:06:18.txt
+│       ├── yamllint_parsable_2025-08-03T17:09:43.txt
+│       ├── yamllint_parsable_2025-08-03T17:14:27.txt
 │       ├── yamllint_report_2025-08-02T15:45:54.txt
 │       ├── yamllint_report_2025-08-02T15:48:27.txt
 │       ├── yamllint_report_2025-08-02T19:27:02.txt
-│       └── yamllint_report_2025-08-02T19:27:55.txt
+│       ├── yamllint_report_2025-08-02T19:27:55.txt
+│       ├── yamllint_report_2025-08-03T17:09:43.txt
+│       └── yamllint_report_2025-08-03T17:14:27.txt
 ├── example
 │   ├── 10-base-config.rules
 │   ├── 10-no-audit.rules
@@ -550,13 +451,11 @@
 ├── humans.txt
 ├── LICENSE
 ├── LIESMICH.md
-├── LIESMICH.md.sha3-512
 ├── mega-linter.yml
 ├── ndaal
 │   └── audit_best_practices.rules
 ├── proxy.config.json
 ├── README.md
-├── README.md.sha3-512
 ├── renovate.json
 ├── renovate.json.license
 ├── res
@@ -571,22 +470,15 @@
 ├── sbom_syft-text.txt
 ├── sbom.json
 ├── scorecard.md
-├── scorecard.md.sha3-512
 ├── SECURITY.md
-├── SECURITY.md.sha3-512
 ├── SECURITY.rst
-├── SECURITY.rst.sha3-512
 ├── security.txt
 ├── structure.txt
 ├── test
 ├── tools
 │   ├── ansible
-│   │   ├── ansible-lint_scan_result_2025-08-02T19:39:49.json
-│   │   ├── ansible-lint_scan_result_2025-08-02T19:39:49.sarif
-│   │   ├── ansible-lint_scan_result_2025-08-02T19:39:49.txt
-│   │   ├── ansible-lint_scan_result_2025-08-02T19:42:08.json
-│   │   ├── ansible-lint_scan_result_2025-08-02T19:42:08.sarif
-│   │   ├── ansible-lint_scan_result_2025-08-02T19:42:08.txt
+│   │   ├── ansible-lint_scan_result_2025-08-03T17:27:00.json
+│   │   ├── ansible-lint_scan_result_2025-08-03T17:27:00.txt
 │   │   ├── graphs
 │   │   ├── inventory
 │   │   ├── playbooks
@@ -598,7 +490,6 @@
 │   │   │       ├── handlers
 │   │   │       │   └── main.yml
 │   │   │       ├── LIESMICH.md
-│   │   │       ├── LIESMICH.md.sha3-512
 │   │   │       ├── meta
 │   │   │       │   └── main.yml
 │   │   │       ├── molecule
@@ -611,7 +502,6 @@
 │   │   │       │       │   └── test_default.py
 │   │   │       │       └── verify.yml
 │   │   │       ├── README.md
-│   │   │       ├── README.md.sha3-512
 │   │   │       ├── tasks
 │   │   │       │   ├── assert.yml
 │   │   │       │   ├── Debian.yml
@@ -628,14 +518,10 @@
 │   │   └── structure_ansible.txt
 │   ├── checkin_auditd.sh
 │   ├── checkin_auditd.sh.backup
-│   ├── checkin_auditd.sh.sha3-512
 │   ├── git_config.sh
 │   ├── git_config.sh.backup
-│   ├── git_config.sh.sha3-512
 │   ├── git_credential.sh
-│   ├── git_credential.sh.backup
-│   └── git_credential.sh.sha3-512
-├── Vulnerability_Disclosure_Policy.md
-└── Vulnerability_Disclosure_Policy.md.sha3-512
+│   └── git_credential.sh.backup
+└── Vulnerability_Disclosure_Policy.md
 
-166 directories, 473 files
+170 directories, 355 files

@@ -1,0 +1,36 @@
+Info: === Grype Scan Results ===
+
+No vulnerabilities found
+
+
+Info: === Trivy Scan Results ===
+
+Info: Updating Trivy database...
+Info: Database updated successfully
+
+Report Summary
+
+┌────────┬──────┬─────────────────┬───────────────────┬─────────┐
+│ Target │ Type │ Vulnerabilities │ Misconfigurations │ Secrets │
+├────────┼──────┼─────────────────┼───────────────────┼─────────┤
+│   -    │  -   │        -        │         -         │    -    │
+└────────┴──────┴─────────────────┴───────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+Info: === OSV-Scanner Scan Results ===
+
+/tmp/sbom_backup_$
+Info: Using existing OSV database
+Scanning dir .
+Starting filesystem walk for root: /
+End status: 13 dirs visited, 76 inodes visited, 0 Extract calls, 227.658737ms elapsed, 227.656ms wall time
+/tmp/sbom_backup_$
+
+Info: --- OSV-Scanner SBOM Scan ---
+Info: Attempting to scan CycloneDX SBOM file...
+Info: CycloneDX SBOM format not supported by this OSV-Scanner version
+
+
