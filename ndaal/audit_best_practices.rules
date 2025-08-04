@@ -257,7 +257,7 @@
 
 #### macOS
 -a always,exit -F arch=b32 -F dir=/var/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F dir=/var/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log 
+-a always,exit -F arch=b64 -F dir=/var/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
 
 ## Indicator Removal
 ### T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
@@ -284,7 +284,6 @@
 -a always,exit -F arch=b32 -F path=/etc/audit/plugins.d/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/etc/audit/plugins.d/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
-
 -a always,exit -F arch=b32 -F dir=/etc/audit/plugins.d/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/etc/audit/plugins.d/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
@@ -306,7 +305,7 @@
 -a always,exit -F arch=b32 -F path=/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F path=/usr/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log 
+-a always,exit -F arch=b32 -F path=/usr/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/usr/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### auditctl
@@ -385,7 +384,7 @@
 ## auditbeat
 ### https://www.elastic.co/guide/en/beats/auditbeat/index.html
 -a always,exit -F arch=b32 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log 
+-a always,exit -F arch=b64 -F path=/etc/beat/auditbeat.yml -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F dir=/etc/beat/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/etc/beat/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
@@ -1321,7 +1320,7 @@
 -a never,exit -F arch=b32 -F dir=/var/lock/lvm/ -F key=locklvm
 -a never,exit -F arch=b64 -F dir=/var/lock/lvm/ -F key=locklvm
 
-## Filebeat 
+## Filebeat
 ### https://www.elastic.co/guide/en/beats/filebeat/current/directory-layout.html
 
 -a never,exit -F arch=b32 -F dir=/opt/filebeat/ -F perm=wa -F key=filebeat
@@ -1341,7 +1340,7 @@
 -a always,exit -F arch=b32 -F dir=/usr/local/var/homebrew/linked/filebeat-full/ -F perm=x -F key=filebeat
 -a always,exit -F arch=b64 -F dir=/usr/local/var/homebrew/linked/filebeat-full/ -F perm=x -F key=filebeat
 
--a always,exit -F arch=b32 -F dir=/usr/local/var/homebrew/linked/filebeat-full/bin/ -F perm=x -F key=filebeat 
+-a always,exit -F arch=b32 -F dir=/usr/local/var/homebrew/linked/filebeat-full/bin/ -F perm=x -F key=filebeat
 -a always,exit -F arch=b64 -F dir=/usr/local/var/homebrew/linked/filebeat-full/bin/ -F perm=x -F key=filebeat
 
 -a always,exit -F arch=b32 -F dir=/usr/local/etc/filebeat/ -F perm=wa -F key=filebeat
@@ -1683,7 +1682,7 @@
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_usergroup_modification_opasswd
 ### -w /etc/security/opasswd -p wa -F key=audit_rules_usergroup_modification
 -a always,exit -F arch=b32 -F path=/etc/security/opasswd -F perm=wa -F key=T1087_Account_Discovery
--a always,exit -F arch=b64 -F path=/etc/security/opasswd -F perm=wa -F key=T1087_Account_Discovery 
+-a always,exit -F arch=b64 -F path=/etc/security/opasswd -F perm=wa -F key=T1087_Account_Discovery
 
 ### nologin
 -a always,exit -F arch=b32 -F path=/sbin/nologin -F perm=x -F key=T1087_Account_Discovery
@@ -1928,10 +1927,10 @@
 -a always,exit -F arch=b64 -F path=/etc/inittab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
 -a always,exit -F arch=b32 -F dir=/etc/init.d/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/init.d/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron 
+-a always,exit -F arch=b64 -F dir=/etc/init.d/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
 -a always,exit -F arch=b32 -F dir=/etc/init/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/init/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron 
+-a always,exit -F arch=b64 -F dir=/etc/init/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
 ## Library search paths
 ### https://www.man7.org/linux/man-pages/man8/ld.so.8.html
@@ -1942,7 +1941,7 @@
 -a always,exit -F arch=b64 -F path=/etc/ld.so.conf -F perm=wa -F key=T1055_Process_Injection
 
 -a always,exit -F arch=b32 -F dir=/etc/ld.so.conf.d/ -F perm=wa -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F dir=/etc/ld.so.conf.d/ -F perm=wa -F key=T1055_Process_Injection 
+-a always,exit -F arch=b64 -F dir=/etc/ld.so.conf.d/ -F perm=wa -F key=T1055_Process_Injection
 
 -a always,exit -F arch=b32 -F path=/etc/ld.so.conf.d/libc.conf -F perm=wa -F key=T1055_Process_Injection
 -a always,exit -F arch=b64 -F path=/etc/ld.so.conf.d/libc.conf -F perm=wa -F key=T1055_Process_Injection
@@ -2452,11 +2451,11 @@
 -a always,exit -F path=/usr/libexec/kde4/kdesud -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### setfiles
--a always,exit -F arch=b32 -F path=/usr/bin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-F T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/bin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-F T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/bin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/sbin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-F T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/sbin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-F T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/sbin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
 
 ### spice-gtk
 -a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
@@ -2628,7 +2627,7 @@
 -a always,exit -F arch=b32 -S getdents -S getdents -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
 -a always,exit -F arch=b64 -S getdents -S getdents -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
 
--a always,exit -F arch=b32 -S getdents -S getdents64 -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST 
+-a always,exit -F arch=b32 -S getdents -S getdents64 -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
 -a always,exit -F arch=b64 -S getdents -S getdents64 -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
 
 # Special Rules
@@ -4269,14 +4268,14 @@
 #-a always,exit -F arch=b32 -F euid=0 -S execve -F key=rootcmd
 #-a always,exit -F arch=b64 -F euid=0 -S execve -F key=rootcmd
 #-a always,exit -F arch=b32 -F euid=0 -F auid>=500 -F auid!=-1 -S execve -F key=T1169_Sudo
-#-a always,exit -F arch=b64 -F euid=0 -F auid>=500 -F auid!=-1 -S execve -F key=T1169_Sudo
+#-a always,exit -F arch=b64 -F euid=0 -F auid>=500 -F auid!=Memory_Process_creation-1 -S execve -F key=T1169_Sudo
 
 -a always,exit -F arch=b32 -F euid=0 -S execve -F key=T1169_Sudo
 -a always,exit -F arch=b64 -F euid=0 -S execve -F key=T1169_Sudo
 
 ## Monitoring changes to system and network configurations
--a always,exit -F arch=b64 -S setsockopt,setsockcreate -k network_changes 
--a always,exit -F arch=b32 -S setsockopt,setsockcreate -k network_changes
+-a always,exit -F arch=b64 -S setsockopt,socket -k network_changes 
+-a always,exit -F arch=b32 -S setsockopt,socket -k network_changes
 
 ## in memory file execution
 -a always,exit -F arch=b32 -F auid>=500 -F auid!=-1 -S execveat -k Memory_Process_creation
@@ -4395,7 +4394,7 @@
 -a always,exit -F arch=b64 -F path=/usr/bin/atop -F perm=x -F key=T1057_Process_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/atop -F perm=x -F key=T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/sbin/atop -F perm=x -F key=T1057_Process_Discovery 
+-a always,exit -F arch=b64 -F path=/usr/sbin/atop -F perm=x -F key=T1057_Process_Discovery
 
 ### htop
 #### T1057_Process_Discovery
@@ -4411,10 +4410,10 @@
 #### T1057_Process_Discovery
 #### https://github.com/soarpenguin/iftop
 -a always,exit -F arch=b32 -F path=/usr/bin/iftop -F perm=x -F key=T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/bin/iftop -F perm=x -F key=T1057_Process_Discovery 
+-a always,exit -F arch=b64 -F path=/usr/bin/iftop -F perm=x -F key=T1057_Process_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/iftop -F perm=x -F key=T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/sbin/iftop -F perm=x -F key=T1057_Process_Discovery 
+-a always,exit -F arch=b64 -F path=/usr/sbin/iftop -F perm=x -F key=T1057_Process_Discovery
 
 ### lsof
 #### T1057_Process_Discovery
@@ -4435,7 +4434,7 @@
 
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/pgrep -F perm=x -F key=T1057_Process_Discovery
--a always,exit -F arch=b64 -F path=/usr/local/bin/pgrep -F perm=x -F key=T1057_Process_Discovery 
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pgrep -F perm=x -F key=T1057_Process_Discovery
 
 ### pidof
 #### T1057_Process_Discovery
@@ -6399,7 +6398,7 @@
 ## https://www.ibm.com/docs/en/spectrum-protect/8.1.9?topic=steps-linux-configuring-server-client-communications-unix-systems
 ## https://www.ibm.com/support/pages/troubleshoot-issues-ibm-spectrum-protect-environment-using-servermon-component
 -a always,exit -F arch=b32 -F dir=/opt/tivoli/ -F perm=wa -F key=IBM_Spectrum_Protect
--a always,exit -F arch=b64 -F dir=/opt/tivoli/ -F perm=wa -F key=IBM_Spectrum_Protect 
+-a always,exit -F arch=b64 -F dir=/opt/tivoli/ -F perm=wa -F key=IBM_Spectrum_Protect
 
 # osquery
 ## https://github.com/osquery/osquery
@@ -6441,48 +6440,48 @@
 
 # git
 -a always,exit -F arch=b32 -F path=/usr/bin/git -F perm=x -F key=git
--a always,exit -F arch=b64 -F path=/usr/bin/git -F perm=x -F key=git 
+-a always,exit -F arch=b64 -F path=/usr/bin/git -F perm=x -F key=git
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/git -F perm=x -F key=git
--a always,exit -F arch=b64 -F path=/usr/sbin/git -F perm=x -F key=git 
+-a always,exit -F arch=b64 -F path=/usr/sbin/git -F perm=x -F key=git
 
 ## macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/git -F perm=x -F key=git
--a always,exit -F arch=b64 -F path=/usr/local/bin/git -F perm=x -F key=git 
+-a always,exit -F arch=b64 -F path=/usr/local/bin/git -F perm=x -F key=git
 
 # Jenkins
 ## https://www.jenkins.io/
 ## https://www.jenkins.io/blog/2022/03/25/systemd-migration/
 -a always,exit -F arch=b32 -F path=/etc/default/jenkins -F perm=wa -F key=jenkins
--a always,exit -F arch=b64 -F path=/etc/default/jenkins -F perm=wa -F key=jenkins 
+-a always,exit -F arch=b64 -F path=/etc/default/jenkins -F perm=wa -F key=jenkins
 
 -a always,exit -F arch=b32 -F path=/etc/systemd/system/jenkins.service.d/override.conf -F perm=wa -F key=jenkins
--a always,exit -F arch=b64 -F path=/etc/systemd/system/jenkins.service.d/override.conf -F perm=wa -F key=jenkins 
+-a always,exit -F arch=b64 -F path=/etc/systemd/system/jenkins.service.d/override.conf -F perm=wa -F key=jenkins
 
 -a always,exit -F arch=b32 -F path=/lib/systemd/system/jenkins.service -F perm=wa -F key=jenkins
--a always,exit -F arch=b64 -F path=/lib/systemd/system/jenkins.service -F perm=wa -F key=jenkins 
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/jenkins.service -F perm=wa -F key=jenkins
 
 -a always,exit -F arch=b32 -F path=/usr/bin/java -F perm=x -F key=jenkins
--a always,exit -F arch=b64 -F path=/usr/bin/java -F perm=x -F key=jenkins 
+-a always,exit -F arch=b64 -F path=/usr/bin/java -F perm=x -F key=jenkins
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/java -F perm=x -F key=jenkins
--a always,exit -F arch=b64 -F path=/usr/sbin/java -F perm=x -F key=jenkins 
+-a always,exit -F arch=b64 -F path=/usr/sbin/java -F perm=x -F key=jenkins
 
 ### Red Hat, openSUSE specific
 -a always,exit -F arch=b32 -F path=/etc/sysconfig/jenkins -F perm=wa -F key=jenkins
--a always,exit -F arch=b64 -F path=/etc/sysconfig/jenkins -F perm=wa -F key=jenkins 
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/jenkins -F perm=wa -F key=jenkins
 
 -a always,exit -F arch=b32 -F path=/usr/lib/systemd/system/jenkins.service -F perm=wa -F key=jenkins
--a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/jenkins.service -F perm=wa -F key=jenkins 
+-a always,exit -F arch=b64 -F path=/usr/lib/systemd/system/jenkins.service -F perm=wa -F key=jenkins
 
 -a always,exit -F arch=b32 -F path=/opt/jenkins/config/jenkins.yaml -F perm=wa -F key=jenkins
--a always,exit -F arch=b64 -F path=/opt/jenkins/config/jenkins.yaml -F perm=wa -F key=jenkins 
+-a always,exit -F arch=b64 -F path=/opt/jenkins/config/jenkins.yaml -F perm=wa -F key=jenkins
 
 -a always,exit -F arch=b32 -F path=/opt/jenkins/home/secrets/hudson.util.Secret -F perm=wa -F key=jenkins
--a always,exit -F arch=b64 -F path=/opt/jenkins/home/secrets/hudson.util.Secret -F perm=wa -F key=jenkins 
+-a always,exit -F arch=b64 -F path=/opt/jenkins/home/secrets/hudson.util.Secret -F perm=wa -F key=jenkins
 
 -a always,exit -F arch=b32 -F path=/opt/jenkins/home/secrets/master.key -F perm=wa -F key=jenkins
--a always,exit -F arch=b64 -F path=/opt/jenkins/home/secrets/master.key -F perm=wa -F key=jenkins 
+-a always,exit -F arch=b64 -F path=/opt/jenkins/home/secrets/master.key -F perm=wa -F key=jenkins
 
 # initramfs-tools
 -a always,exit -F arch=b32 -F path=/etc/initramfs-tools/initramfs.conf -F perm=wa -F key=initramfs-tools
@@ -6506,7 +6505,7 @@
 # checkmk
 ## https://docs.checkmk.com/latest/en/cmc_files.html
 -a always,exit -F arch=b32 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk
--a always,exit -F arch=b64 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk 
+-a always,exit -F arch=b64 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk
 
 -a always,exit -F arch=b32 -S open,openat,creat -F dir=/omd/sites/ -F perm=w -F key=checkmk
 -a always,exit -F arch=b64 -S open,openat,creat -F dir=/omd/sites/ -F perm=w -F key=checkmk
