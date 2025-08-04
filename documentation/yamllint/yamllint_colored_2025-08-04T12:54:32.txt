@@ -1,0 +1,26 @@
+[4m/Users/cloud/repos/ndaal_public_auditd/tools/ansible/role/install_auditd/tests/test.yml[0m
+  [2m17:14[0m     [31merror[0m    trailing spaces  [2m(trailing-spaces)[0m
+  [2m19:19[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m22:21[0m     [31merror[0m    empty value in block mapping  [2m(empty-values)[0m
+  [2m27:13[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m28:13[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m29:19[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m39:13[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m40:19[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m50:13[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m51:19[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+
+[4m/Users/cloud/repos/ndaal_public_auditd/tools/ansible/role/install_auditd/molecule/default/converge.yml[0m
+  [2m7:13[0m      [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m9:15[0m      [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+
+[4m/Users/cloud/repos/ndaal_public_auditd/mega-linter.yml[0m
+  [2m45:4[0m      [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m45:12[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m45:21[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m45:33[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m45:53[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m47:23[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m59:37[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+  [2m81:38[0m     [31merror[0m    string value is redundantly quoted with any quotes  [2m(quoted-strings)[0m
+

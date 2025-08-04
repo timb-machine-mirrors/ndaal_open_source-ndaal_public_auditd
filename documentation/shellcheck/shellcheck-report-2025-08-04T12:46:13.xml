@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<checkstyle version='4.3'>
+<file name='/Users/cloud/repos/ndaal&#95;public&#95;auditd/tools/git&#95;credential.sh' >
+</file>
+<file name='/Users/cloud/repos/ndaal&#95;public&#95;auditd/tools/git&#95;config.sh' >
+</file>
+<file name='/Users/cloud/repos/ndaal&#95;public&#95;auditd/tools/checkin&#95;auditd.sh' >
+<error line='26' column='5' severity='info' message='Command appears to be unreachable. Check usage &#40;or ignore if invoked indirectly&#41;.' source='ShellCheck.SC2317' />
+<error line='30' column='10' severity='info' message='Consider invoking this command separately to avoid masking its return value &#40;or use &#39;&#124;&#124; true&#39; to ignore&#41;.' source='ShellCheck.SC2312' />
+<error line='33' column='12' severity='info' message='Consider invoking this command separately to avoid masking its return value &#40;or use &#39;&#124;&#124; true&#39; to ignore&#41;.' source='ShellCheck.SC2312' />
+<error line='37' column='41' severity='info' message='Consider invoking this command separately to avoid masking its return value &#40;or use &#39;&#124;&#124; true&#39; to ignore&#41;.' source='ShellCheck.SC2312' />
+<error line='54' column='10' severity='warning' message='VERSION appears unused. Verify use &#40;or export if used externally&#41;.' source='ShellCheck.SC2034' />
+<error line='63' column='10' severity='warning' message='SCRIPT&#95;PATH&#95;WITH&#95;NAME appears unused. Verify use &#40;or export if used externally&#41;.' source='ShellCheck.SC2034' />
+<error line='66' column='8' severity='info' message='Don&#39;t use variables in the printf format string. Use printf &#39;..&#37;s..&#39; &#34;&#36;foo&#34;.' source='ShellCheck.SC2059' />
+</file>
+<file name='/Users/cloud/repos/ndaal&#95;public&#95;auditd/checkin&#95;git.sh' >
+<error line='108' column='1' severity='error' message='Couldn&#39;t parse this shellcheck directive. Fix to allow more checks.' source='ShellCheck.SC1073' />
+<error line='108' column='32' severity='error' message=' Fix any mentioned problems and try again.' source='ShellCheck.SC1072' />
+</file>
+</checkstyle>

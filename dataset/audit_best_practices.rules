@@ -171,8 +171,8 @@
 #-a never,user -F subj_type=crond_t
 
 ## https://chrony-project.org/
--a always,exit -F arch=b32 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
 ### This prevents chrony from overwhelming the logs
 -a never,exit -F arch=x86_64 -S adjtimex -F auid=-1 -F uid=chrony -F subj_type=chronyd_t
@@ -1517,114 +1517,114 @@
 
 ## Cron configuration & scheduled jobs
 ### https://www.man7.org/linux/man-pages/man8/cron.8.html
--a always,exit -F arch=b32 -F path=/var/spool/atspool -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/var/spool/atspool -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/var/spool/atspool -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/var/spool/atspool -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F path=/etc/cron.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/cron.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/cron.allow -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/cron.allow -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F path=/etc/cron.deny -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/cron.deny -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/cron.deny -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/cron.deny -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/cron.d/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/cron.d/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/cron.d/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/cron.d/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/cron.daily/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/cron.daily/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/cron.daily/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/cron.daily/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/cron.hourly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/cron.hourly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/cron.hourly/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/cron.hourly/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/cron.weekly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/cron.weekly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/cron.weekly/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/cron.weekly/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/cron.monthly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/cron.monthly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/cron.monthly/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/cron.monthly/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F path=/var/spool/cron/root -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/var/spool/cron/root -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/var/spool/cron/root -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/var/spool/cron/root -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/var/spool/cron/crontabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/var/spool/cron/crontabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/var/spool/cron/crontabs/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/var/spool/cron/crontabs/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F path=/etc/at.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/at.allow -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/at.allow -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/at.allow -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F path=/etc/at.deny -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/at.deny -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/at.deny -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/at.deny -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/var/spool/at/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/var/spool/at/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/var/spool/at/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/var/spool/at/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F path=/etc/anacrontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/anacrontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/anacrontab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/anacrontab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
 ### macOS
--a always,exit -F arch=b32 -F dir=/var/at/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/var/at/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/var/at/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/var/at/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/private/var/at/tabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/private/var/at/tabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/private/var/at/tabs/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/private/var/at/tabs/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/System/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/System/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/System/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/System/Library/StartupItems/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/System/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/System/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/System/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/System/Library/LaunchAgents/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/usr/lib/cron/jobs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/usr/lib/cron/jobs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/usr/lib/cron/jobs/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/usr/lib/cron/jobs/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/usr/lib/cron/tabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/usr/lib/cron/tabs/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/usr/lib/cron/tabs/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/usr/lib/cron/tabs/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F path=/etc/periodic.conf -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/periodic.conf -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/periodic.conf -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/periodic.conf -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F path=/etc/periodic.conf.local -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/periodic.conf.local -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/periodic.conf.local -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/periodic.conf.local -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/daily.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/daily.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/daily.local/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/daily.local/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/weekly.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/weekly.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/weekly.local/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/weekly.local/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/monthly.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/monthly.local/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/monthly.local/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/monthly.local/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/periodic/daily/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/periodic/daily/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/periodic/daily/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/periodic/daily/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/periodic/weekly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/periodic/weekly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/periodic/weekly/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/periodic/weekly/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/etc/periodic/monthly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/etc/periodic/monthly/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/etc/periodic/monthly/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/etc/periodic/monthly/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/usr/local/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/usr/local/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/usr/local/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/usr/local/etc/periodic/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F path=/etc/crontab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
--a always,exit -F arch=b32 -F dir=/System/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
--a always,exit -F arch=b64 -F dir=/System/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled Task_Job_Cron
+-a always,exit -F arch=b32 -F dir=/System/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b64 -F dir=/System/Library/LaunchDaemons/ -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
 ## systemd.timer
 ### https://www.man7.org/linux/man-pages/man5/systemd.timer.5.html
@@ -2121,10 +2121,10 @@
 -a always,exit -F arch=b64 -F path=/etc/apparmor/parser.conf -F perm=wa -F key=T1055_Process_Injection
 
 -a always,exit -F arch=b32 -F dir=/etc/apparmor/ -F perm=wa -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F dir=/etc/apparmor/ -F perm=wa -F T1055_Process_Injection
+-a always,exit -F arch=b64 -F dir=/etc/apparmor/ -F perm=wa -F key=T1055_Process_Injection
 
 -a always,exit -F arch=b32 -F dir=/etc/apparmor.d/ -F perm=wa -F key=T1055_Process_Injection
--a always,exit -F arch=b64 -F dir=/etc/apparmor.d/ -F perm=wa -F T1055_Process_Injection
+-a always,exit -F arch=b64 -F dir=/etc/apparmor.d/ -F perm=wa -F key=T1055_Process_Injection
 
 ### aa-enabled
 -a always,exit -F arch=b32 -F path=/usr/bin/aa-enabled -F perm=x -F key=T1055_Process_Injection
