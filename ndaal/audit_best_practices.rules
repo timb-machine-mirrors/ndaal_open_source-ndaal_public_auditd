@@ -4279,8 +4279,8 @@
 -a always,exit -F arch=b32 -S setsockopt,setsockcreate -k network_changes
 
 ## in memory file execution
--a always,exit -F arch=b64 -F auid>=500 -F auid!=-1 -S execveat -k Memory-Process-creation
--a always,exit -F arch=b64 -F auid>=500 -F auid!=-1 -S execveat -k Memory-Process-creation
+-a always,exit -F arch=b32 -F auid>=500 -F auid!=-1 -S execveat -k Memory_Process_creation
+-a always,exit -F arch=b64 -F auid>=500 -F auid!=-1 -S execveat -k Memory_Process_creation
 
 ## File Deletion Events by User
 ### T1070.004_Indicator_Removal_File_Deletion
