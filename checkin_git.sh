@@ -194,7 +194,7 @@ printf "Info: Current QUIET_MODE: %s\n" "${QUIET_MODE}"
 LOG_FILE=""
 printf "Info: Current LOG_FILE: %s\n" "${LOG_FILE}"
 
-VERSION="0.7.150"
+VERSION="0.7.152"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -7747,90 +7747,90 @@ Function_Remove_Unwished_Files() {
 	printf "%s\n\n" "Info: Always ensure you have backups before performing any mass deletion of files."
 
 	printf "%s\n" "Info: remove .DS_Store (macOS desktop services store)"
-	find "." -name ".DS_Store" -exec rm -rf {} \; || true
+	find "." -name ".DS_Store" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove thumbs.db and Thumbs.db (Windows thumbnail cache)"
-	find "." -name "thumbs.db" -exec rm -rf {} \; || true
-	find "." -name "Thumbs.db" -exec rm -rf {} \; || true
+	find "." -name "thumbs.db" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+	find "." -name "Thumbs.db" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .crdownload (Chrome download temp files)"
-	find "." -name ".crdownload" -exec rm -rf {} \; || true
+	find "." -name ".crdownload" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .download (Generic download temp files)"
-	find "." -name ".download" -exec rm -rf {} \; || true
+	find "." -name ".download" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .partial (Firefox/Mozilla partial download files)"
-	find "." -name ".partial" -exec rm -rf {} \; || true
+	find "." -name ".partial" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .cache (Generic cache files)"
-	find "." -name ".cache" -exec rm -rf {} \; || true
+	find "." -name ".cache" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .dmp (Memory dump files)"
-	find "." -name ".dmp" -exec rm -rf {} \; || true
+	find "." -name ".dmp" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .tmp and .temp (Generic temporary files)"
-	find "." -name ".tmp" -exec rm -rf {} \; || true
-	find "." -name ".temp" -exec rm -rf {} \; || true
+	find "." -name ".tmp" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+	find "." -name ".temp" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .bak (Generic backup files)"
-	find "." -name ".bak" -exec rm -rf {} \; || true
+	find "." -name ".bak" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .backup (Generic backup files)"
-	find "." -name ".backup" -exec rm -rf {} \; || true
+	find "." -name ".backup" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .log (Log files, use with caution)"
-	find "." -name ".log" -exec rm -rf {} \; || true
+	find "." -name ".log" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .swp (Vim swap files)"
-	find "." -name "*.swp" -exec rm -rf {} \; || true
+	find "." -name "*.swp" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .old (Old version files)"
-	find "." -name "*.old" -exec rm -rf {} \; || true
+	find "." -name "*.old" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .$$$ (Temporary files used by some programs)"
-	find "." -name "*.$$$" -exec rm -rf {} \; || true
+	find "." -name "*.$$$" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .wbk (Word backup files)"
-	find "." -name "*.wbk" -exec rm -rf {} \; || true
+	find "." -name "*.wbk" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .xlk (Excel backup files)"
-	find "." -name "*.xlk" -exec rm -rf {} \; || true
+	find "." -name "*.xlk" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .~lock (LibreOffice lock files)"
-	find "." -name ".~lock*" -exec rm -rf {} \; || true
+	find "." -name ".~lock*" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .lck (Generic lock files)"
-	find "." -name "*.lck" -exec rm -rf {} \; || true
+	find "." -name "*.lck" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .err (Error log files)"
-	find "." -name "*.err" -exec rm -rf {} \; || true
+	find "." -name "*.err" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .chk (Checkpoint files)"
-	find "." -name "*.chk" -exec rm -rf {} \; || true
+	find "." -name "*.chk" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .sik (Backup files used by some Adobe products)"
-	find "." -name "*.sik" -exec rm -rf {} \; || true
+	find "." -name "*.sik" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .crash (Crash dump files)"
-	find "." -name "*.crash" -exec rm -rf {} \; || true
+	find "." -name "*.crash" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .temp$ (Another variant of temp files)"
-	find "." -name "*.temp$" -exec rm -rf {} \; || true
+	find "." -name "*.temp$" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .bup (Backup files)"
-	find "." -name "*.bup" -exec rm -rf {} \; || true
+	find "." -name "*.bup" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .save (Saved versions of files)"
-	find "." -name "*.save" -exec rm -rf {} \; || true
+	find "." -name "*.save" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .DocumentRevisions-V100 (macOS Files)"
-	find "." -name ".DocumentRevisions-V100" -exec rm -rf {} \; || true
+	find "." -name ".DocumentRevisions-V100" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .fseventsd (macOS Files)"
-	find "." -name ".fseventsd" -exec rm -rf {} \; || true
+	find "." -name ".fseventsd" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .Spotlight-V100 (macOS Files)"
-	find "." -name ".Spotlight-V100" -exec rm -rf {} \; || true
+	find "." -name ".Spotlight-V100" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .Trashes (macOS Files)"
-	find "." -name ".Trashes" -exec rm -rf {} \; || true
+	find "." -name ".Trashes" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .DocumentRevisions-V100 (macOS Files)"
-	find "." -name ".DocumentRevisions-V100" -exec rm -rf {} \; || true
+	find "." -name ".DocumentRevisions-V100" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .TemporaryItems (macOS Files)"
-	find "." -name ".TemporaryItems" -exec rm -rf {} \; || true
+	find "." -name ".TemporaryItems" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .VolumeIcon.icns (macOS Files)"
-	find "." -name ".VolumeIcon.icns" -exec rm -rf {} \; || true
+	find "." -name ".VolumeIcon.icns" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .com.apple.timemachine.donotpresent (macOS Files)"
-	find "." -name ".com.apple.timemachine.donotpresent" -exec rm -rf {} \; || true
+	find "." -name ".com.apple.timemachine.donotpresent" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .AppleDouble (macOS Files)"
-	find "." -name ".AppleDouble" -exec rm -rf {} \; || true
+	find "." -name ".AppleDouble" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .LSOverride (macOS Files)"
-	find "." -name ".LSOverride" -exec rm -rf {} \; || true
+	find "." -name ".LSOverride" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove ._ (macOS Files)"
-	find "." -name "._" -exec rm -rf {} \; || true
-	find . -name ".TemporaryItems" -exec rm -rf {} \; || true
+	find "." -name "._" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
+	find . -name ".TemporaryItems" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .VolumeIcon.icns (macOS Files)"
-	find "." -name ".VolumeIcon.icns" -exec rm -rf {} \; || true
+	find "." -name ".VolumeIcon.icns" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .com.apple.timemachine.donotpresent (macOS Files)"
-	find "." -name ".com.apple.timemachine.donotpresent" -exec rm -rf {} \; || true
+	find "." -name ".com.apple.timemachine.donotpresent" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .AppleDouble (macOS Files)"
-	find "." -name ".AppleDouble" -exec rm -rf {} \; || true
+	find "." -name ".AppleDouble" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove .LSOverride (macOS Files)"
-	find "." -name ".LSOverride" -exec rm -rf {} \; || true
+	find "." -name ".LSOverride" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 	printf "%s\n" "Info: remove ._ (macOS Files)"
-	find "." -name "._" -exec rm -rf {} \; || true
+	find "." -name "._" -type f -print0 | xargs -0 rm -f 2>/dev/null || true
 
 	printf "\nInfo: Removal process completed. Please review any error messages carefully.\n"
 
