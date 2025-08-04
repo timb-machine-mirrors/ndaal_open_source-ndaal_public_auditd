@@ -26,7 +26,7 @@ Info: === OSV-Scanner Scan Results ===
 Info: Using existing OSV database
 Scanning dir .
 Starting filesystem walk for root: /
-End status: 13 dirs visited, 90 inodes visited, 0 Extract calls, 10.280398ms elapsed, 10.281ms wall time
+End status: 13 dirs visited, 91 inodes visited, 0 Extract calls, 10.754478ms elapsed, 10.756ms wall time
 /tmp/sbom_backup_$
 
 Info: --- OSV-Scanner SBOM Scan ---

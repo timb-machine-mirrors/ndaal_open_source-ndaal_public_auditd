@@ -2444,8 +2444,8 @@
 -a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -F perm=wa -F key=freedesktop
 
 ### vte-2.91
--a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### kde4
 -a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
@@ -2459,47 +2459,47 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-F T1078_Valid_Accounts
 
 ### spice-gtk
--a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F path=/usr/sbin/userdel -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/userdel -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72159 - All uses of the su command must be audited.
--a always,exit -F path=/bin/su -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/bin/chgrp -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/su -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chgrp -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72185 - All uses of the pam_timestamp_check command must be audited.
--a always,exit -F path=/sbin/pam_timestamp_check -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pam_timestamp_check -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72151 - All uses of the unix_chkpwd command must be audited.
--a always,exit -F path=/sbin/unix_chkpwd -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/suexec -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/usermod -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/newusers -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/groupdel -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/unix_chkpwd -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/suexec -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/usermod -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/newusers -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/groupdel -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72135 - All uses of the semanage command must be audited.
--a always,exit -F path=/usr/sbin/semanage -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/ccreds_validate -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/semanage -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/ccreds_validate -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72179 - All uses of the ssh-keysign command must be audited.
--a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rlogin -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rlogin -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72169 - All uses of the sudoedit command must be audited.
--a always,exit -F path=/usr/bin/sudoedit -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/at -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rsh -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/kgrantpty -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/crontab -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/sudoedit -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/at -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rsh -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/kgrantpty -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/crontab -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72161 - All uses of the sudo command must be audited.
--a always,exit -F path=/usr/bin/sudo -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rcp -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/passwd -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/sudo -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rcp -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/passwd -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F path=/usr/bin/getfacl -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/setfacl -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chacl -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/getfacl -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/setfacl -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chacl -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F path=/usr/bin/chcon -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/newgrp -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/newrole -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/kpac_dhcp_helper -F auid>=500 -F auid!=-1 -F perm=x-F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chcon -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/newgrp -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/newrole -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/kpac_dhcp_helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72137 - All uses of the setsebool command must be audited.
--a always,exit -F path=/usr/sbin/setsebool -F auid>=500 -F auid!=-1 -F perm=x-F key=V-72137
+-a always,exit -F path=/usr/sbin/setsebool -F auid>=500 -F auid!=-1 -F perm=x -F key=V-72137
 
 ## Media Export Related Events
 ### Ensure auditd Collects Information on Exporting to Media (successful)
@@ -2762,6 +2762,15 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+
 ### netcat
 -a always,exit -F arch=b32 -F path=/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/bin/netcat -F perm=x -F key=T1219_Remote_Access_Tools
@@ -2867,6 +2876,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
+
 ## wlfreerdp
 -a always,exit -F arch=b32 -F path=/usr/bin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
@@ -2874,8 +2886,11 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/sbin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 
--a always,exit -F arch=b32 -F path=/usr/sbin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
--a always,exit -F arch=b64 -F path=/usr/sbin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/local/bin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/wlfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## xfreerdp
 -a always,exit -F arch=b32 -F path=/usr/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
@@ -2883,9 +2898,13 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/sbin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## freerdp-shadow-cli
 -a always,exit -F arch=b32 -F path=/usr/bin/freerdp-shadow-cli -F perm=x -F key=T1219_Remote_Access_Tools
@@ -2905,8 +2924,8 @@
 -a always,exit -F arch=b64 -F path=/usr/local/bin/nmap -F perm=x -F key=T1049_System_Network_Connections_Discovery
 
 ## https://www.trendmicro.com/en_us/research/23/i/earth-lusca-employs-new-linux-backdoor.html
--a always,exit -F arch=b32 -F dir=/dev/ptmx/ -F perm=x -F key=susp_activity_Earth_Lusca
--a always,exit -F arch=b64 -F dir=/dev/ptmx/ -F perm=x -F key=susp_activity_Earth_Lusca
+-a always,exit -F arch=b32 -F path=/dev/ptmx -F perm=wa -F key=susp_activity_Earth_Lusca
+-a always,exit -F arch=b64 -F path=/dev/ptmx -F perm=wa -F key=susp_activity_Earth_Lusca
 
 -a always,exit -F arch=b32 -F dir=/dev/pts/ -F perm=wa -F key=susp_activity_Earth_Lusca
 -a always,exit -F arch=b64 -F dir=/dev/pts/ -F perm=wa -F key=susp_activity_Earth_Lusca
@@ -3381,7 +3400,7 @@
 -a always,exit -F arch=b32 -F path=/etc/csh.cshrc -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 -a always,exit -F arch=b64 -F path=/etc/csh.cshrc -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 
--a always,exit -F arch=b32 -F path=/etc/csh.login -F perm=wa -F keyT1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
+-a always,exit -F arch=b32 -F path=/etc/csh.login -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 -a always,exit -F arch=b64 -F path=/etc/csh.login -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 
 -a always,exit -F arch=b32 -F dir=/etc/fish/ -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
@@ -5383,12 +5402,6 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/ncftpbookmarks -F perm=x -F key=T1133_External_Remote_Services
 -a always,exit -F arch=b64 -F path=/usr/sbin/ncftpbookmarks -F perm=x -F key=T1133_External_Remote_Services
 
--a always,exit -F arch=b32 -F path=/usr/bin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
--a always,exit -F arch=b64 -F path=/usr/bin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
-
--a always,exit -F arch=b32 -F path=/usr/sbin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
--a always,exit -F arch=b64 -F path=/usr/sbin/ncftpbatch -F perm=x -F key=T1133_External_Remote_Services
-
 -a always,exit -F arch=b32 -F path=/usr/bin/ncftpget -F perm=x -F key=T1133_External_Remote_Services
 -a always,exit -F arch=b64 -F path=/usr/bin/ncftpget -F perm=x -F key=T1133_External_Remote_Services
 
@@ -5415,11 +5428,12 @@
 
 ## T1219_Remote_Access_Tools
 ## nc
--a always,exit -F arch=b32 -F path=/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
--a always,exit -F arch=b64 -F path=/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+## duplicates for historical reasons
+#-a always,exit -F arch=b32 -F path=/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+#-a always,exit -F arch=b64 -F path=/bin/nc -F perm=x -F key=T1219_Remote_Access_Tools
 
--a always,exit -F arch=b32 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
--a always,exit -F arch=b64 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+#-a always,exit -F arch=b32 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
+#-a always,exit -F arch=b64 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## ssh
 -a always,exit -F arch=b32 -F path=/usr/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
@@ -5435,6 +5449,13 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+
+#### macOS
+-a always,exit -F arch=b32 -F path=/usr/local/bin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## rdesktop
 -a always,exit -F arch=b32 -F path=/usr/bin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
@@ -7740,12 +7761,12 @@ This rule is more specific than the previous one, as it explicitly filters on th
 ## without argument filtering.
 
 ## msgctl
-# -a entry,always -S ipc -F a0=14 -F key=T1559_Inter-Process_Communication
+# -a always,entry -S ipc -F a0=14 -F key=T1559_Inter-Process_Communication
 ## msgget
-# -a entry,always -S ipc -F a0=13 -F key=T1559_Inter-Process_Communication
+# -a always,entry -S ipc -F a0=13 -F key=T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
--a entry,always -S msgctl -F key=T1559_Inter-Process_Communication
--a entry,always -S msgget -F key=T1559_Inter-Process_Communication
+-a always,entry -S msgctl -F key=T1559_Inter-Process_Communication
+-a always,entry -S msgget -F key=T1559_Inter-Process_Communication
 
 ## Audit system calls related to IPC SYSV message semaphores. In this case, 
 ## the a0 values specify that auditing is added for the 
@@ -7755,18 +7776,18 @@ This rule is more specific than the previous one, as it explicitly filters on th
 ## add the plain system call rules without argument filtering.
 
 ## semctl
-# -a entry,always -S ipc -F a0=3 -F key=T1559_Inter-Process_Communication
+# -a always,entry -S ipc -F a0=3 -F key=T1559_Inter-Process_Communication
 ## semget
-# -a entry,always -S ipc -F a0=2 -F key=T1559_Inter-Process_Communication
+# -a always,entry -S ipc -F a0=2 -F key=T1559_Inter-Process_Communication
 ## semop
-# -a entry,always -S ipc -F a0=1 -F key=T1559_Inter-Process_Communication
+# -a always,entry -S ipc -F a0=1 -F key=T1559_Inter-Process_Communication
 ## semtimedop
-# -a entry,always -S ipc -F a0=4 -F key=T1559_Inter-Process_Communication
+# -a always,entry -S ipc -F a0=4 -F key=T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
--a entry,always -S semctl -F key=T1559_Inter-Process_Communication
--a entry,always -S semget -F key=T1559_Inter-Process_Communication
--a entry,always -S semop -F key=T1559_Inter-Process_Communication
--a entry,always -S semtimedop -F key=T1559_Inter-Process_Communication
+-a always,entry -S semctl -F key=T1559_Inter-Process_Communication
+-a always,entry -S semget -F key=T1559_Inter-Process_Communication
+-a always,entry -S semop -F key=T1559_Inter-Process_Communication
+-a always,entry -S semtimedop -F key=T1559_Inter-Process_Communication
 
 ## Audit system calls related to IPC SYSV shared memory. In this case, the 
 ## a0 values specify that auditing is added for the shmctl and shmget 
@@ -7775,12 +7796,12 @@ This rule is more specific than the previous one, as it explicitly filters on th
 ## two rules and add the plain system call rules without argument filtering.
 
 ## shmctl
-# -a entry,always -S ipc -F a0=24 -F key=T1559_Inter-Process_Communication
+# -a always,entry -S ipc -F a0=24 -F key=T1559_Inter-Process_Communication
 ## shmget
-# -a entry,always -S ipc -F a0=23 -F key=T1559_Inter-Process_Communication
+# -a always,entry -S ipc -F a0=23 -F key=T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
--a entry,always -S shmctl -F key=T1559_Inter-Process_Communication
--a entry,always -S shmget -F key=T1559_Inter-Process_Communication
+-a always,entry -S shmctl -F key=T1559_Inter-Process_Communication
+-a always,entry -S shmget -F key=T1559_Inter-Process_Communication
 
 # dirtypipe
 ## CVE-2022-084
