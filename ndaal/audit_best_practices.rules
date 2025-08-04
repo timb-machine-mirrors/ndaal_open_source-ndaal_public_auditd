@@ -399,14 +399,14 @@
 
 # logrotate
 ## https://github.com/logrotate/logrotate
--a always,exit -F arch=b32 -F path=/etc/logrotate.conf -F perm=wa -F key=T1053_Scheduled Task_Job
--a always,exit -F arch=b64 -F path=/etc/logrotate.conf -F perm=wa -F key=T1053_Scheduled Task_Job
+-a always,exit -F arch=b32 -F path=/etc/logrotate.conf -F perm=wa -F key=T1053_Scheduled_Task_Job
+-a always,exit -F arch=b64 -F path=/etc/logrotate.conf -F perm=wa -F key=T1053_Scheduled_Task_Job
 
--a always,exit -F arch=b32 -F path=/etc/logrotate.d/syslog -F perm=wa -F key=T1053_Scheduled Task_Job
--a always,exit -F arch=b64 -F path=/etc/logrotate.d/syslog -F perm=wa -F key=T1053_Scheduled Task_Job
+-a always,exit -F arch=b32 -F path=/etc/logrotate.d/syslog -F perm=wa -F key=T1053_Scheduled_Task_Job
+-a always,exit -F arch=b64 -F path=/etc/logrotate.d/syslog -F perm=wa -F key=T1053_Scheduled_Task_Job
 
--a always,exit -F arch=b32 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled Task_Job
--a always,exit -F arch=b64 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled Task_Job
+-a always,exit -F arch=b32 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled_Task_Job
+-a always,exit -F arch=b64 -F dir=/etc/logrotate.d/ -F perm=wa -F key=T1053_Scheduled_Task_Job
 
 # journald
 ## https://www.man7.org/linux/man-pages/man5/journald.conf.5.html

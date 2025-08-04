@@ -1,8 +1,9 @@
 .
 ├── _
 ├── ansible.cfg
-├── artifact-0.6.139.tar.gz
-├── artifact-0.6.139.tar.gz.spdx.json
+├── ansible.cfg.sha3-512
+├── artifact-0.7.146.tar.gz
+├── artifact-0.7.146.tar.gz.spdx.json
 ├── artifact-latest.tar.gz -> artifact-0.4.45-20250705-2036-d49202e.tar.gz
 ├── checkin_git_2025-07-22T11:19:58.sh.backup
 ├── checkin_git_2025-07-22T12:36:47.sh.backup
@@ -32,9 +33,13 @@
 ├── checkin_git.sh
 ├── checkin_git.sh_2025-08-03T17:09:38.backup
 ├── checkin_git.sh_2025-08-03T17:14:16.backup
+├── checkin_git.sh_2025-08-04T10:45:13.backup
+├── checkin_git.sh.sha3-512
 ├── CODE_OF_CONDUCT_DE.md
+├── CODE_OF_CONDUCT_DE.md.sha3-512
 ├── CODE_OF_CONDUCT_DE.txt
 ├── CODE_OF_CONDUCT.md
+├── CODE_OF_CONDUCT.md.sha3-512
 ├── CODE_OF_CONDUCT.txt
 ├── content_long_list.txt
 ├── content_summary.txt
@@ -42,10 +47,12 @@
 │   └── audit_best_practices.rules
 ├── dep
 ├── documentation
+│   ├── hadolint
 │   ├── robots.txt
 │   ├── scorecard
 │   │   ├── scorecard.json
-│   │   └── scorecard.md
+│   │   ├── scorecard.md
+│   │   └── scorecard.md.sha3-512
 │   ├── security
 │   │   └── checkov
 │   │       ├── ansible_scan_2025-05-09.json
@@ -320,8 +327,14 @@
 │   │       │   └── results_junitxml.xml
 │   │       ├── ansible_scan_2025-08-03T17:28:46.json
 │   │       │   └── results_json.json
-│   │       └── ansible_scan_2025-08-03T17:28:46.txt
-│   │           └── results_cli.txt
+│   │       ├── ansible_scan_2025-08-03T17:28:46.txt
+│   │       │   └── results_cli.txt
+│   │       ├── ansible_scan_2025-08-04T10:45:39.json
+│   │       │   └── results_json.json
+│   │       ├── ansible_scan_2025-08-04T10:45:39.txt
+│   │       │   └── results_cli.txt
+│   │       └── ansible_scan_2025-08-04T10:45:39.xml
+│   │           └── results_junitxml.xml
 │   ├── shellcheck
 │   │   ├── shellcheck-report-2025-08-02T15:46:53.diff
 │   │   ├── shellcheck-report-2025-08-02T15:46:53.gcc
@@ -358,7 +371,13 @@
 │   │   ├── shellcheck-report-2025-08-03T17:18:00.json
 │   │   ├── shellcheck-report-2025-08-03T17:18:00.tty
 │   │   ├── shellcheck-report-2025-08-03T17:18:00.txt
-│   │   └── shellcheck-report-2025-08-03T17:18:00.xml
+│   │   ├── shellcheck-report-2025-08-03T17:18:00.xml
+│   │   ├── shellcheck-report-2025-08-04T10:45:21.diff
+│   │   ├── shellcheck-report-2025-08-04T10:45:21.gcc
+│   │   ├── shellcheck-report-2025-08-04T10:45:21.json
+│   │   ├── shellcheck-report-2025-08-04T10:45:21.tty
+│   │   ├── shellcheck-report-2025-08-04T10:45:21.txt
+│   │   └── shellcheck-report-2025-08-04T10:45:21.xml
 │   ├── shfmt
 │   │   ├── shfmt_diff_2025-08-02T15:49:21.txt
 │   │   ├── shfmt_diff_2025-08-02T15:53:52.txt
@@ -366,18 +385,21 @@
 │   │   ├── shfmt_diff_2025-08-02T19:33:19.txt
 │   │   ├── shfmt_diff_2025-08-03T17:14:03.txt
 │   │   ├── shfmt_diff_2025-08-03T17:26:33.txt
+│   │   ├── shfmt_diff_2025-08-04T10:45:24.txt
 │   │   ├── shfmt_json_2025-08-02T15:49:21.json
 │   │   ├── shfmt_json_2025-08-02T15:53:52.json
 │   │   ├── shfmt_json_2025-08-02T19:31:08.json
 │   │   ├── shfmt_json_2025-08-02T19:33:19.json
 │   │   ├── shfmt_json_2025-08-03T17:14:03.json
 │   │   ├── shfmt_json_2025-08-03T17:26:33.json
+│   │   ├── shfmt_json_2025-08-04T10:45:24.json
 │   │   ├── shfmt_report_2025-08-02T15:49:21.txt
 │   │   ├── shfmt_report_2025-08-02T15:53:52.txt
 │   │   ├── shfmt_report_2025-08-02T19:31:08.txt
 │   │   ├── shfmt_report_2025-08-02T19:33:19.txt
 │   │   ├── shfmt_report_2025-08-03T17:14:03.txt
-│   │   └── shfmt_report_2025-08-03T17:26:33.txt
+│   │   ├── shfmt_report_2025-08-03T17:26:33.txt
+│   │   └── shfmt_report_2025-08-04T10:45:24.txt
 │   └── yamllint
 │       ├── yamllint_colored_2025-08-02T15:45:54.txt
 │       ├── yamllint_colored_2025-08-02T15:48:27.txt
@@ -385,30 +407,35 @@
 │       ├── yamllint_colored_2025-08-02T19:27:55.txt
 │       ├── yamllint_colored_2025-08-03T17:09:43.txt
 │       ├── yamllint_colored_2025-08-03T17:14:27.txt
+│       ├── yamllint_colored_2025-08-04T10:45:14.txt
 │       ├── yamllint_config_2025-08-02T15:45:54.txt
 │       ├── yamllint_config_2025-08-02T15:48:27.txt
 │       ├── yamllint_config_2025-08-02T19:27:02.txt
 │       ├── yamllint_config_2025-08-02T19:27:55.txt
 │       ├── yamllint_config_2025-08-03T17:09:43.txt
 │       ├── yamllint_config_2025-08-03T17:14:27.txt
+│       ├── yamllint_config_2025-08-04T10:45:14.txt
 │       ├── yamllint_json_2025-08-02T15:45:54.json
 │       ├── yamllint_json_2025-08-02T15:48:27.json
 │       ├── yamllint_json_2025-08-02T19:27:02.json
 │       ├── yamllint_json_2025-08-02T19:27:55.json
 │       ├── yamllint_json_2025-08-03T17:09:43.json
 │       ├── yamllint_json_2025-08-03T17:14:27.json
+│       ├── yamllint_json_2025-08-04T10:45:14.json
 │       ├── yamllint_parsable_2025-08-02T15:45:54.txt
 │       ├── yamllint_parsable_2025-08-02T15:48:27.txt
 │       ├── yamllint_parsable_2025-08-02T19:27:02.txt
 │       ├── yamllint_parsable_2025-08-02T19:27:55.txt
 │       ├── yamllint_parsable_2025-08-03T17:09:43.txt
 │       ├── yamllint_parsable_2025-08-03T17:14:27.txt
+│       ├── yamllint_parsable_2025-08-04T10:45:14.txt
 │       ├── yamllint_report_2025-08-02T15:45:54.txt
 │       ├── yamllint_report_2025-08-02T15:48:27.txt
 │       ├── yamllint_report_2025-08-02T19:27:02.txt
 │       ├── yamllint_report_2025-08-02T19:27:55.txt
 │       ├── yamllint_report_2025-08-03T17:09:43.txt
-│       └── yamllint_report_2025-08-03T17:14:27.txt
+│       ├── yamllint_report_2025-08-03T17:14:27.txt
+│       └── yamllint_report_2025-08-04T10:45:14.txt
 ├── example
 │   ├── 10-base-config.rules
 │   ├── 10-no-audit.rules
@@ -451,17 +478,19 @@
 ├── humans.txt
 ├── LICENSE
 ├── LIESMICH.md
+├── LIESMICH.md.sha3-512
 ├── mega-linter.yml
 ├── ndaal
 │   └── audit_best_practices.rules
 ├── proxy.config.json
 ├── README.md
+├── README.md.sha3-512
 ├── renovate.json
 ├── renovate.json.license
 ├── res
 ├── robots.txt
 ├── sbom_cyclonedx-json.json
-├── sbom_scan_results_2025-08-02.txt
+├── sbom_scan_results_2025-08-03.txt
 ├── sbom_spdx-json_2.2.json
 ├── sbom_spdx-tag-value_2.2.spdx
 ├── sbom_spdx-tag-value_2.3.spdx
@@ -470,15 +499,19 @@
 ├── sbom_syft-text.txt
 ├── sbom.json
 ├── scorecard.md
+├── scorecard.md.sha3-512
 ├── SECURITY.md
+├── SECURITY.md.sha3-512
 ├── SECURITY.rst
+├── SECURITY.rst.sha3-512
 ├── security.txt
 ├── structure.txt
 ├── test
 ├── tools
 │   ├── ansible
-│   │   ├── ansible-lint_scan_result_2025-08-03T17:27:00.json
-│   │   ├── ansible-lint_scan_result_2025-08-03T17:27:00.txt
+│   │   ├── ansible-lint_scan_result_2025-08-04T10:46:08.json
+│   │   ├── ansible-lint_scan_result_2025-08-04T10:46:08.sarif
+│   │   ├── ansible-lint_scan_result_2025-08-04T10:46:08.txt
 │   │   ├── graphs
 │   │   ├── inventory
 │   │   ├── playbooks
@@ -490,6 +523,7 @@
 │   │   │       ├── handlers
 │   │   │       │   └── main.yml
 │   │   │       ├── LIESMICH.md
+│   │   │       ├── LIESMICH.md.sha3-512
 │   │   │       ├── meta
 │   │   │       │   └── main.yml
 │   │   │       ├── molecule
@@ -502,6 +536,7 @@
 │   │   │       │       │   └── test_default.py
 │   │   │       │       └── verify.yml
 │   │   │       ├── README.md
+│   │   │       ├── README.md.sha3-512
 │   │   │       ├── tasks
 │   │   │       │   ├── assert.yml
 │   │   │       │   ├── Debian.yml
@@ -518,10 +553,14 @@
 │   │   └── structure_ansible.txt
 │   ├── checkin_auditd.sh
 │   ├── checkin_auditd.sh.backup
+│   ├── checkin_auditd.sh.sha3-512
 │   ├── git_config.sh
 │   ├── git_config.sh.backup
+│   ├── git_config.sh.sha3-512
 │   ├── git_credential.sh
-│   └── git_credential.sh.backup
-└── Vulnerability_Disclosure_Policy.md
+│   ├── git_credential.sh.backup
+│   └── git_credential.sh.sha3-512
+├── Vulnerability_Disclosure_Policy.md
+└── Vulnerability_Disclosure_Policy.md.sha3-512
 
-170 directories, 355 files
+174 directories, 390 files

@@ -104,7 +104,28 @@
 #
 # Dependencies:
 # Required: git, git-lfs, wget, curl, tokei, tree, shasum, sha512sum, sha3sum
-# Framework-specific: ansible-lint, checkov, hadolint, scorecard, yamllint
+# Framework-specific: ansible-lint, checkov, hadolint, scorecard, yamllint, 
+#                    shellcheck, shfmt
+# Optional: parallel, b2sum, b3sum, k12sum, md5sum, sha1sum, twoxhash,
+#           crc32csum, crc32csum, csum
+#
+# Integrate separate script: create_checksums.sh
+#
+# Optioal: cofiguration file called checki_git.config
+#
+# Key options:
+#
+# -h, --help — show help and exit.
+#
+# -V, --version — display version and exit.
+# 
+# -c, --commit MESSAGE — custom commit message.
+#
+# -v, --verbose — enable verbose (debug) mode.
+#
+# -q, --quiet — suppress all console output.
+#
+# -l, --log FILE — save output to a log file.
 #
 # Enable strict mode
 set -o errexit  # Exit on error
@@ -162,11 +183,18 @@ printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 # Initialize global variables for command line options
 CUSTOM_COMMIT_MESSAGE=""
-VERBOSE_MODE="false"
-QUIET_MODE="false"
-LOG_FILE=""
+printf "Info: Current CUSTOM_COMMIT_MESSAGE: %s\n" "${CUSTOM_COMMIT_MESSAGE}"
 
-VERSION="0.7.146"
+VERBOSE_MODE="false"
+printf "Info: Current VERBOSE_MODE: %s\n" "${VERBOSE_MODE}"
+
+QUIET_MODE="false"
+printf "Info: Current QUIET_MODE: %s\n" "${QUIET_MODE}"
+
+LOG_FILE=""
+printf "Info: Current LOG_FILE: %s\n" "${LOG_FILE}"
+
+VERSION="0.7.150"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -206,6 +234,7 @@ FEATURES:
     • SBOM Generation and Vulnerability Scanning
     • OpenSSF Scorecard Security Assessment
     • Automated Documentation Generation
+    • Optional a configuration file: checkin_git.config	
 
 DEPENDENCIES:
     Required: git, git-lfs, wget, curl, tokei, tree, sha512sum, sha3sum
@@ -645,337 +674,337 @@ printf "Info: Current REMOVE_EXISTING_BACKUP_CHECKIN_GIT_CONFIG: %s\n" "${REMOVE
 
 define_default_configuration_values_for_checkin_git_fall_back() {
 	printf "Info: =========================================================================== %s\n"
-    printf "Info: Current SOURCE_CHECKIN_GIT_CONFIG: %s\n" "${SOURCE_CHECKIN_GIT_CONFIG}"
+	printf "Info: Current SOURCE_CHECKIN_GIT_CONFIG: %s\n" "${SOURCE_CHECKIN_GIT_CONFIG}"
 	printf "Info: Defining default configuration values for checkin git as fall back %s\n\n"
 
-    # License information for creating files
-    DEFAULT_LICENSE="Apache-2.0"
-    readonly DEFAULT_LICENSE
-    printf "Info: Current DEFAULT_LICENSE: %s\n" "${DEFAULT_LICENSE}"
-
-    # License information for creating files
-    DEFAULT_LICENSE_COPYRIGHT_TEXT="2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG, Cologne"
-    readonly DEFAULT_LICENSE_COPYRIGHT_TEXT
-    printf "Info: Current DEFAULT_LICENSE_COPYRIGHT_TEXT: %s\n" "${DEFAULT_LICENSE_COPYRIGHT_TEXT}"
-
-    XARGS_MAX_JOBS=4
-    readonly XARGS_MAX_JOBS
-    printf "Info: Current XARGS_MAX_JOBS: %s\n" "${XARGS_MAX_JOBS}"
-
-    SCAN_RESULTS_FILES_REMOVE=1
-    readonly SCAN_RESULTS_FILES_REMOVE
-    printf "Info: Current SCAN_RESULTS_FILES_REMOVE: %s\n" "${SCAN_RESULTS_FILES_REMOVE}"
-
-    ANSIBLE_ROLES_DIR="${SCRIPT_PATH}/tools/ansible"
-    readonly ANSIBLE_ROLES_DIR
-    printf "Info: Current ANSIBLE_ROLES_DIR: %s\n" "${ANSIBLE_ROLES_DIR}"
-
-    PULUMI_ROLES_DIR="${SCRIPT_PATH}/tools/pulumi"
-    readonly PULUMI_ROLES_DIR
-    printf "Info: Current PULUMI_ROLES_DIR: %s\n" "${PULUMI_ROLES_DIR}"
-
-    TERRAFORM_ROLES_DIR="${SCRIPT_PATH}/tools/terraform"
-    readonly TERRAFORM_ROLES_DIR
-    printf "Info: Current TERRAFORM_ROLES_DIR: %s\n" "${TERRAFORM_ROLES_DIR}"
-
-    OPENTOFU_ROLES_DIR="${SCRIPT_PATH}/tools/opentofu"
-    readonly OPENTOFU_ROLES_DIR
-    printf "Info: Current OPENTOFU_ROLES_DIR: %s\n" "${OPENTOFU_ROLES_DIR}"
-
-    KEEP_EXISTING_GITIGNORE="true"
-    readonly KEEP_EXISTING_GITIGNORE
-    printf "Info: Current KEEP_EXISTING_GITIGNORE: %s\n" "${KEEP_EXISTING_GITIGNORE}"
-
-    REMOVE_EXISTING_GITIGNORE="true"
-    readonly REMOVE_EXISTING_GITIGNORE
-    printf "Info: Current REMOVE_EXISTING_GITIGNORE: %s\n" "${REMOVE_EXISTING_GITIGNORE}"
-
-    USE_ANSIBLE_GITIGNORE="true"
-    readonly USE_ANSIBLE_GITIGNORE
-    printf "Info: Current USE_ANSIBLE_GITIGNORE: %s\n" "${USE_ANSIBLE_GITIGNORE}"
-
-    KEEP_EXISTING_GITATTRIBUTES="true"
-    readonly KEEP_EXISTING_GITATTRIBUTES
-    printf "Info: Current KEEP_EXISTING_GITATTRIBUTES: %s\n" "${KEEP_EXISTING_GITATTRIBUTES}"
-
-    REMOVE_EXISTING_GITATTRIBUTES="true"
-    readonly REMOVE_EXISTING_GITATTRIBUTES
-    printf "Info: Current REMOVE_EXISTING_GITATTRIBUTES: %s\n" "${REMOVE_EXISTING_GITATTRIBUTES}"
-
-    CREATE_GITATTRIBUTES="true"
-    readonly CREATE_GITATTRIBUTES
-    printf "Info: Current CREATE_GITATTRIBUTES: %s\n" "${CREATE_GITATTRIBUTES}"
-
-    USE_GITATTRIBUTES="true"
-    readonly USE_GITATTRIBUTES
-    printf "Info: Current USE_GITATTRIBUTES: %s\n" "${USE_GITATTRIBUTES}"
-
-    REMOVE_PRE_COMMIT_CONFIG_YAML="true"
-    readonly REMOVE_PRE_COMMIT_CONFIG_YAML
-    printf "Info: Current REMOVE_PRE_COMMIT_CONFIG_YAML: %s\n" "${REMOVE_PRE_COMMIT_CONFIG_YAML}"
-
-    CREATE_PRE_COMMIT_CONFIG_YAML="true"
-    readonly CREATE_PRE_COMMIT_CONFIG_YAML
-    printf "Info: Current CREATE_PRE_COMMIT_CONFIG_YAML: %s\n" "${CREATE_PRE_COMMIT_CONFIG_YAML}"
-
-    USE_PRE_COMMIT_CONFIG_YAML="true"
-    readonly USE_PRE_COMMIT_CONFIG_YAML
-    printf "Info: Current USE_PRE_COMMIT_CONFIG_YAML: %s\n" "${USE_PRE_COMMIT_CONFIG_YAML}"
-
-    KEEP_EXISTING_ANSIBLE_CFG="true"
-    readonly KEEP_EXISTING_ANSIBLE_CFG
-    printf "Info: Current KEEP_EXISTING_ANSIBLE_CFG: %s\n" "${KEEP_EXISTING_ANSIBLE_CFG}"
-
-    REMOVE_EXISTING_ANSIBLE_CFG="true"
-    readonly REMOVE_EXISTING_ANSIBLE_CFG
-    printf "Info: Current REMOVE_EXISTING_ANSIBLE_CFG: %s\n" "${REMOVE_EXISTING_ANSIBLE_CFG}"
-
-    USE_ANSIBLE_CFG="true"
-    readonly USE_ANSIBLE_CFG
-    printf "Info: Current USE_ANSIBLE_CFG: %s\n" "${USE_ANSIBLE_CFG}"
-
-    KEEP_EXISTING_ANSIBLE_LINT="true"
-    readonly KEEP_EXISTING_ANSIBLE_LINT
-    printf "Info: Current KEEP_EXISTING_ANSIBLE_LINT: %s\n" "${KEEP_EXISTING_ANSIBLE_LINT}"
-
-    REMOVE_EXISTING_ANSIBLE_LINT="true"
-    readonly REMOVE_EXISTING_ANSIBLE_LINT
-    printf "Info: Current REMOVE_EXISTING_ANSIBLE_LINT: %s\n" "${REMOVE_EXISTING_ANSIBLE_LINT}"
-
-    USE_ANSIBLE_LINT="true"
-    readonly USE_ANSIBLE_LINT
-    printf "Info: Current USE_ANSIBLE_LINT: %s\n" "${USE_ANSIBLE_LINT}"
-
-    USE_TERRAFORM_GITIGNORE="true"
-    readonly USE_TERRAFORM_GITIGNORE
-    printf "Info: Current USE_TERRAFORM_GITIGNORE: %s\n" "${USE_TERRAFORM_GITIGNORE}"
-
-    USE_OPENTOFU_GITIGNORE="true"
-    readonly USE_OPENTOFU_GITIGNORE
-    printf "Info: Current USE_OPENTOFU_GITIGNORE: %s\n" "${USE_OPENTOFU_GITIGNORE}"
-
-    USE_PULUMI_GITIGNORE="true"
-    readonly USE_PULUMI_GITIGNORE
-    printf "Info: Current USE_PULUMI_GITIGNORE: %s\n" "${USE_PULUMI_GITIGNORE}"
-
-    USE_SHELLCHECK="true"
-    readonly USE_SHELLCHECK
-    printf "Info: Current USE_SHELLCHECK: %s\n" "${USE_SHELLCHECK}"
-
-    USE_SHFMT="true"
-    readonly USE_SHFMT
-    printf "Info: Current USE_SHFMT: %s\n" "${USE_SHFMT}"
-
-    INSTALL_GIT_LFS="true"
-    readonly INSTALL_GIT_LFS
-    printf "Info: Current INSTALL_GIT_LFS: %s\n" "${INSTALL_GIT_LFS}"
-
-    ADD_SPDX_LICENSE_HEADER="true"
-    readonly ADD_SPDX_LICENSE_HEADER
-    printf "Info: Current ADD_SPDX_LICENSE_HEADER: %s\n" "${ADD_SPDX_LICENSE_HEADER}"
-
-    SET_KEEP_EMPTY_DIRECTORY="true"
-    readonly SET_KEEP_EMPTY_DIRECTORY
-    printf "Info: Current SET_KEEP_EMPTY_DIRECTORY: %s\n" "${SET_KEEP_EMPTY_DIRECTORY}"
-
-    KEEP_EXISTING_GITLEAKS_TOML="true"
-    readonly KEEP_EXISTING_GITLEAKS_TOML
-    printf "Info: Current KEEP_EXISTING_GITLEAKS_TOML: %s\n" "${KEEP_EXISTING_GITLEAKS_TOML}"
-
-    REMOVE_EXISTING_GITLEAKS_TOML="true"
-    readonly REMOVE_EXISTING_GITLEAKS_TOML
-    printf "Info: Current REMOVE_EXISTING_GITLEAKS_TOML: %s\n" "${REMOVE_EXISTING_GITLEAKS_TOML}"
-
-    CREATE_GITLEAKS_TOML="true"
-    readonly CREATE_GITLEAKS_TOML
-    printf "Info: Current CREATE_GITLEAKS_TOML: %s\n" "${CREATE_GITLEAKS_TOML}"
-
-    CREATE_TOKEI_REPORT="false"
-    readonly CREATE_TOKEI_REPORT
-    printf "Info: Current CREATE_TOKEI_REPORT: %s\n" "${CREATE_TOKEI_REPORT}"
-
-    REMOVE_SHELLCHECKRC="true"
-    readonly REMOVE_SHELLCHECKRC
-    printf "Info: Current REMOVE_SHELLCHECKRC: %s\n" "${REMOVE_SHELLCHECKRC}"
-
-    CREATE_SHELLCHECKRC="true"
-    readonly CREATE_SHELLCHECKRC
-    printf "Info: Current CREATE_SHELLCHECKRC: %s\n" "${CREATE_SHELLCHECKRC}"
-
-    REMOVE_SEMGREPIGNORE="true"
-    readonly REMOVE_SEMGREPIGNORE
-    printf "Info: Current REMOVE_SEMGREPIGNORE: %s\n" "${REMOVE_SEMGREPIGNORE}"
-
-    CREATE_SEMGREPIGNORE="true"
-    readonly CREATE_SEMGREPIGNORE
-    printf "Info: Current CREATE_SEMGREPIGNORE: %s\n" "${CREATE_SEMGREPIGNORE}"
-
-    REMOVE_GITLEAKSIGNORE="true"
-    readonly REMOVE_GITLEAKSIGNORE
-    printf "Info: Current REMOVE_GITLEAKSIGNORE: %s\n" "${REMOVE_GITLEAKSIGNORE}"
-
-    CREATE_GITLEAKSIGNORE="true"
-    readonly CREATE_GITLEAKSIGNORE
-    printf "Info: Current CREATE_GITLEAKSIGNORE: %s\n" "${CREATE_GITLEAKSIGNORE}"
-
-    REMOVE_YAMLLINT="true"
-    readonly REMOVE_YAMLLINT
-    printf "Info: Current REMOVE_YAMLLINT: %s\n" "${REMOVE_YAMLLINT}"
-
-    CREATE_YAMLLINT="true"
-    readonly CREATE_YAMLLINT
-    printf "Info: Current CREATE_YAMLLINT: %s\n" "${CREATE_YAMLLINT}"
-
-    USE_YAMLLINT="true"
-    readonly USE_YAMLLINT
-    printf "Info: Current USE_YAMLLINT: %s\n" "${USE_YAMLLINT}"
-
-    USE_YAMLLINT_STRICT="true"
-    readonly USE_YAMLLINT_STRICT
-    printf "Info: Current USE_YAMLLINT_STRICT: %s\n" "${USE_YAMLLINT_STRICT}"
-
-    REMOVE_TERRAFORMRC="true"
-    readonly REMOVE_TERRAFORMRC
-    printf "Info: Current REMOVE_TERRAFORMRC: %s\n" "${REMOVE_TERRAFORMRC}"
-
-    CREATE_TERRAFORMRC="true"
-    readonly CREATE_TERRAFORMRC
-    printf "Info: Current CREATE_TERRAFORMRC: %s\n" "${CREATE_TERRAFORMRC}"
-
-    REMOVE_TERRAFORM_OVERRIDE="true"
-    readonly REMOVE_TERRAFORM_OVERRIDE
-    printf "Info: Current REMOVE_TERRAFORM_OVERRIDE: %s\n" "${REMOVE_TERRAFORM_OVERRIDE}"
-
-    REMOVE_OPENTOFURC="true"
-    readonly REMOVE_OPENTOFURC
-    printf "Info: Current REMOVE_OPENTOFURC: %s\n" "${REMOVE_OPENTOFURC}"
-
-    CREATE_OPENTOFURC="true"
-    readonly CREATE_OPENTOFURC
-    printf "Info: Current CREATE_OPENTOFURC: %s\n" "${CREATE_OPENTOFURC}"
-
-    REMOVE_OPENTOFU_OVERRIDE="true"
-    readonly REMOVE_OPENTOFU_OVERRIDE
-    printf "Info: Current REMOVE_OPENTOFU_OVERRIDE: %s\n" "${REMOVE_OPENTOFU_OVERRIDE}"
-
-    REMOVE_RENOVATE_JSON="true"
-    readonly REMOVE_RENOVATE_JSON
-    printf "Info: Current REMOVE_RENOVATE_JSON: %s\n" "${REMOVE_RENOVATE_JSON}"
-
-    CREATE_RENOVATE_JSON="true"
-    readonly CREATE_RENOVATE_JSON
-    printf "Info: Current CREATE_RENOVATE_JSON: %s\n" "${CREATE_RENOVATE_JSON}"
-
-    USE_RENOVATE_JSON="true"
-    readonly USE_RENOVATE_JSON
-    printf "Info: Current USE_RENOVATE_JSON: %s\n" "${USE_RENOVATE_JSON}"
-
-    REMOVE_RENOVATE_JSON_LICENSE="true"
-    readonly REMOVE_RENOVATE_JSON_LICENSE
-    printf "Info: Current REMOVE_RENOVATE_JSON_LICENSE: %s\n" "${REMOVE_RENOVATE_JSON_LICENSE}"
-
-    CREATE_RENOVATE_JSON_LICENSE="true"
-    readonly CREATE_RENOVATE_JSON_LICENSE
-    printf "Info: Current CREATE_RENOVATE_JSON_LICENSE: %s\n" "${CREATE_RENOVATE_JSON_LICENSE}"
-
-    USE_RENOVATE_JSON_LICENSE="true"
-    readonly USE_RENOVATE_JSON_LICENSE
-    printf "Info: Current USE_RENOVATE_JSON_LICENSE: %s\n" "${USE_RENOVATE_JSON_LICENSE}"
-
-    REMOVE_PROXY_CONFIG_JSON="true"
-    readonly REMOVE_PROXY_CONFIG_JSON
-    printf "Info: Current REMOVE_PROXY_CONFIG_JSON: %s\n" "${REMOVE_PROXY_CONFIG_JSON}"
-
-    CREATE_PROXY_CONFIG_JSON="true"
-    readonly CREATE_PROXY_CONFIG_JSON
-    printf "Info: Current CREATE_PROXY_CONFIG_JSON: %s\n" "${CREATE_PROXY_CONFIG_JSON}"
-
-    USE_PROXY_CONFIG_JSON="true"
-    readonly USE_PROXY_CONFIG_JSON
-    printf "Info: Current USE_PROXY_CONFIG_JSON: %s\n" "${USE_PROXY_CONFIG_JSON}"
-
-    REMOVE_MEGA_LINTER_YML="true"
-    readonly REMOVE_MEGA_LINTER_YML
-    printf "Info: Current REMOVE_MEGA_LINTER_YML: %s\n" "${REMOVE_MEGA_LINTER_YML}"
-
-    CREATE_MEGA_LINTER_YML="true"
-    readonly CREATE_MEGA_LINTER_YML
-    printf "Info: Current CREATE_MEGA_LINTER_YML: %s\n" "${CREATE_MEGA_LINTER_YML}"
-
-    USE_MEGA_LINTER_YML="true"
-    readonly USE_MEGA_LINTER_YML
-    printf "Info: Current USE_MEGA_LINTER_YML: %s\n" "${USE_MEGA_LINTER_YML}"
-
-    REMOVE_PYLINTRC="true"
-    readonly REMOVE_PYLINTRC
-    printf "Info: Current REMOVE_PYLINTRC: %s\n" "${REMOVE_PYLINTRC}"
-
-    CREATE_PYLINTRC="true"
-    readonly CREATE_PYLINTRC
-    printf "Info: Current CREATE_PYLINTRC: %s\n" "${CREATE_PYLINTRC}"
-
-    USE_PYLINTRC="true"
-    readonly USE_PYLINTRC
-    printf "Info: Current USE_PYLINTRC: %s\n" "${USE_PYLINTRC}"
-
-    DO_GIT_PUSH_VERBOSE_FORCE="false"
-    readonly DO_GIT_PUSH_VERBOSE_FORCE
-    printf "Info: Current DO_GIT_PUSH_VERBOSE_FORCE: %s\n" "${DO_GIT_PUSH_VERBOSE_FORCE}"
-
-    EXECUTE_GIT_SCRIPTS="true"
-    readonly EXECUTE_GIT_SCRIPTS
-    printf "Info: Current EXECUTE_GIT_SCRIPTS: %s\n" "${EXECUTE_GIT_SCRIPTS}"
-
-    # https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work
-    DEFINE_GIT_USER_SIGNINGKEY="0A46826A!"
-    readonly DEFINE_GIT_USER_SIGNINGKEY
-    printf "Info: Current DEFINE_GIT_USER_SIGNINGKEY: %s\n" "${DEFINE_GIT_USER_SIGNINGKEY}"
-
-    USE_GIT_USER_SIGNING="false"
-    #readonly USE_GIT_USER_SIGNING
-    printf "Info: Current USE_GIT_USER_SIGNING: %s\n" "${USE_GIT_USER_SIGNING}"
-
-    REMOVE_WGET_LOG="true"
-    readonly REMOVE_WGET_LOG
-    printf "Info: Current REMOVE_WGET_LOG: %s\n" "${REMOVE_WGET_LOG}"
-
-    EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT="true"
-    readonly EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT
-    printf "Info: Current EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT: %s\n" "${EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT}"
-
-    DIRECTORY_DOCUMENTATION_HADOLINT="${SCRIPT_PATH}/documentation/hadolint"
-    readonly DIRECTORY_DOCUMENTATION_HADOLINT
-    printf "Info: Current DIRECTORY_DOCUMENTATION_HADOLINT: %s\n" "${DIRECTORY_DOCUMENTATION_HADOLINT}"
+	# License information for creating files
+	DEFAULT_LICENSE="Apache-2.0"
+	readonly DEFAULT_LICENSE
+	printf "Info: Current DEFAULT_LICENSE: %s\n" "${DEFAULT_LICENSE}"
+
+	# License information for creating files
+	DEFAULT_LICENSE_COPYRIGHT_TEXT="2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG, Cologne"
+	readonly DEFAULT_LICENSE_COPYRIGHT_TEXT
+	printf "Info: Current DEFAULT_LICENSE_COPYRIGHT_TEXT: %s\n" "${DEFAULT_LICENSE_COPYRIGHT_TEXT}"
+
+	XARGS_MAX_JOBS=4
+	readonly XARGS_MAX_JOBS
+	printf "Info: Current XARGS_MAX_JOBS: %s\n" "${XARGS_MAX_JOBS}"
+
+	SCAN_RESULTS_FILES_REMOVE=1
+	readonly SCAN_RESULTS_FILES_REMOVE
+	printf "Info: Current SCAN_RESULTS_FILES_REMOVE: %s\n" "${SCAN_RESULTS_FILES_REMOVE}"
+
+	ANSIBLE_ROLES_DIR="${SCRIPT_PATH}/tools/ansible"
+	readonly ANSIBLE_ROLES_DIR
+	printf "Info: Current ANSIBLE_ROLES_DIR: %s\n" "${ANSIBLE_ROLES_DIR}"
+
+	PULUMI_ROLES_DIR="${SCRIPT_PATH}/tools/pulumi"
+	readonly PULUMI_ROLES_DIR
+	printf "Info: Current PULUMI_ROLES_DIR: %s\n" "${PULUMI_ROLES_DIR}"
+
+	TERRAFORM_ROLES_DIR="${SCRIPT_PATH}/tools/terraform"
+	readonly TERRAFORM_ROLES_DIR
+	printf "Info: Current TERRAFORM_ROLES_DIR: %s\n" "${TERRAFORM_ROLES_DIR}"
+
+	OPENTOFU_ROLES_DIR="${SCRIPT_PATH}/tools/opentofu"
+	readonly OPENTOFU_ROLES_DIR
+	printf "Info: Current OPENTOFU_ROLES_DIR: %s\n" "${OPENTOFU_ROLES_DIR}"
+
+	KEEP_EXISTING_GITIGNORE="true"
+	readonly KEEP_EXISTING_GITIGNORE
+	printf "Info: Current KEEP_EXISTING_GITIGNORE: %s\n" "${KEEP_EXISTING_GITIGNORE}"
+
+	REMOVE_EXISTING_GITIGNORE="true"
+	readonly REMOVE_EXISTING_GITIGNORE
+	printf "Info: Current REMOVE_EXISTING_GITIGNORE: %s\n" "${REMOVE_EXISTING_GITIGNORE}"
+
+	USE_ANSIBLE_GITIGNORE="true"
+	readonly USE_ANSIBLE_GITIGNORE
+	printf "Info: Current USE_ANSIBLE_GITIGNORE: %s\n" "${USE_ANSIBLE_GITIGNORE}"
+
+	KEEP_EXISTING_GITATTRIBUTES="true"
+	readonly KEEP_EXISTING_GITATTRIBUTES
+	printf "Info: Current KEEP_EXISTING_GITATTRIBUTES: %s\n" "${KEEP_EXISTING_GITATTRIBUTES}"
+
+	REMOVE_EXISTING_GITATTRIBUTES="true"
+	readonly REMOVE_EXISTING_GITATTRIBUTES
+	printf "Info: Current REMOVE_EXISTING_GITATTRIBUTES: %s\n" "${REMOVE_EXISTING_GITATTRIBUTES}"
+
+	CREATE_GITATTRIBUTES="true"
+	readonly CREATE_GITATTRIBUTES
+	printf "Info: Current CREATE_GITATTRIBUTES: %s\n" "${CREATE_GITATTRIBUTES}"
+
+	USE_GITATTRIBUTES="true"
+	readonly USE_GITATTRIBUTES
+	printf "Info: Current USE_GITATTRIBUTES: %s\n" "${USE_GITATTRIBUTES}"
+
+	REMOVE_PRE_COMMIT_CONFIG_YAML="true"
+	readonly REMOVE_PRE_COMMIT_CONFIG_YAML
+	printf "Info: Current REMOVE_PRE_COMMIT_CONFIG_YAML: %s\n" "${REMOVE_PRE_COMMIT_CONFIG_YAML}"
+
+	CREATE_PRE_COMMIT_CONFIG_YAML="true"
+	readonly CREATE_PRE_COMMIT_CONFIG_YAML
+	printf "Info: Current CREATE_PRE_COMMIT_CONFIG_YAML: %s\n" "${CREATE_PRE_COMMIT_CONFIG_YAML}"
+
+	USE_PRE_COMMIT_CONFIG_YAML="true"
+	readonly USE_PRE_COMMIT_CONFIG_YAML
+	printf "Info: Current USE_PRE_COMMIT_CONFIG_YAML: %s\n" "${USE_PRE_COMMIT_CONFIG_YAML}"
+
+	KEEP_EXISTING_ANSIBLE_CFG="true"
+	readonly KEEP_EXISTING_ANSIBLE_CFG
+	printf "Info: Current KEEP_EXISTING_ANSIBLE_CFG: %s\n" "${KEEP_EXISTING_ANSIBLE_CFG}"
+
+	REMOVE_EXISTING_ANSIBLE_CFG="true"
+	readonly REMOVE_EXISTING_ANSIBLE_CFG
+	printf "Info: Current REMOVE_EXISTING_ANSIBLE_CFG: %s\n" "${REMOVE_EXISTING_ANSIBLE_CFG}"
+
+	USE_ANSIBLE_CFG="true"
+	readonly USE_ANSIBLE_CFG
+	printf "Info: Current USE_ANSIBLE_CFG: %s\n" "${USE_ANSIBLE_CFG}"
+
+	KEEP_EXISTING_ANSIBLE_LINT="true"
+	readonly KEEP_EXISTING_ANSIBLE_LINT
+	printf "Info: Current KEEP_EXISTING_ANSIBLE_LINT: %s\n" "${KEEP_EXISTING_ANSIBLE_LINT}"
+
+	REMOVE_EXISTING_ANSIBLE_LINT="true"
+	readonly REMOVE_EXISTING_ANSIBLE_LINT
+	printf "Info: Current REMOVE_EXISTING_ANSIBLE_LINT: %s\n" "${REMOVE_EXISTING_ANSIBLE_LINT}"
+
+	USE_ANSIBLE_LINT="true"
+	readonly USE_ANSIBLE_LINT
+	printf "Info: Current USE_ANSIBLE_LINT: %s\n" "${USE_ANSIBLE_LINT}"
+
+	USE_TERRAFORM_GITIGNORE="true"
+	readonly USE_TERRAFORM_GITIGNORE
+	printf "Info: Current USE_TERRAFORM_GITIGNORE: %s\n" "${USE_TERRAFORM_GITIGNORE}"
+
+	USE_OPENTOFU_GITIGNORE="true"
+	readonly USE_OPENTOFU_GITIGNORE
+	printf "Info: Current USE_OPENTOFU_GITIGNORE: %s\n" "${USE_OPENTOFU_GITIGNORE}"
+
+	USE_PULUMI_GITIGNORE="true"
+	readonly USE_PULUMI_GITIGNORE
+	printf "Info: Current USE_PULUMI_GITIGNORE: %s\n" "${USE_PULUMI_GITIGNORE}"
+
+	USE_SHELLCHECK="true"
+	readonly USE_SHELLCHECK
+	printf "Info: Current USE_SHELLCHECK: %s\n" "${USE_SHELLCHECK}"
+
+	USE_SHFMT="true"
+	readonly USE_SHFMT
+	printf "Info: Current USE_SHFMT: %s\n" "${USE_SHFMT}"
+
+	INSTALL_GIT_LFS="true"
+	readonly INSTALL_GIT_LFS
+	printf "Info: Current INSTALL_GIT_LFS: %s\n" "${INSTALL_GIT_LFS}"
+
+	ADD_SPDX_LICENSE_HEADER="true"
+	readonly ADD_SPDX_LICENSE_HEADER
+	printf "Info: Current ADD_SPDX_LICENSE_HEADER: %s\n" "${ADD_SPDX_LICENSE_HEADER}"
+
+	SET_KEEP_EMPTY_DIRECTORY="true"
+	readonly SET_KEEP_EMPTY_DIRECTORY
+	printf "Info: Current SET_KEEP_EMPTY_DIRECTORY: %s\n" "${SET_KEEP_EMPTY_DIRECTORY}"
+
+	KEEP_EXISTING_GITLEAKS_TOML="true"
+	readonly KEEP_EXISTING_GITLEAKS_TOML
+	printf "Info: Current KEEP_EXISTING_GITLEAKS_TOML: %s\n" "${KEEP_EXISTING_GITLEAKS_TOML}"
+
+	REMOVE_EXISTING_GITLEAKS_TOML="true"
+	readonly REMOVE_EXISTING_GITLEAKS_TOML
+	printf "Info: Current REMOVE_EXISTING_GITLEAKS_TOML: %s\n" "${REMOVE_EXISTING_GITLEAKS_TOML}"
+
+	CREATE_GITLEAKS_TOML="true"
+	readonly CREATE_GITLEAKS_TOML
+	printf "Info: Current CREATE_GITLEAKS_TOML: %s\n" "${CREATE_GITLEAKS_TOML}"
+
+	CREATE_TOKEI_REPORT="false"
+	readonly CREATE_TOKEI_REPORT
+	printf "Info: Current CREATE_TOKEI_REPORT: %s\n" "${CREATE_TOKEI_REPORT}"
+
+	REMOVE_SHELLCHECKRC="true"
+	readonly REMOVE_SHELLCHECKRC
+	printf "Info: Current REMOVE_SHELLCHECKRC: %s\n" "${REMOVE_SHELLCHECKRC}"
+
+	CREATE_SHELLCHECKRC="true"
+	readonly CREATE_SHELLCHECKRC
+	printf "Info: Current CREATE_SHELLCHECKRC: %s\n" "${CREATE_SHELLCHECKRC}"
+
+	REMOVE_SEMGREPIGNORE="true"
+	readonly REMOVE_SEMGREPIGNORE
+	printf "Info: Current REMOVE_SEMGREPIGNORE: %s\n" "${REMOVE_SEMGREPIGNORE}"
+
+	CREATE_SEMGREPIGNORE="true"
+	readonly CREATE_SEMGREPIGNORE
+	printf "Info: Current CREATE_SEMGREPIGNORE: %s\n" "${CREATE_SEMGREPIGNORE}"
+
+	REMOVE_GITLEAKSIGNORE="true"
+	readonly REMOVE_GITLEAKSIGNORE
+	printf "Info: Current REMOVE_GITLEAKSIGNORE: %s\n" "${REMOVE_GITLEAKSIGNORE}"
+
+	CREATE_GITLEAKSIGNORE="true"
+	readonly CREATE_GITLEAKSIGNORE
+	printf "Info: Current CREATE_GITLEAKSIGNORE: %s\n" "${CREATE_GITLEAKSIGNORE}"
+
+	REMOVE_YAMLLINT="true"
+	readonly REMOVE_YAMLLINT
+	printf "Info: Current REMOVE_YAMLLINT: %s\n" "${REMOVE_YAMLLINT}"
+
+	CREATE_YAMLLINT="true"
+	readonly CREATE_YAMLLINT
+	printf "Info: Current CREATE_YAMLLINT: %s\n" "${CREATE_YAMLLINT}"
+
+	USE_YAMLLINT="true"
+	readonly USE_YAMLLINT
+	printf "Info: Current USE_YAMLLINT: %s\n" "${USE_YAMLLINT}"
+
+	USE_YAMLLINT_STRICT="true"
+	readonly USE_YAMLLINT_STRICT
+	printf "Info: Current USE_YAMLLINT_STRICT: %s\n" "${USE_YAMLLINT_STRICT}"
+
+	REMOVE_TERRAFORMRC="true"
+	readonly REMOVE_TERRAFORMRC
+	printf "Info: Current REMOVE_TERRAFORMRC: %s\n" "${REMOVE_TERRAFORMRC}"
+
+	CREATE_TERRAFORMRC="true"
+	readonly CREATE_TERRAFORMRC
+	printf "Info: Current CREATE_TERRAFORMRC: %s\n" "${CREATE_TERRAFORMRC}"
+
+	REMOVE_TERRAFORM_OVERRIDE="true"
+	readonly REMOVE_TERRAFORM_OVERRIDE
+	printf "Info: Current REMOVE_TERRAFORM_OVERRIDE: %s\n" "${REMOVE_TERRAFORM_OVERRIDE}"
+
+	REMOVE_OPENTOFURC="true"
+	readonly REMOVE_OPENTOFURC
+	printf "Info: Current REMOVE_OPENTOFURC: %s\n" "${REMOVE_OPENTOFURC}"
+
+	CREATE_OPENTOFURC="true"
+	readonly CREATE_OPENTOFURC
+	printf "Info: Current CREATE_OPENTOFURC: %s\n" "${CREATE_OPENTOFURC}"
+
+	REMOVE_OPENTOFU_OVERRIDE="true"
+	readonly REMOVE_OPENTOFU_OVERRIDE
+	printf "Info: Current REMOVE_OPENTOFU_OVERRIDE: %s\n" "${REMOVE_OPENTOFU_OVERRIDE}"
+
+	REMOVE_RENOVATE_JSON="true"
+	readonly REMOVE_RENOVATE_JSON
+	printf "Info: Current REMOVE_RENOVATE_JSON: %s\n" "${REMOVE_RENOVATE_JSON}"
+
+	CREATE_RENOVATE_JSON="true"
+	readonly CREATE_RENOVATE_JSON
+	printf "Info: Current CREATE_RENOVATE_JSON: %s\n" "${CREATE_RENOVATE_JSON}"
+
+	USE_RENOVATE_JSON="true"
+	readonly USE_RENOVATE_JSON
+	printf "Info: Current USE_RENOVATE_JSON: %s\n" "${USE_RENOVATE_JSON}"
+
+	REMOVE_RENOVATE_JSON_LICENSE="true"
+	readonly REMOVE_RENOVATE_JSON_LICENSE
+	printf "Info: Current REMOVE_RENOVATE_JSON_LICENSE: %s\n" "${REMOVE_RENOVATE_JSON_LICENSE}"
+
+	CREATE_RENOVATE_JSON_LICENSE="true"
+	readonly CREATE_RENOVATE_JSON_LICENSE
+	printf "Info: Current CREATE_RENOVATE_JSON_LICENSE: %s\n" "${CREATE_RENOVATE_JSON_LICENSE}"
+
+	USE_RENOVATE_JSON_LICENSE="true"
+	readonly USE_RENOVATE_JSON_LICENSE
+	printf "Info: Current USE_RENOVATE_JSON_LICENSE: %s\n" "${USE_RENOVATE_JSON_LICENSE}"
+
+	REMOVE_PROXY_CONFIG_JSON="true"
+	readonly REMOVE_PROXY_CONFIG_JSON
+	printf "Info: Current REMOVE_PROXY_CONFIG_JSON: %s\n" "${REMOVE_PROXY_CONFIG_JSON}"
+
+	CREATE_PROXY_CONFIG_JSON="true"
+	readonly CREATE_PROXY_CONFIG_JSON
+	printf "Info: Current CREATE_PROXY_CONFIG_JSON: %s\n" "${CREATE_PROXY_CONFIG_JSON}"
+
+	USE_PROXY_CONFIG_JSON="true"
+	readonly USE_PROXY_CONFIG_JSON
+	printf "Info: Current USE_PROXY_CONFIG_JSON: %s\n" "${USE_PROXY_CONFIG_JSON}"
+
+	REMOVE_MEGA_LINTER_YML="true"
+	readonly REMOVE_MEGA_LINTER_YML
+	printf "Info: Current REMOVE_MEGA_LINTER_YML: %s\n" "${REMOVE_MEGA_LINTER_YML}"
+
+	CREATE_MEGA_LINTER_YML="true"
+	readonly CREATE_MEGA_LINTER_YML
+	printf "Info: Current CREATE_MEGA_LINTER_YML: %s\n" "${CREATE_MEGA_LINTER_YML}"
+
+	USE_MEGA_LINTER_YML="true"
+	readonly USE_MEGA_LINTER_YML
+	printf "Info: Current USE_MEGA_LINTER_YML: %s\n" "${USE_MEGA_LINTER_YML}"
+
+	REMOVE_PYLINTRC="true"
+	readonly REMOVE_PYLINTRC
+	printf "Info: Current REMOVE_PYLINTRC: %s\n" "${REMOVE_PYLINTRC}"
+
+	CREATE_PYLINTRC="true"
+	readonly CREATE_PYLINTRC
+	printf "Info: Current CREATE_PYLINTRC: %s\n" "${CREATE_PYLINTRC}"
+
+	USE_PYLINTRC="true"
+	readonly USE_PYLINTRC
+	printf "Info: Current USE_PYLINTRC: %s\n" "${USE_PYLINTRC}"
+
+	DO_GIT_PUSH_VERBOSE_FORCE="false"
+	readonly DO_GIT_PUSH_VERBOSE_FORCE
+	printf "Info: Current DO_GIT_PUSH_VERBOSE_FORCE: %s\n" "${DO_GIT_PUSH_VERBOSE_FORCE}"
+
+	EXECUTE_GIT_SCRIPTS="true"
+	readonly EXECUTE_GIT_SCRIPTS
+	printf "Info: Current EXECUTE_GIT_SCRIPTS: %s\n" "${EXECUTE_GIT_SCRIPTS}"
+
+	# https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work
+	DEFINE_GIT_USER_SIGNINGKEY="0A46826A!"
+	readonly DEFINE_GIT_USER_SIGNINGKEY
+	printf "Info: Current DEFINE_GIT_USER_SIGNINGKEY: %s\n" "${DEFINE_GIT_USER_SIGNINGKEY}"
+
+	USE_GIT_USER_SIGNING="false"
+	#readonly USE_GIT_USER_SIGNING
+	printf "Info: Current USE_GIT_USER_SIGNING: %s\n" "${USE_GIT_USER_SIGNING}"
+
+	REMOVE_WGET_LOG="true"
+	readonly REMOVE_WGET_LOG
+	printf "Info: Current REMOVE_WGET_LOG: %s\n" "${REMOVE_WGET_LOG}"
+
+	EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT="true"
+	readonly EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT
+	printf "Info: Current EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT: %s\n" "${EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT}"
+
+	DIRECTORY_DOCUMENTATION_HADOLINT="${SCRIPT_PATH}/documentation/hadolint"
+	readonly DIRECTORY_DOCUMENTATION_HADOLINT
+	printf "Info: Current DIRECTORY_DOCUMENTATION_HADOLINT: %s\n" "${DIRECTORY_DOCUMENTATION_HADOLINT}"
 
 	EMPTYING_DIRECTORY_DOCUMENTATION_SHELLCHECK="true"
-    readonly EMPTYING_DIRECTORY_DOCUMENTATION_SHELLCHECK
-    printf "Info: Current EMPTYING_DIRECTORY_DOCUMENTATION_SHELLCHECK: %s\n" "${EMPTYING_DIRECTORY_DOCUMENTATION_SHELLCHECK}"
+	readonly EMPTYING_DIRECTORY_DOCUMENTATION_SHELLCHECK
+	printf "Info: Current EMPTYING_DIRECTORY_DOCUMENTATION_SHELLCHECK: %s\n" "${EMPTYING_DIRECTORY_DOCUMENTATION_SHELLCHECK}"
 
-    DIRECTORY_DOCUMENTATION_SHELLCHECK="${SCRIPT_PATH}/documentation/shellcheck"
-    readonly DIRECTORY_DOCUMENTATION_SHELLCHECK
-    printf "Info: Current DIRECTORY_DOCUMENTATION_SHELLCHECK: %s\n" "${DIRECTORY_DOCUMENTATION_SHELLCHECK}"
+	DIRECTORY_DOCUMENTATION_SHELLCHECK="${SCRIPT_PATH}/documentation/shellcheck"
+	readonly DIRECTORY_DOCUMENTATION_SHELLCHECK
+	printf "Info: Current DIRECTORY_DOCUMENTATION_SHELLCHECK: %s\n" "${DIRECTORY_DOCUMENTATION_SHELLCHECK}"
 
 	EMPTYING_DIRECTORY_DOCUMENTATION_SHFMT="true"
-    readonly EMPTYING_DIRECTORY_DOCUMENTATION_SHFMT
-    printf "Info: Current EMPTYING_DIRECTORY_DOCUMENTATION_SHFMT: %s\n" "${EMPTYING_DIRECTORY_DOCUMENTATION_SHFMT}"
+	readonly EMPTYING_DIRECTORY_DOCUMENTATION_SHFMT
+	printf "Info: Current EMPTYING_DIRECTORY_DOCUMENTATION_SHFMT: %s\n" "${EMPTYING_DIRECTORY_DOCUMENTATION_SHFMT}"
 
-    DIRECTORY_DOCUMENTATION_SHFMT="${SCRIPT_PATH}/documentation/shfmt"
-    readonly DIRECTORY_DOCUMENTATION_SHFMT
-    printf "Info: Current DIRECTORY_DOCUMENTATION_SHFMT: %s\n" "${DIRECTORY_DOCUMENTATION_SHFMT}"
+	DIRECTORY_DOCUMENTATION_SHFMT="${SCRIPT_PATH}/documentation/shfmt"
+	readonly DIRECTORY_DOCUMENTATION_SHFMT
+	printf "Info: Current DIRECTORY_DOCUMENTATION_SHFMT: %s\n" "${DIRECTORY_DOCUMENTATION_SHFMT}"
 
 	EMPTYING_DIRECTORY_DOCUMENTATION_YAMLLINT="true"
-    readonly EMPTYING_DIRECTORY_DOCUMENTATION_YAMLLINT
-    printf "Info: Current EMPTYING_DIRECTORY_DOCUMENTATION_YAMLLINT: %s\n" "${EMPTYING_DIRECTORY_DOCUMENTATION_YAMLLINT}"
+	readonly EMPTYING_DIRECTORY_DOCUMENTATION_YAMLLINT
+	printf "Info: Current EMPTYING_DIRECTORY_DOCUMENTATION_YAMLLINT: %s\n" "${EMPTYING_DIRECTORY_DOCUMENTATION_YAMLLINT}"
 
-    DIRECTORY_DOCUMENTATION_YAMLLINT="${SCRIPT_PATH}/documentation/yamllint"
-    readonly DIRECTORY_DOCUMENTATION_YAMLLINT
-    printf "Info: Current DIRECTORY_DOCUMENTATION_YAMLLINT: %s\n" "${DIRECTORY_DOCUMENTATION_YAMLLINT}"
+	DIRECTORY_DOCUMENTATION_YAMLLINT="${SCRIPT_PATH}/documentation/yamllint"
+	readonly DIRECTORY_DOCUMENTATION_YAMLLINT
+	printf "Info: Current DIRECTORY_DOCUMENTATION_YAMLLINT: %s\n" "${DIRECTORY_DOCUMENTATION_YAMLLINT}"
 
-    # for testing purpose
-    test_var="false"
-    printf "Info: Current test_var: %s\n\n" "${test_var}"
+	# for testing purpose
+	test_var="false"
+	printf "Info: Current test_var: %s\n\n" "${test_var}"
 
-    printf "Info: Current SOURCE_CHECKIN_GIT_CONFIG: %s\n" "${SOURCE_CHECKIN_GIT_CONFIG}"
+	printf "Info: Current SOURCE_CHECKIN_GIT_CONFIG: %s\n" "${SOURCE_CHECKIN_GIT_CONFIG}"
 	printf "Info: End of defining default configuration values for checkin git as fall back %s\n"
 	printf "Info: =========================================================================== %s\n"
 
@@ -1031,50 +1060,50 @@ detect_environment
 
 # set readonly for specific variables if not set readonly
 set_readonly() {
-    local var_name
-    var_name="${1}"
+	local var_name
+	var_name="${1}"
 
-    # Colors are assumed already set: RED, YELLOW, NC (or set here if needed)
-    # Example:
-    # RED=$'\e[31m'; YELLOW=$'\e[33m'; NC=$'\e[0m'
+	# Colors are assumed already set: RED, YELLOW, NC (or set here if needed)
+	# Example:
+	# RED=$'\e[31m'; YELLOW=$'\e[33m'; NC=$'\e[0m'
 
-    if [ -z "${var_name}" ]; then
-        printf "Info: Usage: set_readonly <variable_name>\n" >&2
-        return 1
-    fi
+	if [ -z "${var_name}" ]; then
+		printf "Info: Usage: set_readonly <variable_name>\n" >&2
+		return 1
+	fi
 
-    if ! declare -p "${var_name}" &>/dev/null; then
-        printf "${RED}Error:${NC} Variable '%s' does not exist\n" "${var_name}" >&2
-        return 1
-    fi
+	if ! declare -p "${var_name}" &>/dev/null; then
+		printf "${RED}Error:${NC} Variable '%s' does not exist\n" "${var_name}" >&2
+		return 1
+	fi
 
-    case "${DETECTED_BASH_MAJOR}" in
-        3)
-            # Bash 3: must parse readonly -p output
-            if readonly -p | grep -E -q "^readonly ${var_name}[= ]"; then
-                printf "${YELLOW}Warning:${NC} Variable '%s' is already readonly\n" "${var_name}" >&2
-                return 0
-            fi
-            ;;
-        4|5)
-            # Bash 4/5: readonly -p VAR returns 0 if readonly, 1 otherwise
-            if readonly -p "${var_name}" &>/dev/null; then
-                printf "${YELLOW}Warning:${NC} Variable '%s' is already readonly\n" "${var_name}" >&2
-                return 0
-            fi
-            ;;
-        *)
-            # Unknown bash: fallback to Bash 3 logic (safe fallback)
-            if readonly -p | grep -E -q "^readonly ${var_name}[= ]"; then
-                printf "${YELLOW}Warning:${NC} Variable '%s' is already readonly\n" "${var_name}" >&2
-                return 0
-            fi
-            ;;
-    esac
+	case "${DETECTED_BASH_MAJOR}" in
+	3)
+		# Bash 3: must parse readonly -p output
+		if readonly -p | grep -E -q "^readonly ${var_name}[= ]"; then
+			printf "${YELLOW}Warning:${NC} Variable '%s' is already readonly\n" "${var_name}" >&2
+			return 0
+		fi
+		;;
+	4 | 5)
+		# Bash 4/5: readonly -p VAR returns 0 if readonly, 1 otherwise
+		if readonly -p "${var_name}" &>/dev/null; then
+			printf "${YELLOW}Warning:${NC} Variable '%s' is already readonly\n" "${var_name}" >&2
+			return 0
+		fi
+		;;
+	*)
+		# Unknown bash: fallback to Bash 3 logic (safe fallback)
+		if readonly -p | grep -E -q "^readonly ${var_name}[= ]"; then
+			printf "${YELLOW}Warning:${NC} Variable '%s' is already readonly\n" "${var_name}" >&2
+			return 0
+		fi
+		;;
+	esac
 
-    readonly "${var_name}"
-    printf "Info: Variable '%s' has been set to readonly\n" "${var_name}"
-    return 0
+	readonly "${var_name}"
+	printf "Info: Variable '%s' has been set to readonly\n" "${var_name}"
+	return 0
 }
 
 # Declare the array
@@ -1161,6 +1190,15 @@ readonly_variables[76]="SOURCE_CHECKIN_GIT_CONFIG"
 readonly_variables[77]="SOURCE_CHECKIN_GIT_CONFIG_FILE"
 readonly_variables[78]="CREATE_BACKUP_CHECKIN_GIT_CONFIG"
 readonly_variables[79]="REMOVE_EXISTING_BACKUP_CHECKIN_GIT_CONFIG"
+readonly_variables[80]="REMOVE_WGET_LOG"
+readonly_variables[81]="EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT"
+readonly_variables[82]="DIRECTORY_DOCUMENTATION_HADOLINT"
+readonly_variables[83]="EMPTYING_DIRECTORY_DOCUMENTATION_SHELLCHECK"
+readonly_variables[84]="DIRECTORY_DOCUMENTATION_SHELLCHECK"
+readonly_variables[85]="EMPTYING_DIRECTORY_DOCUMENTATION_SHFMT"
+readonly_variables[86]="DIRECTORY_DOCUMENTATION_SHFMT"
+readonly_variables[87]="EMPTYING_DIRECTORY_DOCUMENTATION_YAMLLINT"
+readonly_variables[88]="DIRECTORY_DOCUMENTATION_YAMLLINT"
 
 readonly_variables[999]="test_var"
 
@@ -1236,6 +1274,11 @@ false_true_variables[72]="DEFINE_GIT_USER_SIGNINGKEY"
 false_true_variables[73]="USE_GIT_USER_SIGNING"
 false_true_variables[78]="CREATE_BACKUP_CHECKIN_GIT_CONFIG"
 false_true_variables[79]="REMOVE_EXISTING_BACKUP_CHECKIN_GIT_CONFIG"
+false_true_variables[80]="REMOVE_WGET_LOG"
+false_true_variables[81]="EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT"
+false_true_variables[83]="EMPTYING_DIRECTORY_DOCUMENTATION_SHELLCHECK"
+false_true_variables[85]="EMPTYING_DIRECTORY_DOCUMENTATION_SHFMT"
+false_true_variables[87]="EMPTYING_DIRECTORY_DOCUMENTATION_YAMLLINT"
 
 for var_name in "${false_true_variables[@]}"; do
 	printf "Warning: ⚠️  %s variables should be false or true\n" "${var_name}"
@@ -1301,7 +1344,7 @@ validate_and_source() {
 	# Cache command availability for performance (5. Performance Optimization)
 	printf "${BLUE}Info:${NC} Caching command availability for performance\n"
 	command -v "file" >/dev/null 2>&1 && has_file_cmd=true
-	command -v "stat" >/dev/null 2>&1 && has_stat_cmd=true  
+	command -v "stat" >/dev/null 2>&1 && has_stat_cmd=true
 	command -v "realpath" >/dev/null 2>&1 && has_realpath_cmd=true
 	printf "Info: Available commands: file=%s, stat=%s, realpath=%s\n" "${has_file_cmd}" "${has_stat_cmd}" "${has_realpath_cmd}"
 
@@ -1400,7 +1443,7 @@ validate_and_source() {
 			# Linux/GNU stat
 			file_permissions="$(stat -c%a "${script_path}" 2>/dev/null)"
 		fi
-		
+
 		if [ -n "${file_permissions}" ]; then
 			printf "Info: File permissions: %s\n" "${file_permissions}"
 			if [ "${file_permissions}" != "600" ]; then
@@ -1424,7 +1467,7 @@ validate_and_source() {
 		else
 			file_owner="$(stat -c%U "${script_path}" 2>/dev/null)"
 		fi
-		
+
 		if [ -n "${file_owner}" ]; then
 			printf "Info: File owner: %s\n" "${file_owner}"
 			if [[ "${file_owner}" != "$(whoami)" ]] && [[ "${file_owner}" != "root" ]]; then
@@ -1446,11 +1489,11 @@ validate_and_source() {
 		else
 			mod_time="$(stat -c%Y "${script_path}" 2>/dev/null)"
 		fi
-		
+
 		if [ -n "${mod_time}" ]; then
 			file_age="$(($(date +%s) - mod_time))"
 			printf "Info: File age: %d seconds\n" "${file_age}"
-			if [[ "${file_age}" -lt 60 ]]; then  # Modified within last minute
+			if [[ "${file_age}" -lt 60 ]]; then # Modified within last minute
 				printf "Warning: ⚠️ %s was recently modified (%d seconds ago) - potential tampering\n" "${script_name}" "${file_age}" >&2
 			fi
 		fi
@@ -1479,9 +1522,9 @@ validate_and_source() {
 			file_size="$(stat -f%z "${script_path}" 2>/dev/null)" || file_size="0"
 
 		printf "Info: File size: %d bytes\n" "${file_size}"
-		
+
 		# Progress indication for large files (10. Usability Improvement)
-		if [[ "${file_size}" -gt 100000 ]]; then  # Files > 100KB
+		if [[ "${file_size}" -gt 100000 ]]; then # Files > 100KB
 			printf "Info: Large file detected (%d bytes) - validation may take time...\n" "${file_size}"
 		fi
 
@@ -1508,7 +1551,7 @@ validate_and_source() {
 		local base_dir="${SCRIPT_PATH:-$(pwd)}"
 		local real_base_dir
 		real_base_dir="$(realpath "${base_dir}" 2>/dev/null)"
-		
+
 		if [ -n "${real_script_path}" ] && [ -n "${real_base_dir}" ]; then
 			printf "Info: Canonical script path: %s\n" "${real_script_path}"
 			printf "Info: Canonical base directory: %s\n" "${real_base_dir}"
@@ -1533,7 +1576,7 @@ validate_and_source() {
 		if [ -n "${file_output}" ]; then
 			printf "Info: File MIME type: %s\n" "${file_output}"
 			case "${file_output}" in
-			"text/x-shellscript"|"application/x-shellscript"|"text/plain")
+			"text/x-shellscript" | "application/x-shellscript" | "text/plain")
 				printf "Info: MIME type validation: %s is recognized as a shell script\n" "${script_name}"
 				;;
 			*)
@@ -1564,7 +1607,7 @@ validate_and_source() {
 		if [ -n "${encoding_info}" ]; then
 			printf "Info: File encoding: %s\n" "${encoding_info}"
 			case "${encoding_info}" in
-			"utf-8"|"us-ascii")
+			"utf-8" | "us-ascii")
 				printf "Info: Encoding validation: %s has valid UTF-8/ASCII encoding\n" "${script_name}"
 				;;
 			*)
@@ -1579,14 +1622,14 @@ validate_and_source() {
 
 	# 14. Enhanced shebang validation
 	printf "${BLUE}Info:${NC} Validating shebang line (shell interpreter check)\n"
-	
+
 	# 14a. Multiple shebang detection (4. Security Enhancement)
 	shebang_count="$(grep -c '^#!' "${script_path}" 2>/dev/null || echo 0)"
 	if [[ "${shebang_count}" -gt 1 ]]; then
 		printf "Error: ❌ %s contains multiple shebang lines (%d) - refusing to source\n" "${script_name}" "${shebang_count}" >&2
 		return 1
 	fi
-	
+
 	shebang_line="$(head -n1 "${script_path}" 2>/dev/null)"
 	if [ -n "${shebang_line}" ]; then
 		printf "Info: Shebang line: %s\n" "${shebang_line}"
@@ -1612,7 +1655,7 @@ validate_and_source() {
 	if command -v "fold" >/dev/null 2>&1; then
 		entropy="$(cat "${script_path}" | tr -d '\n\r\t ' | fold -w1 | sort | uniq -c | wc -l 2>/dev/null || echo 0)"
 		printf "Info: Content character diversity: %d unique characters\n" "${entropy}"
-		if [[ "${entropy}" -gt 50 ]]; then  # High character diversity
+		if [[ "${entropy}" -gt 50 ]]; then # High character diversity
 			printf "Warning: ⚠️ %s has high content entropy (%d) - possible obfuscation\n" "${script_name}" "${entropy}" >&2
 		fi
 	fi
@@ -1620,7 +1663,7 @@ validate_and_source() {
 	# 15. Content security validation - check for dangerous shell constructs
 	printf "${BLUE}Info:${NC} Scanning for dangerous shell constructs\n"
 	printf "Info: Checking for dangerous shell constructs...\n"
-	
+
 	# Timeout protection for expensive operations (11. Error Handling)
 	if command -v "timeout" >/dev/null 2>&1; then
 		if timeout 30s grep -E '(^|\s)(;|\||\$\(.*\)|\bexec\b|\beval\b)' "${script_path}" >/dev/null 2>&1; then
@@ -1638,7 +1681,7 @@ validate_and_source() {
 	# 16. Dangerous commands validation - check for network/system commands
 	printf "${BLUE}Info:${NC} Scanning for dangerous system commands\n"
 	printf "Info: Checking for dangerous commands...\n"
-	
+
 	# Define array of dangerous commands and patterns (Bash 3/4/5 compatible)
 	local dangerous_commands
 	dangerous_commands=(
@@ -1691,7 +1734,7 @@ validate_and_source() {
 		"export\\s+PATH"
 		"unset\\s+PATH"
 	)
-	
+
 	# Define special patterns that need different handling (no \b prefix)
 	local special_patterns
 	special_patterns=(
@@ -1704,12 +1747,12 @@ validate_and_source() {
 	)
 	readonly dangerous_commands
 	readonly special_patterns
-	
+
 	# Build grep pattern from arrays
 	local pattern=""
 	local first=true
 	local cmd
-	
+
 	# Add word-boundary commands
 	for cmd in "${dangerous_commands[@]}"; do
 		if [ "${first}" = true ]; then
@@ -1719,7 +1762,7 @@ validate_and_source() {
 			pattern="${pattern}|\\b${cmd}"
 		fi
 	done
-	
+
 	# Add special patterns (no word boundary)
 	for cmd in "${special_patterns[@]}"; do
 		if [ "${first}" = true ]; then
@@ -1729,7 +1772,7 @@ validate_and_source() {
 			pattern="${pattern}|${cmd}"
 		fi
 	done
-	
+
 	# Execute the check with timeout protection
 	if command -v "timeout" >/dev/null 2>&1; then
 		if timeout 30s grep -E "${pattern}" "${script_path}" >/dev/null 2>&1; then
@@ -1749,7 +1792,7 @@ validate_and_source() {
 	printf "Info: Validating shell script format...\n"
 	local invalid_lines=0
 	local line_num=0
-	
+
 	while IFS= read -r line; do
 		line_num=$((line_num + 1))
 		# Skip empty lines and comments
@@ -1757,12 +1800,17 @@ validate_and_source() {
 			continue
 		fi
 		# Check if line is a valid shell construct
-		if printf "%s" "${line}" | grep -E '^\s*[a-zA-Z_][a-zA-Z0-9_]*\s*=' >/dev/null ||        # Variable assignment
-		   printf "%s" "${line}" | grep -E '^\s*[a-zA-Z_][a-zA-Z0-9_]*\(\)\s*\{' >/dev/null ||   # Function definition
-		   printf "%s" "${line}" | grep -E '^\s*readonly\s+[a-zA-Z_][a-zA-Z0-9_]*' >/dev/null || # readonly statement
-		   printf "%s" "${line}" | grep -E '^\s*printf\s+' >/dev/null ||                         # printf statement
-		   printf "%s" "${line}" | grep -E '^\s*\}' >/dev/null ||                                # Closing brace
-		   printf "%s" "${line}" | grep -E '^\s*return\s+[0-9]+' >/dev/null; then               # return statement
+		if printf "%s" "${line}" | grep -E '^\s*[a-zA-Z_][a-zA-Z0-9_]*\s*=' >/dev/null ||
+			# Variable assignment
+			printf "%s" "${line}" | grep -E '^\s*[a-zA-Z_][a-zA-Z0-9_]*\(\)\s*\{' >/dev/null ||
+			# Function definition
+			printf "%s" "${line}" | grep -E '^\s*readonly\s+[a-zA-Z_][a-zA-Z0-9_]*' >/dev/null ||
+			# readonly statement
+			printf "%s" "${line}" | grep -E '^\s*printf\s+' >/dev/null ||
+			# printf statement
+			printf "%s" "${line}" | grep -E '^\s*\}' >/dev/null ||
+			# Closing brace
+			printf "%s" "${line}" | grep -E '^\s*return\s+[0-9]+' >/dev/null; then # return statement
 			continue
 		else
 			invalid_lines=$((invalid_lines + 1))
@@ -1774,8 +1822,8 @@ validate_and_source() {
 				printf "Error: ❌ Line %d: '%s'\n" "${line_num}" "${line}" >&2
 			fi
 		fi
-	done < "${script_path}"
-	
+	done <"${script_path}"
+
 	if [ "${invalid_lines}" -gt 0 ]; then
 		if [ "${invalid_lines}" -gt 5 ]; then
 			printf "Info: ... and %d more invalid lines (showing first 5)\n" "$((invalid_lines - 5))" >&2
@@ -1796,16 +1844,16 @@ validate_and_source() {
 		local longest_line_number=0
 		local current_line_length=0
 		local lines_exceeding=0
-		
+
 		while IFS= read -r line || [ -n "${line}" ]; do
 			line_number=$((line_number + 1))
 			current_line_length=${#line}
-			
+
 			if [ "${current_line_length}" -gt "${max_line_length}" ]; then
 				max_line_length="${current_line_length}"
 				longest_line_number="${line_number}"
 			fi
-			
+
 			if [ "${current_line_length}" -gt "${MAXIMUM_ALLOWED_CHARACTERS_FOR_SOURCING}" ]; then
 				lines_exceeding=$((lines_exceeding + 1))
 				if [ "${lines_exceeding}" -eq 1 ]; then
@@ -1813,8 +1861,8 @@ validate_and_source() {
 						"${line_number}" "${current_line_length}" "${MAXIMUM_ALLOWED_CHARACTERS_FOR_SOURCING}" >&2
 				fi
 			fi
-		done < "${script_path}"
-		
+		done <"${script_path}"
+
 		if [ "${lines_exceeding}" -gt 0 ]; then
 			printf "Error: ❌ %s has %d line(s) exceeding %d characters (longest: line %d with %d chars) - refusing to source\n" \
 				"${script_name}" "${lines_exceeding}" "${MAXIMUM_ALLOWED_CHARACTERS_FOR_SOURCING}" \
@@ -1878,7 +1926,7 @@ validate_and_source() {
 
 	# 20. All validations passed - attempt to source the file
 	printf "${BLUE}Info:${NC} All security checks passed - executing source operation\n"
-	
+
 	# Final file stability check (12. Error Handling)
 	if [ -n "${initial_checksum}" ] && command -v "sha256sum" >/dev/null 2>&1; then
 		final_checksum="$(sha256sum "${script_path}" 2>/dev/null | cut -d' ' -f1)"
@@ -1891,21 +1939,21 @@ validate_and_source() {
 			printf "Info: File stability verified - no changes during validation\n"
 		fi
 	fi
-	
+
 	printf "Info: All security validations passed - attempting to source %s...\n" "${script_name}"
 	if source "${script_path}" 2>/dev/null; then
 		printf "Info: Successfully sourced %s\n" "${script_name}"
-		
+
 		# Validation summary (9. Usability Improvement)
 		local validation_duration="$(($(date +%s) - validation_start_time))"
 		printf "${GREEN}Info:${NC} Validation Summary for %s:\n" "${script_name}"
 		printf "  ✓ File existence and type validation\n"
-		printf "  ✓ Security validations (20+ checks passed)\n" 
+		printf "  ✓ Security validations (20+ checks passed)\n"
 		printf "  ✓ Content format and syntax validation\n"
 		printf "  ✓ All security requirements met\n"
 		printf "  ✓ Validation completed in %d seconds\n" "${validation_duration}"
 		printf "  ✓ File successfully sourced\n"
-		
+
 		return 0
 	else
 		printf "Error: ❌ Failed to source %s - file may have syntax errors\n" "${script_name}" >&2
@@ -2112,198 +2160,198 @@ Function_Create_Backup_Checkin_Git
 
 # Function to create backup of checkin_git.config
 Function_Create_Backup_Checkin_Git_Config() {
-    local script_path
-    script_path="${1:-${SCRIPT_PATH}}"
-    local source_script
-    source_script="${script_path}/checkin_git.config"
-    
-    # Validate that script_path is set
-    if [[ -z "${script_path}" ]]; then
-        printf "Warning: ⚠️ Script path not provided and SCRIPT_PATH not set. Skipping backup creation.\n" >&2
-        return 0  # Changed from return 1 to continue script execution
-    fi
-    
-    # Check if CREATE_BACKUP_CHECKIN_GIT_CONFIG is set to true
-    if [[ "${CREATE_BACKUP_CHECKIN_GIT_CONFIG}" != "true" ]]; then
-        printf "Info: checkin_git.config backup is disabled (CREATE_BACKUP_CHECKIN_GIT_CONFIG != true)\n"
-        return 0
-    fi
-    
-    printf "Info: Starting checkin_git.config backup process...\n"
-    
-    # Check if source script exists - SKIP GRACEFULLY if not found
-    if [[ ! -f "${source_script}" ]]; then
-        printf "Info: checkin_git.config not found: %s (skipping backup - this is okay)\n" "${source_script}"
-        printf "Info: Continuing script execution without creating backup.\n"
-        return 0  # Changed from return 1 to continue script execution
-    fi
-    
-    # Check if source script is readable
-    if [[ ! -r "${source_script}" ]]; then
-        printf "Warning: ⚠️ checkin_git.config is not readable: %s (skipping backup)\n" "${source_script}" >&2
-        return 0  # Changed from return 1 to continue script execution
-    fi
-    
-    # Generate timestamp
-    local timestamp
-    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")" || {
-        printf "Warning: ⚠️ Failed to generate timestamp. Skipping backup.\n" >&2
-        return 0  # Changed from return 1 to continue script execution
-    }
-    
-    # Define backup filename
-    local backup_script
-    backup_script="${script_path}/checkin_git.config_${timestamp}.backup"
-    
-    printf "Info: Creating backup of %s\n" "${source_script}"
-    printf "Info: Backup will be saved as: %s\n" "${backup_script}"
-    
-    # Create backup with copy preserving attributes
-    if cp -f -p -v "${source_script}" "${backup_script}"; then
-        printf "Info: Successfully created backup: %s\n" "${backup_script}"
-        
-        # Verify backup was created and has content
-        if [[ -f "${backup_script}" ]] && [[ -s "${backup_script}" ]]; then
-            local source_size backup_size
-            if command -v "wc" >/dev/null 2>&1; then
-                source_size=$(wc -c <"${source_script}" 2>/dev/null || echo "unknown")
-                backup_size=$(wc -c <"${backup_script}" 2>/dev/null || echo "unknown")
-                printf "Info: Source size: %s bytes, Backup size: %s bytes\n" "${source_size}" "${backup_size}"
-                
-                # Verify sizes match
-                if [[ "${source_size}" != "unknown" ]] && [[ "${backup_size}" != "unknown" ]] && [[ "${source_size}" == "${backup_size}" ]]; then
-                    printf "Info: Backup verification successful - sizes match\n"
-                elif [[ "${source_size}" != "unknown" ]] && [[ "${backup_size}" != "unknown" ]]; then
-                    printf "Warning: ⚠️ Backup size mismatch - source: %s, backup: %s\n" "${source_size}" "${backup_size}" >&2
-                fi
-            fi
-            
-            # Show backup file permissions
-            if command -v "ls" >/dev/null 2>&1; then
-                printf "Info: Backup file details:\n"
-                ls -la "${backup_script}" || printf "Warning: ⚠️ Could not display backup file details.\n" >&2
-            fi
-        else
-            printf "Warning: ⚠️ Backup file was not created or is empty: %s (continuing script)\n" "${backup_script}" >&2
-            return 0  # Changed from return 1 to continue script execution
-        fi
-    else
-        printf "Warning: ⚠️ Failed to create backup of %s (continuing script)\n" "${source_script}" >&2
-        return 0  # Changed from return 1 to continue script execution
-    fi
-    
-    printf "Info: checkin_git.config backup completed successfully.\n"
-    
-    # Success case
-    return 0
+	local script_path
+	script_path="${1:-${SCRIPT_PATH}}"
+	local source_script
+	source_script="${script_path}/checkin_git.config"
+
+	# Validate that script_path is set
+	if [[ -z "${script_path}" ]]; then
+		printf "Warning: ⚠️ Script path not provided and SCRIPT_PATH not set. Skipping backup creation.\n" >&2
+		return 0 # Changed from return 1 to continue script execution
+	fi
+
+	# Check if CREATE_BACKUP_CHECKIN_GIT_CONFIG is set to true
+	if [[ "${CREATE_BACKUP_CHECKIN_GIT_CONFIG}" != "true" ]]; then
+		printf "Info: checkin_git.config backup is disabled (CREATE_BACKUP_CHECKIN_GIT_CONFIG != true)\n"
+		return 0
+	fi
+
+	printf "Info: Starting checkin_git.config backup process...\n"
+
+	# Check if source script exists - SKIP GRACEFULLY if not found
+	if [[ ! -f "${source_script}" ]]; then
+		printf "Info: checkin_git.config not found: %s (skipping backup - this is okay)\n" "${source_script}"
+		printf "Info: Continuing script execution without creating backup.\n"
+		return 0 # Changed from return 1 to continue script execution
+	fi
+
+	# Check if source script is readable
+	if [[ ! -r "${source_script}" ]]; then
+		printf "Warning: ⚠️ checkin_git.config is not readable: %s (skipping backup)\n" "${source_script}" >&2
+		return 0 # Changed from return 1 to continue script execution
+	fi
+
+	# Generate timestamp
+	local timestamp
+	timestamp="$(date "+%Y-%m-%dT%H:%M:%S")" || {
+		printf "Warning: ⚠️ Failed to generate timestamp. Skipping backup.\n" >&2
+		return 0 # Changed from return 1 to continue script execution
+	}
+
+	# Define backup filename
+	local backup_script
+	backup_script="${script_path}/checkin_git.config_${timestamp}.backup"
+
+	printf "Info: Creating backup of %s\n" "${source_script}"
+	printf "Info: Backup will be saved as: %s\n" "${backup_script}"
+
+	# Create backup with copy preserving attributes
+	if cp -f -p -v "${source_script}" "${backup_script}"; then
+		printf "Info: Successfully created backup: %s\n" "${backup_script}"
+
+		# Verify backup was created and has content
+		if [[ -f "${backup_script}" ]] && [[ -s "${backup_script}" ]]; then
+			local source_size backup_size
+			if command -v "wc" >/dev/null 2>&1; then
+				source_size=$(wc -c <"${source_script}" 2>/dev/null || echo "unknown")
+				backup_size=$(wc -c <"${backup_script}" 2>/dev/null || echo "unknown")
+				printf "Info: Source size: %s bytes, Backup size: %s bytes\n" "${source_size}" "${backup_size}"
+
+				# Verify sizes match
+				if [[ "${source_size}" != "unknown" ]] && [[ "${backup_size}" != "unknown" ]] && [[ "${source_size}" == "${backup_size}" ]]; then
+					printf "Info: Backup verification successful - sizes match\n"
+				elif [[ "${source_size}" != "unknown" ]] && [[ "${backup_size}" != "unknown" ]]; then
+					printf "Warning: ⚠️ Backup size mismatch - source: %s, backup: %s\n" "${source_size}" "${backup_size}" >&2
+				fi
+			fi
+
+			# Show backup file permissions
+			if command -v "ls" >/dev/null 2>&1; then
+				printf "Info: Backup file details:\n"
+				ls -la "${backup_script}" || printf "Warning: ⚠️ Could not display backup file details.\n" >&2
+			fi
+		else
+			printf "Warning: ⚠️ Backup file was not created or is empty: %s (continuing script)\n" "${backup_script}" >&2
+			return 0 # Changed from return 1 to continue script execution
+		fi
+	else
+		printf "Warning: ⚠️ Failed to create backup of %s (continuing script)\n" "${source_script}" >&2
+		return 0 # Changed from return 1 to continue script execution
+	fi
+
+	printf "Info: checkin_git.config backup completed successfully.\n"
+
+	# Success case
+	return 0
 }
 
 # Function to remove existing backup checkin_git.config files
 Function_Remove_Existing_Backup_Checkin_Git_Config() {
-    local script_path
-    script_path="${1:-${SCRIPT_PATH}}"
-    local pattern
-    pattern="checkin_git.config_*" # Matches backup .config files
-    
-    # Validate that script_path is set
-    if [[ -z "${script_path}" ]]; then
-        printf "Warning: ⚠️ Script path not provided and SCRIPT_PATH not set. Skipping backup removal.\n" >&2
-        return 0  # Changed from return 1 to continue script execution
-    fi
-    
-    # Check if directory exists
-    if [[ ! -d "${script_path}" ]]; then
-        printf "Warning: ⚠️ Script directory does not exist: %s. Skipping backup removal.\n" "${script_path}" >&2
-        return 0  # Changed from return 1 to continue script execution
-    fi
-    
-    # Check if REMOVE_EXISTING_BACKUP_CHECKIN_GIT_CONFIG is set to true
-    if [[ "${REMOVE_EXISTING_BACKUP_CHECKIN_GIT_CONFIG}" != "true" ]]; then
-        printf "Info: Backup checkin_git.config file removal is disabled (REMOVE_EXISTING_BACKUP_CHECKIN_GIT_CONFIG != true)\n"
-        return 0
-    fi
-    
-    printf "Info: Starting removal of existing backup checkin_git files...\n"
-    printf "Info: Searching in directory: %s\n" "${script_path}"
-    printf "Info: Pattern: %s\n" "${pattern}"
-    
-    # Change to script directory to safely use glob patterns
-    local original_pwd="${PWD}"
-    if ! cd "${script_path}"; then
-        printf "Warning: ⚠️ Cannot change to directory: %s. Skipping backup removal.\n" "${script_path}" >&2
-        return 0  # Changed from return 1 to continue script execution
-    fi
-    
-    # Find backup files using array to handle spaces in filenames safely
-    local backup_files=()
-    local file_count=0
-    
-    # Use nullglob to handle case where no files match
-    shopt -s nullglob
-    backup_files=(${pattern})
-    shopt -u nullglob
-    file_count=${#backup_files[@]}
-    
-    if [[ ${file_count} -eq 0 ]]; then
-        printf "Info: No backup checkin_git files found matching pattern: %s\n" "${pattern}"
-        cd "${original_pwd}" || printf "Warning: ⚠️ Could not return to original directory\n" >&2
-        return 0  # Successfully handled case with no files
-    fi
-    
-    printf "Info: Found %d backup file(s) to remove:\n" "${file_count}"
-    
-    # List files that will be removed
-    local file
-    for file in "${backup_files[@]}"; do
-        if [[ -f "${file}" ]]; then
-            printf "  - %s/%s\n" "${script_path}" "${file}"
-            if command -v "ls" >/dev/null 2>&1; then
-                ls -la "${file}" | awk '{printf "    Size: %s bytes, Modified: %s %s %s\n", $5, $6, $7, $8}'
-            fi
-        fi
-    done
-    
-    # Remove files with verbose output
-    printf "Info: Removing backup files...\n"
-    local removed_count=0
-    local failed_count=0
-    
-    for file in "${backup_files[@]}"; do
-        if [[ -f "${file}" ]]; then
-            printf "Info: Removing: %s\n" "${file}"
-            if rm -f -v "${file}"; then
-                removed_count=$((removed_count + 1))
-                printf "Info: Successfully removed: %s\n" "${file}"
-            else
-                failed_count=$((failed_count + 1))
-                printf "Warning: ⚠️ Failed to remove: %s\n" "${file}" >&2
-            fi
-        else
-            printf "Info: File no longer exists (already removed): %s\n" "${file}"
-        fi
-    done
-    
-    # Return to original directory
-    cd "${original_pwd}" || {
-        printf "Warning: ⚠️ Could not return to original directory: %s\n" "${original_pwd}" >&2
-    }
-    
-    # Report results
-    printf "Info: Removal completed - Removed: %d, Failed: %d, Total found: %d\n" \
-        "${removed_count}" "${failed_count}" "${file_count}"
-    
-    # Changed behavior: Don't fail the script even if some files couldn't be removed
-    if [[ ${failed_count} -gt 0 ]]; then
-        printf "Warning: ⚠️ Some files could not be removed, but continuing script execution.\n" >&2
-        # return 1  # Commented out - don't fail the script
-    fi
-    
-    if [[ ${removed_count} -gt 0 ]]; then
-        printf "Info: Successfully removed %d backup checkin_git.config file(s).\n" "${removed_count}"
-    fi
-    
-    # Always return success to continue script execution
-    return 0
+	local script_path
+	script_path="${1:-${SCRIPT_PATH}}"
+	local pattern
+	pattern="checkin_git.config_*" # Matches backup .config files
+
+	# Validate that script_path is set
+	if [[ -z "${script_path}" ]]; then
+		printf "Warning: ⚠️ Script path not provided and SCRIPT_PATH not set. Skipping backup removal.\n" >&2
+		return 0 # Changed from return 1 to continue script execution
+	fi
+
+	# Check if directory exists
+	if [[ ! -d "${script_path}" ]]; then
+		printf "Warning: ⚠️ Script directory does not exist: %s. Skipping backup removal.\n" "${script_path}" >&2
+		return 0 # Changed from return 1 to continue script execution
+	fi
+
+	# Check if REMOVE_EXISTING_BACKUP_CHECKIN_GIT_CONFIG is set to true
+	if [[ "${REMOVE_EXISTING_BACKUP_CHECKIN_GIT_CONFIG}" != "true" ]]; then
+		printf "Info: Backup checkin_git.config file removal is disabled (REMOVE_EXISTING_BACKUP_CHECKIN_GIT_CONFIG != true)\n"
+		return 0
+	fi
+
+	printf "Info: Starting removal of existing backup checkin_git files...\n"
+	printf "Info: Searching in directory: %s\n" "${script_path}"
+	printf "Info: Pattern: %s\n" "${pattern}"
+
+	# Change to script directory to safely use glob patterns
+	local original_pwd="${PWD}"
+	if ! cd "${script_path}"; then
+		printf "Warning: ⚠️ Cannot change to directory: %s. Skipping backup removal.\n" "${script_path}" >&2
+		return 0 # Changed from return 1 to continue script execution
+	fi
+
+	# Find backup files using array to handle spaces in filenames safely
+	local backup_files=()
+	local file_count=0
+
+	# Use nullglob to handle case where no files match
+	shopt -s nullglob
+	backup_files=(${pattern})
+	shopt -u nullglob
+	file_count=${#backup_files[@]}
+
+	if [[ ${file_count} -eq 0 ]]; then
+		printf "Info: No backup checkin_git files found matching pattern: %s\n" "${pattern}"
+		cd "${original_pwd}" || printf "Warning: ⚠️ Could not return to original directory\n" >&2
+		return 0 # Successfully handled case with no files
+	fi
+
+	printf "Info: Found %d backup file(s) to remove:\n" "${file_count}"
+
+	# List files that will be removed
+	local file
+	for file in "${backup_files[@]}"; do
+		if [[ -f "${file}" ]]; then
+			printf "  - %s/%s\n" "${script_path}" "${file}"
+			if command -v "ls" >/dev/null 2>&1; then
+				ls -la "${file}" | awk '{printf "    Size: %s bytes, Modified: %s %s %s\n", $5, $6, $7, $8}'
+			fi
+		fi
+	done
+
+	# Remove files with verbose output
+	printf "Info: Removing backup files...\n"
+	local removed_count=0
+	local failed_count=0
+
+	for file in "${backup_files[@]}"; do
+		if [[ -f "${file}" ]]; then
+			printf "Info: Removing: %s\n" "${file}"
+			if rm -f -v "${file}"; then
+				removed_count=$((removed_count + 1))
+				printf "Info: Successfully removed: %s\n" "${file}"
+			else
+				failed_count=$((failed_count + 1))
+				printf "Warning: ⚠️ Failed to remove: %s\n" "${file}" >&2
+			fi
+		else
+			printf "Info: File no longer exists (already removed): %s\n" "${file}"
+		fi
+	done
+
+	# Return to original directory
+	cd "${original_pwd}" || {
+		printf "Warning: ⚠️ Could not return to original directory: %s\n" "${original_pwd}" >&2
+	}
+
+	# Report results
+	printf "Info: Removal completed - Removed: %d, Failed: %d, Total found: %d\n" \
+		"${removed_count}" "${failed_count}" "${file_count}"
+
+	# Changed behavior: Don't fail the script even if some files couldn't be removed
+	if [[ ${failed_count} -gt 0 ]]; then
+		printf "Warning: ⚠️ Some files could not be removed, but continuing script execution.\n" >&2
+		# return 1  # Commented out - don't fail the script
+	fi
+
+	if [[ ${removed_count} -gt 0 ]]; then
+		printf "Info: Successfully removed %d backup checkin_git.config file(s).\n" "${removed_count}"
+	fi
+
+	# Always return success to continue script execution
+	return 0
 }
 
 Function_Remove_Existing_Backup_Checkin_Git_Config
@@ -2387,15 +2435,15 @@ executing_checkin_git_config
 #exit 0
 
 executing_define_default_configuration_values_for_checkin_git_fall_back() {
-    printf "Info: Checking if SOURCE_CHECKIN_GIT_CONFIG is true...\n"
-    if [ "${SOURCE_CHECKIN_GIT_CONFIG}" != "true" ]; then
-        printf "Info: SOURCE_CHECKIN_GIT_CONFIG is not true, using fallback configuration.\n"
-        define_default_configuration_values_for_checkin_git_fall_back
-    elif [ ! -f "${SOURCE_CHECKIN_GIT_CONFIG_FILE}" ]; then
-        printf "Warning: ⚠️  SOURCE_CHECKIN_GIT_CONFIG_FILE not found (%s), using fallback configuration.\n" "${SOURCE_CHECKIN_GIT_CONFIG_FILE}"
-        define_default_configuration_values_for_checkin_git_fall_back
-    fi
-    printf "Info: executed define_default_configuration_values_for_checkin_git_fall_back logic successfully.\n"
+	printf "Info: Checking if SOURCE_CHECKIN_GIT_CONFIG is true...\n"
+	if [ "${SOURCE_CHECKIN_GIT_CONFIG}" != "true" ]; then
+		printf "Info: SOURCE_CHECKIN_GIT_CONFIG is not true, using fallback configuration.\n"
+		define_default_configuration_values_for_checkin_git_fall_back
+	elif [ ! -f "${SOURCE_CHECKIN_GIT_CONFIG_FILE}" ]; then
+		printf "Warning: ⚠️  SOURCE_CHECKIN_GIT_CONFIG_FILE not found (%s), using fallback configuration.\n" "${SOURCE_CHECKIN_GIT_CONFIG_FILE}"
+		define_default_configuration_values_for_checkin_git_fall_back
+	fi
+	printf "Info: executed define_default_configuration_values_for_checkin_git_fall_back logic successfully.\n"
 
 	# Success case
 	return 0
@@ -2404,7 +2452,7 @@ executing_define_default_configuration_values_for_checkin_git_fall_back() {
 executing_define_default_configuration_values_for_checkin_git_fall_back
 
 for var_name in "${readonly_variables[@]}"; do
-    set_readonly "${var_name}"
+	set_readonly "${var_name}"
 done
 
 # for testing purpose
@@ -2486,75 +2534,75 @@ declare_git_user_signingkey() {
 }
 
 remove_old_files() {
-    local directory
-    local days
-    local timestamp
-    local file_count
-    local removed_count
-    
-    directory="${1}"
-    days="${2}"
-    timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
-    
-    # Check if correct number of parameters provided
-    if [ $# -ne 2 ]; then
-        printf "[%s] Error: Function requires exactly 2 parameters\n" "${timestamp}"
-        printf "[%s] Usage: remove_old_files <directory> <days>\n" "${timestamp}"
-        return 1
-    fi
-    
-    # Check if directory parameter is provided
-    if [ -z "${directory}" ]; then
-        printf "[%s] Error: Directory parameter cannot be empty\n" "${timestamp}"
-        return 1
-    fi
-    
-    # Check if directory exists - skip if not found (return success to continue script)
-    if [ ! -d "${directory}" ]; then
-        printf "[%s] Directory '%s' does not exist - skipping removal\n" "${timestamp}" "${directory}"
-        return 0
-    fi
-    
-    # Check if days parameter is provided
-    if [ -z "${days}" ]; then
-        printf "[%s] Error: Days parameter cannot be empty\n" "${timestamp}"
-        return 1
-    fi
-    
-    # Validate days parameter is a positive integer
-    if ! [[ "${days}" =~ ^[1-9][0-9]*$ ]]; then
-        printf "[%s] Error: Days must be a positive natural number (1 or greater)\n" "${timestamp}"
-        return 1
-    fi
-    
-    # Check if days is within valid range (1-365)
-    if [ "${days}" -lt 1 ] || [ "${days}" -gt 365 ]; then
-        printf "[%s] Error: Days must be between 1 and 365\n" "${timestamp}"
-        return 1
-    fi
-    
-    # Count files that will be removed
-    file_count=$(find "${directory}" -type f -mtime +"${days}" 2>/dev/null | wc -l)
-    
-    if [ "${file_count}" -eq 0 ]; then
-        printf "[%s] No files older than %s days found in '%s'\n" "${timestamp}" "${days}" "${directory}"
-        return 0
-    fi
-    
-    printf "[%s] Found %s file(s) older than %s days in '%s'\n" "${timestamp}" "${file_count}" "${days}" "${directory}"
-    printf "[%s] Starting removal process...\n" "${timestamp}"
-    
-    # Remove files older than specified days with verbose output
-    find "${directory}" -type f -mtime +"${days}" -exec rm -f -v {} \; 2>/dev/null
-    
-    # Count removed files
-    removed_count=$(find "${directory}" -type f -mtime +"${days}" 2>/dev/null | wc -l)
-    
-    if [ "${removed_count}" -eq 0 ]; then
-        printf "[%s] Successfully removed %s file(s)\n" "${timestamp}" "${file_count}"
-    else
-        printf "[%s] Warning: Some files may not have been removed. %s files still match criteria\n" "${timestamp}" "${removed_count}"
-    fi
+	local directory
+	local days
+	local timestamp
+	local file_count
+	local removed_count
+
+	directory="${1}"
+	days="${2}"
+	timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
+
+	# Check if correct number of parameters provided
+	if [ $# -ne 2 ]; then
+		printf "[%s] Error: Function requires exactly 2 parameters\n" "${timestamp}"
+		printf "[%s] Usage: remove_old_files <directory> <days>\n" "${timestamp}"
+		return 1
+	fi
+
+	# Check if directory parameter is provided
+	if [ -z "${directory}" ]; then
+		printf "[%s] Error: Directory parameter cannot be empty\n" "${timestamp}"
+		return 1
+	fi
+
+	# Check if directory exists - skip if not found (return success to continue script)
+	if [ ! -d "${directory}" ]; then
+		printf "[%s] Directory '%s' does not exist - skipping removal\n" "${timestamp}" "${directory}"
+		return 0
+	fi
+
+	# Check if days parameter is provided
+	if [ -z "${days}" ]; then
+		printf "[%s] Error: Days parameter cannot be empty\n" "${timestamp}"
+		return 1
+	fi
+
+	# Validate days parameter is a positive integer
+	if ! [[ "${days}" =~ ^[1-9][0-9]*$ ]]; then
+		printf "[%s] Error: Days must be a positive natural number (1 or greater)\n" "${timestamp}"
+		return 1
+	fi
+
+	# Check if days is within valid range (1-365)
+	if [ "${days}" -lt 1 ] || [ "${days}" -gt 365 ]; then
+		printf "[%s] Error: Days must be between 1 and 365\n" "${timestamp}"
+		return 1
+	fi
+
+	# Count files that will be removed
+	file_count=$(find "${directory}" -type f -mtime +"${days}" 2>/dev/null | wc -l)
+
+	if [ "${file_count}" -eq 0 ]; then
+		printf "[%s] No files older than %s days found in '%s'\n" "${timestamp}" "${days}" "${directory}"
+		return 0
+	fi
+
+	printf "[%s] Found %s file(s) older than %s days in '%s'\n" "${timestamp}" "${file_count}" "${days}" "${directory}"
+	printf "[%s] Starting removal process...\n" "${timestamp}"
+
+	# Remove files older than specified days with verbose output
+	find "${directory}" -type f -mtime +"${days}" -exec rm -f -v {} \; 2>/dev/null
+
+	# Count removed files
+	removed_count=$(find "${directory}" -type f -mtime +"${days}" 2>/dev/null | wc -l)
+
+	if [ "${removed_count}" -eq 0 ]; then
+		printf "[%s] Successfully removed %s file(s)\n" "${timestamp}" "${file_count}"
+	else
+		printf "[%s] Warning: Some files may not have been removed. %s files still match criteria\n" "${timestamp}" "${removed_count}"
+	fi
 }
 
 # Example usage:
@@ -2565,7 +2613,7 @@ remove_old_files() {
 
 remove_old_files_hadolint() {
 	if [[ "${EMPTYING_DIRECTORY_DOCUMENTATION_HADOLINT}" == "true" ]]; then
-        printf "Info: Removing files\n"
+		printf "Info: Removing files\n"
 		ls -la "${DIRECTORY_DOCUMENTATION_HADOLINT}" 2>/dev/null || true
 		remove_old_files "${DIRECTORY_DOCUMENTATION_HADOLINT}" 1
 		ls -la "${DIRECTORY_DOCUMENTATION_HADOLINT}" 2>/dev/null || true
@@ -2577,7 +2625,7 @@ remove_old_files_hadolint() {
 
 remove_old_files_shellcheck() {
 	if [[ "${EMPTYING_DIRECTORY_DOCUMENTATION_SHELLCHECK}" == "true" ]]; then
-        printf "Info: Removing files\n"
+		printf "Info: Removing files\n"
 		ls -la "${DIRECTORY_DOCUMENTATION_SHELLCHECK}" 2>/dev/null || true
 		remove_old_files "${DIRECTORY_DOCUMENTATION_SHELLCHECK}" 1
 		ls -la "${DIRECTORY_DOCUMENTATION_SHELLCHECK}" 2>/dev/null || true
@@ -2589,7 +2637,7 @@ remove_old_files_shellcheck() {
 
 remove_old_files_shfmt() {
 	if [[ "${EMPTYING_DIRECTORY_DOCUMENTATION_SHFMT}" == "true" ]]; then
-        printf "Info: Removing files\n"
+		printf "Info: Removing files\n"
 		ls -la "${DIRECTORY_DOCUMENTATION_SHFMT}" 2>/dev/null || true
 		remove_old_files "${DIRECTORY_DOCUMENTATION_SHFMT}" 1
 		ls -la "${DIRECTORY_DOCUMENTATION_SHFMT}" 2>/dev/null || true
@@ -2601,7 +2649,7 @@ remove_old_files_shfmt() {
 
 remove_old_files_yamllint() {
 	if [[ "${EMPTYING_DIRECTORY_DOCUMENTATION_YAMLLINT}" == "true" ]]; then
-        printf "Info: Removing files\n"
+		printf "Info: Removing files\n"
 		ls -la "${DIRECTORY_DOCUMENTATION_YAMLLINT}" 2>/dev/null || true
 		remove_old_files "${DIRECTORY_DOCUMENTATION_YAMLLINT}" 1
 		ls -la "${DIRECTORY_DOCUMENTATION_YAMLLINT}" 2>/dev/null || true
@@ -2613,7 +2661,7 @@ remove_old_files_yamllint() {
 
 remove_wget_log() {
 	if [[ "${REMOVE_WGET_LOG}" == "true" ]]; then
-        printf "Info: Removing wget-log files\n"
+		printf "Info: Removing wget-log files\n"
 		ls -la "${SCRIPT_PATH}/wget-log."* 2>/dev/null || true
 		rm -f -v "${SCRIPT_PATH}/wget-log."* 2>/dev/null || true
 		ls -la "${SCRIPT_PATH}/wget-log."* 2>/dev/null || true
@@ -3907,7 +3955,6 @@ remove_old_files_hadolint
 remove_old_files_shellcheck
 remove_old_files_shfmt
 remove_old_files_yamllint
-
 
 #exit 0
 
@@ -7791,8 +7838,6 @@ Function_Remove_Unwished_Files() {
 	return 0
 }
 
-
-
 # Optional: Function to test environment detection
 test_environment() {
 	printf "Info: === Environment Detection Test ===\n"
@@ -9280,18 +9325,18 @@ finalize_logging
 cleanup
 
 print_script_info() {
-    local script_name
-    local script_path
-    local script_path_with_name
+	local script_name
+	local script_path
+	local script_path_with_name
 
-    script_name="$(basename "${0}")"
-    script_path="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
-    script_path_with_name="${script_path}/${script_name}"
+	script_name="$(basename "${0}")"
+	script_path="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
+	script_path_with_name="${script_path}/${script_name}"
 
-    printf "Info: script_name: %s\n" "${script_name}"
-    printf "Info: script_path: %s\n" "${script_path}"
-    printf "Info: Script path with name: %s\n" "${script_path_with_name}"
-    printf "Info: Script finished\n"
+	printf "Info: script_name: %s\n" "${script_name}"
+	printf "Info: script_path: %s\n" "${script_path}"
+	printf "Info: Script path with name: %s\n" "${script_path_with_name}"
+	printf "Info: Script finished\n"
 }
 
 # Call the function
