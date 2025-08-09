@@ -259,6 +259,12 @@
 -a always,exit -F arch=b32 -F dir=/var/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/var/audit/ -F perm=wra -F key=T1005_Data_From_Local_System_Audit_Log
 
+### Parameters for auditd (disp*) which were used in RHEL7 do not exist in RHEL8 onwards.
+### https://access.redhat.com/solutions/6053441
+### 
+# disp_qos = lossless
+# dispatcher = /sbin/audispd
+
 ## Indicator Removal
 ### T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
 -a always,exit -F arch=b32 -F dir=/var/log/secure/ -F perm=wra -F key=T1070.002_Indicator_Removal_Clear_Linux_or_Mac_System_Logs
@@ -1164,30 +1170,30 @@
 -a always,exit -F arch=b64 -F dir=/etc/xen/ -F perm=wa -F key=xen
 
 #### Monitoring Xen Management Tool Execution (execve)
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/xl   -k xen_management
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/xl   -k xen_management
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/xl   -F key=xen_management
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/xl   -F key=xen_management
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/xm   -k xen_management
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/xm   -k xen_management
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/xm   -F key=xen_management
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/xm   -F key=xen_management
 
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/xend -k xen_management
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/xend -k xen_management
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/xend -F key=xen_management
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/xend -F key=xen_management
 
 #### /etc/xen/ - configs (open for writes, create, unlink/delete, rename, chmod, chown, etc.)
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/xen/  -k xen_config
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/xen/  -k xen_config
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/xen/  -F key=xen_config
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/xen/  -F key=xen_config
 
 #### /var/lib/xen/ - VM storage changes
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/xen/  -k xen_vm_storage
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/xen/  -k xen_vm_storage
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/xen/  -F key=xen_vm_storage
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/xen/  -F key=xen_vm_storage
 
 #### Bootloader Directory Changes (/boot/)
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/boot/  -k xen_boot
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/boot/  -k xen_boot
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/boot/  -F key=xen_boot
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/boot/  -F key=xen_boot
 
 #### Module Loads/Unloads
--a always,exit -F arch=b32 -S init_module -S delete_module -k module_change
--a always,exit -F arch=b64 -S init_module -S delete_module -k module_change
+-a always,exit -F arch=b32 -S init_module -S delete_module -F key=module_change
+-a always,exit -F arch=b64 -S init_module -S delete_module -F key=module_change
 
 ### KVM
 #### Adding -F auid>=1000 -F auid!=4294967295 to your auditd rules ensures that 
@@ -1195,78 +1201,78 @@
 #### (not system services or anonymous users)
 
 #### Monitoring Execution of KVM/QEMU/Libvirt Tools
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -k kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -k kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/libvirtd -F auid>=500 -F auid!=4294967295 -k kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/libvirtd -F auid>=500 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/libvirtd -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/libvirtd -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virt-install -F auid>=500 -F auid!=4294967295 -k kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virt-install -F auid>=500 -F auid!=4294967295 -k kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virt-install -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virt-install -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
 
 #### Monitoring Configuration and VM Storage Changes
 ##### /etc/libvirt/ — VM and network configuration files
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/libvirt/      -k kvm_config
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/libvirt/      -k kvm_config
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/libvirt/      -F key=kvm_config
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/libvirt/      -F key=kvm_config
 
-#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F auid>=500 -F auid!=4294967295 -k kvm_config
-#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F auid>=500 -F auid!=4294967295 -k kvm_config
+#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=kvm_config
+#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=kvm_config
 
 ##### /var/lib/libvirt/ — VM disk images and runtime data
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/libvirt/  -k kvm_storage
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/libvirt/  -k kvm_storage
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/libvirt/  -F key=kvm_storage
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/libvirt/  -F key=kvm_storage
 
-#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -k kvm_storage
-#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -k kvm_storage
+#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=kvm_storage
+#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=kvm_storage
 
 #### (Optional) Monitoring Filesystem Mount/Unmount Events
--a always,exit -F arch=b32 -S mount -S umount2 -k kvm_mount
--a always,exit -F arch=b64 -S mount -S umount2 -k kvm_mount
+-a always,exit -F arch=b32 -S mount -S umount2 -F key=kvm_mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F key=kvm_mount
 
-#-a always,exit -F arch=b64 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -k kvm_mount
-#-a always,exit -F arch=b32 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -k kvm_mount
+#-a always,exit -F arch=b64 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -F key=kvm_mount
+#-a always,exit -F arch=b32 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -F key=kvm_mount
 
 #### (Optional) Module Load/Unload for KVM Kernel Modules
--a always,exit -F arch=b32 -S init_module -S delete_module -k module_change
--a always,exit -F arch=b64 -S init_module -S delete_module -k module_change
+-a always,exit -F arch=b32 -S init_module -S delete_module -F key=module_change
+-a always,exit -F arch=b64 -S init_module -S delete_module -F key=module_change
 
-#-a always,exit -F arch=b64 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -k module_change
-#-a always,exit -F arch=b32 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -k module_change
+#-a always,exit -F arch=b64 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -F key=module_change
+#-a always,exit -F arch=b32 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -F key=module_change
 # If you want to catch all module loads/unloads (including on boot), omit the auid filters from these rules.
 
 ### Nutanix AHV (Acropolis Hypervisor)
 #### Monitor Nutanix AHV Management Tool Executions
--a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acli -F auid>=500 -F auid!=4294967295 -k ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acli -F auid>=500 -F auid!=4294967295 -k ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acli -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acli -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acropolis -F auid>=500 -F auid!=4294967295 -k ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acropolis -F auid>=500 -F auid!=4294967295 -k ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acropolis -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acropolis -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -k ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -k ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -k ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -k ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
 
 #### Monitor Configuration and VM Image Storage Changes
 ##### /etc/nutanix/ for cluster/hypervisor configuration
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F auid>=500 -F auid!=4294967295 -k ahv_config
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F auid>=500 -F auid!=4294967295 -k ahv_config
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F auid>=500 -F auid!=4294967295 -F key=ahv_config
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F auid>=500 -F auid!=4294967295 -F key=ahv_config
 
 ##### Common VM disk/data storage for KVM on AHV (adjust if your layout differs)
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -k ahv_vm_storage
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -k ahv_vm_storage
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=ahv_vm_storage
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=ahv_vm_storage
 
 ### Monitor Filesystem Mount/Unmount (Optional, may be noisy)
--a always,exit -F arch=b32 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -k ahv_mount
--a always,exit -F arch=b64 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -k ahv_mount
+-a always,exit -F arch=b32 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -F key=ahv_mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -F key=ahv_mount
 
 ### Monitor Kernel Module Loads/Unloads (Optional)
--a always,exit -F arch=b32 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -k module_change
--a always,exit -F arch=b64 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -k module_change
+-a always,exit -F arch=b32 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -F key=module_change
+-a always,exit -F arch=b64 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -F key=module_change
 
 ## Splunk
 #### https://www.splunk.com/
@@ -1435,8 +1441,8 @@
 -a always,exit -F arch=b32 -S mount -S umount -S umount2 -F auid!=-1 -F key=mount
 -a always,exit -F arch=b64 -S mount -S umount -S umount2 -F auid!=-1 -F key=mount
 
--a always,exit -F arch=b32 -S move_mount -F auid!=-1 -k mount
--a always,exit -F arch=b64 -S move_mount -F auid!=-1 -k mount
+-a always,exit -F arch=b32 -S move_mount -F auid!=-1 -F key=mount
+-a always,exit -F arch=b64 -S move_mount -F auid!=-1 -F key=mount
 
 ## Change swap (only attributable)
 
@@ -3578,42 +3584,260 @@
 -a always,exit -F arch=b32 -F path=/etc/apt/listchanges.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/etc/apt/listchanges.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F path=/etc/apt/apt.conf.d/20listchanges -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/apt/apt.conf.d/20listchanges -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/etc/apt/apt.conf.d/50apt-file.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/apt/apt.conf.d/50apt-file.conf -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/etc/apt/apt.conf.d/10apt-listbugs -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/apt/apt.conf.d/10apt-listbugs -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/etc/logrotate.d/apt -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/logrotate.d/apt -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/etc/logrotate.d/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/logrotate.d/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/etc/cron.daily/apt-compat -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/cron.daily/apt-compat -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/etc/cron.daily/apt-listbugs -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/etc/cron.daily/apt-listbugs -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/etc/apt/apt.conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/apt/apt.conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/etc/apt/sources.list.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/apt/sources.list.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/etc/apt/keyrings/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/apt/keyrings/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/etc/apt/trusted.gpg.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/apt/trusted.gpg.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F dir=/etc/apt/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/apt/ -F perm=wa -F key=T1072_Software_Deployment_Tools
+
 -a always,exit -F arch=b32 -F dir=/etc/dpkg/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F dir=/etc/dpkg/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
+#### dpkg
 -a always,exit -F arch=b32 -F path=/usr/bin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/sbin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/dpkg -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### apt
 -a always,exit -F arch=b32 -F path=/usr/bin/apt -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/apt -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt -F perm=x -F key=T1072_Software_Deployment_Tools
 
 -a always,exit -F arch=b32 -F path=/usr/bin/apt-add-repository -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/apt-add-repository -F perm=x -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-add-repository -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-add-repository -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-add-repository -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-add-repository -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-add-repository -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-add-repository -F perm=x -F key=T1072_Software_Deployment_Tools
+
 -a always,exit -F arch=b32 -F path=/usr/bin/apt-config -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/apt-config -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-config -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-config -F perm=x -F key=T1072_Software_Deployment_Tools
 
 -a always,exit -F arch=b32 -F dir=/etc/apt/apt.conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F dir=/etc/apt/apt.conf.d/ -F perm=wa -F key=T1072_Software_Deployment_Tools
 
+#### apt-get
 -a always,exit -F arch=b32 -F path=/usr/bin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-get -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### apt-key
 -a always,exit -F arch=b32 -F path=/usr/bin/apt-key -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/apt-key -F perm=x -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-key -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-key -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-key -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-key -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-key -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-key -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### aptitude
 -a always,exit -F arch=b32 -F path=/usr/bin/aptitude -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/aptitude -F perm=x -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/aptitude -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/aptitude -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/aptitude -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/aptitude -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/aptitude -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/aptitude -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### wajig
 -a always,exit -F arch=b32 -F path=/usr/bin/wajig -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/wajig -F perm=x -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/wajig -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/wajig -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/wajig -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/wajig -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/wajig -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/wajig -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### snap
 -a always,exit -F arch=b32 -F path=/usr/bin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/snap -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### apt-cache
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-cache -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-cache -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-cache -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-cache -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-cache -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-cache -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-cache -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-cache -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### apt-cdrom
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-cdrom -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-cdrom -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-cdrom -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-cdrom -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-cdrom -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-cdrom -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-cdrom -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-cdrom -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### apt-mark
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-mark -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-mark -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-mark -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-mark -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-mark -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-mark -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-mark -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-mark -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### apt-rdepends
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-rdepends -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-rdepends -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-rdepends -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-rdepends -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-rdepends -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-rdepends -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-rdepends -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-rdepends -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### apt-file
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-file -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-file -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-file -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-file -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-file -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-file -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-file -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-file -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### apt-listbugs
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-listbugs -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-listbugs -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-listbugs -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-listbugs -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-listbugs -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-listbugs -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-listbugs -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-listbugs -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### apt-listchanges
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-listchanges -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-listchanges -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-listchanges -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-listchanges -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-listchanges -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-listchanges -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-listchanges -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-listchanges -F perm=x -F key=T1072_Software_Deployment_Tools
+
+#### apt-sortpkgs
+-a always,exit -F arch=b32 -F path=/usr/bin/apt-sortpkgs -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/apt-sortpkgs -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/apt-sortpkgs -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/apt-sortpkgs -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/apt-sortpkgs -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/apt-sortpkgs -F perm=x -F key=T1072_Software_Deployment_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/apt-sortpkgs -F perm=x -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/apt-sortpkgs -F perm=x -F key=T1072_Software_Deployment_Tools
 
 ## Pacman (Arch Linux)
 ### T1072_Software_Deployment_Tools
@@ -4032,57 +4256,57 @@
 
 ## Terraform
 ### Monitoring Execution of Terraform Commands
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/terraform -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ### Monitoring Changes to Terraform Configuration and State Files
--a always,exit -F arch=b32 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ## OpenTofu
 ### Monitoring Execution of OpenTofu Commands
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/tofu -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ### Monitoring Changes to OpenTofu Configuration and State Files
--a always,exit -F arch=b32 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ## Pulumi
 ### Monitoring Pulumi CLI Executions
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/pulumi -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/pulumi -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/pulumi -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/pulumi -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/pulumi        -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/pulumi        -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/pulumi        -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/pulumi        -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/pulumi -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/pulumi -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/pulumi -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/pulumi -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ### Monitoring Changes to Pulumi Configuration, Project, and State Files
--a always,exit -F arch=b64 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
--a always,exit -F arch=b32 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ## CHEF
 ### T1072_Software_Deployment_Tools
@@ -4274,12 +4498,12 @@
 -a always,exit -F arch=b64 -F euid=0 -S execve -F key=T1169_Sudo
 
 ## Monitoring changes to system and network configurations
--a always,exit -F arch=b64 -S setsockopt,socket -k network_changes 
--a always,exit -F arch=b32 -S setsockopt,socket -k network_changes
+-a always,exit -F arch=b64 -S setsockopt,socket -F key=network_changes 
+-a always,exit -F arch=b32 -S setsockopt,socket -F key=network_changes
 
 ## in memory file execution
--a always,exit -F arch=b32 -F auid>=500 -F auid!=-1 -S execveat -k Memory_Process_creation
--a always,exit -F arch=b64 -F auid>=500 -F auid!=-1 -S execveat -k Memory_Process_creation
+-a always,exit -F arch=b32 -F auid>=500 -F auid!=-1 -S execveat -F key=Memory_Process_creation
+-a always,exit -F arch=b64 -F auid>=500 -F auid!=-1 -S execveat -F key=Memory_Process_creation
 
 ## File Deletion Events by User
 ### T1070.004_Indicator_Removal_File_Deletion
@@ -6246,8 +6470,8 @@
 
 ### https://github.com/CheraghiMilad/bypass-Neo23x0-auditd-config
 ### Bypassing the Neo23x0 (Florian Roth) auditd Configuration Using the fexecve Systemcall
--a always,exit -F arch=b32 -S fexecve -k fexecve_detect
--a always,exit -F arch=b64 -S fexecve -k fexecve_detect
+-a always,exit -F arch=b32 -S fexecve -F key=fexecve_detect
+-a always,exit -F arch=b64 -S fexecve -F key=fexecve_detect
 
 # Modify logging configuration
 ## https://github.com/quantum-sec/auditd-config/blob/master/config/quantum_auditd.rules
@@ -6642,56 +6866,57 @@
 -a always,exit -F arch=b64 -F dir=/etc/nginx/conf.d/ -F perm=wa -F key=nginx
 
 # OpenVAS (Open Vulnerability Assessment System)
-## Monitor OpenVAS scanner configuration
--a always,exit -F arch=b32 -F path=/etc/openvas/openvas.conf -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F path=/etc/openvas/openvas.conf -F perm=wa -F key=openvas
 
-## Monitor OpenVAS configuration files
--a always,exit -F arch=b32 -F dir=/etc/openvas/ -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F dir=/etc/openvas/ -F perm=wa -F key=openvas
+## Monitor OpenVAS scanner configuration file
+-w /etc/openvas/openvas.conf -p wa -F key=openvas
 
-## Monitor OpenVAS data directory
--a always,exit -F arch=b32 -F dir=/var/lib/openvas/ -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F dir=/var/lib/openvas/ -F perm=wa -F key=openvas
+## Monitor OpenVAS configuration directory (non-recursive watch)
+-w /etc/openvas/ -p wa -F key=openvas
 
-## Monitor OpenVAS executables
--a always,exit -F arch=b32 -F path=/usr/bin/openvas -F perm=x -F key=openvas
--a always,exit -F arch=b64 -F path=/usr/bin/openvas -F perm=x -F key=openvas
+## Monitor OpenVAS data directory (non-recursive watch)
+-w /var/lib/openvas/ -p wa -F key=openvas
 
-## Monitor OpenVAS scanner
--a always,exit -F arch=b32 -F path=/usr/sbin/openvassd -F perm=x -F key=openvas
--a always,exit -F arch=b64 -F path=/usr/sbin/openvassd -F perm=x -F key=openvas
+## Monitor OpenVAS executables for execution
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/openvas -F perm=x -F key=openvas
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/openvas -F perm=x -F key=openvas
 
-## Monitor OpenVAS manager
--a always,exit -F arch=b32 -F path=/usr/sbin/openvasmd -F perm=x -F key=openvas
--a always,exit -F arch=b64 -F path=/usr/sbin/openvasmd -F perm=x -F key=openvas
+## Monitor OpenVAS scanner executable
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/openvassd -F perm=x -F key=openvas
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/openvassd -F perm=x -F key=openvas
 
-## Monitor OpenVAS CLI
--a always,exit -F arch=b32 -F path=/usr/bin/omp -F perm=x -F key=openvas
--a always,exit -F arch=b64 -F path=/usr/bin/omp -F perm=x -F key=openvas
+## Monitor OpenVAS manager executable
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/openvasmd -F perm=x -F key=openvas
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/openvasmd -F perm=x -F key=openvas
 
-## Monitor OpenVAS certificates
--a always,exit -F arch=b32 -F dir=/var/lib/openvas/CA/ -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F dir=/var/lib/openvas/CA/ -F perm=wa -F key=openvas
+## Monitor OpenVAS CLI executable
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/omp -F perm=x -F key=openvas
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/omp -F perm=x -F key=openvas
 
-## Monitor OpenVAS private keys
--a always,exit -F arch=b32 -F dir=/var/lib/openvas/private/CA/ -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F dir=/var/lib/openvas/private/CA/ -F perm=wa -F key=openvas
+## Monitor OpenVAS certificates directory
+-w /var/lib/openvas/CA/ -p wa -F key=openvas
 
-## Monitor OpenVAS NVT feed
--a always,exit -F arch=b32 -F dir=/var/lib/openvas/plugins/ -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F dir=/var/lib/openvas/plugins/ -F perm=wa -F key=openvas
+## Monitor specific OpenVAS SSL certificate files
+-w /etc/openvas/ssl/cert.pem -p wa -F key=openvas
+-w /etc/openvas/ssl/key.pem -p wa -F key=openvas
+-w /etc/openvas/ssl/dhparam.pem -p wa -F key=openvas
 
-## Monitor OpenVAS logs
--a always,exit -F arch=b32 -F dir=/var/log/openvas/ -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F dir=/var/log/openvas/ -F perm=wa -F key=openvas
+## Monitor OpenVAS SSL directory
+-w /etc/openvas/ssl/ -p wa -F key=openvas
+
+## Monitor OpenVAS private keys directory
+-w /var/lib/openvas/private/CA/ -p wa -F key=openvas
+
+## Monitor OpenVAS NVT feed plugins directory
+-w /var/lib/openvas/plugins/ -p wa -F key=openvas
+
+## Monitor OpenVAS logs directory
+-w /var/log/openvas/ -p wa -F key=openvas
 
 # NGINX
--a always,exit -F arch=b32 -F dir=/usr/local/nginx/conf/ -F perm=wa -F key=nginx
--a always,exit -F arch=b64 -F dir=/usr/local/nginx/conf/ -F perm=wa -F key=nginx
 
--a always,exit -F arch=b32 -F dir=/usr/local/etc/nginx/ -F perm=wa -F key=nginx
--a always,exit -F arch=b64 -F dir=/usr/local/etc/nginx/ -F perm=wa -F key=nginx
+## Monitor NGINX config directories
+-w /usr/local/nginx/conf/ -p wa -F key=nginx
+-w /usr/local/etc/nginx/ -p wa -F key=nginx
 
 # tomcat
 -a always,exit -F arch=b32 -F dir=/usr/local/tomcat/conf/ -F perm=wa -F key=tomcat
@@ -6957,65 +7182,65 @@
 -a always,exit -F arch=b32 -F path=/var/lib/postgresql/15/data/postgresql.conf -F perm=wa -F key=postgresql
 
 # GitLab 
+## fullchain.crt
+-w /etc/letsencrypt/live/gitlab/fullchain.crt -p wa -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 
--a always,exit -F arch=b32 -F dir=/etc/gitlab/ssl/ -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -F dir=/etc/gitlab/ssl/ -F perm=wa -F key=gitlab
+## privkey.pem
+-w /etc/letsencrypt/live/gitlab/privkey.pem -p wa -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 
--a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
+## GitLab Project Auth Config
+-w /etc/apt/auth.conf.d/gitlab_project.conf -p wa -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 
--a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
+## GitLab Secrets
+-w /etc/gitlab/gitlab-secrets.json -p wa -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 
--a always,exit -F arch=b32 -F dir=/etc/letsencrypt/live/gitlab/ -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -F dir=/etc/letsencrypt/live/gitlab/ -F perm=wa -F key=gitlab
+## GitLab Sensitive Directories
+-w /etc/gitlab/ssl/ -p wa -F key=gitlab
+-w /etc/gitlab/ -p wa -F key=gitlab
+-w /var/opt/gitlab/ -p wa -F key=gitlab
+-w /etc/letsencrypt/live/gitlab/ -p wa -F key=gitlab
+-w /usr/local/share/ca-certificates/ -p wa -F key=gitlab
+-w /usr/local/share/keyrings/ -p wa -F key=gitlab
 
--a always,exit -F arch=b32 -F dir=/usr/local/share/ca-certificates/ -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -F dir=/usr/local/share/ca-certificates/ -F perm=wa -F key=gitlab
-
-# OpenVAS
-
--a always,exit -F arch=b32 -F path=/etc/openvas/ssl/cert.pem -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F path=/etc/openvas/ssl/cert.pem -F perm=wa -F key=openvas
-
--a always,exit -F arch=b32 -F path=/etc/openvas/ssl/key.pem -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F path=/etc/openvas/ssl/key.pem -F perm=wa -F key=openvas
-
--a always,exit -F arch=b32 -F path=/etc/openvas/ssl/dhparam.pem -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F path=/etc/openvas/ssl/dhparam.pem -F perm=wa -F key=openvas
-
--a always,exit -F arch=b32 -F dir=/etc/openvas/ssl/ -F perm=wa -F key=openvas
--a always,exit -F arch=b64 -F dir=/etc/openvas/ssl/ -F perm=wa -F key=openvas
+-w /var/opt/gitlab/ -p x -F key=gitlab
 
 # Redis
 ## Debian
--a always,exit -F arch=b32 -F path=/etc/redis/redis.conf -F perm=wa -F key=postgresql
--a always,exit -F arch=b64 -F path=/etc/redis/redis.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F path=/etc/redis/redis.conf -F perm=wa -F key=redis
+-a always,exit -F arch=b64 -F path=/etc/redis/redis.conf -F perm=wa -F key=redis
 
 ## RHEL
--a always,exit -F arch=b32 -F path=/etc/redis.conf -F perm=wa -F key=postgresql
--a always,exit -F arch=b64 -F path=/etc/redis.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F path=/etc/redis.conf -F perm=wa -F key=redis
+-a always,exit -F arch=b64 -F path=/etc/redis.conf -F perm=wa -F key=redis
 
--a always,exit -F arch=b32 -F dir=/etc/redis/ -F perm=wa -F key=postgresql
--a always,exit -F arch=b64 -F dir=/etc/redis/ -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F dir=/etc/redis/ -F perm=wa -F key=redis
+-a always,exit -F arch=b64 -F dir=/etc/redis/ -F perm=wa -F key=redis
 
--a always,exit -F arch=b32 -F dir=/var/lib/redis/ -F perm=wa -F key=postgresql
--a always,exit -F arch=b64 -F dir=/var/lib/redis/ -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F dir=/var/lib/redis/ -F perm=wa -F key=redis
+-a always,exit -F arch=b64 -F dir=/var/lib/redis/ -F perm=wa -F key=redis
 
 # Redict (fork of Redis)
 ## Debian
--a always,exit -F arch=b32 -F path=/etc/redict/redict.conf -F perm=wa -F key=postgresql
--a always,exit -F arch=b64 -F path=/etc/redict/redict.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F path=/etc/redict/redict.conf -F perm=wa -F key=redict
+-a always,exit -F arch=b64 -F path=/etc/redict/redict.conf -F perm=wa -F key=redict
 
 ## RHEL
--a always,exit -F arch=b32 -F path=/etc/redict.conf -F perm=wa -F key=postgresql
--a always,exit -F arch=b64 -F path=/etc/redict.conf -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F path=/etc/redict.conf -F perm=wa -F key=redict
+-a always,exit -F arch=b64 -F path=/etc/redict.conf -F perm=wa -F key=redict
 
--a always,exit -F arch=b32 -F dir=/etc/redict/ -F perm=wa -F key=postgresql
--a always,exit -F arch=b64 -F dir=/etc/redict/ -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F dir=/etc/redict/ -F perm=wa -F key=redict
+-a always,exit -F arch=b64 -F dir=/etc/redict/ -F perm=wa -F key=redict
 
--a always,exit -F arch=b32 -F dir=/var/lib/redict/ -F perm=wa -F key=postgresql
--a always,exit -F arch=b64 -F dir=/var/lib/redict/ -F perm=wa -F key=postgresql
+-a always,exit -F arch=b32 -F dir=/var/lib/redict/ -F perm=wa -F key=redict
+-a always,exit -F arch=b64 -F dir=/var/lib/redict/ -F perm=wa -F key=redict
 
 # coredns
 -a always,exit -F arch=b32 -F path=/etc/coredns/Corefile -F perm=wa -F key=coredns
@@ -7203,45 +7428,45 @@
 
 # HashiCorp Vault
 ## Monitoring Vault CLI and Server Executions
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/vault -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
 
 ### Monitoring Changes to Vault Configuration and Data Files
--a always,exit -F arch=b64 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
--a always,exit -F arch=b32 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/vault/ -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b64 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/vault/ -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
 
--a always,exit -F arch=b64 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
--a always,exit -F arch=b32 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k hashiCorp_vault
+-a always,exit -F arch=b64 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
 
 # OpenBao
 ## Monitoring OpenBao CLI and Server Executions
--a always,exit -F arch=b32 -F path=/usr/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
--a always,exit -F arch=b64 -F path=/usr/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
 
--a always,exit -F arch=b32 -F path=/usr/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
--a always,exit -F arch=b64 -F path=/usr/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
--a always,exit -F arch=b64 -F path=/usr/local/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/local/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/local/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
 
--a always,exit -F arch=b32 -F path=/usr/local/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
--a always,exit -F arch=b64 -F path=/usr/local/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
 
 ## Monitoring Changes to OpenBao Configuration and Data Files
--a always,exit -F arch=b32 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k openbao_vault
--a always,exit -F arch=b64 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b32 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
 
--a always,exit -F arch=b32 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k openbao_vault
--a always,exit -F arch=b64 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -k openbao_vault
+-a always,exit -F arch=b32 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
 
 # Axway
 ## https://www.axway.com
@@ -7524,22 +7749,22 @@ Symantec
 
 ## UID unused
 ### https://systemd.io/UIDS-GIDS/
--a always,exit -F arch=b32 -F uid>=60578 -F uid<=61183 -S all -k uid_range_60578_61183_activity
--a always,exit -F arch=b64 -F uid>=60578 -F uid<=61183 -S all -k uid_range_60578_61183_activity
+-a always,exit -F arch=b32 -F uid>=60578 -F uid<=61183 -S all -F key=uid_range_60578_61183_activity
+-a always,exit -F arch=b64 -F uid>=60578 -F uid<=61183 -S all -F key=uid_range_60578_61183_activity
 
--a always,exit -F arch=b32 -F uid>=65520 -F uid<=65533 -S all -k uid_range_65520_65533_activity
--a always,exit -F arch=b64 -F uid>=65520 -F uid<=65533 -S all -k uid_range_65520_65533_activity
+-a always,exit -F arch=b32 -F uid>=65520 -F uid<=65533 -S all -F key=uid_range_65520_65533_activity
+-a always,exit -F arch=b64 -F uid>=65520 -F uid<=65533 -S all -F key=uid_range_65520_65533_activity
 
--a always,exit -F arch=b32 -F uid>=65536 -F uid<=524287 -S all -k uid_range_65536_524287_activity
--a always,exit -F arch=b64 -F uid>=65536 -F uid<=524287 -S all -k uid_range_65536_524287_activity
+-a always,exit -F arch=b32 -F uid>=65536 -F uid<=524287 -S all -F key=uid_range_65536_524287_activity
+-a always,exit -F arch=b64 -F uid>=65536 -F uid<=524287 -S all -F key=uid_range_65536_524287_activity
 
--a always,exit -F arch=b32 -F uid>=1879048192 -F uid<=2147483647 -S all -k uid_range_1879048192_2147483647_activity
--a always,exit -F arch=b64 -F uid>=1879048192 -F uid<=2147483647 -S all -k uid_range_1879048192_2147483647_activity
+-a always,exit -F arch=b32 -F uid>=1879048192 -F uid<=2147483647 -S all -F key=uid_range_1879048192_2147483647_activity
+-a always,exit -F arch=b64 -F uid>=1879048192 -F uid<=2147483647 -S all -F key=uid_range_1879048192_2147483647_activity
 
 ## UID Container UID ranges
 ### https://systemd.io/UIDS-GIDS/
--a always,exit -F arch=b32 -F uid>=524288 -F uid<=1879048191 -S all -k uid_range_524288_1879048191_activity
--a always,exit -F arch=b64 -F uid>=524288 -F uid<=1879048191 -S all -k uid_range_524288_1879048191_activity
+-a always,exit -F arch=b32 -F uid>=524288 -F uid<=1879048191 -S all -F key=uid_range_524288_1879048191_activity
+-a always,exit -F arch=b64 -F uid>=524288 -F uid<=1879048191 -S all -F key=uid_range_524288_1879048191_activity
 
 ## Istio
 ### https://istio.io/latest/docs/reference/config/analysis/ist0144/
@@ -7650,22 +7875,22 @@ Symantec
 -a always,exit -F arch=b64 -F euid=514 -S all -F key=msdefender_activity
 
 # Monitor network access
--a always,exit -F proto=udp -k network_access_udp
--a always,exit -F proto=tcp -k network_access_tcp
+-a always,exit -F proto=udp -F key=network_access_udp
+-a always,exit -F proto=tcp -F key=network_access_tcp
 
--a always,exit -F socket=udp -F sport=443 -k quic_traffic
+-a always,exit -F socket=udp -F sport=443 -F key=quic_traffic
 
 # Monitor SCTP (Stream Control Transmission Protocol) traffic
 ## https://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol
--a always,exit -F proto=sctp -k sctp_traffic
+-a always,exit -F proto=sctp -F key=sctp_traffic
 
 # Monitor DCCP (Datagram Congestion Control Protocol) traffic
 ## https://en.wikipedia.org/wiki/Datagram_Congestion_Control_Protocol
--a always,exit -F proto=dccp -k dccp_traffic
+-a always,exit -F proto=dccp -F key=dccp_traffic
 
 # Monitor UDPLite (Lightweight User Datagram Protocol-Lite) traffic
 ## https://en.wikipedia.org/wiki/UDP-Lite
--a always,exit -F proto=udplite -k udplite_traffic
+-a always,exit -F proto=udplite -F key=udplite_traffic
 
 # Monitor RSVP (Resource Reservation Protocol) traffic
 ## https://en.wikipedia.org/wiki/Resource_Reservation_Protocol
@@ -7676,13 +7901,13 @@ Symantec
 ## Workaround using IP protocol number One possible workaround is to use the 
 ## proto filter with the IP protocol number 46, which corresponds to RSVP:
 ##
-# -a always,exit -F proto=46 -k rsvp_traffic
+# -a always,exit -F proto=46 -F key=rsvp_traffic
 ##
 This rule captures traffic with IP protocol number 46, which should include RSVP traffic. However, keep in mind that this filter might not be as specific as you'd like, as it could also capture other traffic that uses the same protocol number.
 
 Using ip filter with protocol option Another approach is to use the ip filter with the protocol option, like this:
 
--a always,exit -F ip.proto=46 -k rsvp_traffic
+-a always,exit -F ip.proto=46 -F key=rsvp_traffic
 This rule is more specific than the previous one, as it explicitly filters on the IP protocol number 46.
 
 ## C2 Releated Events
@@ -7729,9 +7954,9 @@ This rule is more specific than the previous one, as it explicitly filters on th
 ## socketcall system calls. For these platforms, comment the rule and add the 
 ## plain system call rules with a filter on PF_INET6.
 
-# -a always,entry -S socketcall -F a0=1 -F a1=10 -F key=T1043_Commonly_Used_Port
+# -a always,exit -S socketcall -F a0=1 -F a1=10 -F key=T1043_Commonly_Used_Port
 ## Use this line on x86_64, ia64 instead
-# -a always,entry -S socket -F a0=10 -F key=T1043_Commonly_Used_Port
+# -a always,exit -S socket -F a0=10 -F key=T1043_Commonly_Used_Port
 
 ## Audit the socketcall system call. The filter flag is set to filter for 
 ## a0=5 as the first argument to socketcall, which translates to the accept 
@@ -7740,9 +7965,9 @@ This rule is more specific than the previous one, as it explicitly filters on th
 ## For these platforms, comment the rule and add the plain system call rule 
 ## without argument filtering.
 
-# -a always,entry -S socketcall -F a0=5 -F key=T1043_Commonly_Used_Port
+# -a always,exit -S socketcall -F a0=5 -F key=T1043_Commonly_Used_Port
 ## Use this line on x86_64, ia64 instead
-# -a always,entry -S accept -F key=T1043_Commonly_Used_Port
+# -a always,exit -S accept -F key=T1043_Commonly_Used_Port
 
 # ipc system call
 # /usr/include/linux/ipc.h
@@ -7760,12 +7985,15 @@ This rule is more specific than the previous one, as it explicitly filters on th
 ## without argument filtering.
 
 ## msgctl
-# -a always,entry -S ipc -F a0=14 -F key=T1559_Inter-Process_Communication
+# -a always,exit -S ipc -F a0=14 -F key=T1559_Inter-Process_Communication
 ## msgget
-# -a always,entry -S ipc -F a0=13 -F key=T1559_Inter-Process_Communication
+# -a always,exit -S ipc -F a0=13 -F key=T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
--a always,entry -S msgctl -F key=T1559_Inter-Process_Communication
--a always,entry -S msgget -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b32 -S msgctl -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b64 -S msgctl -F key=T1559_Inter-Process_Communication
+
+-a always,exit -F arch=b32 -S msgget -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b64 -S msgget -F key=T1559_Inter-Process_Communication
 
 ## Audit system calls related to IPC SYSV message semaphores. In this case, 
 ## the a0 values specify that auditing is added for the 
@@ -7775,18 +8003,25 @@ This rule is more specific than the previous one, as it explicitly filters on th
 ## add the plain system call rules without argument filtering.
 
 ## semctl
-# -a always,entry -S ipc -F a0=3 -F key=T1559_Inter-Process_Communication
+# -a always,exit -S ipc -F a0=3 -F key=T1559_Inter-Process_Communication
 ## semget
-# -a always,entry -S ipc -F a0=2 -F key=T1559_Inter-Process_Communication
+# -a always,exit -S ipc -F a0=2 -F key=T1559_Inter-Process_Communication
 ## semop
-# -a always,entry -S ipc -F a0=1 -F key=T1559_Inter-Process_Communication
+# -a always,exit -S ipc -F a0=1 -F key=T1559_Inter-Process_Communication
 ## semtimedop
-# -a always,entry -S ipc -F a0=4 -F key=T1559_Inter-Process_Communication
+# -a always,exit -S ipc -F a0=4 -F key=T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
--a always,entry -S semctl -F key=T1559_Inter-Process_Communication
--a always,entry -S semget -F key=T1559_Inter-Process_Communication
--a always,entry -S semop -F key=T1559_Inter-Process_Communication
--a always,entry -S semtimedop -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b32 -S semctl -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b64 -S semctl -F key=T1559_Inter-Process_Communication
+
+-a always,exit -F arch=b32 -S semget -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b64 -S semget -F key=T1559_Inter-Process_Communication
+
+-a always,exit -F arch=b32 -S semop -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b64 -S semop -F key=T1559_Inter-Process_Communication
+
+-a always,exit -F arch=b32 -S semtimedop -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b64 -S semtimedop -F key=T1559_Inter-Process_Communication
 
 ## Audit system calls related to IPC SYSV shared memory. In this case, the 
 ## a0 values specify that auditing is added for the shmctl and shmget 
@@ -7795,12 +8030,15 @@ This rule is more specific than the previous one, as it explicitly filters on th
 ## two rules and add the plain system call rules without argument filtering.
 
 ## shmctl
-# -a always,entry -S ipc -F a0=24 -F key=T1559_Inter-Process_Communication
+# -a always,exit -S ipc -F a0=24 -F key=T1559_Inter-Process_Communication
 ## shmget
-# -a always,entry -S ipc -F a0=23 -F key=T1559_Inter-Process_Communication
+# -a always,exit -S ipc -F a0=23 -F key=T1559_Inter-Process_Communication
 ## Use these lines on x86_64, ia64 instead
--a always,entry -S shmctl -F key=T1559_Inter-Process_Communication
--a always,entry -S shmget -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b32 -S shmctl -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b64 -S shmctl -F key=T1559_Inter-Process_Communication
+
+-a always,exit -F arch=b32 -S shmget -F key=T1559_Inter-Process_Communication
+-a always,exit -F arch=b64 -S shmget -F key=T1559_Inter-Process_Communication
 
 # dirtypipe
 ## CVE-2022-084
@@ -8000,8 +8238,8 @@ This rule is more specific than the previous one, as it explicitly filters on th
 -a always,exit -F arch=b64 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
 
 # catch File Integrity Monitoring
--a always,exit -F dir=/root -F arch=b32 -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -k files_ops_root
--a always,exit -F dir=/root -F arch=b64 -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -k files_ops_root
+-a always,exit -F dir=/root -F arch=b32 -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -F key=files_ops_root
+-a always,exit -F dir=/root -F arch=b64 -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -F key=files_ops_root
 
 ### Successful IPv4 Connections (Noisy)
 
