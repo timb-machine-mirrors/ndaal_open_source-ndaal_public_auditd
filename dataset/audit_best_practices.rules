@@ -162,7 +162,7 @@
 ## This suppresses syscall auditing for all tasks started
 ## with this rule in effect. Remove it if you need syscall
 ## auditing.
--a task,never
+# -a task,never
 
 ## This is for don't audit rules. We put these early because audit
 ### is a first match wins system. Uncomment the rules you want.
