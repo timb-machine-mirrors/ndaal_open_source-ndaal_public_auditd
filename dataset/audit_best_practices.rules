@@ -8246,17 +8246,17 @@ This rule is more specific than the previous one, as it explicitly filters on th
 
 ### Successful IPv4 Connections (Noisy)
 
-#-a always,exit -F arch=b32 -S connect -F a2=16 -F success=1 -F key=network_connect_4
-#-a always,exit -F arch=b64 -S connect -F a2=16 -F success=1 -F key=network_connect_4
+# -a always,exit -F arch=b32 -S connect -F a2=16 -F success=1 -F key=network_connect_4
+# -a always,exit -F arch=b64 -S connect -F a2=16 -F success=1 -F key=network_connect_4
 
 ### Successful IPv6 Connections (Noisy)
 
-#-a always,exit -F arch=b32 -S connect -F a2=28 -F success=1 -F key=network_connect_6
-#-a always,exit -F arch=b64 -S connect -F a2=28 -F success=1 -F key=network_connect_6
+# -a always,exit -F arch=b32 -S connect -F a2=28 -F success=1 -F key=network_connect_6
+# -a always,exit -F arch=b64 -S connect -F a2=28 -F success=1 -F key=network_connect_6
 
 ## osquery noisy
-#-a always,exit -F arch=b32 -F dir=/var/osquery/ -F perm=wa -F key=osquery
-#-a always,exit -F arch=b64 -F dir=/var/osquery/ -F perm=wa -F key=osquery
+# -a always,exit -F arch=b32 -F dir=/var/osquery/ -F perm=wa -F key=osquery
+# -a always,exit -F arch=b64 -F dir=/var/osquery/ -F perm=wa -F key=osquery
 
 # Log all commands (Noisy)
 # -a always,exit -F arch=b32 -S execve -F key=T1059_CommandLine_Interface
