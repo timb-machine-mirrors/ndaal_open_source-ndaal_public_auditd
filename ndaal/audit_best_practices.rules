@@ -162,7 +162,7 @@
 ## This suppresses syscall auditing for all tasks started
 ## with this rule in effect. Remove it if you need syscall
 ## auditing.
--a task,never
+# -a task,never
 
 ## This is for don't audit rules. We put these early because audit
 ### is a first match wins system. Uncomment the rules you want.
@@ -280,6 +280,9 @@
 
 -a always,exit -F arch=b32 -F path=/etc/audit/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/etc/audit/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/etc/audit/audit.rules -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/audit.rules -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F path=/etc/audit/audit.key -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/etc/audit/audit.key -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log

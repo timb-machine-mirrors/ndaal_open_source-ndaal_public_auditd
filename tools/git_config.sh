@@ -51,9 +51,12 @@ printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 # Enhanced error trapping function with more context
 # shellcheck disable=SC2317
 error_handler() {
-	local line_number="${1}"
-	local error_code="${2}"
-	local last_command="${BASH_COMMAND}"
+	local line_number
+        line_number="${1}"
+	local error_code
+        error_code="${2}"
+	local last_command
+        last_command="${BASH_COMMAND}"
 	local timestamp
 	timestamp="$(date "+%Y-%m-%dT%H:%M:%S")"
 
@@ -92,7 +95,6 @@ error_handler() {
 trap 'error_handler "${LINENO}" "${?}" "${BASH_COMMAND}"' ERR
 
 cleanup() {
-    trap - SIGINT SIGTERM SIGHUP ERR EXIT
     printf "%b\n" "\nInfo: Cleanup is running ...\n"
     # Additional cleanup tasks can be added here if needed
     rm -f -v ./*.tmp 2>/dev/null || true
@@ -110,9 +112,12 @@ rm -f -v "${HOME}/.gitconfig.lock"
 
 # Function to safely set git config with error handling
 set_git_config() {
-	local config_key="${1}"
-	local config_value="${2}"
-	local scope="${3:-global}"
+	local config_key
+        config_key="${1}"
+	local config_value
+        config_value="${2}"
+	local scope
+        scope="${3:-global}"
 
 	printf "Setting: git config --%s %s %s\n" "${scope}" "${config_key}" "${config_value}"
 
@@ -165,6 +170,8 @@ set_git_config "merge.conflictStyle" "zdiff3"
 # Branch settings
 set_git_config "branch.autoSetupRebase" "always"
 set_git_config "branch.sort" "committerdate"
+# https://medium.com/@anjusha.khandavalli/auto-setup-remote-branch-with-push-autosetupremote-892ddd7644
+set_git_config "push.autoSetupRemote" "true"
 
 # Rebase settings
 set_git_config "rebase.autoSquash" "true"

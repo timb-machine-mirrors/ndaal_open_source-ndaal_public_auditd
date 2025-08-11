@@ -1,0 +1,55 @@
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/git_credential.sh line 53:
+error_handler() {
+^-- SC2329 (info): This function is never invoked. Check usage (or ignored if invoked indirectly).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/git_config.sh line 53:
+error_handler() {
+^-- SC2329 (info): This function is never invoked. Check usage (or ignored if invoked indirectly).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 25:
+cleanup() {
+^-- SC2329 (info): This function is never invoked. Check usage (or ignored if invoked indirectly).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 30:
+if [[ "$(uname)" == "Darwin" ]]; then
+         ^---^ SC2312 (info): Consider invoking this command separately to avoid masking its return value (or use '|| true' to ignore).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 33:
+elif [[ "$(uname)" == "Linux" ]]; then
+           ^---^ SC2312 (info): Consider invoking this command separately to avoid masking its return value (or use '|| true' to ignore).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 37:
+  echo "Unsupported operating system: $(uname)"
+                                        ^---^ SC2312 (info): Consider invoking this command separately to avoid masking its return value (or use '|| true' to ignore).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 54:
+readonly VERSION
+         ^-----^ SC2034 (warning): VERSION appears unused. Verify use (or export if used externally).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 63:
+readonly SCRIPT_PATH_WITH_NAME
+         ^-------------------^ SC2034 (warning): SCRIPT_PATH_WITH_NAME appears unused. Verify use (or export if used externally).
+
+
+In /Users/cloud/repos/ndaal_public_auditd/tools/checkin_auditd.sh line 66:
+printf "Info: ${DIRECTORY}"
+       ^------------------^ SC2059 (info): Don't use variables in the printf format string. Use printf '..%s..' "$foo".
+
+
+In /Users/cloud/repos/ndaal_public_auditd/checkin_git.sh line 108:
+#                    shellcheck, shfmt
+^-- SC1073 (error): Couldn't parse this shellcheck directive. Fix to allow more checks.
+                               ^-- SC1072 (error):  Fix any mentioned problems and try again.
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2034 -- SCRIPT_PATH_WITH_NAME appears unu...
+  https://www.shellcheck.net/wiki/SC2059 -- Don't use variables in the printf...
+  https://www.shellcheck.net/wiki/SC2312 -- Consider invoking this command se...
