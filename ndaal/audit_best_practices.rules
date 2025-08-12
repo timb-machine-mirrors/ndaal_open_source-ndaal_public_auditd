@@ -281,8 +281,8 @@
 -a always,exit -F arch=b32 -F path=/etc/audit/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/etc/audit/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
--a always,exit -F arch=b32 -F path=/etc/audit/audit.rules -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
--a always,exit -F arch=b64 -F path=/etc/audit/audit.rules -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b32 -F path=/etc/audit/rules.d/audit.rules -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/rules.d/audit.rules -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F path=/etc/audit/audit.key -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/etc/audit/audit.key -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
