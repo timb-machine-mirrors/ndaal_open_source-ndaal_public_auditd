@@ -365,8 +365,15 @@
 ### aulast
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
+-a always,exit -F arch=b32 -F path=/bin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/bin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
 -a always,exit -F arch=b32 -F path=/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+
+-a always,exit -F arch=b32 -F path=/usr/bin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/bin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/usr/sbin/aulast -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
@@ -375,8 +382,14 @@
 ### https://linux.die.net/man/8/aulastlog
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
+-a always,exit -F arch=b32 -F path=/bin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/bin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
 -a always,exit -F arch=b32 -F path=/sbin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/sbin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/usr/bin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/bin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/usr/sbin/aulastlog -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
@@ -384,8 +397,14 @@
 ### auvirt
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
+-a always,exit -F arch=b32 -F path=/bin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/bin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
 -a always,exit -F arch=b32 -F path=/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/usr/bin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/bin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/usr/sbin/auvirt -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
