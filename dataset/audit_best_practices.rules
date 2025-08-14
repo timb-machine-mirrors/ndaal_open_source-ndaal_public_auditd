@@ -281,11 +281,20 @@
 -a always,exit -F arch=b32 -F path=/etc/audit/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/etc/audit/syslog.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
+-a always,exit -F arch=b32 -F path=/etc/audit/audit-stop.rules -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/audit-stop.rules -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/etc/audit/audisp-filter.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/audit/audisp-filter.conf -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+
 -a always,exit -F arch=b32 -F path=/etc/audit/rules.d/audit.rules -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/etc/audit/rules.d/audit.rules -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F path=/etc/audit/audit.key -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/etc/audit/audit.key -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/auditd -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/etc/init.d/auditd -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F dir=/etc/audit/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F dir=/etc/audit/ -F perm=wa -F key=T1005_Data_From_Local_System_Audit_Log
@@ -311,8 +320,14 @@
 ## Monitor for use of audit management tools
 ### T1005_Data_From_Local_System_Audit_Log
 ### auditd
+-a always,exit -F arch=b32 -F path=/bin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/bin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
 -a always,exit -F arch=b32 -F path=/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/usr/bin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/bin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/usr/sbin/auditd -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
@@ -325,8 +340,15 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/auditctl -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 ### augenrules
+-a always,exit -F arch=b32 -F path=/bin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/bin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
 -a always,exit -F arch=b32 -F path=/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+
+-a always,exit -F arch=b32 -F path=/usr/bin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/bin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/usr/sbin/augenrules -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
@@ -338,8 +360,14 @@
 ### ausearch
 ### PCI-DSS
 ### 10.2.3 Access to all audit trails.
+-a always,exit -F arch=b32 -F path=/bin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/bin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
 -a always,exit -F arch=b32 -F path=/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
+-a always,exit -F arch=b64 -F path=/usr/bin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
 -a always,exit -F arch=b64 -F path=/usr/sbin/ausearch -F perm=x -F key=T1005_Data_From_Local_System_Audit_Log
@@ -440,6 +468,12 @@
 -a always,exit -F arch=b32 -F path=/etc/systemd/journald.conf -F perm=wa -F key=journald
 -a always,exit -F arch=b64 -F path=/etc/systemd/journald.conf -F perm=wa -F key=journald
 
+-a always,exit -F arch=b32 -F path=/run/systemd/journald.conf -F perm=wa -F key=journald
+-a always,exit -F arch=b64 -F path=/run/systemd/journald.conf -F perm=wa -F key=journald
+
+-a always,exit -F arch=b32 -F path=/usr/local/lib/systemd/journald.conf -F perm=wa -F key=journald
+-a always,exit -F arch=b64 -F path=/usr/local/lib/systemd/journald.conf -F perm=wa -F key=journald
+
 -a always,exit -F arch=b32 -F dir=/etc/systemd/journald.conf.d/ -F perm=wa -F key=journald
 -a always,exit -F arch=b64 -F dir=/etc/systemd/journald.conf.d/ -F perm=wa -F key=journald
 
@@ -449,8 +483,14 @@
 -a always,exit -F arch=b32 -F dir=/run/log/journal/ -F perm=wa -F key=journald
 -a always,exit -F arch=b64 -F dir=/run/log/journal/ -F perm=wa -F key=journald
 
+-a always,exit -F arch=b32 -F dir=/run/systemd/journald.conf.d/ -F perm=wa -F key=journald
+-a always,exit -F arch=b64 -F dir=/run/systemd/journald.conf.d/ -F perm=wa -F key=journald
+
 -a always,exit -F arch=b32 -F dir=/usr/lib/systemd/journald.conf.d/ -F perm=wa -F key=journald
 -a always,exit -F arch=b64 -F dir=/usr/lib/systemd/journald.conf.d/ -F perm=wa -F key=journald
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/systemd/journald.conf.d/ -F perm=wa -F key=journald
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/systemd/journald.conf.d/ -F perm=wa -F key=journald
 
 # logwatch
 ## T1005_Data_From_Local_System_Audit_Log
