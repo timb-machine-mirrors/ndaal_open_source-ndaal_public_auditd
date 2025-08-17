@@ -7131,11 +7131,32 @@
 -a always,exit -F arch=b32 -F path=/etc/usbguard/usbguard-daemon.conf -F perm=wa -F key=usbguard
 -a always,exit -F arch=b64 -F path=/etc/usbguard/usbguard-daemon.conf -F perm=wa -F key=usbguard
 
+-a always,exit -F arch=b32 -F path=/etc/logrotate.d/usbguard -F perm=wa -F key=usbguard
+-a always,exit -F arch=b64 -F path=/etc/logrotate.d/usbguard -F perm=wa -F key=usbguard
+
 -a always,exit -F arch=b32 -F dir=/etc/usbguard/ -F perm=wa -F key=usbguard
 -a always,exit -F arch=b64 -F dir=/etc/usbguard/ -F perm=wa -F key=usbguard
 
+-a always,exit -F arch=b32 -F path=/etc/init.d/usbguard -F perm=wa -F key=usbguard
+-a always,exit -F arch=b64 -F path=/etc/init.d/usbguard -F perm=wa -F key=usbguard
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/usbguard-dbus -F perm=wa -F key=usbguard
+-a always,exit -F arch=b64 -F path=/etc/init.d/usbguard-dbus -F perm=wa -F key=usbguard
+
 -a always,exit -F arch=b32 -F path=/usr/bin/usbguard -F perm=x -F key=usbguard
 -a always,exit -F arch=b64 -F path=/usr/bin/usbguard -F perm=x -F key=usbguard
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/usbguard -F perm=x -F key=usbguard
+-a always,exit -F arch=b64 -F path=/usr/sbin/usbguard -F perm=x -F key=usbguard
+
+-a always,exit -F arch=b32 -F path=/usr/bin/usbguard-daemon -F perm=x -F key=usbguard
+-a always,exit -F arch=b64 -F path=/usr/bin/usbguard-daemon -F perm=x -F key=usbguard
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/usbguard-daemon -F perm=x -F key=usbguard
+-a always,exit -F arch=b64 -F path=/usr/sbin/usbguard-daemon -F perm=x -F key=usbguard
+
+-a always,exit -F arch=b32 -F path=/usr/bin/usbguard-dbus -F perm=x -F key=usbguard
+-a always,exit -F arch=b64 -F path=/usr/bin/usbguard-dbus -F perm=x -F key=usbguard
 
 # ppp
 ## https://linux.die.net/man/5/pppoe.conf
@@ -8323,6 +8344,16 @@ for conveniant to look for busybox
 ## https://en.wikipedia.org/wiki/UDP-Lite
 -a always,exit -F arch=b32 -F proto=udplite -F key=udplite_traffic
 -a always,exit -F arch=b64 -F proto=udplite -F key=udplite_traffic
+
+# AppleTalk (legacy protocol, rarely used today)
+## https://en.wikipedia.org/wiki/AppleTalk
+-a always,exit -F arch=b32 -F proto=appletalk -F key=appletalk_traffic
+-a always,exit -F arch=b64 -F proto=appletalk -F key=appletalk_traffic
+
+# Netlink
+## https://en.wikipedia.org/wiki/Netlink
+-a always,exit -F arch=b32 -F proto=netlink -F key=netlink_traffic
+-a always,exit -F arch=b64 -F proto=netlink -F key=netlink_traffic
 
 ## https://en.wikipedia.org/wiki/Resource_Reservation_Protocol
 ## Auditing RSVP traffic Unfortunately, the auditd kernel module doesn't natively
