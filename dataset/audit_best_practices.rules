@@ -7892,7 +7892,6 @@ Symantec
 -a always,exit -F arch=b32 -F dir=/opt/mandiant/ -F perm=x -F key=mandiant_activity
 -a always,exit -F arch=b64 -F dir=/opt/mandiant/ -F perm=x -F key=mandiant_activity
 
-
 # CrowdStrike Falcon
 # Identify CrowdStrike Falcon Sensor updates
 -a always,exit -F arch=b32 -F path=/etc/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
@@ -8908,6 +8907,36 @@ for conveniant to look for busybox
 
 -a always,exit -F arch=b32 -S kill -F key=Kill_Process
 -a always,exit -F arch=b64 -S kill -F key=Kill_Process
+
+-a always,exit -F arch=b32 -S tkill -F key=Kill_Process
+-a always,exit -F arch=b64 -S tkill -F key=Kill_Process
+
+-a always,exit -F arch=b32 -S tgkill -F key=Kill_Process
+-a always,exit -F arch=b64 -S tgkill -F key=Kill_Process
+
+-a always,exit -F arch=b32 -F path=/bin/pkill -F perm=x -F key=Kill_Process
+-a always,exit -F arch=b64 -F path=/bin/pkill -F perm=x -F key=Kill_Process
+
+-a always,exit -F arch=b32 -F path=/sbin/pkill -F perm=x -F key=Kill_Process
+-a always,exit -F arch=b64 -F path=/sbin/pkill -F perm=x -F key=Kill_Process
+
+-a always,exit -F arch=b32 -F path=/usr/bin/pkill -F perm=x -F key=Kill_Process
+-a always,exit -F arch=b64 -F path=/usr/bin/pkill -F perm=x -F key=Kill_Process
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pkill -F perm=x -F key=Kill_Process
+-a always,exit -F arch=b64 -F path=/usr/sbin/pkill -F perm=x -F key=Kill_Process
+
+-a always,exit -F arch=b32 -F path=/bin/killall -F perm=x -F key=Kill_Process
+-a always,exit -F arch=b64 -F path=/bin/killall -F perm=x -F key=Kill_Process
+
+-a always,exit -F arch=b32 -F path=/sbin/killall -F perm=x -F key=Kill_Process
+-a always,exit -F arch=b64 -F path=/sbin/killall -F perm=x -F key=Kill_Process
+
+-a always,exit -F arch=b32 -F path=/usr/bin/killall -F perm=x -F key=Kill_Process
+-a always,exit -F arch=b64 -F path=/usr/bin/killall -F perm=x -F key=Kill_Process
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/killall -F perm=x -F key=Kill_Process
+-a always,exit -F arch=b64 -F path=/usr/sbin/killall -F perm=x -F key=Kill_Process
 
 # uncomment to temporarily disable auditd
 #-D
