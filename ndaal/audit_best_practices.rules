@@ -7671,14 +7671,17 @@
 
 # Antivirus Software
 ## Bitdefender
+-a always,exit -F arch=b32 -F dir=/etc/bitdefender/ -F perm=wa -F key=bitdefender_config
+-a always,exit -F arch=b64 -F dir=/etc/bitdefender/ -F perm=wa -F key=bitdefender_config
+
 -a always,exit -F arch=b32 -F path=/opt/bitdefender/bin/bdscan -F perm=x -F key=bitdefender_activity
 -a always,exit -F arch=b64 -F path=/opt/bitdefender/bin/bdscan -F perm=x -F key=bitdefender_activity
 
 -a always,exit -F arch=b32 -F path=/opt/bitdefender/bin/bdgui -F perm=x -F key=bitdefender_activity
 -a always,exit -F arch=b64 -F path=/opt/bitdefender/bin/bdgui -F perm=x -F key=bitdefender_activity
 
--a always,exit -F arch=b32 -F dir=/etc/bitdefender/ -F perm=wa -F key=bitdefender_config
--a always,exit -F arch=b64 -F dir=/etc/bitdefender/ -F perm=wa -F key=bitdefender_config
+-a always,exit -F arch=b32 -F dir=/opt/bitdefender/ -F perm=x -F key=bitdefender_activity
+-a always,exit -F arch=b64 -F dir=/opt/bitdefender/ -F perm=x -F key=bitdefender_activity
 
 ## ClamAV
 -a always,exit -F arch=b32 -F path=/usr/bin/clamd -F perm=x -F key=clamav_activity
@@ -7691,137 +7694,204 @@
 -a always,exit -F arch=b64 -F dir=/etc/clamav/ -F perm=wa -F key=clamav_config
 
 ## Kaspersky
+-a always,exit -F arch=b32 -F dir=/etc/kaspersky/ -F perm=wa -F key=kaspersky_config
+-a always,exit -F arch=b64 -F dir=/etc/kaspersky/ -F perm=wa -F key=kaspersky_config
+
 -a always,exit -F arch=b32 -F path=/opt/kaspersky/kavdaemon -F perm=x -F key=kaspersky_activity
 -a always,exit -F arch=b64 -F path=/opt/kaspersky/kavdaemon -F perm=x -F key=kaspersky_activity
 
 -a always,exit -F arch=b32 -F path=/opt/kaspersky/kavgui -F perm=x -F key=kaspersky_activity
 -a always,exit -F arch=b64 -F path=/opt/kaspersky/kavgui -F perm=x -F key=kaspersky_activity
 
--a always,exit -F arch=b32 -F dir=/etc/kaspersky/ -F perm=wa -F key=kaspersky_config
--a always,exit -F arch=b64 -F dir=/etc/kaspersky/ -F perm=wa -F key=kaspersky_config
+-a always,exit -F arch=b32 -F dir=/opt/kaspersky/ -F perm=x -F key=kaspersky_activity
+-a always,exit -F arch=b64 -F dir=/opt/kaspersky/ -F perm=x -F key=kaspersky_activity
+
+-a always,exit -F arch=b32 -F dir=/opt/kaspersky/bin/ -F perm=x -F key=kaspersky_activity
+-a always,exit -F arch=b64 -F dir=/opt/kaspersky/bin/ -F perm=x -F key=kaspersky_activity
+
+-a always,exit -F arch=b32 -F dir=/opt/kaspersky/kav4fs/ -F perm=x -F key=kaspersky_activity
+-a always,exit -F arch=b64 -F dir=/opt/kaspersky/kav4fs/ -F perm=x -F key=kaspersky_activity
 
 ## McAfee
--a always,exit -F arch=b32 -F path=/opt/mcafee/vstcl -F perm=x -F key=kaspersky_activity
--a always,exit -F arch=b64 -F path=/opt/mcafee/vstcl -F perm=x -F key=kaspersky_activity
-
--a always,exit -F arch=b32 -F path=/opt/mcafee/naresh -F perm=x -F key=kaspersky_activity
--a always,exit -F arch=b64 -F path=/opt/mcafee/naresh -F perm=x -F key=kaspersky_activity
-
 -a always,exit -F arch=b32 -F dir=/etc/mcafee/ -F perm=wa -F key=mcafee_config
 -a always,exit -F arch=b64 -F dir=/etc/mcafee/ -F perm=wa -F key=mcafee_config
 
+-a always,exit -F arch=b32 -F path=/opt/mcafee/vstcl -F perm=x -F key==mcafee_activity
+-a always,exit -F arch=b64 -F path=/opt/mcafee/vstcl -F perm=x -F key==mcafee_activity
+
+-a always,exit -F arch=b32 -F path=/opt/mcafee/naresh -F perm=x -F key==mcafee_activity
+-a always,exit -F arch=b64 -F path=/opt/mcafee/naresh -F perm=x -F key==mcafee_activity
+
+-a always,exit -F arch=b32 -F dir=/opt/mcafee/ -F perm=x -F key=mcafee_activity
+-a always,exit -F arch=b64 -F dir=/opt/mcafee/ -F perm=x -F key=mcafee_activity
+
 ## Norton:
+-a always,exit -F arch=b32 -F dir=/etc/norton/ -F perm=wa -F key=norton_config
+-a always,exit -F arch=b64 -F dir=/etc/norton/ -F perm=wa -F key=norton_config
+
 -a always,exit -F arch=b32 -F path=/opt/norton/nortonav -F perm=x -F key=norton_activity
 -a always,exit -F arch=b64 -F path=/opt/norton/nortonav -F perm=x -F key=norton_activity
 
 -a always,exit -F arch=b32 -F path=/opt/norton/nortongui -F perm=x -F key=norton_activity
 -a always,exit -F arch=b64 -F path=/opt/norton/nortongui -F perm=x -F key=norton_activity
 
--a always,exit -F arch=b32 -F dir=/etc/norton/ -F perm=wa -F key=norton_config
--a always,exit -F arch=b64 -F dir=/etc/norton/ -F perm=wa -F key=norton_config
+-a always,exit -F arch=b32 -F dir=/opt/norton/ -F perm=x -F key=norton_activity
+-a always,exit -F arch=b64 -F dir=/opt/norton/ -F perm=x -F key=norton_activity
 
 ## Panda
+-a always,exit -F arch=b32 -F dir=/etc/panda/ -F perm=wa -F key=panda_config
+-a always,exit -F arch=b64 -F dir=/etc/panda/ -F perm=wa -F key=panda_config
+
 -a always,exit -F arch=b32 -F path=/opt/panda/pavdaemon -F perm=x -F key=panda_activity
 -a always,exit -F arch=b64 -F path=/opt/panda/pavdaemon -F perm=x -F key=panda_activity
 
 -a always,exit -F arch=b32 -F path=/opt/panda/pavgui -F perm=x -F key=panda_activity
 -a always,exit -F arch=b64 -F path=/opt/panda/pavgui -F perm=x -F key=panda_activity
 
--a always,exit -F arch=b32 -F dir=/etc/panda/ -F perm=wa -F key=panda_config
--a always,exit -F arch=b64 -F dir=/etc/panda/ -F perm=wa -F key=panda_config
+-a always,exit -F arch=b32 -F dir=/opt/panda/ -F perm=x -F key=panda_activity
+-a always,exit -F arch=b64 -F dir=/opt/panda/ -F perm=x -F key=panda_activity
 
 ## Sophos
+-a always,exit -F arch=b32 -F dir=/etc/sophos/ -F perm=wa -F key=sophos_config
+-a always,exit -F arch=b64 -F dir=/etc/sophos/ -F perm=wa -F key=sophos_config
+
 -a always,exit -F arch=b32 -F path=/opt/sophos/savd -F perm=x -F key=sophos_activity
 -a always,exit -F arch=b64 -F path=/opt/sophos/savd -F perm=x -F key=sophos_activity
 
 -a always,exit -F arch=b32 -F path=/opt/sophos/savgui -F perm=x -F key=sophos_activity
 -a always,exit -F arch=b64 -F path=/opt/sophos/savgui -F perm=x -F key=sophos_activity
 
--a always,exit -F arch=b32 -F dir=/etc/sophos/ -F perm=wa -F key=sophos_config
--a always,exit -F arch=b64 -F dir=/etc/sophos/ -F perm=wa -F key=sophos_config
+-a always,exit -F arch=b32 -F dir=/opt/sophos/ -F perm=x -F key=sophos_activity
+-a always,exit -F arch=b64 -F dir=/opt/sophos/ -F perm=x -F key=sophos_activity
 
 Symantec
+-a always,exit -F arch=b32 -F dir=/etc/mcafee/ -F perm=wa -F key=symantec_config
+-a always,exit -F arch=b64 -F dir=/etc/mcafee/ -F perm=wa -F key=symantec_config
+
 -a always,exit -F arch=b32 -F path=/opt/symantec/sep/bin/SymantecEndpointProtection -F perm=x -F key=symantec_activity
 -a always,exit -F arch=b64 -F path=/opt/symantec/sep/bin/SymantecEndpointProtection -F perm=x -F key=symantec_activity
 
 -a always,exit -F arch=b32 -F path=/opt/symantec/sep/bin/SymantecEndpointProtectionGUI -F perm=x -F key=symantec_activity
 -a always,exit -F arch=b64 -F path=/opt/symantec/sep/bin/SymantecEndpointProtectionGUI -F perm=x -F key=symantec_activity
 
--a always,exit -F arch=b32 -F dir=/etc/mcafee/ -F perm=wa -F key=symantec_config
--a always,exit -F arch=b64 -F dir=/etc/mcafee/ -F perm=wa -F key=symantec_config
+-a always,exit -F arch=b32 -F dir=/opt/symantec/ -F perm=x -F key=symantec_activity
+-a always,exit -F arch=b64 -F dir=/opt/symantec/ -F perm=x -F key=symantec_activity
 
 ## Trend Micro
+-a always,exit -F arch=b32 -F dir=/etc/trendmicro/officeScan/ -F perm=wa -F key=trendmicro_config
+-a always,exit -F arch=b64 -F dir=/etc/trendmicro/officeScan/ -F perm=wa -F key=trendmicro_config
+
+-a always,exit -F arch=b32 -F dir=/etc/trendmicro/ -F perm=wa -F key=trendmicro_config
+-a always,exit -F arch=b64 -F dir=/etc/trendmicro/ -F perm=wa -F key=trendmicro_config
+
 -a always,exit -F arch=b32 -F path=/opt/trendmicro/officeScan/bin/officescan -F perm=x -F key=trendmicro_activity
 -a always,exit -F arch=b64 -F path=/opt/trendmicro/officeScan/bin/officescan -F perm=x -F key=trendmicro_activity
 
 -a always,exit -F arch=b32 -F path=/opt/trendmicro/officeScan/bin/officescanGUI -F perm=x -F key=trendmicro_activity
 -a always,exit -F arch=b64 -F path=/opt/trendmicro/officeScan/bin/officescanGUI -F perm=x -F key=trendmicro_activity
 
--a always,exit -F arch=b32 -F dir=/etc/trendmicro/officeScan/ -F perm=wa -F key=trendmicro_config
--a always,exit -F arch=b64 -F dir=/etc/trendmicro/officeScan/ -F perm=wa -F key=trendmicro_config
+-a always,exit -F arch=b32 -F dir=/opt/trendmicro/ -F perm=x -F key=trendmicro_activity
+-a always,exit -F arch=b64 -F dir=/opt/trendmicro/ -F perm=x -F key=trendmicro_activity
 
 ## ESET
+-a always,exit -F arch=b32 -F dir=/etc/eset/ -F perm=wa -F key=eset_config
+-a always,exit -F arch=b64 -F dir=/etc/eset/ -F perm=wa -F key=eset_config
+
 -a always,exit -F arch=b32 -F path=/opt/eset/esets_daemon -F perm=x -F key=eset_activity
 -a always,exit -F arch=b64 -F path=/opt/eset/esets_daemon -F perm=x -F key=eset_activity
 
 -a always,exit -F arch=b32 -F path=/opt/eset/esets_gui -F perm=x -F key=eset_activity
 -a always,exit -F arch=b64 -F path=/opt/eset/esets_gui -F perm=x -F key=eset_activity
 
--a always,exit -F arch=b32 -F dir=/etc/eset/ -F perm=wa -F key=eset_config
--a always,exit -F arch=b64 -F dir=/etc/eset/ -F perm=wa -F key=eset_config
+-a always,exit -F arch=b32 -F dir=/opt/eset/ -F perm=x -F key=eset_activity
+-a always,exit -F arch=b64 -F dir=/opt/eset/ -F perm=x -F key=eset_activity
 
 ## F-Secure
+-a always,exit -F arch=b32 -F dir=/etc/f-secure/fsav/ -F perm=wa -F key=fsecure_config
+-a always,exit -F arch=b64 -F dir=/etc/f-secure/fsav/ -F perm=wa -F key=fsecure_config
+
+-a always,exit -F arch=b32 -F dir=/etc/f-secure/ -F perm=wa -F key=fsecure_config
+-a always,exit -F arch=b64 -F dir=/etc/f-secure/ -F perm=wa -F key=fsecure_config
+
+-a always,exit -F arch=b32 -F dir=/etc/fsecure/fsav/ -F perm=wa -F key=fsecure_config
+-a always,exit -F arch=b64 -F dir=/etc/fsecure/fsav/ -F perm=wa -F key=fsecure_config
+
+-a always,exit -F arch=b32 -F dir=/etc/fsecure/ -F perm=wa -F key=fsecure_config
+-a always,exit -F arch=b64 -F dir=/etc/fsecure/ -F perm=wa -F key=fsecure_config
+
 -a always,exit -F arch=b32 -F path=/opt/f-secure/fsav/bin/fsav -F perm=x -F key=fsecure_activity
 -a always,exit -F arch=b64 -F path=/opt/f-secure/fsav/bin/fsav -F perm=x -F key=fsecure_activity
 
 -a always,exit -F arch=b32 -F path=/opt/f-secure/fsav/bin/fsavgui -F perm=x -F key=fsecure_activity
 -a always,exit -F arch=b64 -F path=/opt/f-secure/fsav/bin/fsavgui -F perm=x -F key=fsecure_activity
 
--a always,exit -F arch=b32 -F dir=/etc/f-secure/fsav/ -F perm=wa -F key=fsecure_config
--a always,exit -F arch=b64 -F dir=/etc/f-secure/fsav/ -F perm=wa -F key=fsecure_config
+-a always,exit -F arch=b32 -F dir=/opt/f-secure/ -F perm=x -F key=fsecure_activity
+-a always,exit -F arch=b64 -F dir=/opt/f-secure/ -F perm=x -F key=fsecure_activity
+
+-a always,exit -F arch=b32 -F dir=/opt/fsecure/ -F perm=x -F key=fsecure_activity
+-a always,exit -F arch=b64 -F dir=/opt/fsecure/ -F perm=x -F key=fsecure_activity
 
 ## Avast
+-a always,exit -F arch=b32 -F dir=/etc/avast/ -F perm=wa -F key=avast_config
+-a always,exit -F arch=b64 -F dir=/etc/avast/ -F perm=wa -F key=avast_config
+
 -a always,exit -F arch=b32 -F path=/opt/avast/avastd -F perm=x -F key=avast_activity
 -a always,exit -F arch=b64 -F path=/opt/avast/avastd -F perm=x -F key=avast_activity
 
 -a always,exit -F arch=b32 -F path=/opt/avast/avastgui -F perm=x -F key=avast_activity
 -a always,exit -F arch=b64 -F path=/opt/avast/avastgui -F perm=x -F key=avast_activity
 
--a always,exit -F arch=b32 -F dir=/etc/avast/ -F perm=wa -F key=avast_config
--a always,exit -F arch=b64 -F dir=/etc/avast/ -F perm=wa -F key=avast_config
+-a always,exit -F arch=b32 -F dir=/opt/avast/ -F perm=x -F key=avast_activity
+-a always,exit -F arch=b64 -F dir=/opt/avast/ -F perm=x -F key=avast_activity
 
 ## AVG
+-a always,exit -F arch=b32 -F dir=/etc/avg/ -F perm=wa -F key=avg_config
+-a always,exit -F arch=b64 -F dir=/etc/avg/ -F perm=wa -F key=avg_config
+
 -a always,exit -F arch=b32 -F path=/opt/avg/avgd -F perm=x -F key=avg_activity
 -a always,exit -F arch=b64 -F path=/opt/avg/avgd -F perm=x -F key=avg_activity
 
 -a always,exit -F arch=b32 -F path=/opt/avg/avggui -F perm=x -F key=avg_activity
 -a always,exit -F arch=b64 -F path=/opt/avg/avggui -F perm=x -F key=avg_activity
 
--a always,exit -F arch=b32 -F dir=/etc/avg/ -F perm=wa -F key=avg_config
--a always,exit -F arch=b64 -F dir=/etc/avg/ -F perm=wa -F key=avg_config
+-a always,exit -F arch=b32 -F dir=/opt/avg/ -F perm=x -F key=avg_activity
+-a always,exit -F arch=b64 -F dir=/opt/avg/ -F perm=x -F key=avg_activity
 
 ## MS Defender
+-a always,exit -F arch=b32 -F dir=/etc/microsoft/defender/ -F perm=wa -F key=msdefender_config
+-a always,exit -F arch=b64 -F dir=/etc/microsoft/defender/ -F perm=wa -F key=msdefender_config
+
+-a always,exit -F arch=b32 -F dir=/etc/opt/microsoft/ -F perm=wa -F key=msdefender_config
+-a always,exit -F arch=b64 -F dir=/etc/opt/microsoft/ -F perm=wa -F key=msdefender_config
+
 -a always,exit -F arch=b32 -F path=/opt/microsoft/defender/md -F perm=x -F key=msdefender_activity
 -a always,exit -F arch=b64 -F path=/opt/microsoft/defender/md -F perm=x -F key=msdefender_activity
 
 -a always,exit -F arch=b32 -F path=/opt/microsoft/defender/mdgui -F perm=x -F key=msdefender_activity
 -a always,exit -F arch=b64 -F path=/opt/microsoft/defender/mdgui -F perm=x -F key=msdefender_activity
 
--a always,exit -F arch=b32 -F dir=/etc/microsoft/defender/ -F perm=wa -F key=msdefender_config
--a always,exit -F arch=b64 -F dir=/etc/microsoft/defender/ -F perm=wa -F key=msdefender_config
+-a always,exit -F arch=b32 -F dir=/opt/microsoft/mdatp/ -F perm=x -F key=msdefender_activity
+-a always,exit -F arch=b64 -F dir=/opt/microsoft/mdatp/ -F perm=x -F key=msdefender_activity
+
+-a always,exit -F arch=b32 -F dir=/opt/microsoft/ -F perm=x -F key=msdefender_activity
+-a always,exit -F arch=b64 -F dir=/opt/microsoft/ -F perm=x -F key=msdefender_activity
 
 ## Mandiant
+-a always,exit -F arch=b32 -F path=/etc/mandiant/mdr.conf -F perm=wa -F key=mandiant_config
+-a always,exit -F arch=b64 -F path=/etc/mandiant/mdr.conf -F perm=wa -F key=mandiant_config
+
+-a always,exit -F arch=b32 -F dir=/etc/mandiant/ -F perm=wa -F key=mmandiant_config
+-a always,exit -F arch=b64 -F dir=/etc/mandiant/ -F perm=wa -F key=mandiant_config
+
 -a always,exit -F arch=b32 -F path=/opt/mandiant/mdr -F perm=x -F key=mandiant_activity
 -a always,exit -F arch=b64 -F path=/opt/mandiant/mdr -F perm=x -F key=mandiant_activity
 
 -a always,exit -F arch=b32 -F path=/opt/mandiant/mdr_gui -F perm=x -F key=mandiant_activity
 -a always,exit -F arch=b64 -F path=/opt/mandiant/mdr_gui -F perm=x -F key=mandiant_activity
 
--a always,exit -F arch=b32 -F path=/etc/mandiant/mdr.conf -F perm=wa -F key=mandiant_mdr_config_change
--a always,exit -F arch=b64 -F path=/etc/mandiant/mdr.conf -F perm=wa -F key=mandiant_mdr_config_change
+-a always,exit -F arch=b32 -F dir=/opt/mandiant/ -F perm=x -F key=mandiant_activity
+-a always,exit -F arch=b64 -F dir=/opt/mandiant/ -F perm=x -F key=mandiant_activity
 
--a always,exit -F arch=b32 -F dir=/etc/mandiant/ -F perm=wa -F key=mandiant_mdr_config_change
--a always,exit -F arch=b64 -F dir=/etc/mandiant/ -F perm=wa -F key=mandiant_mdr_config_change
 
 # CrowdStrike Falcon
 # Identify CrowdStrike Falcon Sensor updates
@@ -7854,6 +7924,30 @@ Symantec
 # Identify CrowdStrike Falcon Sensor network
 -a always,exit -F arch=b32 -S connect -F dir=+ -F obj=/opt/CrowdStrike/falcon-sensor -F key=crowdstrike_network
 -a always,exit -F arch=b64 -S connect -F dir=+ -F obj=/opt/CrowdStrike/falcon-sensor -F key=crowdstrike_network
+
+# ============================================================================
+# TEMPLATE: Safe AV monitoring for production
+# Replace UID_HERE with actual UID from your system
+# ============================================================================
+
+# For each AV, monitor only critical syscalls
+# Example for a generic AV with UID 502
+
+# Network activity (should be minimal for AV)
+-a always,exit -F arch=b32 -F euid=502 -S socket -S connect -S bind -F key=av502_network
+-a always,exit -F arch=b64 -F euid=502 -S socket -S connect -S bind -F key=av502_network
+
+# Process execution (monitor what AV spawns)
+-a always,exit -F arch=b32 -F euid=502 -S execve -F key=av502_exec
+-a always,exit -F arch=b64 -F euid=502 -S execve -F key=av502_exec
+
+# Privilege operations (should never happen)
+-a always,exit -F arch=b32 -F euid=502 -S setuid -S setgid -F key=av502_privilege
+-a always,exit -F arch=b64 -F euid=502 -S setuid -S setgid -F key=av502_privilege
+
+# Module loading (very suspicious for AV)
+-a always,exit -F arch=b32 -F euid=502 -S init_module -S finit_module -F key=av502_module
+-a always,exit -F arch=b64 -F euid=502 -S init_module -S finit_module -F key=av502_module
 
 # UID
 ## UID nobody
@@ -7990,11 +8084,7 @@ Symantec
 -a always,exit -F arch=b32 -F euid=514 -S all -F key=msdefender_activity
 -a always,exit -F arch=b64 -F euid=514 -S all -F key=msdefender_activity
 
-# Monitor network access
--a always,exit -F proto=udp -F key=network_access_udp
--a always,exit -F proto=tcp -F key=network_access_tcp
-
--a always,exit -F socket=udp -F sport=443 -F key=quic_traffic
+# -a always,exit -F socket=udp -F sport=443 -F key=quic_traffic
 
 # ====================================================================================
 # Auditd Ruleset to Detect TTPs of the North Korean LKM Rootkit
@@ -8321,6 +8411,7 @@ for conveniant to look for busybox
 
 # Monitor SCTP (Stream Control Transmission Protocol) traffic
 # https://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol
+# QUIET - Rarely triggered
 -a always,exit -F arch=b32 -S socket -F a2=132 -F key=sctp_traffic
 -a always,exit -F arch=b64 -S socket -F a2=132 -F key=sctp_traffic
 
@@ -8331,6 +8422,7 @@ for conveniant to look for busybox
 # channel attempting to evade firewalls or monitoring focused on TCP/UDP.
 # ==============================================================================
 ## https://en.wikipedia.org/wiki/Datagram_Congestion_Control_Protocol
+# QUIET - Rarely triggered
 -a always,exit -F arch=b32 -S socket -F a2=33 -F key=dccp_traffic
 -a always,exit -F arch=b64 -S socket -F a2=33 -F key=dccp_traffic
 
@@ -8342,6 +8434,7 @@ for conveniant to look for busybox
 # evasive C2 (Command and Control) channels.
 # ==============================================================================
 ## https://en.wikipedia.org/wiki/UDP-Lite
+# QUIET - Rarely triggered
 -a always,exit -F arch=b32 -S socket -F a2=136 -F key=udplite_traffic
 -a always,exit -F arch=b64 -S socket -F a2=136 -F key=udplite_traffic
 
@@ -8365,13 +8458,89 @@ for conveniant to look for busybox
 ## Workaround using IP protocol number One possible workaround is to use the 
 ## proto filter with the IP protocol number 46, which corresponds to RSVP:
 ##
--a always,exit -F arch=b32 -S socket -F a2=46 -F key=rsvp_traffic
--a always,exit -F arch=b64 -S socket -F a2=46 -F key=rsvp_traffic
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=3 -F key=rsvp_traffic
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=3 -F key=rsvp_traffic
 
 # IPsec
 ## https://en.wikipedia.org/wiki/IPsec
--a always,exit -F arch=b32 -S socket -F a2=16 -F key=ipsec_traffic
--a always,exit -F arch=b64 -S socket -F a2=16 -F key=ipsec_traffic
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=2 -F key=ipsec_traffic
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=2 -F key=ipsec_traffic
+
+## ESP (Protocol 50) - IPsec Encapsulating Security Payload
+## MODERATE - Occasional legitimate use
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=3 -F a2=50 -F key=ipsec_esp
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=3 -F a2=50 -F key=ipsec_esp
+
+## AH (Protocol 51) - IPsec Authentication Header
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=3 -F a2=51 -F key=ipsec_ah
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=3 -F a2=51 -F key=ipsec_ah
+
+# ICMP (Protocol 1) - Internet Control Message Protocol noisy
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=3 -F a2=1 -F key=icmp_raw
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=3 -F a2=1 -F key=icmp_raw
+
+# IGMP (Protocol 2) - Internet Group Management Protocol
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=3 -F a2=2 -F key=igmp
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=3 -F a2=2 -F key=igmp
+
+# GRE (Protocol 47) - Generic Routing Encapsulation
+# MODERATE - Occasional legitimate use
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=3 -F a2=47 -F key=gre_tunnel
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=3 -F a2=47 -F key=gre_tunnel
+
+# OSPF (Protocol 89) - Open Shortest Path First
+# MODERATE - Occasional legitimate use
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=3 -F a2=89 -F key=ospf_routing
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=3 -F a2=89 -F key=ospf_routing
+
+# PIM (Protocol 103) - Protocol Independent Multicast
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=3 -F a2=103 -F key=pim_multicast
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=3 -F a2=103 -F key=pim_multicast
+
+# VRRP (Protocol 112) - Virtual Router Redundancy Protocol
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=3 -F a2=112 -F key=vrrp
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=3 -F a2=112 -F key=vrrp
+
+# L2TP (Protocol 115) - Layer 2 Tunneling Protocol
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=3 -F a2=115 -F key=l2tp_tunnel
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=3 -F a2=115 -F key=l2tp_tunnel
+
+# Monitor all raw socket creation (catches many unusual protocols)
+# NOISY - Frequent legitimate use
+#-a always,exit -F arch=b32 -S socket -F a1=3 -F key=raw_sockets
+#-a always,exit -F arch=b64 -S socket -F a1=3 -F key=raw_sockets
+
+# Monitor packet socket creation (used for packet capture)
+# NOISY - Frequent legitimate use
+#-a always,exit -F arch=b32 -S socket -F a0=17 -F key=packet_sockets
+#-a always,exit -F arch=b64 -S socket -F a0=17 -F key=packet_sockets
+
+# ============================================================================
+# PRODUCTION-READY COMBINED MONITORING
+# Balances security detection with performance
+# ============================================================================
+
+# 1. Catch any non-root raw socket creation (medium priority alert)
+-a always,exit -F arch=b32 -S socket -F a1=3 -F uid!=0 -F success=1 -F key=non_root_raw
+-a always,exit -F arch=b64 -S socket -F a1=3 -F uid!=0 -F success=1 -F key=non_root_raw
+
+# 2. High-priority monitoring for service accounts that should NEVER use raw sockets
+-a always,exit -F arch=b32 -S socket -F a1=3 -F uid=33 -F key=CRITICAL_webserver_raw
+-a always,exit -F arch=b64 -S socket -F a1=3 -F uid=33 -F key=CRITICAL_webserver_raw
+
+-a always,exit -F arch=b32 -S socket -F a1=3 -F uid=27 -F key=CRITICAL_database_raw
+-a always,exit -F arch=b64 -S socket -F a1=3 -F uid=27 -F key=CRITICAL_database_raw
+
+# 3. Monitor packet socket creation by any non-root user (possible sniffer)
+-a always,exit -F arch=b32 -S socket -F a0=17 -F uid!=0 -F key=ALERT_packet_sniffer
+-a always,exit -F arch=b64 -S socket -F a0=17 -F uid!=0 -F key=ALERT_packet_sniffer
+
+# 4. Detect unusual tunneling protocols by regular users
+-a always,exit -F arch=b32 -S socket -F uid>=500 -F a0=2 -F a1=3 -F a2=47 -F key=user_gre_tunnel
+-a always,exit -F arch=b64 -S socket -F uid>=500 -F a0=2 -F a1=3 -F a2=47 -F key=user_gre_tunnel
+
+-a always,exit -F arch=b32 -S socket -F uid>=500 -F a0=2 -F a1=3 -F a2=4 -F key=user_ipip_tunnel
+-a always,exit -F arch=b64 -S socket -F uid>=500 -F a0=2 -F a1=3 -F a2=4 -F key=user_ipip_tunnel
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
