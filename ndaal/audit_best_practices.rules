@@ -1453,7 +1453,10 @@
 
 ## Ensure auditd Collects Information on Kernel Module Loading and Unloading
 
+-a always,exit -F path=/bin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 -a always,exit -F path=/sbin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F path=/usr/bin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 -a always,exit -F path=/usr/sbin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
 -a always,exit -F path=/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
@@ -1770,6 +1773,30 @@
 ### A script that manages system runlevels and startup services.
 -a always,exit -F arch=b32 -F path=/etc/rc.d/rc -F perm=wa -F key=etcrc
 -a always,exit -F arch=b64 -F path=/etc/rc.d/rc -F perm=wa -F key=etcrc
+
+-a always,exit -F arch=b32 -F dir=/etc/rc.d/ -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F dir=/etc/rc.d/ -F perm=wa -F key=etcrc
+
+-a always,exit -F arch=b32 -F dir=/etc/rc0.d/ -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F dir=/etc/rc0.d/ -F perm=wa -F key=etcrc
+
+-a always,exit -F arch=b32 -F dir=/etc/rc1.d/ -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F dir=/etc/rc1.d/ -F perm=wa -F key=etcrc
+
+-a always,exit -F arch=b32 -F dir=/etc/rc2.d/ -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F dir=/etc/rc2.d/ -F perm=wa -F key=etcrc
+
+-a always,exit -F arch=b32 -F dir=/etc/rc3.d/ -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F dir=/etc/rc3.d/ -F perm=wa -F key=etcrc
+
+-a always,exit -F arch=b32 -F dir=/etc/rc4.d/ -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F dir=/etc/rc4.d/ -F perm=wa -F key=etcrc
+
+-a always,exit -F arch=b32 -F dir=/etc/rc5.d/ -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F dir=/etc/rc5.d/ -F perm=wa -F key=etcrc
+
+-a always,exit -F arch=b32 -F dir=/etc/rc6.d/ -F perm=wa -F key=etcrc
+-a always,exit -F arch=b64 -F dir=/etc/rc6.d/ -F perm=wa -F key=etcrc
 
 ## /etc/rc.d/rc.sysinit
 ### A script responsible for system initialization tasks at boot time, including hardware initialization and mounting filesystems.
@@ -3183,8 +3210,14 @@
 -a always,exit -F arch=b32 -F path=/bin/busybox -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/bin/busybox -F perm=x -F key=susp_shell
 
+-a always,exit -F arch=b32 -F path=/sbin/busybox -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/sbin/busybox -F perm=x -F key=susp_shell
+
 -a always,exit -F arch=b32 -F path=/usr/bin/busybox -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/bin/busybox -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/busybox -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/sbin/busybox -F perm=x -F key=susp_shell
 
 ### https://clustershell.readthedocs.io/
 -a always,exit -F arch=b32 -F path=/etc/clustershell/clush.conf -F perm=wa -F key=susp_shell
@@ -7942,6 +7975,252 @@ Symantec
 
 -a always,exit -F socket=udp -F sport=443 -F key=quic_traffic
 
+# ====================================================================================
+# Auditd Ruleset to Detect TTPs of the North Korean LKM Rootkit
+# Based on threat intelligence from Phrack Magazine, Issue #72
+# https://sandflysecurity.com/blog/leaked-north-korean-linux-stealth-rootkit-analysis
+#
+# Syntax: All rules use the explicit '-a always,exit' syscall syntax for
+#         maximum clarity, precision, and consistency.
+# ====================================================================================
+# to prevent duplicates we commented some rules out 
+# ------------------------------------------------------------------------------------
+# Tactic: Kernel Module Loading & Hiding (LKM Activity)
+# The rootkit is a Loadable Kernel Module based on 'khook'. We must monitor
+# all attempts to insert modules into the kernel.
+# ------------------------------------------------------------------------------------
+
+# 1.1 Monitor the syscalls responsible for loading kernel modules.
+-a always,exit -F arch=b32 -S init_module,finit_module,delete_module -F key=nk_rootkit_lkm_activity
+-a always,exit -F arch=b64 -S init_module,finit_module,delete_module -F key=nk_rootkit_lkm_activity
+
+# 1.2 Monitor the user-space tools used to load kernel modules.
+# -a always,exit -F arch=b32 -S execve -F path=/sbin/insmod -F perm=x -F key=nk_rootkit_lkm_activity
+# -a always,exit -F arch=b64 -S execve -F path=/sbin/insmod -F perm=x -F key=nk_rootkit_lkm_activity
+
+# -a always,exit -F arch=b32 -S execve -F path=/sbin/modprobe -F perm=x -F key=nk_rootkit_lkm_activity
+# -a always,exit -F arch=b64 -S execve -F path=/sbin/modprobe -F perm=x -F key=nk_rootkit_lkm_activity
+
+# 1.3 Monitor log files for evidence of unsigned modules causing kernel "taint".
+# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/kern.log -F perm=wa -F key=nk_rootkit_taint_log
+# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/kern.log -F perm=wa -F key=nk_rootkit_taint_log
+
+# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/dmesg -F perm=wa -F key=nk_rootkit_taint_log
+# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/dmesg -F perm=wa -F key=nk_rootkit_taint_log
+
+# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/syslog -F perm=wa -F key=nk_rootkit_taint_log
+# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/syslog -F perm=wa -F key=nk_rootkit_taint_log
+
+
+# ------------------------------------------------------------------------------
+# Tactic: Persistence Mechanisms
+# The rootkit drops hidden files in init.d and rc.d directories to survive
+# reboots. It may also use systemd.
+# ------------------------------------------------------------------------------
+
+# 2.1 Monitor classic SysV init directories for any new or modified startup scripts.
+# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/init.d/ -F perm=wa -F key=nk_rootkit_persistence
+# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/init.d/ -F perm=wa -F key=nk_rootkit_persistence
+
+# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc.d/ -F perm=wa -F key=nk_rootkit_persistence
+# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc.d/ -F perm=wa -F key=nk_rootkit_persistence
+
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc0.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc0.d/ -F perm=wa -F key=nk_rootkit_persistence
+
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc1.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc1.d/ -F perm=wa -F key=nk_rootkit_persistence
+
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc2.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc2.d/ -F perm=wa -F key=nk_rootkit_persistence
+
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc3.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc3.d/ -F perm=wa -F key=nk_rootkit_persistence
+
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc4.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc4.d/ -F perm=wa -F key=nk_rootkit_persistence
+
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc5.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc5.d/ -F perm=wa -F key=nk_rootkit_persistence
+
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc6.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc6.d/ -F perm=wa -F key=nk_rootkit_persistence
+
+# 2.2 Monitor systemd service directories for new or modified service units.
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/systemd/system/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/systemd/system/ -F perm=wa -F key=nk_rootkit_persistence
+
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=nk_rootkit_persistence
+
+# ------------------------------------------------------------------------------
+# Tactic: Backdoor Activity & Network Communication
+# The backdoor executes shells, proxies traffic, and communicates over sockets.
+# ------------------------------------------------------------------------------
+
+# 3.1 Monitor for outbound network connections, which could indicate C2 activity,
+#     lateral movement, or proxying.
+# -a always,exit -F arch=b32 -S connect -F key=nk_rootkit_network_connect
+# -a always,exit -F arch=b64 -S connect -F key=nk_rootkit_network_connect
+
+# 3.2 Monitor for the creation of sockets, especially in unusual locations.
+# -a always,exit -F arch=b32 -S socket -F key=nk_rootkit_network_socket
+# -a always,exit -F arch=b64 -S socket -F key=nk_rootkit_network_socket
+
+# 3.3 Monitor for the execution of common shells, which could be spawned by the backdoor.
+# -a always,exit -F arch=b32 -S execve -F path=/bin/sh -F perm=x -F key=nk_rootkit_shell_spawn
+# -a always,exit -F arch=b64 -S execve -F path=/bin/sh -F perm=x -F key=nk_rootkit_shell_spawn
+
+# -a always,exit -F arch=b32 -S execve -F path=/bin/bash -F perm=x -F key=nk_rootkit_shell_spawn
+# -a always,exit -F arch=b64 -S execve -F path=/bin/bash -F perm=x -F key=nk_rootkit_shell_spawn
+
+# -a always,exit -F arch=b32 -S execve -F path=/bin/dash -F perm=x -F key=nk_rootkit_shell_spawn
+# -a always,exit -F arch=b64 -S execve -F path=/bin/dash -F perm=x -F key=nk_rootkit_shell_spawn
+
+# ------------------------------------------------------------------------------
+# Tactic: Anti-Forensics & Evasion
+# The rootkit hides files and processes, and attempts to prevent command logging.
+# ------------------------------------------------------------------------------
+
+# 4.1 The backdoor sets history files to /dev/null. Monitor for any process
+#     writing to or modifying common shell history files.
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F path=/root/.bash_history -F perm=wa -F key=nk_rootkit_antiforensics
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F path=/root/.bash_history -F perm=wa -F key=nk_rootkit_antiforensics
+
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F dir=/home/ -F path,regex=/\.bash_history$ -F perm=wa -F key=nk_rootkit_antiforensics
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F dir=/home/ -F path,regex=/\.bash_history$ -F perm=wa -F key=nk_rootkit_antiforensics
+
+
+# ------------------------------------------------------------------------------
+# High-Fidelity Indicators of Compromise (IOCs)
+# These are the specific file paths mentioned in the Phrack article. An alert
+# on these is a very strong signal of compromise by this specific variant.
+# ------------------------------------------------------------------------------
+
+# 5.1 Monitor the specific known locations for the LKM and backdoor binary.
+-a always,exit -F arch=b32 -S all -F path=/usr/lib64/tracker-fs -F perm=warx -F key=nk_rootkit_ioc_file
+-a always,exit -F arch=b64 -S all -F path=/usr/lib64/tracker-fs -F perm=warx -F key=nk_rootkit_ioc_file
+
+-a always,exit -F arch=b32 -S all -F dir=/usr/include/tracker-fs/ -F perm=wa -F key=nk_rootkit_ioc_file
+-a always,exit -F arch=b64 -S all -F dir=/usr/include/tracker-fs/ -F perm=wa -F key=nk_rootkit_ioc_file
+
+-a always,exit -F arch=b64 -S all -F path=/usr/include/tracker-fs/tracker-efs -F perm=warx -F key=nk_rootkit_ioc_file
+-a always,exit -F arch=b32 -S all -F path=/usr/include/tracker-fs/tracker-efs -F perm=warx -F key=nk_rootkit_ioc_file
+
+# 5.2 Monitor the specific known persistence files.
+-a always,exit -F arch=b32 -S all -F path=/etc/init.d/tracker-fs -F perm=warx -F key=nk_rootkit_ioc_file
+-a always,exit -F arch=b64 -S all -F path=/etc/init.d/tracker-fs -F perm=warx -F key=nk_rootkit_ioc_file
+
+-a always,exit -F arch=b32 -S all -F path=/etc/rc2.d/S55tracker-fs -F perm=warx -F key=nk_rootkit_ioc_file
+-a always,exit -F arch=b64 -S all -F path=/etc/rc2.d/S55tracker-fs -F perm=warx -F key=nk_rootkit_ioc_file
+
+-a always,exit -F arch=b32 -S all -F path=/etc/rc3.d/S55tracker-fs -F perm=warx -F key=nk_rootkit_ioc_file
+-a always,exit -F arch=b64 -S all -F path=/etc/rc3.d/S55tracker-fs -F perm=warx -F key=nk_rootkit_ioc_file
+
+-a always,exit -F arch=b64 -S all -F path=/etc/rc5.d/S55tracker-fs -F perm=warx -F key=nk_rootkit_ioc_file
+-a always,exit -F arch=b32 -S all -F path=/etc/rc5.d/S55tracker-fs -F perm=warx -F key=nk_rootkit_ioc_file
+
+# 5.3 Monitor the specific known communication socket path.
+-a always,exit -F arch=b32 -S all -F path=/proc/acpi/pcicard -F perm=warx -F key=nk_rootkit_ioc_file
+-a always,exit -F arch=b64 -S all -F path=/proc/acpi/pcicard -F perm=warx -F key=nk_rootkit_ioc_file
+
+# ================================================================================
+# Auditd Ruleset to Detect TTPs of the Medusa LD_PRELOAD Rootkit
+#
+# This ruleset targets the BEHAVIORS of LD_PRELOAD hijacking, focusing on
+# persistence, library loading, and the use of static binaries for evasion.
+# https://sandflysecurity.com/blog/linux-medusa-rootkit-detection-and-de-cloaking
+# ================================================================================
+# to prevent duplicates we commented some rules out 
+# --------------------------------------------------------------------------------
+# Tactic: Hijack Execution Flow via LD_PRELOAD (Persistence & Execution)
+# The rootkit's primary mechanism is abusing the LD_PRELOAD environment variable
+# and the ld.so.preload file to force its malicious library to load first.
+# --------------------------------------------------------------------------------
+
+# 1.1 Monitor for any modifications to the system-wide library preload file.
+#     This is the most common and powerful persistence method for this attack.
+# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F path=/etc/ld.so.preload -F perm=wa -F key=medusa_ld_preload_file
+# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F path=/etc/ld.so.preload -F perm=wa -F key=medusa_ld_preload_file
+
+# 1.2 Monitor for modifications to the dynamic linker's configuration directories.
+#     Attackers may place malicious .conf files here to alter library search paths.
+# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/ld.so.conf.d/ -F perm=wa -F key=medusa_ld_config
+# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/ld.so.conf.d/ -F perm=wa -F key=medusa_ld_config
+
+# 1.3 Monitor for the execution of ldconfig, which is used to update the
+#     dynamic linker cache. Attackers must run this to make their changes effective.
+-a always,exit -F arch=b32 -S execve -F path=/bin/ldconfig -F perm=x -F key=medusa_ld_config_update
+-a always,exit -F arch=b64 -S execve -F path=/bin/ldconfig -F perm=x -F key=medusa_ld_config_update
+
+-a always,exit -F arch=b32 -S execve -F path=/sbin/ldconfig -F perm=x -F key=medusa_ld_config_update
+-a always,exit -F arch=b64 -S execve -F path=/sbin/ldconfig -F perm=x -F key=medusa_ld_config_update
+
+# ------------------------------------------------------------------------------
+# Tactic: Evasion & Defense Evasion (Static Binaries)
+# The article highlights that attackers and defenders both use static binaries
+# (like busybox-static) to bypass the rootkit's library hijacking.
+# Monitoring their execution is a high-value signal.
+# ------------------------------------------------------------------------------
+
+# 2.1 Monitor for the execution of statically linked busybox in common locations.
+-a always,exit -F arch=b32 -S execve -F path=/bin/busybox.static -F perm=x -F key=medusa_static_binary_exec
+-a always,exit -F arch=b64 -S execve -F path=/bin/busybox.static -F perm=x -F key=medusa_static_binary_exec
+
+-a always,exit -F arch=b32 -S execve -F path=/sbin/busybox.static -F perm=x -F key=medusa_static_binary_exec
+-a always,exit -F arch=b64 -S execve -F path=/sbin/busybox.static -F perm=x -F key=medusa_static_binary_exec
+
+# 2.2 Broaden the rule to catch any execution of a standard busybox binary.
+-a always,exit -F arch=b32 -S execve -F path=/bin/busybox -F perm=x -F key=medusa_static_binary_exec
+-a always,exit -F arch=b64 -S execve -F path=/bin/busybox -F perm=x -F key=medusa_static_binary_exec
+
+-a always,exit -F arch=b32 -S execve -F path=/sbin/busybox -F perm=x -F key=medusa_static_binary_exec
+-a always,exit -F arch=b64 -S execve -F path=/sbin/busybox -F perm=x -F key=medusa_static_binary_exec
+
+for conveniant to look for busybox
+# -a always,exit -F arch=b32 -S execve -F path=/bin/busybox -F perm=x -F key=busybox
+# -a always,exit -F arch=b64 -S execve -F path=/bin/busybox -F perm=x -F key=busybox
+
+# -a always,exit -F arch=b32 -S execve -F path=/sbin/busybox -F perm=x -F key=busybox
+# -a always,exit -F arch=b64 -S execve -F path=/sbin/busybox -F perm=x -F key=busybox
+
+# ------------------------------------------------------------------------------
+# Tactic: Hiding Artifacts (File & Directory Hiding)
+# The rootkit drops its malicious shared library into a system directory.
+# The article mentions `/lib/libseconf` as an example.
+# ------------------------------------------------------------------------------
+
+# 3.1 Monitor for any new files being created or modified within critical
+#     system library directories. This is a noisy but powerful rule.
+# -a always,exit -F arch=b32 -S open,openat,creat -F dir=/lib/ -F perm=wa -F key=medusa_lib_hijack
+# -a always,exit -F arch=b64 -S open,openat,creat -F dir=/lib/ -F perm=wa -F key=medusa_lib_hijack
+
+# -a always,exit -F arch=b32 -S open,openat,creat -F dir=/lib64/ -F perm=wa -F key=medusa_lib_hijack
+# -a always,exit -F arch=b64 -S open,openat,creat -F dir=/lib64/ -F perm=wa -F key=medusa_lib_hijack
+
+# -a always,exit -F arch=b32 -S open,openat,creat -F dir=/usr/lib/ -F perm=wa -F key=medusa_lib_hijack
+# -a always,exit -F arch=b64 -S open,openat,creat -F dir=/usr/lib/ -F perm=wa -F key=medusa_lib_hijack
+
+# -a always,exit -F arch=b32 -S open,openat,creat -F dir=/usr/local/lib/ -F perm=wa -F key=medusa_lib_hijack
+# -a always,exit -F arch=b64 -S open,openat,creat -F dir=/usr/local/lib/ -F perm=wa -F key=medusa_lib_hijack
+
+# 3.2 Specifically monitor the example IOC path mentioned in the article.
+#     While fragile, a hit on this is a high-confidence indicator.
+-a always,exit -F arch=b32 -S all -F dir=/lib/libseconf/ -F perm=warx -F key=medusa_ioc_file
+-a always,exit -F arch=b64 -S all -F dir=/lib/libseconf/ -F perm=warx -F key=medusa_ioc_file
+
+
+# ------------------------------------------------------------------------------
+# Tactic: Anti-Forensics (Concealing High CPU Usage)
+# The article mentions these rootkits can fake process data to hide things
+# like cryptominers. This often involves hooking syscalls related to /proc.
+# ------------------------------------------------------------------------------
+
+# 4.1 Monitor for the ptrace syscall, which is used to inspect and manipulate
+#     another process's memory and is a key component of process hiding.
+# -a always,exit -F arch=b32 -S ptrace -F key=medusa_process_hiding
+# -a always,exit -F arch=b64 -S ptrace -F key=medusa_process_hiding
+
 # Monitor SCTP (Stream Control Transmission Protocol) traffic
 ## https://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol
 -a always,exit -F proto=sctp -F key=sctp_traffic
@@ -8189,6 +8468,9 @@ This rule is more specific than the previous one, as it explicitly filters on th
 -a always,exit -F arch=b64 -F path=/etc/nix/nix.conf -F perm=wa -F key=NixOS
 
 # filesystem
+
+-a always,exit -F arch=b32 -F dir=/usr/include/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/include/ -F perm=wa -F key=binaries
 
 ## GoboLinux:
 ### Depot

@@ -3210,8 +3210,14 @@
 -a always,exit -F arch=b32 -F path=/bin/busybox -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/bin/busybox -F perm=x -F key=susp_shell
 
+-a always,exit -F arch=b32 -F path=/sbin/busybox -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/sbin/busybox -F perm=x -F key=susp_shell
+
 -a always,exit -F arch=b32 -F path=/usr/bin/busybox -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/bin/busybox -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/busybox -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/sbin/busybox -F perm=x -F key=susp_shell
 
 ### https://clustershell.readthedocs.io/
 -a always,exit -F arch=b32 -F path=/etc/clustershell/clush.conf -F perm=wa -F key=susp_shell
@@ -8117,6 +8123,103 @@ Symantec
 # 5.3 Monitor the specific known communication socket path.
 -a always,exit -F arch=b32 -S all -F path=/proc/acpi/pcicard -F perm=warx -F key=nk_rootkit_ioc_file
 -a always,exit -F arch=b64 -S all -F path=/proc/acpi/pcicard -F perm=warx -F key=nk_rootkit_ioc_file
+
+# ================================================================================
+# Auditd Ruleset to Detect TTPs of the Medusa LD_PRELOAD Rootkit
+#
+# This ruleset targets the BEHAVIORS of LD_PRELOAD hijacking, focusing on
+# persistence, library loading, and the use of static binaries for evasion.
+# https://sandflysecurity.com/blog/linux-medusa-rootkit-detection-and-de-cloaking
+# ================================================================================
+# to prevent duplicates we commented some rules out 
+# --------------------------------------------------------------------------------
+# Tactic: Hijack Execution Flow via LD_PRELOAD (Persistence & Execution)
+# The rootkit's primary mechanism is abusing the LD_PRELOAD environment variable
+# and the ld.so.preload file to force its malicious library to load first.
+# --------------------------------------------------------------------------------
+
+# 1.1 Monitor for any modifications to the system-wide library preload file.
+#     This is the most common and powerful persistence method for this attack.
+# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F path=/etc/ld.so.preload -F perm=wa -F key=medusa_ld_preload_file
+# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F path=/etc/ld.so.preload -F perm=wa -F key=medusa_ld_preload_file
+
+# 1.2 Monitor for modifications to the dynamic linker's configuration directories.
+#     Attackers may place malicious .conf files here to alter library search paths.
+# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/ld.so.conf.d/ -F perm=wa -F key=medusa_ld_config
+# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/ld.so.conf.d/ -F perm=wa -F key=medusa_ld_config
+
+# 1.3 Monitor for the execution of ldconfig, which is used to update the
+#     dynamic linker cache. Attackers must run this to make their changes effective.
+-a always,exit -F arch=b32 -S execve -F path=/bin/ldconfig -F perm=x -F key=medusa_ld_config_update
+-a always,exit -F arch=b64 -S execve -F path=/bin/ldconfig -F perm=x -F key=medusa_ld_config_update
+
+-a always,exit -F arch=b32 -S execve -F path=/sbin/ldconfig -F perm=x -F key=medusa_ld_config_update
+-a always,exit -F arch=b64 -S execve -F path=/sbin/ldconfig -F perm=x -F key=medusa_ld_config_update
+
+# ------------------------------------------------------------------------------
+# Tactic: Evasion & Defense Evasion (Static Binaries)
+# The article highlights that attackers and defenders both use static binaries
+# (like busybox-static) to bypass the rootkit's library hijacking.
+# Monitoring their execution is a high-value signal.
+# ------------------------------------------------------------------------------
+
+# 2.1 Monitor for the execution of statically linked busybox in common locations.
+-a always,exit -F arch=b32 -S execve -F path=/bin/busybox.static -F perm=x -F key=medusa_static_binary_exec
+-a always,exit -F arch=b64 -S execve -F path=/bin/busybox.static -F perm=x -F key=medusa_static_binary_exec
+
+-a always,exit -F arch=b32 -S execve -F path=/sbin/busybox.static -F perm=x -F key=medusa_static_binary_exec
+-a always,exit -F arch=b64 -S execve -F path=/sbin/busybox.static -F perm=x -F key=medusa_static_binary_exec
+
+# 2.2 Broaden the rule to catch any execution of a standard busybox binary.
+-a always,exit -F arch=b32 -S execve -F path=/bin/busybox -F perm=x -F key=medusa_static_binary_exec
+-a always,exit -F arch=b64 -S execve -F path=/bin/busybox -F perm=x -F key=medusa_static_binary_exec
+
+-a always,exit -F arch=b32 -S execve -F path=/sbin/busybox -F perm=x -F key=medusa_static_binary_exec
+-a always,exit -F arch=b64 -S execve -F path=/sbin/busybox -F perm=x -F key=medusa_static_binary_exec
+
+for conveniant to look for busybox
+# -a always,exit -F arch=b32 -S execve -F path=/bin/busybox -F perm=x -F key=busybox
+# -a always,exit -F arch=b64 -S execve -F path=/bin/busybox -F perm=x -F key=busybox
+
+# -a always,exit -F arch=b32 -S execve -F path=/sbin/busybox -F perm=x -F key=busybox
+# -a always,exit -F arch=b64 -S execve -F path=/sbin/busybox -F perm=x -F key=busybox
+
+# ------------------------------------------------------------------------------
+# Tactic: Hiding Artifacts (File & Directory Hiding)
+# The rootkit drops its malicious shared library into a system directory.
+# The article mentions `/lib/libseconf` as an example.
+# ------------------------------------------------------------------------------
+
+# 3.1 Monitor for any new files being created or modified within critical
+#     system library directories. This is a noisy but powerful rule.
+# -a always,exit -F arch=b32 -S open,openat,creat -F dir=/lib/ -F perm=wa -F key=medusa_lib_hijack
+# -a always,exit -F arch=b64 -S open,openat,creat -F dir=/lib/ -F perm=wa -F key=medusa_lib_hijack
+
+# -a always,exit -F arch=b32 -S open,openat,creat -F dir=/lib64/ -F perm=wa -F key=medusa_lib_hijack
+# -a always,exit -F arch=b64 -S open,openat,creat -F dir=/lib64/ -F perm=wa -F key=medusa_lib_hijack
+
+# -a always,exit -F arch=b32 -S open,openat,creat -F dir=/usr/lib/ -F perm=wa -F key=medusa_lib_hijack
+# -a always,exit -F arch=b64 -S open,openat,creat -F dir=/usr/lib/ -F perm=wa -F key=medusa_lib_hijack
+
+# -a always,exit -F arch=b32 -S open,openat,creat -F dir=/usr/local/lib/ -F perm=wa -F key=medusa_lib_hijack
+# -a always,exit -F arch=b64 -S open,openat,creat -F dir=/usr/local/lib/ -F perm=wa -F key=medusa_lib_hijack
+
+# 3.2 Specifically monitor the example IOC path mentioned in the article.
+#     While fragile, a hit on this is a high-confidence indicator.
+-a always,exit -F arch=b32 -S all -F dir=/lib/libseconf/ -F perm=warx -F key=medusa_ioc_file
+-a always,exit -F arch=b64 -S all -F dir=/lib/libseconf/ -F perm=warx -F key=medusa_ioc_file
+
+
+# ------------------------------------------------------------------------------
+# Tactic: Anti-Forensics (Concealing High CPU Usage)
+# The article mentions these rootkits can fake process data to hide things
+# like cryptominers. This often involves hooking syscalls related to /proc.
+# ------------------------------------------------------------------------------
+
+# 4.1 Monitor for the ptrace syscall, which is used to inspect and manipulate
+#     another process's memory and is a key component of process hiding.
+# -a always,exit -F arch=b32 -S ptrace -F key=medusa_process_hiding
+# -a always,exit -F arch=b64 -S ptrace -F key=medusa_process_hiding
 
 # Monitor SCTP (Stream Control Transmission Protocol) traffic
 ## https://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol
