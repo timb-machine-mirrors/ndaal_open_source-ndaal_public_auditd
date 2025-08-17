@@ -4813,8 +4813,8 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
--a always,exit -F arch=b64 -F path=/usr/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/netstat -F perm=x -F key=T1049_System_Network_Connections_Discovery
 
 ## T1018_Remote_System_Discovery
 ### arp
@@ -8221,19 +8221,109 @@ for conveniant to look for busybox
 # -a always,exit -F arch=b32 -S ptrace -F key=medusa_process_hiding
 # -a always,exit -F arch=b64 -S ptrace -F key=medusa_process_hiding
 
+# ==============================================================================
+# Auditd Ruleset to Detect TTPs of SCTP-based Backdoors (e.g., Medusa)
+#
+# Based on threat intelligence regarding the abuse of the SCTP protocol on Linux.
+#
+# This ruleset targets the core behaviors of SCTP abuse: socket creation,
+# use of specific tools, reconnaissance, and configuration manipulation.
+# ==============================================================================
+# to prevent duplicates we commented some rules out
+# ------------------------------------------------------------------------------
+# Tactic: Command and Control via Non-Standard Protocol (SCTP)
+# The primary TTP is the creation and use of SCTP sockets for communication.
+# Monitoring the socket() syscall for the SCTP protocol number (132) is the
+# most direct and reliable method of detection.
+# ------------------------------------------------------------------------------
+
+# 1.1 Monitor for any process creating an SCTP socket. This is a high-fidelity
+#     indicator on non-telecom systems.
+-a always,exit -F arch=b32 -S socket -F a2=132 -F key=sctp_socket_activity
+-a always,exit -F arch=b64 -S socket -F a2=132 -F key=sctp_socket_activity
+
+
+# ------------------------------------------------------------------------------
+# Tactic: Execution of Known Hijacking/Pivoting Tools
+# The article explicitly mentions 'socat' as a tool used to create the SCTP
+# listener and execute commands. Monitoring its execution is critical.
+# ------------------------------------------------------------------------------
+
+# 2.1 Monitor for the execution of the 'socat' binary, which can be used to
+#     create SCTP and other types of backdoors.
+# -a always,exit -F arch=b32 -S execve -F path=/usr/bin/socat -F perm=x -F key=sctp_socat_execution
+# -a always,exit -F arch=b64 -S execve -F path=/usr/bin/socat -F perm=x -F key=sctp_socat_execution
+
+
+# ------------------------------------------------------------------------------
+# Tactic: System Reconnaissance & Discovery
+# An attacker or investigator will need to use specific commands and inspect
+# /proc files to understand the SCTP state of a system.
+# ------------------------------------------------------------------------------
+
+# 3.1 Monitor for the execution of commands used to view network and module status.
+# -a always,exit -F arch=b32 -S execve -F path=/usr/bin/ss -F perm=x -F key=sctp_recon
+# -a always,exit -F arch=b64 -S execve -F path=/usr/bin/ss -F perm=x -F key=sctp_recon
+
+# -a always,exit -F arch=b32 -S execve -F path=/usr/sbin/ss -F perm=x -F key=sctp_recon
+# -a always,exit -F arch=b64 -S execve -F path=/usr/sbin/ss -F perm=x -F key=sctp_recon
+
+# -a always,exit -F arch=b32 -S execve -F path=/usr/bin/netstat -F perm=x -F key=sctp_recon
+# -a always,exit -F arch=b64 -S execve -F path=/usr/bin/netstat -F perm=x -F key=sctp_recon
+
+# -a always,exit -F arch=b32 -S execve -F path=/usr/sbin/netstat -F perm=x -F key=sctp_recon
+# -a always,exit -F arch=b64 -S execve -F path=/usr/sbin/netstat -F perm=x -F key=sctp_recon
+
+# -a always,exit -F arch=b32 -S execve -F path=/usr/bin/lsmod -F perm=x -F key=sctp_recon
+# -a always,exit -F arch=b64 -S execve -F path=/usr/bin/lsmod -F perm=x -F key=sctp_recon
+
+# -a always,exit -F arch=b32 -S execve -F path=/usr/sbin/lsmod -F perm=x -F key=sctp_recon
+# -a always,exit -F arch=b64 -S execve -F path=/usr/sbin/lsmod -F perm=x -F key=sctp_recon
+
+# 3.2 Monitor for read access to the specific /proc files that reveal SCTP status.
+-a always,exit -F arch=b32 -S open,openat -F path=/proc/net/protocols -F perm=r -F key=sctp_recon_proc
+-a always,exit -F arch=b64 -S open,openat -F path=/proc/net/protocols -F perm=r -F key=sctp_recon_proc
+
+-a always,exit -F arch=b32 -S open,openat -F path=/proc/net/sctp/eps -F perm=r -F key=sctp_recon_proc
+-a always,exit -F arch=b64 -S open,openat -F path=/proc/net/sctp/eps -F perm=r -F key=sctp_recon_proc
+
+# ------------------------------------------------------------------------------
+# Tactic: Defense Evasion via Module Configuration
+# The article mentions blacklisting the SCTP module as a defense. An attacker
+# might try to modify or remove these blacklisting files to ensure the module loads.
+# ------------------------------------------------------------------------------
+
+# 4.1 Monitor for any write or attribute changes within the modprobe.d directory,
+#     which could indicate tampering with module blacklists.
+-a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir,chmod,chown -F dir=/etc/modprobe.d/ -F perm=wa -F key=sctp_modprobe_config
+-a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir,chmod,chown -F dir=/etc/modprobe.d/ -F perm=wa -F key=sctp_modprobe_config
+
 # Monitor SCTP (Stream Control Transmission Protocol) traffic
 ## https://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol
--a always,exit -F proto=sctp -F key=sctp_traffic
+-a always,exit -F arch=b32 -F proto=sctp -F key=sctp_traffic
+-a always,exit -F arch=b64 -F proto=sctp -F key=sctp_traffic
 
+# ==============================================================================
 # Monitor DCCP (Datagram Congestion Control Protocol) traffic
+# DCCP is a less common transport layer protocol. Its use on a server that
+# doesn't explicitly require it can be a sign of a covert communication
+# channel attempting to evade firewalls or monitoring focused on TCP/UDP.
+# ==============================================================================
 ## https://en.wikipedia.org/wiki/Datagram_Congestion_Control_Protocol
--a always,exit -F proto=dccp -F key=dccp_traffic
+-a always,exit -F arch=b32 -F proto=dccp -F key=dccp_traffic
+-a always,exit -F arch=b64 -F proto=dccp -F key=dccp_traffic
 
-# Monitor UDPLite (Lightweight User Datagram Protocol-Lite) traffic
+# ==============================================================================
+# Monitor UDPLite (Lightweight User Datagram Protocol) traffic
+# UDPLite is a variant of UDP that allows for partially damaged payloads,
+# which is useful for some streaming media but highly unusual in most
+# enterprise environments. Monitoring for it can detect non-standard or
+# evasive C2 (Command and Control) channels.
+# ==============================================================================
 ## https://en.wikipedia.org/wiki/UDP-Lite
--a always,exit -F proto=udplite -F key=udplite_traffic
+-a always,exit -F arch=b32 -F proto=udplite -F key=udplite_traffic
+-a always,exit -F arch=b64 -F proto=udplite -F key=udplite_traffic
 
-# Monitor RSVP (Resource Reservation Protocol) traffic
 ## https://en.wikipedia.org/wiki/Resource_Reservation_Protocol
 ## Auditing RSVP traffic Unfortunately, the auditd kernel module doesn't natively
 ## support RSVP protocol filtering. RSVP is a control protocol that uses 
