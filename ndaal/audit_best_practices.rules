@@ -8320,9 +8320,9 @@ for conveniant to look for busybox
 -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir,chmod,chown -F dir=/etc/modprobe.d/ -F perm=wa -F key=sctp_modprobe_config
 
 # Monitor SCTP (Stream Control Transmission Protocol) traffic
-## https://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol
--a always,exit -F arch=b32 -F proto=sctp -F key=sctp_traffic
--a always,exit -F arch=b64 -F proto=sctp -F key=sctp_traffic
+# https://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol
+-a always,exit -F arch=b32 -S socket -F a2=132 -F key=sctp_traffic
+-a always,exit -F arch=b64 -S socket -F a2=132 -F key=sctp_traffic
 
 # ==============================================================================
 # Monitor DCCP (Datagram Congestion Control Protocol) traffic
@@ -8331,8 +8331,8 @@ for conveniant to look for busybox
 # channel attempting to evade firewalls or monitoring focused on TCP/UDP.
 # ==============================================================================
 ## https://en.wikipedia.org/wiki/Datagram_Congestion_Control_Protocol
--a always,exit -F arch=b32 -F proto=dccp -F key=dccp_traffic
--a always,exit -F arch=b64 -F proto=dccp -F key=dccp_traffic
+-a always,exit -F arch=b32 -S socket -F a2=33 -F key=dccp_traffic
+-a always,exit -F arch=b64 -S socket -F a2=33 -F key=dccp_traffic
 
 # ==============================================================================
 # Monitor UDPLite (Lightweight User Datagram Protocol) traffic
@@ -8342,19 +8342,21 @@ for conveniant to look for busybox
 # evasive C2 (Command and Control) channels.
 # ==============================================================================
 ## https://en.wikipedia.org/wiki/UDP-Lite
--a always,exit -F arch=b32 -F proto=udplite -F key=udplite_traffic
--a always,exit -F arch=b64 -F proto=udplite -F key=udplite_traffic
+-a always,exit -F arch=b32 -S socket -F a2=136 -F key=udplite_traffic
+-a always,exit -F arch=b64 -S socket -F a2=136 -F key=udplite_traffic
 
 # AppleTalk (legacy protocol, rarely used today)
 ## https://en.wikipedia.org/wiki/AppleTalk
--a always,exit -F arch=b32 -F proto=appletalk -F key=appletalk_traffic
--a always,exit -F arch=b64 -F proto=appletalk -F key=appletalk_traffic
+## Usually Family: AF_APPLETALK = 16 (deprecated)
+-a always,exit -F arch=b32 -S socket -F a2=16 -F key=appletalk_traffic
+-a always,exit -F arch=b64 -S socket -F a2=16 -F key=appletalk_traffic
 
 # Netlink
 ## https://en.wikipedia.org/wiki/Netlink
--a always,exit -F arch=b32 -F proto=netlink -F key=netlink_traffic
--a always,exit -F arch=b64 -F proto=netlink -F key=netlink_traffic
+-a always,exit -F arch=b32 -S socket -F a2=16 -F key=netlink_traffic
+-a always,exit -F arch=b64 -S socket -F a2=16 -F key=netlink_traffic
 
+# RSVP (Resource Reservation Protocol)
 ## https://en.wikipedia.org/wiki/Resource_Reservation_Protocol
 ## Auditing RSVP traffic Unfortunately, the auditd kernel module doesn't natively
 ## support RSVP protocol filtering. RSVP is a control protocol that uses 
@@ -8363,14 +8365,13 @@ for conveniant to look for busybox
 ## Workaround using IP protocol number One possible workaround is to use the 
 ## proto filter with the IP protocol number 46, which corresponds to RSVP:
 ##
-# -a always,exit -F proto=46 -F key=rsvp_traffic
-##
-This rule captures traffic with IP protocol number 46, which should include RSVP traffic. However, keep in mind that this filter might not be as specific as you'd like, as it could also capture other traffic that uses the same protocol number.
+-a always,exit -F arch=b32 -S socket -F a2=46 -F key=rsvp_traffic
+-a always,exit -F arch=b64 -S socket -F a2=46 -F key=rsvp_traffic
 
-Using ip filter with protocol option Another approach is to use the ip filter with the protocol option, like this:
-
--a always,exit -F ip.proto=46 -F key=rsvp_traffic
-This rule is more specific than the previous one, as it explicitly filters on the IP protocol number 46.
+# IPsec
+## https://en.wikipedia.org/wiki/IPsec
+-a always,exit -F arch=b32 -S socket -F a2=16 -F key=ipsec_traffic
+-a always,exit -F arch=b64 -S socket -F a2=16 -F key=ipsec_traffic
 
 ## C2 Releated Events
 # Log 64 bit processes (a2!=6e filters local unix socket calls)
