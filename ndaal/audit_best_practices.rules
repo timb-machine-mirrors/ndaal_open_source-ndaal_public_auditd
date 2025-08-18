@@ -1496,6 +1496,9 @@
 -a always,exit -F arch=b32 -S sys_kexec_load -F key=KEXEC
 -a always,exit -F arch=b64 -S sys_kexec_load -F key=KEXEC
 
+-a always,exit -F arch=b64 -S kexec_load -S kexec_file_load -F key=KEXEC
+-a always,exit -F arch=b64 -S kexec_load -S kexec_file_load -F key=KEXEC
+
 ## Special files
 
 -a always,exit -F arch=b32 -S mknod -S mknodat -F key=specialfiles
