@@ -6999,22 +6999,22 @@
 -w /etc/openvas/ssl/dhparam.pem -p wa -F key=openvas
 
 ## Monitor OpenVAS SSL directory
--w /etc/openvas/ssl/ -p wa -F key=openvas
+-w /etc/openvas/ssl/ -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS private keys directory
--w /var/lib/openvas/private/CA/ -p wa -F key=openvas
+-w /var/lib/openvas/private/CA/ -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS NVT feed plugins directory
--w /var/lib/openvas/plugins/ -p wa -F key=openvas
+-w /var/lib/openvas/plugins/ -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS logs directory
--w /var/log/openvas/ -p wa -F key=openvas
+-w /var/log/openvas/ -F perm=wa -F key=openvas
 
 # NGINX
 
 ## Monitor NGINX config directories
--w /usr/local/nginx/conf/ -p wa -F key=nginx
--w /usr/local/etc/nginx/ -p wa -F key=nginx
+-w /usr/local/nginx/conf/ -F perm=wa -F key=nginx
+-w /usr/local/etc/nginx/ -F perm=wa -F key=nginx
 
 # tomcat
 -a always,exit -F arch=b32 -F dir=/usr/local/tomcat/conf/ -F perm=wa -F key=tomcat
@@ -7302,34 +7302,34 @@
 
 # GitLab 
 ## fullchain.crt
--w /etc/letsencrypt/live/gitlab/fullchain.crt -p wa -F key=gitlab
+-w /etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
 -a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 
 ## privkey.pem
--w /etc/letsencrypt/live/gitlab/privkey.pem -p wa -F key=gitlab
+-w /etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
 -a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 
 ## GitLab Project Auth Config
--w /etc/apt/auth.conf.d/gitlab_project.conf -p wa -F key=gitlab
+-w /etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F key=gitlab
 -a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 
 ## GitLab Secrets
--w /etc/gitlab/gitlab-secrets.json -p wa -F key=gitlab
+-w /etc/gitlab/gitlab-secrets.json -F perm=wa -F key=gitlab
 -a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
 
 ## GitLab Sensitive Directories
--w /etc/gitlab/ssl/ -p wa -F key=gitlab
--w /etc/gitlab/ -p wa -F key=gitlab
--w /var/opt/gitlab/ -p wa -F key=gitlab
--w /etc/letsencrypt/live/gitlab/ -p wa -F key=gitlab
--w /usr/local/share/ca-certificates/ -p wa -F key=gitlab
--w /usr/local/share/keyrings/ -p wa -F key=gitlab
+-w /etc/gitlab/ssl/ -F perm=wa -F key=gitlab
+-w /etc/gitlab/ -F perm=wa -F key=gitlab
+-w /var/opt/gitlab/ -F perm=wa -F key=gitlab
+-w /etc/letsencrypt/live/gitlab/ -F perm=wa -F key=gitlab
+-w /usr/local/share/ca-certificates/ -F perm=wa -F key=gitlab
+-w /usr/local/share/keyrings/ -F perm=wa -F key=gitlab
 
--w /var/opt/gitlab/ -p x -F key=gitlab
+-w /var/opt/gitlab/ -F perm=x -F key=gitlab
 
 # Redis
 ## Debian
@@ -7897,31 +7897,31 @@ Symantec
 
 # CrowdStrike Falcon
 # Identify CrowdStrike Falcon Sensor updates
--a always,exit -F arch=b32 -F path=/etc/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
--a always,exit -F arch=b64 -F path=/etc/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
+-a always,exit -F arch=b32 -F path=/etc/crowdstrike/falcon-sensor.conf -F perm=wa -F key=falcon_sensor_update
+-a always,exit -F arch=b64 -F path=/etc/crowdstrike/falcon-sensor.conf -F perm=wa -F key=falcon_sensor_update
 
--a always,exit -F arch=b32 -F path=/usr/lib/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
--a always,exit -F arch=b64 -F path=/usr/lib/crowdstrike/falcon-sensor.conf -p wa -F key=falcon_sensor_update
+-a always,exit -F arch=b32 -F path=/usr/lib/crowdstrike/falcon-sensor.conf -F perm=wa -F key=falcon_sensor_update
+-a always,exit -F arch=b64 -F path=/usr/lib/crowdstrike/falcon-sensor.conf -F perm=wa -F key=falcon_sensor_update
 
 # Identify CrowdStrike Falcon Sensor
--a always,exit -F arch=b32 -F dir=/etc/crowdstrike/ -p wa -F key=falcon_sensor
--a always,exit -F arch=b64 -F dir=/etc/crowdstrike/ -p wa -F key=falcon_sensor
+-a always,exit -F arch=b32 -F dir=/etc/crowdstrike/ -F perm=wa -F key=falcon_sensor
+-a always,exit -F arch=b64 -F dir=/etc/crowdstrike/ -F perm=wa -F key=falcon_sensor
 
--a always,exit -F arch=b32 -F dir=/usr/lib/crowdstrike/ -p wa -F key=falcon_sensor
--a always,exit -F arch=b64 -F dir=/usr/lib/crowdstrike/ -p wa -F key=falcon_sensor
+-a always,exit -F arch=b32 -F dir=/usr/lib/crowdstrike/ -F perm=wa -F key=falcon_sensor
+-a always,exit -F arch=b64 -F dir=/usr/lib/crowdstrike/ -F perm=wa -F key=falcon_sensor
 
--a always,exit -F arch=b32 -F dir=/opt/CrowdStrike/ -p wa -F key=falcon_sensor
--a always,exit -F arch=b64 -F dir=/opt/CrowdStrike/ -p wa -F key=falcon_sensor
+-a always,exit -F arch=b32 -F dir=/opt/CrowdStrike/ -F perm=wa -F key=falcon_sensor
+-a always,exit -F arch=b64 -F dir=/opt/CrowdStrike/ -F perm=wa -F key=falcon_sensor
 
--a always,exit -F arch=b32 -F dir=/var/log/crowdstrike/ -p wa -F key=falcon_sensor
--a always,exit -F arch=b64 -F dir=/var/log/crowdstrike/ -p wa -F key=falcon_sensor
+-a always,exit -F arch=b32 -F dir=/var/log/crowdstrike/ -F perm=wa -F key=falcon_sensor
+-a always,exit -F arch=b64 -F dir=/var/log/crowdstrike/ -F perm=wa -F key=falcon_sensor
 
 # Identify CrowdStrike Falcon Agent activity
--a always,exit -F arch=b32 -F path=/usr/bin/falcon-scout -p x -F key=falcon_agent
--a always,exit -F arch=b64 -F path=/usr/bin/falcon-scout -p x -F key=falcon_agent
+-a always,exit -F arch=b32 -F path=/usr/bin/falcon-scout -F perm=x -F key=falcon_agent
+-a always,exit -F arch=b64 -F path=/usr/bin/falcon-scout -F perm=x -F key=falcon_agent
 
--a always,exit -F arch=b32 -F path=/usr/bin/falcon-agent -p x -F key=falcon_agent
--a always,exit -F arch=b64 -F path=/usr/bin/falcon-agent -p x -F key=falcon_agent
+-a always,exit -F arch=b32 -F path=/usr/bin/falcon-agent -F perm=x -F key=falcon_agent
+-a always,exit -F arch=b64 -F path=/usr/bin/falcon-agent -F perm=x -F key=falcon_agent
 
 # Identify CrowdStrike Falcon Sensor network
 -a always,exit -F arch=b32 -S connect -F dir=+ -F obj=/opt/CrowdStrike/falcon-sensor -F key=crowdstrike_network
