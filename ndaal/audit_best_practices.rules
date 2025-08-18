@@ -1754,7 +1754,7 @@
 ### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 ### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_usergroup_modification_opasswd
-### -w /etc/security/opasswd -p wa -F key=audit_rules_usergroup_modification
+### -w /etc/security/opasswd -F perm=wa-F key=audit_rules_usergroup_modification
 -a always,exit -F arch=b32 -F path=/etc/security/opasswd -F perm=wa -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/etc/security/opasswd -F perm=wa -F key=T1087_Account_Discovery
 
@@ -1888,11 +1888,11 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/adcli -F perm=x -F key=T1136_Create_Account_Domain_Account
 
 ## Login configuration and information
-### -w /etc/login.defs -p wa -F key=login
-### -w /etc/securetty -p wa -F key=login
-### -w /var/log/faillog -p wa -F key=login
-### -w /var/log/lastlog -p wa -F key=login
-### -w /var/log/tallylog -p wa -F key=login
+### -w /etc/login.defs -F perm=wa-F key=login
+### -w /etc/securetty -F perm=wa-F key=login
+### -w /var/log/faillog -F perm=wa-F key=login
+### -w /var/log/lastlog -F perm=wa-F key=login
+### -w /var/log/tallylog -F perm=wa-F key=login
 
 -a always,exit -F arch=b32 -F path=/etc/login.defs -F perm=wa -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/etc/login.defs -F perm=wa -F key=T1082_System_Information_Discovery
@@ -2008,8 +2008,8 @@
 ### The network environment should not be modified by anything other than administrator action. 
 ### Any change to network parameters should be audited.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_networkconfig_modification
-# -w /etc/issue -p wa -F key=etcissue
-# -w /etc/issue.net -p wa -F key=etcissue
+# -w /etc/issue -F perm=wa-F key=etcissue
+# -w /etc/issue.net -F perm=wa-F key=etcissue
 
 -a always,exit -F arch=b32 -F path=/etc/issue -F perm=wa -F key=etcissue
 -a always,exit -F arch=b64 -F path=/etc/issue -F perm=wa -F key=etcissue
@@ -2018,9 +2018,9 @@
 -a always,exit -F arch=b64 -F path=/etc/issue.net -F perm=wa -F key=etcissue
 
 ## System startup scripts
-### -w /etc/inittab -p wa -F key=init
-### -w /etc/init.d/ -p wa -F key=init
-### -w /etc/init/ -p wa -F key=init
+### -w /etc/inittab -F perm=wa-F key=init
+### -w /etc/init.d/ -F perm=wa-F key=init
+### -w /etc/init/ -F perm=wa-F key=init
 -a always,exit -F arch=b32 -F path=/etc/inittab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 -a always,exit -F arch=b64 -F path=/etc/inittab -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
@@ -2032,8 +2032,8 @@
 
 ## Library search paths
 ### https://www.man7.org/linux/man-pages/man8/ld.so.8.html
-# -w /etc/ld.so.conf -p wa -F key=libpath
-# -w /etc/ld.so.conf.d/ -p wa -F key=libpath
+# -w /etc/ld.so.conf -F perm=wa-F key=libpath
+# -w /etc/ld.so.conf.d/ -F perm=wa-F key=libpath
 
 -a always,exit -F arch=b32 -F path=/etc/ld.so.conf -F perm=wa -F key=T1055_Process_Injection
 -a always,exit -F arch=b64 -F path=/etc/ld.so.conf -F perm=wa -F key=T1055_Process_Injection
@@ -2048,7 +2048,7 @@
 -a always,exit -F arch=b64 -F path=/etc/ld.so.conf.d/x86_64-linux-gnu.conf -F perm=wa -F key=T1055_Process_Injection
 
 ## Systemwide library preloads (LD_PRELOAD)
-# -w /etc/ld.so.preload -p wa -F key=systemwide_preloads
+# -w /etc/ld.so.preload -F perm=wa-F key=systemwide_preloads
 -a always,exit -F arch=b32 -F path=/etc/ld.so.preload -F perm=wa -F key=T1574_Hijack_Execution_Flow
 -a always,exit -F arch=b64 -F path=/etc/ld.so.preload -F perm=wa -F key=T1574_Hijack_Execution_Flow
 
@@ -2606,9 +2606,9 @@
 
 ## Session initiation information
 ### T1108_Redundant_Access
-### -w /var/run/utmp -p wa -F key=session
-### -w /var/log/btmp -p wa -F key=session
-### -w /var/log/wtmp -p wa -F key=session
+### -w /var/run/utmp -F perm=wa-F key=session
+### -w /var/log/btmp -F perm=wa-F key=session
+### -w /var/log/wtmp -F perm=wa-F key=session
 
 ### Manual editing of these files may indicate nefarious activity, such as an attacker attempting 
 ### to remove evidence of an intrusion.
@@ -3479,14 +3479,14 @@
 
 ## Shell/profile configurations
 ### https://github.com/bfuzzy/auditd-attack/blob/master/auditd-attack.rules
-### -w /etc/profile.d/ -p wa -F key=shell_profiles
-### -w /etc/profile -p wa -F key=shell_profiles
-### -w /etc/shells -p wa -F key=shell_profiles
-### -w /etc/bashrc -p wa -F key=shell_profiles
-### -w /etc/csh.cshrc -p wa -F key=shell_profiles
-### -w /etc/csh.login -p wa -F key=shell_profiles
-### -w /etc/fish/ -p wa -F key=shell_profiles
-### -w /etc/zsh/ -p wa -F key=shell_profiles
+### -w /etc/profile.d/ -F perm=wa-F key=shell_profiles
+### -w /etc/profile -F perm=wa-F key=shell_profiles
+### -w /etc/shells -F perm=wa-F key=shell_profiles
+### -w /etc/bashrc -F perm=wa-F key=shell_profiles
+### -w /etc/csh.cshrc -F perm=wa-F key=shell_profiles
+### -w /etc/csh.login -F perm=wa-F key=shell_profiles
+### -w /etc/fish/ -F perm=wa-F key=shell_profiles
+### -w /etc/zsh/ -F perm=wa-F key=shell_profiles
 
 -a always,exit -F arch=b32 -F path=/etc/profile -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
 -a always,exit -F arch=b64 -F path=/etc/profile -F perm=wa -F key=T1546.004_Event_Triggered_Execution_Unix_Shell_Configuration_Modification
@@ -4794,9 +4794,9 @@
 ### The network environment should not be modified by anything other than administrator action. 
 ### Any change to network parameters should be audited.
 ### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_networkconfig_modification
-# -w /etc/hosts.allow -p wa -F key=T1016_System_Network_Configuration_Discovery
-# -w /etc/hosts.deny -p wa -F key=T1016_System_Network_Configuration_Discovery
-# -w /etc/hosts -p wa -F key=T1016_System_Network_Configuration_Discovery
+# -w /etc/hosts.allow -F perm=wa-F key=T1016_System_Network_Configuration_Discovery
+# -w /etc/hosts.deny -F perm=wa-F key=T1016_System_Network_Configuration_Discovery
+# -w /etc/hosts -F perm=wa-F key=T1016_System_Network_Configuration_Discovery
 
 -a always,exit -F arch=b32 -F path=/etc/hosts -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/etc/hosts -F perm=wa -F key=T1016_System_Network_Configuration_Discovery
@@ -6966,13 +6966,13 @@
 # OpenVAS (Open Vulnerability Assessment System)
 
 ## Monitor OpenVAS scanner configuration file
--w /etc/openvas/openvas.conf -p wa -F key=openvas
+-w /etc/openvas/openvas.conf -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS configuration directory (non-recursive watch)
--w /etc/openvas/ -p wa -F key=openvas
+-w /etc/openvas/ -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS data directory (non-recursive watch)
--w /var/lib/openvas/ -p wa -F key=openvas
+-w /var/lib/openvas/ -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS executables for execution
 -a always,exit -F arch=b32 -S execve -F path=/usr/bin/openvas -F perm=x -F key=openvas
@@ -6991,12 +6991,12 @@
 -a always,exit -F arch=b64 -S execve -F path=/usr/bin/omp -F perm=x -F key=openvas
 
 ## Monitor OpenVAS certificates directory
--w /var/lib/openvas/CA/ -p wa -F key=openvas
+-w /var/lib/openvas/CA/ -F perm=wa-F key=openvas
 
 ## Monitor specific OpenVAS SSL certificate files
--w /etc/openvas/ssl/cert.pem -p wa -F key=openvas
--w /etc/openvas/ssl/key.pem -p wa -F key=openvas
--w /etc/openvas/ssl/dhparam.pem -p wa -F key=openvas
+-w /etc/openvas/ssl/cert.pem -F perm=wa-F key=openvas
+-w /etc/openvas/ssl/key.pem -F perm=wa-F key=openvas
+-w /etc/openvas/ssl/dhparam.pem -F perm=wa-F key=openvas
 
 ## Monitor OpenVAS SSL directory
 -w /etc/openvas/ssl/ -F perm=wa -F key=openvas
