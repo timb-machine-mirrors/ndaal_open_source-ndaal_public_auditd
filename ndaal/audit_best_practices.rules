@@ -1258,7 +1258,7 @@
 -a always,exit -F arch=b64 -S init_module -S delete_module -F key=module_change
 
 ### KVM
-#### Adding -F auid>=1000 -F auid!=4294967295 to your auditd rules ensures that 
+#### Adding -F auid>=500 -F auid!=4294967295 to your auditd rules ensures that 
 #### you only log actions performed by “real” user accounts 
 #### (not system services or anonymous users)
 
@@ -3135,7 +3135,7 @@
 ## 10.2.1 Implement audit trails to detect user accesses to cardholder data
 ## This would require a watch on the database that excludes the daemon's
 ## access. This rule is commented out due to needing a dir name
-#-a always,exit -F dir=dir-to-db -F auid>=1000 -F auid!=unset -F uid!=daemon-acct -F perm=r -F key=10.2.1-cardholder-access
+#-a always,exit -F dir=dir-to-db -F auid>=500 -F auid!=unset -F uid!=daemon-acct -F perm=r -F key=10.2.1-cardholder-access
 
 ## PCI-DSS
 ## 10.2.2 Log administrative action. To meet this, you need to enable tty
@@ -6857,8 +6857,8 @@
 -a always,exit -F arch=b64 -F dir=/sapmnt/SID/global/db/ -F perm=wa -F key=sap_database
 
 ## Monitor SAP user activities:
--a always,exit -F arch=b32 -S execve -F auid>=1000 -F auid!=unset -F key=sap_user_activity
--a always,exit -F arch=b64 -S execve -F auid>=1000 -F auid!=unset -F key=sap_user_activity
+-a always,exit -F arch=b32 -S execve -F auid>=500 -F auid!=unset -F key=sap_user_activity
+-a always,exit -F arch=b64 -S execve -F auid>=500 -F auid!=unset -F key=sap_user_activity
 
 # samba
 -a always,exit -F arch=b32 -F path=/etc/samba/smb.conf -F perm=wa -F key=samba
@@ -7303,23 +7303,23 @@
 # GitLab 
 ## fullchain.crt
 -w /etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
--a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## privkey.pem
 -w /etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
--a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## GitLab Project Auth Config
 -w /etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
--a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## GitLab Secrets
 -w /etc/gitlab/gitlab-secrets.json -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
--a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=1000 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## GitLab Sensitive Directories
 -w /etc/gitlab/ssl/ -F perm=wa -F key=gitlab
