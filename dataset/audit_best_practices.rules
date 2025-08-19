@@ -1259,83 +1259,83 @@
 -a always,exit -F arch=b64 -S init_module -S delete_module -F key=module_change
 
 ### KVM
-#### Adding -F "auid>=500" -F auid!=4294967295 to your auditd rules ensures that 
+#### Adding -F "auid>=500" -F "auid!=-1" to your auditd rules ensures that 
 #### you only log actions performed by “real” user accounts 
 #### (not system services or anonymous users)
 
 #### Monitoring Execution of KVM/QEMU/Libvirt Tools
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F "auid!=-1" -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F "auid!=-1" -F key=kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F "auid!=-1" -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F "auid!=-1" -F key=kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/libvirtd -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/libvirtd -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/libvirtd -F "auid>=500" -F "auid!=-1" -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/libvirtd -F "auid>=500" -F "auid!=-1" -F key=kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virt-install -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virt-install -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virt-install -F "auid>=500" -F "auid!=-1" -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virt-install -F "auid>=500" -F "auid!=-1" -F key=kvm_tool
 
 #### Monitoring Configuration and VM Storage Changes
 ##### /etc/libvirt/ — VM and network configuration files
 -a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/libvirt/      -F key=kvm_config
 -a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/libvirt/      -F key=kvm_config
 
-#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=kvm_config
-#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=kvm_config
+#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F "auid>=500" -F "auid!=-1" -F key=kvm_config
+#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F "auid>=500" -F "auid!=-1" -F key=kvm_config
 
 ##### /var/lib/libvirt/ — VM disk images and runtime data
 -a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/libvirt/  -F key=kvm_storage
 -a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/libvirt/  -F key=kvm_storage
 
-#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=kvm_storage
-#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=kvm_storage
+#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F "auid!=-1" -F key=kvm_storage
+#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F "auid!=-1" -F key=kvm_storage
 
 #### (Optional) Monitoring Filesystem Mount/Unmount Events
 -a always,exit -F arch=b32 -S mount -S umount2 -F key=kvm_mount
 -a always,exit -F arch=b64 -S mount -S umount2 -F key=kvm_mount
 
-#-a always,exit -F arch=b64 -S mount -S umount2 -F "auid>=500" -F auid!=4294967295 -F key=kvm_mount
-#-a always,exit -F arch=b32 -S mount -S umount2 -F "auid>=500" -F auid!=4294967295 -F key=kvm_mount
+#-a always,exit -F arch=b64 -S mount -S umount2 -F "auid>=500" -F "auid!=-1" -F key=kvm_mount
+#-a always,exit -F arch=b32 -S mount -S umount2 -F "auid>=500" -F "auid!=-1" -F key=kvm_mount
 
 #### (Optional) Module Load/Unload for KVM Kernel Modules
 -a always,exit -F arch=b32 -S init_module -S delete_module -F key=module_change
 -a always,exit -F arch=b64 -S init_module -S delete_module -F key=module_change
 
-#-a always,exit -F arch=b64 -S init_module -S delete_module -F "auid>=500" -F auid!=4294967295 -F key=module_change
-#-a always,exit -F arch=b32 -S init_module -S delete_module -F "auid>=500" -F auid!=4294967295 -F key=module_change
+#-a always,exit -F arch=b64 -S init_module -S delete_module -F "auid>=500" -F "auid!=-1" -F key=module_change
+#-a always,exit -F arch=b32 -S init_module -S delete_module -F "auid>=500" -F "auid!=-1" -F key=module_change
 # If you want to catch all module loads/unloads (including on boot), omit the auid filters from these rules.
 
 ### Nutanix AHV (Acropolis Hypervisor)
 #### Monitor Nutanix AHV Management Tool Executions
--a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acli -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acli -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acli -F "auid>=500" -F "auid!=-1" -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acli -F "auid>=500" -F "auid!=-1" -F key=ahv_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acropolis -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acropolis -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acropolis -F "auid>=500" -F "auid!=-1" -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acropolis -F "auid>=500" -F "auid!=-1" -F key=ahv_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F "auid!=-1" -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F "auid!=-1" -F key=ahv_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F "auid!=-1" -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F "auid!=-1" -F key=ahv_tool
 
 #### Monitor Configuration and VM Image Storage Changes
 ##### /etc/nutanix/ for cluster/hypervisor configuration
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F "auid>=500" -F auid!=4294967295 -F key=ahv_config
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F "auid>=500" -F auid!=4294967295 -F key=ahv_config
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F "auid>=500" -F "auid!=-1" -F key=ahv_config
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F "auid>=500" -F "auid!=-1" -F key=ahv_config
 
 ##### Common VM disk/data storage for KVM on AHV (adjust if your layout differs)
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=ahv_vm_storage
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=ahv_vm_storage
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F "auid!=-1" -F key=ahv_vm_storage
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F "auid!=-1" -F key=ahv_vm_storage
 
 ### Monitor Filesystem Mount/Unmount (Optional, may be noisy)
--a always,exit -F arch=b32 -S mount -S umount2 -F "auid>=500" -F auid!=4294967295 -F key=ahv_mount
--a always,exit -F arch=b64 -S mount -S umount2 -F "auid>=500" -F auid!=4294967295 -F key=ahv_mount
+-a always,exit -F arch=b32 -S mount -S umount2 -F "auid>=500" -F "auid!=-1" -F key=ahv_mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F "auid>=500" -F "auid!=-1" -F key=ahv_mount
 
 ### Monitor Kernel Module Loads/Unloads (Optional)
--a always,exit -F arch=b32 -S init_module -S delete_module -F "auid>=500" -F auid!=4294967295 -F key=module_change
--a always,exit -F arch=b64 -S init_module -S delete_module -F "auid>=500" -F auid!=4294967295 -F key=module_change
+-a always,exit -F arch=b32 -S init_module -S delete_module -F "auid>=500" -F "auid!=-1" -F key=module_change
+-a always,exit -F arch=b64 -S init_module -S delete_module -F "auid>=500" -F "auid!=-1" -F key=module_change
 
 ## Splunk
 #### https://www.splunk.com/
@@ -2735,11 +2735,11 @@
 
 ### getdents
 ### https://github.com/deep-security/auditd-config/blob/master/audit.rules
--a always,exit -F arch=b32 -S getdents -S getdents -F "auid>=500" -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
--a always,exit -F arch=b64 -S getdents -S getdents -F "auid>=500" -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
+-a always,exit -F arch=b32 -S getdents -S getdents -F "auid>=500" -F "auid!=-1" -F exit=0 -F key=DIR_LIST
+-a always,exit -F arch=b64 -S getdents -S getdents -F "auid>=500" -F "auid!=-1" -F exit=0 -F key=DIR_LIST
 
--a always,exit -F arch=b32 -S getdents -S getdents64 -F "auid>=500" -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
--a always,exit -F arch=b64 -S getdents -S getdents64 -F "auid>=500" -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
+-a always,exit -F arch=b32 -S getdents -S getdents64 -F "auid>=500" -F "auid!=-1" -F exit=0 -F key=DIR_LIST
+-a always,exit -F arch=b64 -S getdents -S getdents64 -F "auid>=500" -F "auid!=-1" -F exit=0 -F key=DIR_LIST
 
 # Special Rules
 
@@ -4367,57 +4367,57 @@
 
 ## Terraform
 ### Monitoring Execution of Terraform Commands
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/terraform -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/terraform -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/terraform -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/terraform -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/terraform -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/terraform -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/terraform -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/terraform -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
 ### Monitoring Changes to Terraform Configuration and State Files
--a always,exit -F arch=b32 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
 ## OpenTofu
 ### Monitoring Execution of OpenTofu Commands
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/tofu -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/tofu -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/tofu -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/tofu -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/tofu -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/tofu -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/tofu -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/tofu -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
 ### Monitoring Changes to OpenTofu Configuration and State Files
--a always,exit -F arch=b32 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
 ## Pulumi
 ### Monitoring Pulumi CLI Executions
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/pulumi -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/pulumi -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/pulumi -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/pulumi -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/pulumi        -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/pulumi        -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/pulumi        -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/pulumi        -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/pulumi -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/pulumi -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/pulumi -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/pulumi -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
 ### Monitoring Changes to Pulumi Configuration, Project, and State Files
--a always,exit -F arch=b64 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b32 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=T1072_Software_Deployment_Tools
 
 ## CHEF
 ### T1072_Software_Deployment_Tools
@@ -7602,45 +7602,45 @@
 
 # HashiCorp Vault
 ## Monitoring Vault CLI and Server Executions
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/vault -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/vault -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/vault -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/vault -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/vault -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/vault -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/vault -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/vault -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
 
 ### Monitoring Changes to Vault Configuration and Data Files
--a always,exit -F arch=b64 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b32 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/vault/ -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
 
--a always,exit -F arch=b64 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b32 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=hashiCorp_vault
 
 # OpenBao
 ## Monitoring OpenBao CLI and Server Executions
--a always,exit -F arch=b32 -F path=/usr/bin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F path=/usr/bin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/bin/openbao -S execve -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/bin/openbao -S execve -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
 
--a always,exit -F arch=b32 -F path=/usr/sbin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F path=/usr/sbin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/sbin/openbao -S execve -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/sbin/openbao -S execve -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F path=/usr/local/bin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/local/bin/openbao -S execve -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/local/bin/openbao -S execve -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
 
--a always,exit -F arch=b32 -F path=/usr/local/sbin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F path=/usr/local/sbin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/openbao -S execve -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/openbao -S execve -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
 
 ## Monitoring Changes to OpenBao Configuration and Data Files
--a always,exit -F arch=b32 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
+-a always,exit -F arch=b64 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
 
--a always,exit -F arch=b32 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
+-a always,exit -F arch=b64 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F "auid!=-1" -F key=openbao_vault
 
 # Axway
 ## https://www.axway.com
