@@ -918,8 +918,8 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/qemu-system-x86_64 -F perm=x -F key=qemu-system-x86_64
 -a always,exit -F arch=b64 -F path=/usr/bin/qemu-system-x86_64 -F perm=x -F key=qemu-system-x86_64
 
--a always,exit -F arch=b32 -F path=/usr/libexec/qemu-bridge-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=qemu-bridge-helper
--a always,exit -F arch=b64 -F path=/usr/libexec/qemu-bridge-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=qemu-bridge-helper
+-a always,exit -F arch=b32 -F path=/usr/libexec/qemu-bridge-helper -F "auid>=500" -F auid!=-1 -F perm=x -F key=qemu-bridge-helper
+-a always,exit -F arch=b64 -F path=/usr/libexec/qemu-bridge-helper -F "auid>=500" -F auid!=-1 -F perm=x -F key=qemu-bridge-helper
 
 #### qemu on macOS
 ##### https://wiki.qemu.org/Hosts/Mac
@@ -1259,83 +1259,83 @@
 -a always,exit -F arch=b64 -S init_module -S delete_module -F key=module_change
 
 ### KVM
-#### Adding -F auid>=500 -F auid!=4294967295 to your auditd rules ensures that 
+#### Adding -F "auid>=500" -F auid!=4294967295 to your auditd rules ensures that 
 #### you only log actions performed by “real” user accounts 
 #### (not system services or anonymous users)
 
 #### Monitoring Execution of KVM/QEMU/Libvirt Tools
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/libvirtd -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/libvirtd -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/libvirtd -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/libvirtd -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virt-install -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virt-install -F auid>=500 -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virt-install -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virt-install -F "auid>=500" -F auid!=4294967295 -F key=kvm_tool
 
 #### Monitoring Configuration and VM Storage Changes
 ##### /etc/libvirt/ — VM and network configuration files
 -a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/libvirt/      -F key=kvm_config
 -a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/etc/libvirt/      -F key=kvm_config
 
-#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=kvm_config
-#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=kvm_config
+#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=kvm_config
+#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=kvm_config
 
 ##### /var/lib/libvirt/ — VM disk images and runtime data
 -a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/libvirt/  -F key=kvm_storage
 -a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F dir=/var/lib/libvirt/  -F key=kvm_storage
 
-#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=kvm_storage
-#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=kvm_storage
+#-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=kvm_storage
+#-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=kvm_storage
 
 #### (Optional) Monitoring Filesystem Mount/Unmount Events
 -a always,exit -F arch=b32 -S mount -S umount2 -F key=kvm_mount
 -a always,exit -F arch=b64 -S mount -S umount2 -F key=kvm_mount
 
-#-a always,exit -F arch=b64 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -F key=kvm_mount
-#-a always,exit -F arch=b32 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -F key=kvm_mount
+#-a always,exit -F arch=b64 -S mount -S umount2 -F "auid>=500" -F auid!=4294967295 -F key=kvm_mount
+#-a always,exit -F arch=b32 -S mount -S umount2 -F "auid>=500" -F auid!=4294967295 -F key=kvm_mount
 
 #### (Optional) Module Load/Unload for KVM Kernel Modules
 -a always,exit -F arch=b32 -S init_module -S delete_module -F key=module_change
 -a always,exit -F arch=b64 -S init_module -S delete_module -F key=module_change
 
-#-a always,exit -F arch=b64 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -F key=module_change
-#-a always,exit -F arch=b32 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -F key=module_change
+#-a always,exit -F arch=b64 -S init_module -S delete_module -F "auid>=500" -F auid!=4294967295 -F key=module_change
+#-a always,exit -F arch=b32 -S init_module -S delete_module -F "auid>=500" -F auid!=4294967295 -F key=module_change
 # If you want to catch all module loads/unloads (including on boot), omit the auid filters from these rules.
 
 ### Nutanix AHV (Acropolis Hypervisor)
 #### Monitor Nutanix AHV Management Tool Executions
--a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acli -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acli -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acli -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acli -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acropolis -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acropolis -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/nutanix/bin/acropolis -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/nutanix/bin/acropolis -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/virsh -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F auid>=500 -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/qemu-system-x86_64 -F "auid>=500" -F auid!=4294967295 -F key=ahv_tool
 
 #### Monitor Configuration and VM Image Storage Changes
 ##### /etc/nutanix/ for cluster/hypervisor configuration
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F auid>=500 -F auid!=4294967295 -F key=ahv_config
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F auid>=500 -F auid!=4294967295 -F key=ahv_config
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F "auid>=500" -F auid!=4294967295 -F key=ahv_config
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/nutanix/ -F "auid>=500" -F auid!=4294967295 -F key=ahv_config
 
 ##### Common VM disk/data storage for KVM on AHV (adjust if your layout differs)
--a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=ahv_vm_storage
--a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F auid>=500 -F auid!=4294967295 -F key=ahv_vm_storage
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=ahv_vm_storage
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/var/lib/libvirt/ -F "auid>=500" -F auid!=4294967295 -F key=ahv_vm_storage
 
 ### Monitor Filesystem Mount/Unmount (Optional, may be noisy)
--a always,exit -F arch=b32 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -F key=ahv_mount
--a always,exit -F arch=b64 -S mount -S umount2 -F auid>=500 -F auid!=4294967295 -F key=ahv_mount
+-a always,exit -F arch=b32 -S mount -S umount2 -F "auid>=500" -F auid!=4294967295 -F key=ahv_mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F "auid>=500" -F auid!=4294967295 -F key=ahv_mount
 
 ### Monitor Kernel Module Loads/Unloads (Optional)
--a always,exit -F arch=b32 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -F key=module_change
--a always,exit -F arch=b64 -S init_module -S delete_module -F auid>=500 -F auid!=4294967295 -F key=module_change
+-a always,exit -F arch=b32 -S init_module -S delete_module -F "auid>=500" -F auid!=4294967295 -F key=module_change
+-a always,exit -F arch=b64 -S init_module -S delete_module -F "auid>=500" -F auid!=4294967295 -F key=module_change
 
 ## Splunk
 #### https://www.splunk.com/
@@ -1540,11 +1540,11 @@
 # -a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F key=time
 # -a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F key=time
 #
-# -a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=time
-# -a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=time
+# -a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F "auid>=500" -F auid!=-1 -F exit=0 -F key=time
+# -a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F "auid>=500" -F auid!=-1 -F exit=0 -F key=time
 #
-# -a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=time
-# -a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=time
+# -a always,exit -F arch=b32 -S clock_settime -F "auid>=500" -F auid!=-1 -F exit=0 -F key=time
+# -a always,exit -F arch=b64 -S clock_settime -F "auid>=500" -F auid!=-1 -F exit=0 -F key=time
 
 -a always,exit -F arch=b32 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
 -a always,exit -F arch=b64 -F uid!=ntp -S adjtimex -S settimeofday -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
@@ -1552,11 +1552,11 @@
 -a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
 -a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
 
--a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
--a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S clock_settime -F "auid>=500" -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F "auid>=500" -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
 
--a always,exit -F arch=b32 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
--a always,exit -F arch=b64 -S clock_settime -F auid>=500 -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b32 -S clock_settime -F "auid>=500" -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
+-a always,exit -F arch=b64 -S clock_settime -F "auid>=500" -F auid!=-1 -F exit=0 -F key=T1070.006_Indicator_Removal_Timestomp
 
 -a always,exit -F arch=b32 -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
 -a always,exit -F arch=b64 -S clock_settime -F key=T1070.006_Indicator_Removal_Timestomp
@@ -1738,8 +1738,8 @@
 -a always,exit -F arch=b64 -F path=/etc/group -F perm=wa -F key=T1087_Account_Discovery
 
 ### /etc/passwd
--a always,exit -F arch=b32 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1087_Account_Discovery
--a always,exit -F arch=b64 -F path=/etc/passwd -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/passwd -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/passwd -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1087_Account_Discovery
 
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
@@ -1748,8 +1748,8 @@
 -a always,exit -F arch=b64 -F path=/etc/passwd -F perm=wra -F key=T1087_Account_Discovery
 
 ### /etc/shadow
--a always,exit -F arch=b32 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1087_Account_Discovery
--a always,exit -F arch=b64 -F path=/etc/shadow -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1087_Account_Discovery
+-a always,exit -F arch=b32 -F path=/etc/shadow -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/etc/shadow -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1087_Account_Discovery
 
 #### In addition to auditing new user and group accounts, these watches will alert the system administrator(s) 
 #### to any modifications. Any unexpected users, groups, or modifications should be investigated for legitimacy.
@@ -1782,8 +1782,8 @@
 -a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
 
 ## T1548_Abuse_Elevation_Control_Mechanism
--a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
--a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
+-a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
+-a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1548_Abuse_Elevation_Control_Mechanism
 
 ## /etc/rc.d/rc
 ### A script that manages system runlevels and startup services.
@@ -1839,8 +1839,8 @@
 #### The purpose of this rule is to detect when an admin may be abusing power
 #### by looking in user's home dir.
 #### https://github.com/linux-audit/audit-userspace/blob/master/rules/32-power-abuse.rules
--a always,exit -F arch=b32 -F dir=/home/ -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
--a always,exit -F arch=b64 -F dir=/home/ -F auid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
+-a always,exit -F arch=b32 -F dir=/home/ -F auid=0 -F "auid>=500" -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F dir=/home/ -F auid=0 -F "auid>=500" -F auid!=-1 -C auid!=obj_uid -F key=T1169_Sudo
 
 ## Passwd
 ## -w /usr/bin/passwd -F perm=x -F key=passwd_modification
@@ -2355,14 +2355,14 @@
 ## You can run the following commands to generate the rules (don't forget to
 ## add arch=b32 rules, too):
 ## https://github.com/linux-audit/audit-userspace/blob/master/rules/31-privileged.rules
-#find /bin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $1 }' > priv.rules
-#find /sbin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
-#find /usr/bin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
-#find /usr/sbin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
-#filecap /bin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F dir=%s -F arch=b64 -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
-#filecap /sbin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F dir=%s -F arch=b64 -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
-#filecap /usr/bin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
-#filecap /usr/sbin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F auid>=500 -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#find /bin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F "auid>=500" -F auid!=unset -F key=privileged\n", $1 }' > priv.rules
+#find /sbin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F "auid>=500" -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
+#find /usr/bin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F "auid>=500" -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
+#find /usr/sbin -type f -perm -04000 2>/dev/null | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F "auid>=500" -F auid!=unset -F key=privileged\n", $1 }' >> priv.rules
+#filecap /bin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F dir=%s -F arch=b64 -F perm=x -F "auid>=500" -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#filecap /sbin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F dir=%s -F arch=b64 -F perm=x -F "auid>=500" -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#filecap /usr/bin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F "auid>=500" -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
+#filecap /usr/sbin 2>/dev/null | sed '1d' | awk '{ printf "-a always,exit -F arch=b64 -F dir=%s -F perm=x -F "auid>=500" -F auid!=unset -F key=privileged\n", $2 }' >> priv.rules
 
 ### execve
 -a always,exit -F arch=b32 -S execve -F euid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
@@ -2375,58 +2375,58 @@
 -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 ### ping
--a always,exit -F path=/bin/ping -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/bin/ping6 -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/ping -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/ping6 -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### fping
--a always,exit -F path=/bin/fping -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/bin/fping6 -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/fping -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/fping6 -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### umount
--a always,exit -F path=/bin/umount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/umount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/umount -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/umount -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### mount
--a always,exit -F path=/bin/mount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/mount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/mount -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/mount -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### fusermount
--a always,exit -F path=/bin/fusermount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/fusermount -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/fusermount -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/fusermount -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### NFS mount
--a always,exit -F path=/sbin/mount.nfs -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/mount.nfs -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/mount.nfs -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/mount.nfs -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### usernetctl
--a always,exit -F path=/sbin/usernetctl -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/usernetctl -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/usernetctl -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/usernetctl -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### pwck
--a always,exit -F path=/sbin/pwck -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/pwck -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pwck -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/pwck -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### wall
--a always,exit -F path=/sbin/wall -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/wall -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/wall -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/wall -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### netreport
--a always,exit -F path=/sbin/netreport -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/netreport -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/netreport -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/netreport -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### postdrop
 #### V-72175 - All uses of the postdrop command must be audited.
--a always,exit -F path=/sbin/postdrop -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/postdrop -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/postdrop -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/postdrop -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### postqueue
 #### V-72177 - All uses of the postqueue command must be audited.
--a always,exit -F path=/sbin/postqueue -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/postqueue -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/postqueue -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/postqueue -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### polkit
--a always,exit -F path=/lib/polkit-1/polkit-agent-helper-1 -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/lib/polkit-1/polkit-agent-helper-1 -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### System Security Services Daemon (SSSD)
 #### T1078_Valid_Accounts
@@ -2474,58 +2474,58 @@
 -a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.d/sssd-krb5.conf -F perm=wa -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.d/sssd-krb5.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/libexec/sssd/p11_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/libexec/sssd/p11_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/libexec/sssd/p11_child -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/libexec/sssd/p11_child -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/libexec/sssd/krb5_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/libexec/sssd/krb5_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/libexec/sssd/krb5_child -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/libexec/sssd/krb5_child -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/libexec/sssd/ldap_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/libexec/sssd/ldap_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/libexec/sssd/ldap_child -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/libexec/sssd/ldap_child -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/libexec/sssd/selinux_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/libexec/sssd/selinux_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/libexec/sssd/selinux_child -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/libexec/sssd/selinux_child -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/libexec/sssd/proxy_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/libexec/sssd/proxy_child -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/libexec/sssd/proxy_child -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/libexec/sssd/proxy_child -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### Xorg
--a always,exit -F path=/bin/Xorg -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/Xorg -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/Xorg -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/Xorg -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### chfn
--a always,exit -F path=/bin/chfn -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chfn -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chfn -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chfn -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### userhelper
 ### V-72157 - All uses of the userhelper command must be audited.
--a always,exit -F path=/sbin/userhelper -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/userhelper -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/userhelper -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/userhelper -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### staprun
--a always,exit -F path=/bin/staprun -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/staprun -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/staprun -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/staprun -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### gpasswd
 ### V-72153 - All uses of the gpasswd command must be audited.
--a always,exit -F path=/bin/gpasswd -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/gpasswd -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/gpasswd -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/gpasswd -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### chage
--a always,exit -F path=/bin/chage -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chage -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chage -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chage -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### chfn
--a always,exit -F path=/bin/chfn -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chfn -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chfn -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chfn -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### chsh
--a always,exit -F path=/bin/chsh -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chsh -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chsh -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chsh -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
 
 ### dbus
--a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F auid>=500 -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F "auid>=500" -F auid!=-1 -F key=T1078_Valid_Accounts
 
 -a always,exit -F arch=b32 -F path=/usr/share/dbus-1/session.conf -F perm=wa -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/share/dbus-1/session.conf -F perm=wa -F key=T1078_Valid_Accounts
@@ -2554,68 +2554,68 @@
 -a always,exit -F arch=b64 -F path=/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf -F perm=wa -F key=freedesktop
 
 ### vte-2.91
--a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/lib64/vte-2.91/gnome-pty-helper -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/lib64/vte-2.91/gnome-pty-helper -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### kde4
--a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/libexec/kde4/kdesud -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/kde4/kpac_dhcp_helper -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/kde4/kdesud -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
 ### setfiles
--a always,exit -F arch=b32 -F path=/usr/bin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/bin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/bin/setfiles -F "auid>=500" -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/setfiles -F "auid>=500" -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/usr/sbin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/usr/sbin/setfiles -F auid>=500 -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/sbin/setfiles -F "auid>=500" -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/setfiles -F "auid>=500" -F auid!=-1 -F perm=x -F key=-T1078_Valid_Accounts
 
 ### spice-gtk
--a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/spice-gtk-x86_64/spice-client-glib-usb-acl-helper -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F path=/usr/sbin/userdel -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/userdel -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72159 - All uses of the su command must be audited.
--a always,exit -F path=/bin/su -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/bin/chgrp -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/su -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/bin/chgrp -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72185 - All uses of the pam_timestamp_check command must be audited.
--a always,exit -F path=/sbin/pam_timestamp_check -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/pam_timestamp_check -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72151 - All uses of the unix_chkpwd command must be audited.
--a always,exit -F path=/sbin/unix_chkpwd -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/suexec -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/usermod -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/newusers -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/groupdel -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/sbin/unix_chkpwd -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/suexec -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/usermod -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/newusers -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/groupdel -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72135 - All uses of the semanage command must be audited.
--a always,exit -F path=/usr/sbin/semanage -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/ccreds_validate -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/semanage -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/sbin/ccreds_validate -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72179 - All uses of the ssh-keysign command must be audited.
--a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rlogin -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rlogin -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72169 - All uses of the sudoedit command must be audited.
--a always,exit -F path=/usr/bin/sudoedit -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/at -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rsh -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/kgrantpty -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/crontab -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/sudoedit -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/at -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rsh -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/kgrantpty -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/crontab -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72161 - All uses of the sudo command must be audited.
--a always,exit -F path=/usr/bin/sudo -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/rcp -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/passwd -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/sudo -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/rcp -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/passwd -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F path=/usr/bin/getfacl -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/setfacl -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chacl -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/getfacl -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/setfacl -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chacl -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 
--a always,exit -F path=/usr/bin/chcon -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/newgrp -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/newrole -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/kpac_dhcp_helper -F auid>=500 -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/chcon -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/newgrp -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/newrole -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F path=/usr/bin/kpac_dhcp_helper -F "auid>=500" -F auid!=-1 -F perm=x -F key=T1078_Valid_Accounts
 # V-72137 - All uses of the setsebool command must be audited.
--a always,exit -F path=/usr/sbin/setsebool -F auid>=500 -F auid!=-1 -F perm=x -F key=V-72137
+-a always,exit -F path=/usr/sbin/setsebool -F "auid>=500" -F auid!=-1 -F perm=x -F key=V-72137
 
 ## Media Export Related Events
 ### Ensure auditd Collects Information on Exporting to Media (successful)
 
--a always,exit -F arch=b32 -S mount -F auid>=500 -F auid!=-1 -F key=T1052_Exfiltration_Over_Physical_Medium
--a always,exit -F arch=b64 -S mount -F auid>=500 -F auid!=-1 -F key=T1052_Exfiltration_Over_Physical_Medium
+-a always,exit -F arch=b32 -S mount -F "auid>=500" -F auid!=-1 -F key=T1052_Exfiltration_Over_Physical_Medium
+-a always,exit -F arch=b64 -S mount -F "auid>=500" -F auid!=-1 -F key=T1052_Exfiltration_Over_Physical_Medium
 
 ## Session initiation information
 ### T1108_Redundant_Access
@@ -2663,64 +2663,64 @@
 ### -a always,exit -F arch=b64 -S removexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
 ### -a always,exit -F arch=b64 -S setxattr -F auid>=1000 -F auid!=-1 -F key=perm_mod
 
--a always,exit -F arch=b32 -S chmod -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S chmod -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S chmod -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S chmod -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
--a always,exit -F arch=b32 -S chown -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S chown -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S chown -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S chown -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
--a always,exit -F arch=b32 -S fchmod -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S fchmod -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S fchmod -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S fchmod -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
--a always,exit -F arch=b32 -S fchmodat -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S fchmodat -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S fchmodat -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S fchmodat -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
--a always,exit -F arch=b32 -S fchown -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S fchown -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S fchown -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S fchown -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
--a always,exit -F arch=b32 -S fchownat -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S fchownat -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S fchownat -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S fchownat -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
--a always,exit -F arch=b32 -S lchown -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S lchown -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S lchown -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S lchown -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 ### removexattr
--a always,exit -F arch=b32 -S removexattr -F auid>=500 -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S removexattr -F auid>=500 -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S removexattr -F "auid>=500" -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S removexattr -F "auid>=500" -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 -a always,exit -F arch=b32 -S removexattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b64 -S removexattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 ### lremovexattr
--a always,exit -F arch=b32 -S lremovexattr -F auid>=500 -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S lremovexattr -F auid>=500 -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S lremovexattr -F "auid>=500" -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S lremovexattr -F "auid>=500" -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 -a always,exit -F arch=b32 -S lremovexattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b64 -S lremovexattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 ### fremovexattr
--a always,exit -F arch=b32 -S fremovexattr -F auid>=500 -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S fremovexattr -F auid>=500 -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S fremovexattr -F "auid>=500" -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S fremovexattr -F "auid>=500" -F auid!=unset -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 -a always,exit -F arch=b32 -S fremovexattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b64 -S fremovexattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 ### lsetxattr
--a always,exit -F arch=b32 -S lsetxattr -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S lsetxattr -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S lsetxattr -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S lsetxattr -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 -a always,exit -F arch=b32 -S lsetxattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b64 -S lsetxattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 ### setxattr
--a always,exit -F arch=b32 -S setxattr -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S setxattr -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S setxattr -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S setxattr -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b32 -S setxattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b64 -S setxattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 ### fsetxattr
--a always,exit -F arch=b32 -S fsetxattr -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -S fsetxattr -F auid>=500 -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -S fsetxattr -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -S fsetxattr -F "auid>=500" -F auid!=-1 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b32 -S fsetxattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b64 -S fsetxattr -F auid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
@@ -2735,11 +2735,11 @@
 
 ### getdents
 ### https://github.com/deep-security/auditd-config/blob/master/audit.rules
--a always,exit -F arch=b32 -S getdents -S getdents -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
--a always,exit -F arch=b64 -S getdents -S getdents -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
+-a always,exit -F arch=b32 -S getdents -S getdents -F "auid>=500" -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
+-a always,exit -F arch=b64 -S getdents -S getdents -F "auid>=500" -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
 
--a always,exit -F arch=b32 -S getdents -S getdents64 -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
--a always,exit -F arch=b64 -S getdents -S getdents64 -F auid>=500 -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
+-a always,exit -F arch=b32 -S getdents -S getdents64 -F "auid>=500" -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
+-a always,exit -F arch=b64 -S getdents -S getdents64 -F "auid>=500" -F auid!=4294967295 -F exit=0 -F key=DIR_LIST
 
 # Special Rules
 
@@ -3148,7 +3148,7 @@
 ## 10.2.1 Implement audit trails to detect user accesses to cardholder data
 ## This would require a watch on the database that excludes the daemon's
 ## access. This rule is commented out due to needing a dir name
-#-a always,exit -F dir=dir-to-db -F auid>=500 -F auid!=unset -F uid!=daemon-acct -F perm=r -F key=10.2.1-cardholder-access
+#-a always,exit -F dir=dir-to-db -F "auid>=500" -F auid!=unset -F uid!=daemon-acct -F perm=r -F key=10.2.1-cardholder-access
 
 ## PCI-DSS
 ## 10.2.2 Log administrative action. To meet this, you need to enable tty
@@ -3584,7 +3584,7 @@
 ### The purpose of this rule is to detect when an admin may be abusing power by looking in user's home dir.
 ### https://github.com/Neo23x0/auditd/issues/143
 
--a always,exit -F dir=/home/ -F uid=0 -F auid>=500 -F auid!=-1 -C auid!=obj_uid -F key=power_abuse
+-a always,exit -F dir=/home/ -F uid=0 -F "auid>=500" -F auid!=-1 -C auid!=obj_uid -F key=power_abuse
 
 # Socket Creations
 # will catch both IPv4 and IPv6
@@ -4367,57 +4367,57 @@
 
 ## Terraform
 ### Monitoring Execution of Terraform Commands
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/terraform -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/terraform -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ### Monitoring Changes to Terraform Configuration and State Files
--a always,exit -F arch=b32 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/terraform/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ## OpenTofu
 ### Monitoring Execution of OpenTofu Commands
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/tofu -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/tofu -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ### Monitoring Changes to OpenTofu Configuration and State Files
--a always,exit -F arch=b32 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/opentofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/tofu/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ## Pulumi
 ### Monitoring Pulumi CLI Executions
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/pulumi -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/pulumi -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/pulumi -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/pulumi -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/pulumi        -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/pulumi        -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/pulumi        -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/pulumi        -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/pulumi -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/pulumi -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/pulumi -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/pulumi -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ### Monitoring Changes to Pulumi Configuration, Project, and State Files
--a always,exit -F arch=b64 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
--a always,exit -F arch=b32 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -F dir=/etc/pulumi/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=T1072_Software_Deployment_Tools
 
 ## CHEF
 ### T1072_Software_Deployment_Tools
@@ -4602,8 +4602,8 @@
 
 #-a always,exit -F arch=b32 -F euid=0 -S execve -F key=rootcmd
 #-a always,exit -F arch=b64 -F euid=0 -S execve -F key=rootcmd
-#-a always,exit -F arch=b32 -F euid=0 -F auid>=500 -F auid!=-1 -S execve -F key=T1169_Sudo
-#-a always,exit -F arch=b64 -F euid=0 -F auid>=500 -F auid!=Memory_Process_creation-1 -S execve -F key=T1169_Sudo
+#-a always,exit -F arch=b32 -F euid=0 -F "auid>=500" -F auid!=-1 -S execve -F key=T1169_Sudo
+#-a always,exit -F arch=b64 -F euid=0 -F "auid>=500" -F auid!=Memory_Process_creation-1 -S execve -F key=T1169_Sudo
 
 -a always,exit -F arch=b32 -F euid=0 -S execve -F key=T1169_Sudo
 -a always,exit -F arch=b64 -F euid=0 -S execve -F key=T1169_Sudo
@@ -4613,20 +4613,20 @@
 -a always,exit -F arch=b32 -S setsockopt,socket -F key=network_changes
 
 ## in memory file execution
--a always,exit -F arch=b32 -F auid>=500 -F auid!=-1 -S execveat -F key=Memory_Process_creation
--a always,exit -F arch=b64 -F auid>=500 -F auid!=-1 -S execveat -F key=Memory_Process_creation
+-a always,exit -F arch=b32 -F "auid>=500" -F auid!=-1 -S execveat -F key=Memory_Process_creation
+-a always,exit -F arch=b64 -F "auid>=500" -F auid!=-1 -S execveat -F key=Memory_Process_creation
 
 ## File Deletion Events by User
 ### T1070.004_Indicator_Removal_File_Deletion
-### -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -F key=delete
-### -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -F key=delete
+### -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F "auid>=500" -F auid!=-1 -F key=delete
+### -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F "auid>=500" -F auid!=-1 -F key=delete
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_privileged_commands
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_file_deletion_events_rename
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_file_deletion_events_unlinkat
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_file_deletion_events_renameat
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_file_deletion_events_unlink
--a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -F key=T1107_File_Deletion
--a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=-1 -F key=T1107_File_Deletion
+-a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F "auid>=500" -F auid!=-1 -F key=T1107_File_Deletion
+-a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F "auid>=500" -F auid!=-1 -F key=T1107_File_Deletion
 
 -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid=0 -F key=T1070.004_Indicator_Removal_File_Deletion
 -a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -F auid=0 -F key=T1070.004_Indicator_Removal_File_Deletion
@@ -4650,11 +4650,11 @@
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_unsuccessful_file_modification_ftruncate
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_unsuccessful_file_modification_openat
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_unsuccessful_file_modification_open
--a always,exit -F arch=b32 -S creat -S open -S openat -S open_by_handle_at -S truncate -S ftruncate -F exit=-EACCES -F auid>=500 -F auid!=-1 -F key=file_access
--a always,exit -F arch=b64 -S creat -S open -S openat -S open_by_handle_at -S truncate -S ftruncate -F exit=-EACCES -F auid>=500 -F auid!=-1 -F key=file_access
+-a always,exit -F arch=b32 -S creat -S open -S openat -S open_by_handle_at -S truncate -S ftruncate -F exit=-EACCES -F "auid>=500" -F auid!=-1 -F key=file_access
+-a always,exit -F arch=b64 -S creat -S open -S openat -S open_by_handle_at -S truncate -S ftruncate -F exit=-EACCES -F "auid>=500" -F auid!=-1 -F key=file_access
 
--a always,exit -F arch=b32 -S creat -S open -S openat -S open_by_handle_at -S truncate -S ftruncate -F exit=-EPERM -F auid>=500 -F auid!=-1 -F key=file_access
--a always,exit -F arch=b64 -S creat -S open -S openat -S open_by_handle_at -S truncate -S ftruncate -F exit=-EPERM -F auid>=500 -F auid!=-1 -F key=file_access
+-a always,exit -F arch=b32 -S creat -S open -S openat -S open_by_handle_at -S truncate -S ftruncate -F exit=-EPERM -F "auid>=500" -F auid!=-1 -F key=file_access
+-a always,exit -F arch=b64 -S creat -S open -S openat -S open_by_handle_at -S truncate -S ftruncate -F exit=-EPERM -F "auid>=500" -F auid!=-1 -F key=file_access
 
 ### Unsuccessful Creation
 #### https://static.open-scap.org/ssg-guides/ssg-rhel7-guide-C2S.html#xccdf_org.ssgproject.content_rule_audit_rules_unsuccessful_file_modification_creat
@@ -4856,11 +4856,11 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/dig -F perm=x -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/dig -F perm=x -F key=T1018_Remote_System_Discovery
 
--a always,exit -F arch=b32 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
--a always,exit -F arch=b64 -F path=/proc/net/tcp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b32 -F path=/proc/net/tcp -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/proc/net/tcp -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1018_Remote_System_Discovery
 
--a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
--a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1018_Remote_System_Discovery
 
 ## T1081_Unsecured_Credentials
 
@@ -5342,8 +5342,8 @@
 -a always,exit -F arch=b32 -F path=/etc/os-release -F perm=r -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/etc/os-release -F perm=r -F key=T1082_System_Information_Discovery
 
--a always,exit -F arch=b32 -F path=/etc/hostname -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1082_System_Information_Discovery
--a always,exit -F arch=b64 -F path=/etc/hostname -S open -S openat -F auid>=500 -F auid!=-1 -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b32 -F path=/etc/hostname -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/etc/hostname -S open -S openat -F "auid>=500" -F auid!=-1 -F key=T1082_System_Information_Discovery
 
 ## T1040 Network Sniffing
 ### bettercap
@@ -6870,8 +6870,8 @@
 -a always,exit -F arch=b64 -F dir=/sapmnt/SID/global/db/ -F perm=wa -F key=sap_database
 
 ## Monitor SAP user activities:
--a always,exit -F arch=b32 -S execve -F auid>=500 -F auid!=unset -F key=sap_user_activity
--a always,exit -F arch=b64 -S execve -F auid>=500 -F auid!=unset -F key=sap_user_activity
+-a always,exit -F arch=b32 -S execve -F "auid>=500" -F auid!=unset -F key=sap_user_activity
+-a always,exit -F arch=b64 -S execve -F "auid>=500" -F auid!=unset -F key=sap_user_activity
 
 # samba
 -a always,exit -F arch=b32 -F path=/etc/samba/smb.conf -F perm=wa -F key=samba
@@ -7340,22 +7340,22 @@
 -a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
 -a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
 
--a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
--a always,exit -F arch=b64 -S open,openat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F "auid>=500" -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F "auid>=500" -F auid!=-1 -F key=gitlab
 
 ## privkey.pem
 -a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
 -a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
 
--a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
--a always,exit -F arch=b64 -S open,openat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F "auid>=500" -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F "auid>=500" -F auid!=-1 -F key=gitlab
 
 ## GitLab Project Auth Config
 -a always,exit -F arch=b32 -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F key=gitlab
 -a always,exit -F arch=b32 -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F key=gitlab
 
--a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
--a always,exit -F arch=b64 -S open,openat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F "auid>=500" -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F "auid>=500" -F auid!=-1 -F key=gitlab
 
 ## GitLab Secrets
 -a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
@@ -7602,45 +7602,45 @@
 
 # HashiCorp Vault
 ## Monitoring Vault CLI and Server Executions
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/vault -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/sbin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/sbin/vault -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
 
 ### Monitoring Changes to Vault Configuration and Data Files
--a always,exit -F arch=b64 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b32 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/vault/ -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat  -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -F dir=/etc/vault/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F dir=/etc/vault/ -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
 
--a always,exit -F arch=b64 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
--a always,exit -F arch=b32 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b64 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
+-a always,exit -F arch=b32 -F dir=/opt/vault/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=hashiCorp_vault
 
 # OpenBao
 ## Monitoring OpenBao CLI and Server Executions
--a always,exit -F arch=b32 -F path=/usr/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F path=/usr/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/bin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/bin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
 
--a always,exit -F arch=b32 -F path=/usr/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F path=/usr/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/sbin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/sbin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F path=/usr/local/bin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/local/bin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/local/bin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
 
--a always,exit -F arch=b32 -F path=/usr/local/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F path=/usr/local/sbin/openbao -S execve -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/openbao -S execve -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
 
 ## Monitoring Changes to OpenBao Configuration and Data Files
--a always,exit -F arch=b32 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F dir=/etc/openbao/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
 
--a always,exit -F arch=b32 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
--a always,exit -F arch=b64 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F auid>=500 -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b32 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
+-a always,exit -F arch=b64 -F dir=/opt/openbao/data/ -S open,openat,creat,unlink,unlinkat,rename,renameat,chmod,fchmod,fchmodat,chown,fchown,fchownat -F "auid>=500" -F auid!=4294967295 -F key=openbao_vault
 
 # Axway
 ## https://www.axway.com
