@@ -7336,37 +7336,54 @@
 ## On 64-bit x86_64, creat syscall is typically not present as a separate syscall, and its functionality is handled by open.
 
 ## fullchain.crt
--w /etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
+-a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
+-a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
+
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 -a always,exit -F arch=b64 -S open,openat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## privkey.pem
--w /etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
+-a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
+-a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
 
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 -a always,exit -F arch=b64 -S open,openat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## GitLab Project Auth Config
--w /etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F key=gitlab
+-a always,exit -F arch=b32 -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F key=gitlab
+-a always,exit -F arch=b32 -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F key=gitlab
 
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 -a always,exit -F arch=b64 -S open,openat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## GitLab Secrets
--w /etc/gitlab/gitlab-secrets.json -F perm=wa -F key=gitlab
+-a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
+-a always,exit -F arch=b32 -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
 
--a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
--a always,exit -F arch=b64 -S open,openat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b32 -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F key=gitlab
+-a always,exit -F arch=b32 -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F key=gitlab
 
 ## GitLab Sensitive Directories
--w /etc/gitlab/ssl/ -F perm=wa -F key=gitlab
--w /etc/gitlab/ -F perm=wa -F key=gitlab
--w /var/opt/gitlab/ -F perm=wa -F key=gitlab
--w /etc/letsencrypt/live/gitlab/ -F perm=wa -F key=gitlab
--w /usr/local/share/ca-certificates/ -F perm=wa -F key=gitlab
--w /usr/local/share/keyrings/ -F perm=wa -F key=gitlab
+-a always,exit -F arch=b32 -F dir=/etc/gitlab/ssl/ -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F dir=/etc/gitlab/ssl/ -F perm=wa -F key=gitlab
 
--w /var/opt/gitlab/ -F perm=x -F key=gitlab
+-a always,exit -F arch=b32 -F dir=/etc/gitlab/ -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F dir=/etc/gitlab/ -F perm=wa -F key=gitlab
+
+-a always,exit -F arch=b32 -F dir=/var/opt/gitlab/ -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F dir=/var/opt/gitlab/ -F perm=wa -F key=gitlab
+
+-a always,exit -F arch=b32 -F dir=/etc/letsencrypt/live/gitlab/ -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F dir=/etc/letsencrypt/live/gitlab/ -F perm=wa -F key=gitlab
+
+-a always,exit -F arch=b32 -F dir=/usr/local/share/ca-certificates/ -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F dir=/usr/local/share/ca-certificates/ -F perm=wa -F key=gitlab
+
+-a always,exit -F arch=b32 -F dir=/usr/local/share/keyrings/ -F perm=wa -F key=gitlab
+-a always,exit -F arch=b64 -F dir=/usr/local/share/keyrings/ -F perm=wa -F key=gitlab
+
+-a always,exit -F arch=b32 -F dir=/var/opt/gitlab/ -F perm=x -F key=gitlab
+-a always,exit -F arch=b64 -F dir=/var/opt/gitlab/ -F perm=x -F key=gitlab
 
 # Redis
 ## Debian
