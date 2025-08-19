@@ -6978,13 +6978,30 @@
 # OpenVAS (Open Vulnerability Assessment System)
 
 ## Monitor OpenVAS scanner configuration file
--w /etc/openvas/openvas.conf -F perm=wa -F key=openvas
+-a always,exit -F arch=b32 -F path=/etc/openvas/openvas.conf -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F path=/etc/openvas/openvas.conf -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS configuration directory (non-recursive watch)
--w /etc/openvas/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b32 -F dir=/etc/openvas/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/etc/openvas/ -F perm=wa -F key=openvas
+
+## Monitor specific OpenVAS SSL certificate files
+-a always,exit -F arch=b32 -F path=/etc/openvas/ssl/cert.pem -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F path=/etc/openvas/ssl/cert.pem -F perm=wa -F key=openvas
+
+-a always,exit -F arch=b32 -F path=/etc/openvas/ssl/key.pem -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F path=/etc/openvas/ssl/key.pem -F perm=wa -F key=openvas
+
+-a always,exit -F arch=b32 -F path=/etc/openvas/ssl/dhparam.pem -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F path=/etc/openvas/ssl/dhparam.pem -F perm=wa -F key=openvas
+
+## Monitor OpenVAS SSL directory
+-a always,exit -F arch=b32 -F dir=/etc/openvas/ssl/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/etc/openvas/ssl/ -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS data directory (non-recursive watch)
--w /var/lib/openvas/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b32 -F dir=/var/lib/openvas/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/var/lib/openvas/ -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS executables for execution
 -a always,exit -F arch=b32 -S execve -F path=/usr/bin/openvas -F perm=x -F key=openvas
@@ -7003,30 +7020,32 @@
 -a always,exit -F arch=b64 -S execve -F path=/usr/bin/omp -F perm=x -F key=openvas
 
 ## Monitor OpenVAS certificates directory
--w /var/lib/openvas/CA/ -F perm=wa -F key=openvas
-
-## Monitor specific OpenVAS SSL certificate files
--w /etc/openvas/ssl/cert.pem -F perm=wa -F key=openvas
--w /etc/openvas/ssl/key.pem -F perm=wa -F key=openvas
--w /etc/openvas/ssl/dhparam.pem -F perm=wa -F key=openvas
-
-## Monitor OpenVAS SSL directory
--w /etc/openvas/ssl/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b32 -F dir=/var/lib/openvas/CA/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/var/lib/openvas/CA/ -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS private keys directory
--w /var/lib/openvas/private/CA/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b32 -F dir=/var/lib/openvas/private/CA/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/var/lib/openvas/private/CA/ -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS NVT feed plugins directory
--w /var/lib/openvas/plugins/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b32 -F dir=/var/lib/openvas/plugins/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/var/lib/openvas/plugins/ -F perm=wa -F key=openvas
 
 ## Monitor OpenVAS logs directory
--w /var/log/openvas/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b32 -F dir=/var/log/openvas/ -F perm=wa -F key=openvas
+-a always,exit -F arch=b64 -F dir=/var/log/openvas/ -F perm=wa -F key=openvas
 
 # NGINX
 
 ## Monitor NGINX config directories
--w /usr/local/nginx/conf/ -F perm=wa -F key=nginx
--w /usr/local/etc/nginx/ -F perm=wa -F key=nginx
+-a always,exit -F arch=b32 -F dir=/etc/nginx/ -F perm=wa -F key=nginx
+-a always,exit -F arch=b64 -F dir=/etc/nginx/ -F perm=wa -F key=nginx
+
+-a always,exit -F arch=b32 -F dir=/usr/local/nginx/conf/ -F perm=wa -F key=nginx
+-a always,exit -F arch=b64 -F dir=/usr/local/nginx/conf/ -F perm=wa -F key=nginx
+
+-a always,exit -F arch=b32 -F dir=/usr/local/etc/nginx/ -F perm=wa -F key=nginx
+-a always,exit -F arch=b64 -F dir=/usr/local/etc/nginx/ -F perm=wa -F key=nginx
 
 # tomcat
 -a always,exit -F arch=b32 -F dir=/usr/local/tomcat/conf/ -F perm=wa -F key=tomcat
@@ -7312,26 +7331,32 @@
 -a always,exit -F arch=b32 -F path=/var/lib/postgresql/15/data/postgresql.conf -F perm=wa -F key=postgresql
 -a always,exit -F arch=b32 -F path=/var/lib/postgresql/15/data/postgresql.conf -F perm=wa -F key=postgresql
 
-# GitLab 
+# GitLab
+## creat syscall exists on 32-bit x86 systems and is still supported there.
+## On 64-bit x86_64, creat syscall is typically not present as a separate syscall, and its functionality is handled by open.
+
 ## fullchain.crt
 -w /etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat -F path=/etc/letsencrypt/live/gitlab/fullchain.crt -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## privkey.pem
 -w /etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat -F path=/etc/letsencrypt/live/gitlab/privkey.pem -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## GitLab Project Auth Config
 -w /etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat -F path=/etc/apt/auth.conf.d/gitlab_project.conf -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## GitLab Secrets
 -w /etc/gitlab/gitlab-secrets.json -F perm=wa -F key=gitlab
--a always,exit -F arch=b64 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+
 -a always,exit -F arch=b32 -S open,openat,creat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
+-a always,exit -F arch=b64 -S open,openat -F path=/etc/gitlab/gitlab-secrets.json -F perm=wa -F auid>=500 -F auid!=-1 -F key=gitlab
 
 ## GitLab Sensitive Directories
 -w /etc/gitlab/ssl/ -F perm=wa -F key=gitlab
