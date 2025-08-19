@@ -1453,17 +1453,29 @@
 
 ## Ensure auditd Collects Information on Kernel Module Loading and Unloading
 
--a always,exit -F path=/bin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
--a always,exit -F path=/sbin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/bin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/bin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F path=/usr/bin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
--a always,exit -F path=/usr/sbin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/sbin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/sbin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F path=/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
--a always,exit -F path=/usr/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/usr/bin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/bin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
--a always,exit -F path=/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
--a always,exit -F path=/usr/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b32 -F path=/usr/sbin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/sbin/insmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/sbin/modprobe -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/sbin/rmmod -F auid!=-1 -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
 -a always,exit -F arch=b32 -S finit_module -S init_module -S delete_module -F auid!=-1 -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -S finit_module -S init_module -S delete_module -F auid!=-1 -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
@@ -1506,8 +1518,8 @@
 
 ## Mount operations (only attributable)
 
--a always,exit -F arch=b32 -S mount -S umount -S umount2 -F auid!=-1 -F key=mount
--a always,exit -F arch=b64 -S mount -S umount -S umount2 -F auid!=-1 -F key=mount
+-a always,exit -F arch=b32 -S mount -S umount2 -F auid!=-1 -F key=mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F auid!=-1 -F key=mount
 
 -a always,exit -F arch=b32 -S move_mount -F auid!=-1 -F key=mount
 -a always,exit -F arch=b64 -S move_mount -F auid!=-1 -F key=mount
@@ -8618,8 +8630,10 @@ for conveniant to look for busybox
 ##| mknod: -EPERM mode requested creation of something other than a regular file, FIFO (named pipe), or Unix domain socket
 ##|
 ##| --------------------------------------------------------------------------------
+-a always,exit -F arch=b32 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EPERM -F key=SYS_OS_ERR
 -a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EPERM -F key=SYS_OS_ERR
-#-a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F exit=-EACCESS -F key=SYS_OS_ERR
+
+-a always,exit -F arch=b32 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F key=SYS_OS
 -a always,exit -F arch=b64 -S init_module -S delete_module -S mount -S pivot_root -S chroot -S mknod -F key=SYS_OS
 
 # socketcall system call
