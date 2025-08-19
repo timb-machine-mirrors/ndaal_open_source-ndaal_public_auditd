@@ -175,7 +175,8 @@
 -a always,exit -F arch=b64 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
 
 ### This prevents chrony from overwhelming the logs
--a never,exit -F arch=x86_64 -S adjtimex -F auid=-1 -F uid=chrony -F subj_type=chronyd_t
+-a never,exit -F arch=b32 -S adjtimex -F auid=-1 -F uid=chrony -F subj_type=chronyd_t -F key=chrony
+-a never,exit -F arch=b64 -S adjtimex -F auid=-1 -F uid=chrony -F subj_type=chronyd_t -F key=chrony
 
 ### This is not very interesting and wastes a lot of space if
 ### the server is public facing
