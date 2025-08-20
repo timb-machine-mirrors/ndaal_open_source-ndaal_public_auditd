@@ -8836,6 +8836,221 @@ for conveniant to look for busybox
 -a always,exit -F arch=b32 -F path=/usr/lib/firefox-esr/firefox-esr.cfg -F perm=wa -F key=firefox-policy
 -a always,exit -F arch=b64 -F path=/usr/lib/firefox-esr/firefox-esr.cfg -F perm=wa -F key=firefox-policy
 
+## Auditd Rules for Service Creation, Modification, and Deletion Detection
+## Using syscall-based rules only (no -w watch rules)
+## Place these rules in /etc/audit/rules.d/services.rules or append to /etc/audit/audit.rules
+#
+## Monitor systemd service directories for any changes
+## These monitor system calls for file operations in service directories
+
+# Monitor file creation and opening in systemd directories
+-a always,exit -F arch=b32 -S open,openat,creat -F dir=/etc/systemd/system/ -F perm=wa -F key=service_changes
+-a always,exit -F arch=b64 -S open,openat,creat -F dir=/etc/systemd/system/ -F perm=wa -F key=service_changes
+
+-a always,exit -F arch=b32 -S open,openat,creat -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=service_changes
+-a always,exit -F arch=b64 -S open,openat,creat -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=service_changes
+
+-a always,exit -F arch=b32 -S open,openat,creat -F dir=/lib/systemd/system/ -F perm=wa -F key=service_changes
+-a always,exit -F arch=b64 -S open,openat,creat -F dir=/lib/systemd/system/ -F perm=wa -F key=service_changes
+
+# Monitor file deletion and renaming in systemd directories
+-a always,exit -F arch=b32 -S unlink,unlinkat,rename,renameat -F dir=/etc/systemd/system/ -F key=service_deletion
+-a always,exit -F arch=b64 -S unlink,unlinkat,rename,renameat,renameat2 -F dir=/etc/systemd/system/ -F key=service_deletion
+
+-a always,exit -F arch=b32 -S unlink,unlinkat,rename,renameat -F dir=/usr/lib/systemd/system/ -F key=service_deletion
+-a always,exit -F arch=b64 -S unlink,unlinkat,rename,renameat,renameat2 -F dir=/usr/lib/systemd/system/ -F key=service_deletion
+
+-a always,exit -F arch=b32 -S unlink,unlinkat,rename,renameat -F dir=/lib/systemd/system/ -F key=service_deletion
+-a always,exit -F arch=b64 -S unlink,unlinkat,rename,renameat,renameat2 -F dir=/lib/systemd/system/ -F key=service_deletion
+
+# Monitor attribute changes in systemd directories
+-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F dir=/etc/systemd/system/ -F key=service_attr_changes
+-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F dir=/etc/systemd/system/ -F key=service_attr_changes
+
+-a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F dir=/etc/systemd/system/ -F key=service_attr_changes
+-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -F dir=/etc/systemd/system/ -F key=service_attr_changes
+
+-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F dir=/etc/systemd/system/ -F key=service_attr_changes
+-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F dir=/etc/systemd/system/ -F key=service_attr_changes
+
+# Monitor symbolic link operations (for enabled/disabled services)
+-a always,exit -F arch=b32 -S symlink,symlinkat -F dir=/etc/systemd/system/ -F key=service_symlink_creation
+-a always,exit -F arch=b64 -S symlink,symlinkat -F dir=/etc/systemd/system/ -F key=service_symlink_creation
+
+# Monitor directory operations in systemd
+-a always,exit -F arch=b32 -S mkdir,mkdirat,rmdir -F dir=/etc/systemd/system/ -F key=service_dir_changes
+-a always,exit -F arch=b64 -S mkdir,mkdirat,rmdir -F dir=/etc/systemd/system/ -F key=service_dir_changes
+
+# Monitor systemd runtime and state directories
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat -F dir=/run/systemd/system/ -F perm=wa -F key=service_runtime_changes
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -F dir=/run/systemd/system/ -F perm=wa -F key=service_runtime_changes
+
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat -F dir=/run/systemd/generator/ -F perm=wa -F key=service_generator_changes
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -F dir=/run/systemd/generator/ -F perm=wa -F key=service_generator_changes
+
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat -F dir=/run/systemd/generator.early/ -F perm=wa -F key=service_generator_changes
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -F dir=/run/systemd/generator.early/ -F perm=wa -F key=service_generator_changes
+
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat -F dir=/run/systemd/generator.late/ -F perm=wa -F key=service_generator_changes
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -F dir=/run/systemd/generator.late/ -F perm=wa -F key=service_generator_changes
+
+# Monitor SysV init scripts
+-a always,exit -F arch=b32 -S open,openat,creat -F dir=/etc/init.d/ -F perm=wa -F key=sysv_service_changes
+-a always,exit -F arch=b64 -S open,openat,creat -F dir=/etc/init.d/ -F perm=wa -F key=sysv_service_changes
+
+-a always,exit -F arch=b32 -S unlink,unlinkat,rename,renameat -F dir=/etc/init.d/ -F key=sysv_service_deletion
+-a always,exit -F arch=b64 -S unlink,unlinkat,rename,renameat,renameat2 -F dir=/etc/init.d/ -F key=sysv_service_deletion
+
+-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F dir=/etc/init.d/ -F key=sysv_service_attr_changes
+-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F dir=/etc/init.d/ -F key=sysv_service_attr_changes
+
+# Monitor rc.d init scripts (RHEL/CentOS)
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat -F dir=/etc/rc.d/init.d/ -F perm=wa -F key=sysv_service_changes
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -F dir=/etc/rc.d/init.d/ -F perm=wa -F key=sysv_service_changes
+
+# Monitor Upstart configurations
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat -F dir=/etc/init/ -F perm=wa -F key=upstart_service_changes
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -F dir=/etc/init/ -F perm=wa -F key=upstart_service_changes
+
+# Monitor service configuration directories
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat -F dir=/etc/default/ -F perm=wa -F key=service_defaults
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -F dir=/etc/default/ -F perm=wa -F key=service_defaults
+
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat -F dir=/etc/sysconfig/ -F perm=wa -F key=service_sysconfig
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -F dir=/etc/sysconfig/ -F perm=wa -F key=service_sysconfig
+
+# Monitor systemd preset directories
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat -F dir=/etc/systemd/system-preset/ -F perm=wa -F key=systemd_preset_changes
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -F dir=/etc/systemd/system-preset/ -F perm=wa -F key=systemd_preset_changes
+
+-a always,exit -F arch=b32 -S open,openat,creat,unlink,unlinkat,rename,renameat -F dir=/usr/lib/systemd/system-preset/ -F perm=wa -F key=systemd_preset_changes
+-a always,exit -F arch=b64 -S open,openat,creat,unlink,unlinkat,rename,renameat,renameat2 -F dir=/usr/lib/systemd/system-preset/ -F perm=wa -F key=systemd_preset_changes
+
+# Monitor systemctl command execution
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemctl -F key=systemctl_execution
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F key=systemctl_execution
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/systemctl -F key=systemctl_execution
+-a always,exit -F arch=b64 -S execve -F path=/bin/systemctl -F key=systemctl_execution
+
+# Monitor systemd daemon-reload
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemctl -F a1=daemon-reload -F key=systemd_reload
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F a1=daemon-reload -F key=systemd_reload
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/systemctl -F a1=daemon-reload -F key=systemd_reload
+-a always,exit -F arch=b64 -S execve -F path=/bin/systemctl -F a1=daemon-reload -F key=systemd_reload
+
+# Monitor systemd enable/disable operations
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemctl -F a1=enable -F key=service_enable
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F a1=enable -F key=service_enable
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/systemctl -F a1=enable -F key=service_enable
+-a always,exit -F arch=b64 -S execve -F path=/bin/systemctl -F a1=enable -F key=service_enable
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemctl -F a1=disable -F key=service_disable
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F a1=disable -F key=service_disable
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/systemctl -F a1=disable -F key=service_disable
+-a always,exit -F arch=b64 -S execve -F path=/bin/systemctl -F a1=disable -F key=service_disable
+
+# Monitor systemd mask/unmask operations
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemctl -F a1=mask -F key=service_mask
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F a1=mask -F key=service_mask
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/systemctl -F a1=mask -F key=service_mask
+-a always,exit -F arch=b64 -S execve -F path=/bin/systemctl -F a1=mask -F key=service_mask
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemctl -F a1=unmask -F key=service_unmask
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F a1=unmask -F key=service_unmask
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/systemctl -F a1=unmask -F key=service_unmask
+-a always,exit -F arch=b64 -S execve -F path=/bin/systemctl -F a1=unmask -F key=service_unmask
+
+# Monitor systemd start/stop/restart operations
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemctl -F a1=start -F key=service_start
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F a1=start -F key=service_start
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/systemctl -F a1=start -F key=service_start
+-a always,exit -F arch=b64 -S execve -F path=/bin/systemctl -F a1=start -F key=service_start
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemctl -F a1=stop -F key=service_stop
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F a1=stop -F key=service_stop
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/systemctl -F a1=stop -F key=service_stop
+-a always,exit -F arch=b64 -S execve -F path=/bin/systemctl -F a1=stop -F key=service_stop
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemctl -F a1=restart -F key=service_restart
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F a1=restart -F key=service_restart
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/systemctl -F a1=restart -F key=service_restart
+-a always,exit -F arch=b64 -S execve -F path=/bin/systemctl -F a1=restart -F key=service_restart
+
+# Monitor service command execution (SysV)
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/service -F key=service_command
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/service -F key=service_command
+
+-a always,exit -F arch=b32 -S execve -F path=/sbin/service -F key=service_command
+-a always,exit -F arch=b64 -S execve -F path=/sbin/service -F key=service_command
+
+# Monitor chkconfig command (RHEL/CentOS)
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/chkconfig -F key=chkconfig_execution
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/chkconfig -F key=chkconfig_execution
+
+-a always,exit -F arch=b32 -S execve -F path=/sbin/chkconfig -F key=chkconfig_execution
+-a always,exit -F arch=b64 -S execve -F path=/sbin/chkconfig -F key=chkconfig_execution
+
+# Monitor update-rc.d command (Debian/Ubuntu)
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/update-rc.d -F key=update_rcd_execution
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/update-rc.d -F key=update_rcd_execution
+
+# Monitor insserv command (SysV init)
+-a always,exit -F arch=b32 -S execve -F path=/usr/sbin/insserv -F key=insserv_execution
+-a always,exit -F arch=b64 -S execve -F path=/usr/sbin/insserv -F key=insserv_execution
+
+-a always,exit -F arch=b32 -S execve -F path=/sbin/insserv -F key=insserv_execution
+-a always,exit -F arch=b64 -S execve -F path=/sbin/insserv -F key=insserv_execution
+
+# Monitor systemd-tmpfiles (often used in service setup)
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemd-tmpfiles -F key=systemd_tmpfiles
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemd-tmpfiles -F key=systemd_tmpfiles
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/systemd-tmpfiles -F key=systemd_tmpfiles
+-a always,exit -F arch=b64 -S execve -F path=/bin/systemd-tmpfiles -F key=systemd_tmpfiles
+
+-a always,exit -F arch=b32 -S execve -F path=/sbin/chkconfig -F key=chkconfig_execution
+-a always,exit -F arch=b64 -S execve -F path=/sbin/chkconfig -F key=chkconfig_execution
+
+# Monitor package managers (they often create/modify services)
+# dpkg (Debian/Ubuntu)
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/dpkg -F key=package_manager_dpkg
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/dpkg -F key=package_manager_dpkg
+
+# rpm (RHEL/CentOS/Fedora)
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/rpm -F key=package_manager_rpm
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/rpm -F key=package_manager_rpm
+
+-a always,exit -F arch=b32 -S execve -F path=/bin/rpm -F key=package_manager_rpm
+-a always,exit -F arch=b64 -S execve -F path=/bin/rpm -F key=package_manager_rpm
+
+# yum (RHEL/CentOS)
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/yum -F key=package_manager_yum
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/yum -F key=package_manager_yum
+
+# apt/apt-get (Debian/Ubuntu)
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/apt -F key=package_manager_apt
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/apt -F key=package_manager_apt
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/apt-get -F key=package_manager_apt
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/apt-get -F key=package_manager_apt
+
+# dnf (Fedora)
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/dnf -F key=package_manager_dnf
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/dnf -F key=package_manager_dnf
+
+# zypper (openSUSE)
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/zypper -F key=package_manager_zypper
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/zypper -F key=package_manager_zypper
+
 # IO_URING RULES
 ## Io_uring rules do not take an arch field. It is implicit in the specification of the filter. The following example rule watches for file opens through the io_uring subsystem:
 
