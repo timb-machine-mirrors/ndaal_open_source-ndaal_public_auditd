@@ -8846,17 +8846,23 @@ for conveniant to look for busybox
 -a always,exit -F arch=b32 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
 -a always,exit -F arch=b64 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/bin -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/bin -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/bin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/bin/ -F success=0 -F key=unauthedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/sbin -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/sbin -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/sbin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/sbin/ -F success=0 -F key=unauthedfileaccess
 
 -a always,exit -F arch=b32 -S open -F dir=/usr/bin/ -F success=0 -F key=unauthedfileaccess
 -a always,exit -F arch=b64 -S open -F dir=/usr/bin/ -F success=0 -F key=unauthedfileaccess
 
 -a always,exit -F arch=b32 -S open -F dir=/usr/sbin/ -F success=0 -F key=unauthedfileaccess
 -a always,exit -F arch=b64 -S open -F dir=/usr/sbin/ -F success=0 -F key=unauthedfileaccess
+
+-a always,exit -F arch=b32 -S open -F dir=/usr/local/bin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/local/bin/ -F success=0 -F key=unauthedfileaccess
+
+-a always,exit -F arch=b32 -S open -F dir=/usr/local/sbin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/local/sbin/ -F success=0 -F key=unauthedfileaccess
 
 -a always,exit -F arch=b32 -S open -F dir=/var/ -F success=0 -F key=unauthedfileaccess
 -a always,exit -F arch=b64 -S open -F dir=/var/ -F success=0 -F key=unauthedfileaccess
