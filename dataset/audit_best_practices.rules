@@ -9029,30 +9029,30 @@ for conveniant to look for busybox
 -a always,exit -F arch=b32 -S execve -F path=/usr/bin/dpkg -F key=package_manager_dpkg
 
 # rpm (RHEL/CentOS/Fedora)
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/rpm -F key=package_manager_rpm
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/rpm -F key=package_manager_rpm
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/rpm -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/rpm -F key=T1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/bin/rpm -F key=package_manager_rpm
--a always,exit -F arch=b64 -S execve -F path=/bin/rpm -F key=package_manager_rpm
+-a always,exit -F arch=b32 -S execve -F path=/bin/rpm -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/bin/rpm -F key=T1072_Software_Deployment_Tools
 
 # yum (RHEL/CentOS)
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/yum -F key=package_manager_yum
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/yum -F key=package_manager_yum
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/yum -F key=pT1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/yum -F key=T1072_Software_Deployment_Tools
 
 # apt/apt-get (Debian/Ubuntu)
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/apt -F key=package_manager_apt
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/apt -F key=package_manager_apt
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/apt -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/apt -F key=pT1072_Software_Deployment_Tools
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/apt-get -F key=package_manager_apt
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/apt-get -F key=package_manager_apt
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/apt-get -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/apt-get -F key=T1072_Software_Deployment_Tools
 
 # dnf (Fedora)
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/dnf -F key=package_manager_dnf
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/dnf -F key=package_manager_dnf
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/dnf -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/dnf -F key=T1072_Software_Deployment_Tools
 
 # zypper (openSUSE)
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/zypper -F key=package_manager_zypper
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/zypper -F key=package_manager_zypper
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/zypper -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/zypper -F key=T1072_Software_Deployment_Tools
 
 # IO_URING RULES
 ## Io_uring rules do not take an arch field. It is implicit in the specification of the filter. The following example rule watches for file opens through the io_uring subsystem:
