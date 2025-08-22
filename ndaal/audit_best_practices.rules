@@ -5790,9 +5790,14 @@
 -a always,exit -F arch=b32 -F path=/usr/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
 
-### macOS
+-a always,exit -F arch=b32 -F path=/usr/sbin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+
 -a always,exit -F arch=b32 -F path=/usr/local/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
 
 ### socat
 -a always,exit -F arch=b32 -F path=/usr/bin/socat -F perm=x -F key=T1219_Remote_Access_Tools
@@ -5801,7 +5806,6 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/sbin/socat -F perm=x -F key=T1219_Remote_Access_Tools
 
-#### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/socat -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/socat -F perm=x -F key=T1219_Remote_Access_Tools
 
@@ -5819,6 +5823,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/rdesktop -F perm=x -F key=T1219_Remote_Access_Tools
+
 ## xfreerdp
 -a always,exit -F arch=b32 -F path=/usr/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
@@ -5829,6 +5836,9 @@
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/xfreerdp -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## teamviewer
 -a always,exit -F arch=b32 -F path=/usr/bin/teamviewer -F perm=x -F key=T1219_Remote_Access_Tools
@@ -5841,6 +5851,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/teamviewer -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/teamviewer -F perm=x -F key=T1219_Remote_Access_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/teamviewer -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/teamviewer -F perm=x -F key=T1219_Remote_Access_Tools
+
 ## LogMein
 -a always,exit -F arch=b32 -F path=/usr/bin/LogMein -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/LogMein -F perm=x -F key=T1219_Remote_Access_Tools
@@ -5851,6 +5864,9 @@
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/LogMein -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/LogMein -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/LogMein -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/LogMein -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## vnc
 -a always,exit -F arch=b32 -F dir=/etc/vnc/policy.d/ -F perm=wa -F key=T1219_Remote_Access_Tools
@@ -5876,11 +5892,23 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/zip -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/sbin/zip -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zip -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zip -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zip -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zip -F perm=x -F key=T1560_Archive_Collected_Data
+
 -a always,exit -F arch=b32 -F path=/usr/bin/zipcloak -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/zipcloak -F perm=x -F key=T1560_Archive_Collected_Data
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/zipcloak -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/sbin/zipcloak -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zipcloak -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zipcloak -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zipcloak -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zipcloak -F perm=x -F key=T1560_Archive_Collected_Data
 
 -a always,exit -F arch=b32 -F path=/usr/bin/zipnote -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/zipnote -F perm=x -F key=T1560_Archive_Collected_Data
@@ -5888,17 +5916,35 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/zipnote -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/sbin/zipnote -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zipnote -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zipnote -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zipnote -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zipnote -F perm=x -F key=T1560_Archive_Collected_Data
+
 -a always,exit -F arch=b32 -F path=/usr/bin/zipsplit -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/zipsplit -F perm=x -F key=T1560_Archive_Collected_Data
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/zipsplit -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/sbin/zipsplit -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zipsplit -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zipsplit -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zipsplit -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zipsplit -F perm=x -F key=T1560_Archive_Collected_Data
+
 -a always,exit -F arch=b32 -F path=/usr/bin/unzip -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/unzip -F perm=x -F key=T1560_Archive_Collected_Data
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/unzip -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/sbin/unzip -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/unzip -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/unzip -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/unzip -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/unzip -F perm=x -F key=T1560_Archive_Collected_Data
 
 ## https://www.gnu.org/software/gzip/
 -a always,exit -F arch=b32 -F path=/usr/bin/gzip -F perm=x -F key=T1560_Archive_Collected_Data
@@ -5911,6 +5957,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/gzip -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/gzip -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/gzip -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/gzip -F perm=x -F key=T1560_Archive_Collected_Data
+
 ## gunzip
 -a always,exit -F arch=b32 -F path=/usr/bin/gunzip -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/gunzip -F perm=x -F key=T1560_Archive_Collected_Data
@@ -5922,6 +5971,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/gunzip -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/gunzip -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/gunzip -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/gunzip -F perm=x -F key=T1560_Archive_Collected_Data
+
 ## gzexe
 -a always,exit -F arch=b32 -F path=/usr/bin/gzexe -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/gzexe -F perm=x -F key=T1560_Archive_Collected_Data
@@ -5930,9 +5982,11 @@
 -a always,exit -F arch=b64 -F path=/usr/sbin/gzexe -F perm=x -F key=T1560_Archive_Collected_Data
 
 ### macOS
-
 -a always,exit -F arch=b32 -F path=/usr/local/bin/gzexe -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/gzexe -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/gzexe -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/gzexe -F perm=x -F key=T1560_Archive_Collected_Data
 
 ## uncompress
 -a always,exit -F arch=b32 -F path=/usr/bin/uncompress -F perm=x -F key=T1560_Archive_Collected_Data
@@ -5945,6 +5999,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/uncompress -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/uncompress -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/uncompress -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/uncompress -F perm=x -F key=T1560_Archive_Collected_Data
+
 ## zcat
 -a always,exit -F arch=b32 -F path=/usr/bin/zcat -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/zcat -F perm=x -F key=T1560_Archive_Collected_Data
@@ -5955,6 +6012,9 @@
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/zcat -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/zcat -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zcat -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zcat -F perm=x -F key=T1560_Archive_Collected_Data
 
 ## zcmp
 -a always,exit -F arch=b32 -F path=/usr/bin/zcmp -F perm=x -F key=T1560_Archive_Collected_Data
@@ -5967,6 +6027,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/zcmp -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/zcmp -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zcmp -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zcmp -F perm=x -F key=T1560_Archive_Collected_Data
+
 ## zdiff
 -a always,exit -F arch=b32 -F path=/usr/bin/zdiff -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/zdiff -F perm=x -F key=T1560_Archive_Collected_Data
@@ -5977,6 +6040,9 @@
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/zdiff -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/zdiff -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zdiff -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zdiff -F perm=x -F key=T1560_Archive_Collected_Data
 
 ## zegrep
 -a always,exit -F arch=b32 -F path=/usr/bin/zegrep -F perm=x -F key=T1560_Archive_Collected_Data
@@ -5989,6 +6055,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/zegrep -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/zegrep -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zegrep -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zegrep -F perm=x -F key=T1560_Archive_Collected_Data
+
 ## zfgrep
 -a always,exit -F arch=b32 -F path=/usr/bin/zfgrep -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/zfgrep -F perm=x -F key=T1560_Archive_Collected_Data
@@ -5999,6 +6068,9 @@
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/zfgrep -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/zfgrep -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zfgrep -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zfgrep -F perm=x -F key=T1560_Archive_Collected_Data
 
 ## zforce
 -a always,exit -F arch=b32 -F path=/usr/bin/zforce -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6011,6 +6083,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/zforce -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/zforce -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zforce -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zforce -F perm=x -F key=T1560_Archive_Collected_Data
+
 ## zgrep
 -a always,exit -F arch=b32 -F path=/usr/bin/zgrep -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/zgrep -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6021,6 +6096,9 @@
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zgrep -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zgrep -F perm=x -F key=T1560_Archive_Collected_Data
 
 ## zless
 -a always,exit -F arch=b32 -F path=/usr/bin/zless -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6033,6 +6111,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/zless -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/zless -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zless -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zless -F perm=x -F key=T1560_Archive_Collected_Data
+
 ## zmore
 -a always,exit -F arch=b32 -F path=/usr/bin/zmore -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/zmore -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6043,6 +6124,9 @@
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/zmore -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/zmore -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zmore -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zmore -F perm=x -F key=T1560_Archive_Collected_Data
 
 ## znew
 -a always,exit -F arch=b32 -F path=/usr/bin/znew -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6055,6 +6139,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/znew -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/znew -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/znew -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/znew -F perm=x -F key=T1560_Archive_Collected_Data
+
 ## https://www.gnu.org/software/tar/
 -a always,exit -F arch=b32 -F path=/usr/bin/tar -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/tar -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6065,6 +6152,9 @@
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/tar -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/tar -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/tar -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/tar -F perm=x -F key=T1560_Archive_Collected_Data
 
 ## rmt
 -a always,exit -F arch=b32 -F path=/usr/bin/rmt-tar -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6128,6 +6218,9 @@
 
 -a always,exit -F arch=b32 -F path=/usr/local/bin/p7zip -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/p7zip -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/p7zip -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/p7zip -F perm=x -F key=T1560_Archive_Collected_Data
 
 -a always,exit -F arch=b32 -F path=/usr/bin/7zr -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/7zr -F perm=x -F key=T1560_Archive_Collected_Data
