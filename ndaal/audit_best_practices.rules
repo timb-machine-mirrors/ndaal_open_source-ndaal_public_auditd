@@ -2174,8 +2174,14 @@
 -a always,exit -F arch=b32 -S open,openat -F path=/root/.ssh/authorized_keys -F perm=wa -F "auid>=500" -F "auid!=unset" -F key=T1021_Remote_Services
 -a always,exit -F arch=b64 -S open,openat -F path=/root/.ssh/authorized_keys -F perm=wa -F "auid>=500" -F "auid!=unset" -F key=T1021_Remote_Services
 
--a always,exit -F arch=b32 -F dir=root/.ssh/ -F perm=wa -F key=T1021_Remote_Services
--a always,exit -F arch=b64 -F dir=root/.ssh/ -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b32 -F dir=/root/.ssh/ -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F dir=/root/.ssh/ -F perm=wa -F key=T1021_Remote_Services
+
+-a always,exit -F arch=b32 -S open,openat -F path=/home/vagrant/.ssh/authorized_keys -F perm=wa -F "auid>=500" -F "auid!=unset" -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -S open,openat -F path=/home/vagrant/.ssh/authorized_keys -F perm=wa -F "auid>=500" -F "auid!=unset" -F key=T1021_Remote_Services
+
+-a always,exit -F arch=b32 -F dir=/home/vagrant/.ssh/ -F perm=wa -F key=T1021_Remote_Services
+-a always,exit -F arch=b64 -F dir=/home/vagrant/.ssh/ -F perm=wa -F key=T1021_Remote_Services
 
 ### dropbear
 #### https://github.com/mkj/dropbear/tree/master
