@@ -1782,8 +1782,16 @@
 -a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
 
 ## T1548_Abuse_Elevation_Control_Mechanism
+### sudoers
 -a always,exit -F arch=b32 -F path=/etc/sudoers -S open -S openat -F "auid>=500" -F "auid!=-1" -F key=T1548_Abuse_Elevation_Control_Mechanism
 -a always,exit -F arch=b64 -F path=/etc/sudoers -S open -S openat -F "auid>=500" -F "auid!=-1" -F key=T1548_Abuse_Elevation_Control_Mechanism
+
+### visudo
+-a always,exit -F arch=b32 -F path=/usr/bin/visudo -F perm=x -F key=T1548_Abuse_Elevation_Control_Mechanism
+-a always,exit -F arch=b64 -F path=/usr/bin/visudo -F perm=x -F key=T1548_Abuse_Elevation_Control_Mechanism
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/visudo -F perm=x -F key=T1548_Abuse_Elevation_Control_Mechanism
+-a always,exit -F arch=b64 -F path=/usr/sbin/visudo -F perm=x -F key=T1548_Abuse_Elevation_Control_Mechanism
 
 ## /etc/rc.d/rc
 ### A script that manages system runlevels and startup services.
@@ -9025,9 +9033,8 @@ for conveniant to look for busybox
 
 # Monitor package managers (they often create/modify services)
 # dpkg (Debian/Ubuntu)
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/dpkg -F key=package_manager_dpkg
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/dpkg -F key=package_manager_dpkg
-
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/dpkg -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/dpkg -F key=T1072_Software_Deployment_Tools
 # rpm (RHEL/CentOS/Fedora)
 -a always,exit -F arch=b32 -S execve -F path=/usr/bin/rpm -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -S execve -F path=/usr/bin/rpm -F key=T1072_Software_Deployment_Tools
