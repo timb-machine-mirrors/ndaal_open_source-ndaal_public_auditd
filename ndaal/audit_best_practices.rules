@@ -6151,6 +6151,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/dact -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/dact -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/dact -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/dact -F perm=x -F key=T1560_Archive_Collected_Data
+
 ### https://upx.github.io/
 -a always,exit -F arch=b32 -F path=/usr/bin/upx-ucl -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/upx-ucl -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6160,6 +6163,9 @@
 
 -a always,exit -F arch=b32 -F path=/usr/local/bin/upx-ucl -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/upx-ucl -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/upx-ucl -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/upx-ucl -F perm=x -F key=T1560_Archive_Collected_Data
 
 ### https://github.com/ib/xarchiver
 -a always,exit -F arch=b32 -F path=/usr/bin/xarchiver -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6224,12 +6230,70 @@
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/7za -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/7za -F perm=x -F key=T1560_Archive_Collected_Data
 
+### lha
+-a always,exit -F arch=b32 -F path=/usr/bin/lha -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/lha -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/lha -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/lha -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lha -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lha -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/lha -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/lha -F perm=x -F key=T1560_Archive_Collected_Data
+
+### zpaq
+-a always,exit -F arch=b32 -F path=/usr/bin/zpaq -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zpaq -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/zpaq -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zpaq -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zpaq -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zpaq -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zpaq -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zpaq -F perm=x -F key=T1560_Archive_Collected_Data
+
+### zoo
+-a always,exit -F arch=b32 -F path=/usr/bin/zoo -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/zoo -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/zoo -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/zoo -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zoo -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zoo -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zoo -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zoo -F perm=x -F key=T1560_Archive_Collected_Data
+
+### squashfs
+-a always,exit -F arch=b32 -F path=/usr/bin/squashfs -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/bin/squashfs -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/squashfs -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/squashfs -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/squashfs -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/bin/squashfs -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/squashfs -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/squashfs -F perm=x -F key=T1560_Archive_Collected_Data
+
 ### https://www.nongnu.org/lzip/lzip.html
 -a always,exit -F arch=b32 -F path=/usr/bin/lzip -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/lzip -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/lzip -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/sbin/lzip -F perm=x -F key=T1560_Archive_Collected_Data
+
 -a always,exit -F arch=b32 -F path=/usr/local/bin/lzip -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/lzip -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/lzip -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/lzip -F perm=x -F key=T1560_Archive_Collected_Data
 
 ### https://github.com/ckolivas/lrzip
 -a always,exit -F arch=b32 -F path=/usr/bin/lrzip -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6304,6 +6368,7 @@
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/lrz -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/lrz -F perm=x -F key=T1560_Archive_Collected_Data
 
+### lz4
 -a always,exit -F arch=b32 -F path=/usr/bin/lz4 -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/lz4 -F perm=x -F key=T1560_Archive_Collected_Data
 
@@ -6364,6 +6429,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/lzmainfo -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/lzmainfo -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/lzmainfo -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/lzmainfo -F perm=x -F key=T1560_Archive_Collected_Data
+
 -a always,exit -F arch=b32 -F path=/usr/bin/unxz -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/unxz -F perm=x -F key=T1560_Archive_Collected_Data
 
@@ -6372,6 +6440,9 @@
 
 -a always,exit -F arch=b32 -F path=/usr/local/bin/unxz -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/unxz -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/unxz -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/unxz -F perm=x -F key=T1560_Archive_Collected_Data
 
 -a always,exit -F arch=b32 -F path=/usr/bin/xz -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/xz -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6551,6 +6622,7 @@
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/unpigz -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/unpigz -F perm=x -F key=T1560_Archive_Collected_Data
 
+### zstd
 -a always,exit -F arch=b32 -F path=/usr/bin/zstd -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/zstd -F perm=x -F key=T1560_Archive_Collected_Data
 
@@ -6679,6 +6751,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/arc -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/arc -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/arc -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/arc -F perm=x -F key=T1560_Archive_Collected_Data
+
 -a always,exit -F arch=b32 -F path=/usr/bin/marc -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/marc -F perm=x -F key=T1560_Archive_Collected_Data
 
@@ -6687,6 +6762,9 @@
 
 -a always,exit -F arch=b32 -F path=/usr/local/bin/marc -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/marc -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/marc -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/marc -F perm=x -F key=T1560_Archive_Collected_Data
 
 # https://sourceforge.net/projects/arj/
 -a always,exit -F arch=b32 -F path=/usr/bin/arj -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6698,6 +6776,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/arj -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/arj -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/arj -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/arj -F perm=x -F key=T1560_Archive_Collected_Data
+
 -a always,exit -F arch=b32 -F path=/usr/bin/arj-register -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/arj-register -F perm=x -F key=T1560_Archive_Collected_Data
 
@@ -6706,6 +6787,9 @@
 
 -a always,exit -F arch=b32 -F path=/usr/local/bin/arj-register -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/arj-register -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/arj-register -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/arj-register -F perm=x -F key=T1560_Archive_Collected_Data
 
 -a always,exit -F arch=b32 -F path=/usr/bin/arjdisp -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/arjdisp -F perm=x -F key=T1560_Archive_Collected_Data
@@ -6716,6 +6800,9 @@
 -a always,exit -F arch=b32 -F path=/usr/local/bin/arjdisp -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/arjdisp -F perm=x -F key=T1560_Archive_Collected_Data
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/arjdisp -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/arjdisp -F perm=x -F key=T1560_Archive_Collected_Data
+
 -a always,exit -F arch=b32 -F path=/usr/bin/rearj -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/bin/rearj -F perm=x -F key=T1560_Archive_Collected_Data
 
@@ -6724,6 +6811,9 @@
 
 -a always,exit -F arch=b32 -F path=/usr/local/bin/rearj -F perm=x -F key=T1560_Archive_Collected_Data
 -a always,exit -F arch=b64 -F path=/usr/local/bin/rearj -F perm=x -F key=T1560_Archive_Collected_Data
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/rearj -F perm=x -F key=T1560_Archive_Collected_Data
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/rearj -F perm=x -F key=T1560_Archive_Collected_Data
 
 # https://www.cabextract.org.uk/
 -a always,exit -F arch=b32 -F path=/usr/bin/cabextract -F perm=x -F key=T1560_Archive_Collected_Data
