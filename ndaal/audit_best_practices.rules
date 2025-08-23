@@ -4879,309 +4879,389 @@
 -a always,exit -F arch=b32 -F path=/proc/net/arp -S open -S openat -F "auid>=500" -F "auid!=-1" -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/proc/net/arp -S open -S openat -F "auid>=500" -F "auid!=-1" -F key=T1018_Remote_System_Discovery
 
-## T1081_Unsecured_Credentials
+## T1083_File_and_Directory_Discovery
 
 ## grep
--a always,exit -F arch=b32 -F path=/usr/bin/grep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/grep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/grep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/grep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/grep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/grep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## egrep
--a always,exit -F arch=b32 -F path=/usr/bin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/egrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/egrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/egrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/egrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/egrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/egrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/egrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/egrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/egrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## ugrep
 ### https://github.com/Genivia/ugrep
--a always,exit -F arch=b32 -F path=/usr/bin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/ugrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ugrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/ugrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ugrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/ugrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ugrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ugrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ugrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ugrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## bgrep
 ### https://github.com/tmbinc/bgrep
--a always,exit -F arch=b32 -F path=/usr/bin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/bgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/bgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/bgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/bgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/bgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/bgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/bgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/bgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/bgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## ripgrep
 ### https://github.com/BurntSushi/ripgrep
--a always,exit -F arch=b32 -F path=/usr/bin/rg -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/rg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/rg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/rg -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/rg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/snap/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/snap/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/snap/ripgrep/current/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/snap/ripgrep/current/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/home/linuxbrew/.linuxbrew/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/home/linuxbrew/.linuxbrew/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/opt/homebrew/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/opt/homebrew/bin/rg -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## ripgrep-all
 ### https://github.com/phiresky/ripgrep-all
--a always,exit -F arch=b32 -F path=/usr/bin/rga -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/rga -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/rga -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/rga -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/rga -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/rga -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/rga -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/rga -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/rga -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/rga -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rga -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rga -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/rga -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/rga -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## zgrep
--a always,exit -F arch=b32 -F path=/usr/bin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/zgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/zgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/zgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/zgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/zgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/zgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/zgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## cgrep
 ### https://github.com/awgn/cgrep
--a always,exit -F arch=b32 -F path=/usr/bin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/cgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/cgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/cgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/cgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/cgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/cgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/cgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## ngrep
 ### https://github.com/jpr5/ngrep
--a always,exit -F arch=b32 -F path=/usr/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/ngrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ngrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/ngrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ngrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ngrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ngrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ngrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## vgrep
 ### https://github.com/vrothberg/vgrep
--a always,exit -F arch=b32 -F path=/usr/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/vgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/vgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/vgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/vgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/vgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/vgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## hypergrep
 ### https://github.com/p-ranav/hypergrep
--a always,exit -F arch=b32 -F path=/usr/bin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/hypergrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/hypergrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/hypergrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/hypergrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/hypergrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/hypergrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/hypergrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## https://github.com/gvansickle/ucg
--a always,exit -F arch=b32 -F path=/usr/bin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/ucg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ucg -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/ucg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ucg -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/ucg -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ucg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ucg -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ucg -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ucg -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## https://github.com/monochromegane/the_platinum_searcher
--a always,exit -F arch=b32 -F path=/usr/bin/pt -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/pt -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/pt -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/pt -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/pt -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/pt -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/pt -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/pt -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/pt -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/pt -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pt -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pt -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/pt -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/pt -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## https://github.com/ggreer/the_silver_searcher
--a always,exit -F arch=b32 -F path=/usr/bin/ag -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/ag -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/ag -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ag -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ag -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/ag -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/ag -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ag -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ag -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/ag -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ag -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ag -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ag -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ag -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## https://github.com/svent/sift
--a always,exit -F arch=b32 -F path=/usr/bin/sift -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/sift -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/sift -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/sift -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/sift -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/sift -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/sift -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/sift -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/sift -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/sift -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/sift -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/sift -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/sift -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/sift -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ### https://github.com/beyondgrep/ack3
 ### https://beyondgrep.com
--a always,exit -F arch=b32 -F path=/usr/bin/ack -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/ack -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/ack -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ack -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ack -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/ack -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/ack -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ack -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ack -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/ack -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ack -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ack -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ack -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ack -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## semgrep
 ### https://github.com/returntocorp/semgrep
--a always,exit -F arch=b32 -F path=/usr/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/semgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/semgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/semgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/semgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/semgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/semgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/semgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## rzgrep
 ### https://github.com/MoserMichael/rzgrep
--a always,exit -F arch=b32 -F path=/usr/bin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/rzgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/rzgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/rzgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/rzgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/rzgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rzgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rzgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/rzgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/rzgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## xlsxgrep
 ### https://github.com/zazuum/xlsxgrep
--a always,exit -F arch=b32 -F path=/usr/bin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/xlsxgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/xlsxgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/xlsxgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/xlsxgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/xlsxgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/xlsxgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/xlsxgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/xlsxgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/xlsxgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## mp4grep
 ### https://github.com/o-oconnell/mp4grep
--a always,exit -F arch=b32 -F path=/usr/bin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/mp4grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/mp4grep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/mp4grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/mp4grep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/mp4grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/mp4grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/mp4grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/mp4grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/mp4grep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## hackers-grep
 ### https://github.com/codypierce/hackers-grep
--a always,exit -F arch=b32 -F path=/usr/bin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/hackers-grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/hackers-grep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/hackers-grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/hackers-grep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/hackers-grep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/hackers-grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/hackers-grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/hackers-grep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/hackers-grep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## jvgrep
 ### https://github.com/mattn/jvgrep
--a always,exit -F arch=b32 -F path=/usr/bin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/jvgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/jvgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/jvgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/jvgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/jvgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/jvgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/jvgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/jvgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/jvgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## livegrep
 ### https://livegrep.com/search/linux
--a always,exit -F arch=b32 -F path=/usr/bin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/livegrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/livegrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/livegrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/livegrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/livegrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/livegrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/livegrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/livegrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/livegrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## pru
 ### https://github.com/grosser/pru
--a always,exit -F arch=b32 -F path=/usr/bin/pru -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/pru -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/pru -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/pru -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/pru -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/pru -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/pru -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/pru -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/pru -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/pru -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/pru -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/pru -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/pru -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/pru -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## ytgrep
 ### https://pypi.org/project/ytgrep/
--a always,exit -F arch=b32 -F path=/usr/bin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/bin/ytgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ytgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/sbin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/sbin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/sbin/ytgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ytgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-### macOS
--a always,exit -F arch=b32 -F path=/usr/local/bin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/local/bin/ytgrep -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ytgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ytgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
-###
--a always,exit -F arch=b32 -F path=/usr/bin/vi -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/vi -F perm=x -F key=T1081_Unsecured_Credentials
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ytgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ytgrep -F perm=x -F key=T1083_File_and_Directory_Discovery
 
--a always,exit -F arch=b32 -F path=/usr/bin/vim -F perm=x -F key=T1081_Unsecured_Credentials
--a always,exit -F arch=b64 -F path=/usr/bin/vim -F perm=x -F key=T1081_Unsecured_Credentials
+## vi
+-a always,exit -F arch=b32 -F path=/usr/bin/vi -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/vi -F perm=x -F key=T1083_File_and_Directory_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/vi -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/vi -F perm=x -F key=T1083_File_and_Directory_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vi -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vi -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/vi -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/vi -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+## vim
+-a always,exit -F arch=b32 -F path=/usr/bin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## T1083 File And Directory Discovery
 
