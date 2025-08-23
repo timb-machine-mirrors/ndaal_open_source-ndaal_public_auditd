@@ -9663,8 +9663,24 @@ for conveniant to look for busybox
 -a always,exit -F arch=b32 -F dir=/Programs/ -F perm=wa -F key=binaries
 -a always,exit -F arch=b64 -F dir=/Programs/ -F perm=wa -F key=binaries
 
+## snap
 -a always,exit -F arch=b32 -F dir=/snap/ -F perm=wa -F key=binaries
 -a always,exit -F arch=b64 -F dir=/snap/ -F perm=wa -F key=binaries
+
+## nix/nixos
+-a always,exit -F arch=b32 -F dir=/nix/store/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/nix/store/ -F perm=wa -F key=binaries
+
+## guix
+-a always,exit -F arch=b32 -F dir=/gnu/store/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/gnu/store/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/srv/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/srv/ -F perm=wa -F key=binaries
+
+## pkgin (NetBSD)
+-a always,exit -F arch=b32 -F dir=/usr/pkg/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/pkg/bin/ -F perm=wa -F key=binaries
 
 # Changes to programs (common locations)
 -a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F key=binaries
@@ -9691,8 +9707,11 @@ for conveniant to look for busybox
 -a always,exit -F arch=b32 -F dir=/usr/share/ -F perm=wa -F key=binaries
 -a always,exit -F arch=b64 -F dir=/usr/share/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/srv/ -F perm=wa -F key=binaries
--a always,exit -F arch=b64 -F dir=/srv/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b32 -F dir=/opt/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/opt/bin/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/opt/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/opt/sbin/ -F perm=wa -F key=binaries
 
 ## /etc/opt Configuration files for add-on packages stored in /opt.
 -a always,exit -F arch=b32 -F dir=/etc/opt/ -F perm=wa -F key=configuration
@@ -9711,28 +9730,31 @@ for conveniant to look for busybox
 -a always,exit -F arch=b64 -F dir=/etc/xml/ -F perm=wa -F key=configuration
 
 # Changes to binaries (common locations, catching the rest)
-## T1068_Exploitation_for_Privilege_Escalation
+## binaries
 
--a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
--a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
--a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
--a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
--a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
--a always,exit -F arch=b64 -F dir=/usr/local/bin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b32 -F dir=/usr/local/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/bin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/usr/local/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
--a always,exit -F arch=b64 -F dir=/usr/local/sbin/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b32 -F dir=/usr/local/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/sbin/ -F perm=wa -F key=binaries
 
--a always,exit -F arch=b32 -F dir=/srv/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
--a always,exit -F arch=b64 -F dir=/srv/ -F perm=wa -F key=T1068_Exploitation_for_Privilege_Escalation
+-a always,exit -F arch=b32 -F dir=/var/lib/flatpak/exports/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/var/lib/flatpak/exports/bin/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/srv/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/srv/ -F perm=wa -F key=binaries
 
 # Changes to libraries (common locations)
 -a always,exit -F arch=b32 -F dir=/lib/ -F perm=wa -F key=binaries
