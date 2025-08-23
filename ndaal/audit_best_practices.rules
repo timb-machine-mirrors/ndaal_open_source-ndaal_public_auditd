@@ -4857,12 +4857,24 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/arp -F perm=x -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/arp -F perm=x -F key=T1018_Remote_System_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/bin/local/arp -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/local/arp -F perm=x -F key=T1018_Remote_System_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/local/arp -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/local/arp -F perm=x -F key=T1018_Remote_System_Discovery
+
 ### nslookup
 -a always,exit -F arch=b32 -F path=/usr/bin/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/local/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/local/anslookup -F perm=x -F key=T1018_Remote_System_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/local/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/local/nslookup -F perm=x -F key=T1018_Remote_System_Discovery
 
 ## dig
 ### T1018_Remote_System_Discovery
@@ -4872,6 +4884,12 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/dig -F perm=x -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/dig -F perm=x -F key=T1018_Remote_System_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/dig -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/dig -F perm=x -F key=T1018_Remote_System_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/dig -F perm=x -F key=T1018_Remote_System_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/dig -F perm=x -F key=T1018_Remote_System_Discovery
 
 -a always,exit -F arch=b32 -F path=/proc/net/tcp -S open -S openat -F "auid>=500" -F "auid!=-1" -F key=T1018_Remote_System_Discovery
 -a always,exit -F arch=b64 -F path=/proc/net/tcp -S open -S openat -F "auid>=500" -F "auid!=-1" -F key=T1018_Remote_System_Discovery
