@@ -4738,6 +4738,12 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/top -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/top -F perm=x -F key=T1057_Process_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/top -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/top -F perm=x -F key=T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/top -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/top -F perm=x -F key=T1057_Process_Discovery
+
 ### atop
 #### T1057_Process_Discovery
 #### https://www.atoptool.nl
@@ -4747,6 +4753,12 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/atop -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/atop -F perm=x -F key=T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/atop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/atop -F perm=x -F key=T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/atop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/atop -F perm=x -F key=T1057_Process_Discovery
 
 ### htop
 #### T1057_Process_Discovery
@@ -4758,6 +4770,12 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/htop -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/htop -F perm=x -F key=T1057_Process_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/htop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/htop -F perm=x -F key=T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/htop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/htop -F perm=x -F key=T1057_Process_Discovery
+
 ### iftop
 #### T1057_Process_Discovery
 #### https://github.com/soarpenguin/iftop
@@ -4767,6 +4785,12 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/iftop -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/iftop -F perm=x -F key=T1057_Process_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/iftop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/iftop -F perm=x -F key=T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/iftop -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/iftop -F perm=x -F key=T1057_Process_Discovery
+
 ### lsof
 #### T1057_Process_Discovery
 #### https://github.com/lsof-org/lsof
@@ -4775,6 +4799,12 @@
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/lsof -F perm=x -F key=T1057_Process_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/lsof -F perm=x -F key=T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lsof -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lsof -F perm=x -F key=T1057_Process_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/lsof -F perm=x -F key=T1057_Process_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/lsof -F perm=x -F key=T1057_Process_Discovery
 
 ### pgrep
 #### T1057_Process_Discovery
@@ -5663,6 +5693,71 @@
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/fzf -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/fzf -F perm=x -F key=T1083_File_and_Directory_Discovery
 
+### mount
+-a always,exit -F arch=b32 -F path=/usr/bin/mount -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/mount -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/mount -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/mount -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/mount -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/mount -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/mount -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/mount -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+### findmnt
+-a always,exit -F arch=b32 -F path=/usr/bin/findmnt -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/findmnt -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/findmnt -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/findmnt -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/findmnt -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/findmnt -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/findmnt -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/findmnt -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+### df
+-a always,exit -F arch=b32 -F path=/usr/bin/df -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/df -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/df -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/df -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/df -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/df -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/df -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/df -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+### env
+-a always,exit -F arch=b32 -F path=/usr/bin/env -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/env -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/env -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/env -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/env -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/env -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/env -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/env -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+### printenv
+-a always,exit -F arch=b32 -F path=/usr/bin/printenv -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/printenv -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/printenv -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/printenv -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/printenv -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/printenv -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/printenv -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/printenv -F perm=x -F key=T1083_File_and_Directory_Discovery
+
 ### pwd
 -a always,exit -F arch=b32 -F path=/usr/bin/pwd -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/pwd -F perm=x -F key=T1083_File_and_Directory_Discovery
@@ -5807,6 +5902,19 @@
 
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
+
+### blkid
+-a always,exit -F arch=b32 -F path=/usr/bin/blkid -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/blkid -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/blkid -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/blkid -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/blkid -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/blkid -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/blkid -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/blkid -F perm=x -F key=T1082_System_Information_Discovery
 
 ### lsscsi
 -a always,exit -F arch=b32 -F path=/usr/bin/lsscsi -F perm=x -F key=T1082_System_Information_Discovery
