@@ -5275,6 +5275,12 @@
 -a always,exit -F arch=b32 -F path=/sbin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/sbin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
 
+-a always,exit -F arch=b32 -F path=/snap/bin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/snap/bin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/snap/vim/current/bin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/snap/vim/current/bin/vim -F perm=x -F key=T1083_File_and_Directory_Discovery
+
 # nano
 -a always,exit -F arch=b32 -F path=/usr/bin/nano -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/nano -F perm=x -F key=T1083_File_and_Directory_Discovery
@@ -5293,6 +5299,37 @@
 
 -a always,exit -F arch=b32 -F path=/sbin/nano -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/sbin/nano -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/snap/bin/nano -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/snap/bin/nano -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/snap/nano/current/bin/nano -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/snap/nano/current/bin/nano -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+# emacs
+-a always,exit -F arch=b32 -F path=/usr/bin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/bin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/snap/bin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/snap/bin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/snap/emacs/current/bin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/snap/emacs/current/bin/emacs -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## T1083 File And Directory Discovery
 
@@ -9626,27 +9663,36 @@ for conveniant to look for busybox
 -a always,exit -F arch=b32 -F dir=/Programs/ -F perm=wa -F key=binaries
 -a always,exit -F arch=b64 -F dir=/Programs/ -F perm=wa -F key=binaries
 
+-a always,exit -F arch=b32 -F dir=/snap/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/snap/ -F perm=wa -F key=binaries
+
 # Changes to programs (common locations)
-#-a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F key=binaries
-#-a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b32 -F dir=/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/bin/ -F perm=wa -F key=binaries
 
-#-a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -F key=binaries
-#-a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b32 -F dir=/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/sbin/ -F perm=wa -F key=binaries
 
-#-a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -F key=binaries
-#-a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b32 -F dir=/usr/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/bin/ -F perm=wa -F key=binaries
 
-#-a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
-#-a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b32 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/sbin/ -F perm=wa -F key=binaries
 
-#-a always,exit -F arch=b32 -F dir=/usr/local/ -F perm=wa -F key=binaries
-#-a always,exit -F arch=b64 -F dir=/usr/local/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/bin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/bin/ -F perm=wa -F key=binaries
 
-#-a always,exit -F arch=b32 -F dir=/usr/share/ -F perm=wa -F key=binaries
-#-a always,exit -F arch=b64 -F dir=/usr/share/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/sbin/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/sbin/ -F perm=wa -F key=binaries
 
-#-a always,exit -F arch=b32 -F dir=/srv/ -F perm=wa -F key=binaries
-#-a always,exit -F arch=b64 -F dir=/srv/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b32 -F dir=/usr/local/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/local/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/usr/share/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/usr/share/ -F perm=wa -F key=binaries
+
+-a always,exit -F arch=b32 -F dir=/srv/ -F perm=wa -F key=binaries
+-a always,exit -F arch=b64 -F dir=/srv/ -F perm=wa -F key=binaries
 
 ## /etc/opt Configuration files for add-on packages stored in /opt.
 -a always,exit -F arch=b32 -F dir=/etc/opt/ -F perm=wa -F key=configuration
