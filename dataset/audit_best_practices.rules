@@ -5327,6 +5327,12 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/uname -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/uname -F perm=x -F key=T1082_System_Information_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/uname -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/uname -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/uname -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/uname -F perm=x -F key=T1082_System_Information_Discovery
+
 ### lscpu
 -a always,exit -F arch=b32 -F path=/usr/bin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
@@ -5334,12 +5340,63 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/lscpu -F perm=x -F key=T1082_System_Information_Discovery
+
 ### lsblk
 -a always,exit -F arch=b32 -F path=/usr/bin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/lsblk -F perm=x -F key=T1082_System_Information_Discovery
+
+### lsscsi
+-a always,exit -F arch=b32 -F path=/usr/bin/lsscsi -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/lsscsi -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/lsscsi -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/lsscsi -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lsscsi -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lsscsi -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/lsscsi -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/lsscsi -F perm=x -F key=T1082_System_Information_Discovery
+
+### lsusb
+-a always,exit -F arch=b32 -F path=/usr/bin/lsusb -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/lsusb -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/lsusb -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/lsusb -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lsusb -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lsusb -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/lsusb -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/lsusb -F perm=x -F key=T1082_System_Information_Discovery
+
+### lspci
+-a always,exit -F arch=b32 -F path=/usr/bin/lspci -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/lspci -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/lspci -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/lspci -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/lspci -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/lspci -F perm=x -F key=T1082_System_Information_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/lspci -F perm=x -F key=T1082_System_Information_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/lspci -F perm=x -F key=T1082_System_Information_Discovery
 
 ### fdisk
 -a always,exit -F arch=b32 -F path=/usr/bin/fdisk -F perm=x -F key=T1082_System_Information_Discovery
