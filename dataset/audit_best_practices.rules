@@ -10283,8 +10283,8 @@ for conveniant to look for busybox
 # -a always,exit -F arch=b64 -S execve -F key=T1059_CommandLine_Interface
 
 ## alternative 
-# -a always,exit -F arch=b32 -F euid>=500 -S execve -F key=T1059_CommandLine_Interface
-# -a always,exit -F arch=b64 -F euid>=500 -S execve -F key=T1059_CommandLine_Interface
+-a always,exit -F arch=b32 -F euid>=500 -S execve -F key=T1059_CommandLine_Interface
+-a always,exit -F arch=b64 -F euid>=500 -S execve -F key=T1059_CommandLine_Interface
 
 # Kill Process
 ## Note: bash (and many other shells) has a built-in “kill” command which doesn’t 
