@@ -2452,9 +2452,6 @@
 -a always,exit -F arch=b32 -F path=/etc/nsswitch.conf -F perm=wa -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/etc/nsswitch.conf -F perm=wa -F key=T1078_Valid_Accounts
 
--a always,exit -F arch=b32 -F path=/etc/sssd/sssd.conf -F perm=wa -F key=T1078_Valid_Accounts
--a always,exit -F arch=b64 -F path=/etc/sssd/sssd.conf -F perm=wa -F key=T1078_Valid_Accounts
-
 -a always,exit -F arch=b32 -F path=/etc/krb5.conf -F perm=wa -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/etc/krb5.conf -F perm=wa -F key=T1078_Valid_Accounts
 
@@ -2466,6 +2463,15 @@
 
 -a always,exit -F arch=b32 -F path=/etc/openldap/ldap.conf -F perm=wa -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/etc/openldap/ldap.conf -F perm=wa -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F dir=/etc/openldap/ -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F dir=/etc/openldap/ -F perm=wa -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/etc/sssd/sssd.conf -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/etc/sssd/sssd.conf -F perm=wa -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F dir=/etc/sssd/ -F perm=wa -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F dir=/etc/sssd/ -F perm=wa -F key=T1078_Valid_Accounts
 
 -a always,exit -F arch=b32 -F path=/usr/share/sssd/sssd.api.conf -F perm=wa -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/share/sssd/sssd.api.conf -F perm=wa -F key=T1078_Valid_Accounts
@@ -2507,42 +2513,113 @@
 -a always,exit -F arch=b64 -F path=/usr/libexec/sssd/proxy_child -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### Xorg
--a always,exit -F path=/bin/Xorg -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/Xorg -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/Xorg -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/Xorg -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/bin/Xorg -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/Xorg -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/Xorg -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/bin/Xorg -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### chfn
--a always,exit -F path=/bin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/bin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/bin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
 
 ### userhelper
 ### V-72157 - All uses of the userhelper command must be audited.
--a always,exit -F path=/sbin/userhelper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/userhelper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/sbin/userhelper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/userhelper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/userhelper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/userhelper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/userhelper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/userhelper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
 
 ### staprun
--a always,exit -F path=/bin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/bin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/bin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/staprun -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
 
 ### gpasswd
 ### V-72153 - All uses of the gpasswd command must be audited.
--a always,exit -F path=/bin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/bin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/bin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/gpasswd -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
 
 ### chage
--a always,exit -F path=/bin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
 
-### chfn
--a always,exit -F path=/bin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chfn -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/usr/bin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/bin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/chage -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
 
 ### chsh
--a always,exit -F path=/bin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/bin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/bin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/chsh -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
 
 ### dbus
--a always,exit -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/lib64/dbus-1/dbus-daemon-launch-helper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/lib64/dbus-1/dbus-daemon-launch-helper -F "auid>=500" -F "auid!=-1" -F key=T1078_Valid_Accounts
 
 -a always,exit -F arch=b32 -F path=/usr/share/dbus-1/session.conf -F perm=wa -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/share/dbus-1/session.conf -F perm=wa -F key=T1078_Valid_Accounts
