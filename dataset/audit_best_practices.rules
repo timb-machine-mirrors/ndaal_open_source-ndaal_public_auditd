@@ -2392,58 +2392,97 @@
 -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 ### ping
--a always,exit -F path=/bin/ping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/bin/ping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/ping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/ping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/bin/ping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/ping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### fping
--a always,exit -F path=/bin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/bin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/bin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### umount
--a always,exit -F path=/bin/umount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/umount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/umount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/umount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/bin/umount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/umount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### mount
--a always,exit -F path=/bin/mount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/mount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/mount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/mount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/bin/mount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/mount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### fusermount
--a always,exit -F path=/bin/fusermount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/bin/fusermount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/bin/fusermount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/bin/fusermount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/bin/fusermount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/bin/fusermount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### NFS mount
--a always,exit -F path=/sbin/mount.nfs -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/mount.nfs -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/sbin/mount.nfs -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/mount.nfs -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/mount.nfs -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/mount.nfs -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### usernetctl
--a always,exit -F path=/sbin/usernetctl -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/usernetctl -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/sbin/usernetctl -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/usernetctl -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/usernetctl -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/usernetctl -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### pwck
--a always,exit -F path=/sbin/pwck -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/pwck -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/sbin/pwck -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/pwck -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pwck -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/pwck -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### wall
--a always,exit -F path=/sbin/wall -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/wall -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/sbin/wall -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/wall -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/wall -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/wall -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### netreport
--a always,exit -F path=/sbin/netreport -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/netreport -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/sbin/netreport -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/netreport -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/netreport -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/netreport -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### postdrop
 #### V-72175 - All uses of the postdrop command must be audited.
--a always,exit -F path=/sbin/postdrop -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/postdrop -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/sbin/postdrop -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/postdrop -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/postdrop -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/postdrop -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### postqueue
 #### V-72177 - All uses of the postqueue command must be audited.
--a always,exit -F path=/sbin/postqueue -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/sbin/postqueue -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/sbin/postqueue -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/postqueue -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/postqueue -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/postqueue -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### polkit
--a always,exit -F path=/lib/polkit-1/polkit-agent-helper-1 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
--a always,exit -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b32 -F path=/lib/polkit-1/polkit-agent-helper-1 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/lib/polkit-1/polkit-agent-helper-1 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/lib/polkit-1/polkit-agent-helper-1 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### System Security Services Daemon (SSSD)
 #### T1078_Valid_Accounts
