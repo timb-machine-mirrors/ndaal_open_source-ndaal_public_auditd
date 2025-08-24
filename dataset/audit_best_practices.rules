@@ -10082,8 +10082,8 @@ for conveniant to look for busybox
 
 ## /etc/
 ### Failed File Access Operations (read/open)
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open,openat -F dir=/etc/ -F success=0 -F key=unautherizedfileaccess
+-a always,exit -F arch=b64 -S open,openat -F dir=/etc/ -F success=0 -F key=unautherizedfileaccess
 
 ### Failed File Modification Operations (write/change)
 -a always,exit -F arch=b32 -S openat,open -F dir=/etc/ -F perm=wa -F success=0 -F key=etc_file_modify_failed
@@ -10100,32 +10100,32 @@ for conveniant to look for busybox
 -a always,exit -F arch=b64 -S unlink,unlinkat,rmdir -F dir=/etc/ -F success=0 -F key=etc_file_delete_failed
 
 ## other
--a always,exit -F arch=b32 -S open -F dir=/bin/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/bin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/bin/ -F success=0 -F key=unautherizedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/bin/ -F success=0 -F key=unautherizedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/sbin/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/sbin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/sbin/ -F success=0 -F key=unautherizedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/sbin/ -F success=0 -F key=unautherizedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/usr/bin/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/usr/bin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/usr/bin/ -F success=0 -F key=unautherizedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/bin/ -F success=0 -F key=unautherizedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/usr/sbin/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/usr/sbin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/usr/sbin/ -F success=0 -F key=unautherizedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/sbin/ -F success=0 -F key=unautherizedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/usr/local/bin/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/usr/local/bin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/usr/local/bin/ -F success=0 -F key=unautherizedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/local/bin/ -F success=0 -F key=unautherizedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/usr/local/sbin/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/usr/local/sbin/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/usr/local/sbin/ -F success=0 -F key=unautherizedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/local/sbin/ -F success=0 -F key=unautherizedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/var/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/var/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/var/ -F success=0 -F key=unautherizedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/var/ -F success=0 -F key=unautherizedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/home/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/home/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/home/ -F success=0 -F key=unautherizedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/home/ -F success=0 -F key=unautherizedfileaccess
 
--a always,exit -F arch=b32 -S open -F dir=/srv/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/srv/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b32 -S open -F dir=/srv/ -F success=0 -F key=unautherizedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/srv/ -F success=0 -F key=unautherizedfileaccess
 
 # Linux Distro specific
 ## NixOS
