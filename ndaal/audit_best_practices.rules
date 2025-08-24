@@ -2782,11 +2782,23 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/getent -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/getent -F perm=x -F key=T1087_Account_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/getent -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/getent -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/getent -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/getent -F perm=x -F key=T1087_Account_Discovery
+
 -a always,exit -F arch=b32 -F path=/usr/bin/who -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/who -F perm=x -F key=T1087_Account_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/who -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/who -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/who -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/who -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/who -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/who -F perm=x -F key=T1087_Account_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/bin/whoami -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/whoami -F perm=x -F key=T1087_Account_Discovery
@@ -2794,11 +2806,23 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/whoami -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/whoami -F perm=x -F key=T1087_Account_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/whoami -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/whoami -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/whoami -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/whoami -F perm=x -F key=T1087_Account_Discovery
+
 -a always,exit -F arch=b32 -F path=/usr/bin/id -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/id -F perm=x -F key=T1087_Account_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/id -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/id -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/id -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/id -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/id -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/id -F perm=x -F key=T1087_Account_Discovery
 
 -a always,exit -F arch=b32 -F path=/bin/uname -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/bin/uname -F perm=x -F key=T1087_Account_Discovery
@@ -2806,11 +2830,23 @@
 -a always,exit -F arch=b32 -F path=/sbin/uname -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/sbin/uname -F perm=x -F key=T1087_Account_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/uname -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/uname -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/uname -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/uname -F perm=x -F key=T1087_Account_Discovery
+
 -a always,exit -F arch=b32 -F path=/usr/bin/groups -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/groups -F perm=x -F key=T1087_Account_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/groups -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/groups -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/groups -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/groups -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/groups -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/groups -F perm=x -F key=T1087_Account_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/bin/users -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/users -F perm=x -F key=T1087_Account_Discovery
@@ -2818,11 +2854,23 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/users -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/users -F perm=x -F key=T1087_Account_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/users -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/users -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/users -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/users -F perm=x -F key=T1087_Account_Discovery
+
 -a always,exit -F arch=b32 -F path=/usr/bin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
 
 ## Suspicious activity
 ### -w /usr/bin/wget -F perm=x -F key=susp_activity
@@ -5627,6 +5675,19 @@
 
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/namei -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/namei -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+### cat
+-a always,exit -F arch=b32 -F path=/usr/bin/cat -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/cat -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/cat -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/cat -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/cat -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/cat -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/cat -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/cat -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ### tail
 -a always,exit -F arch=b32 -F path=/usr/bin/tail -F perm=x -F key=T1083_File_and_Directory_Discovery
