@@ -10080,9 +10080,26 @@ for conveniant to look for busybox
 
 ## Critical elements access failures
 
--a always,exit -F arch=b32 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
--a always,exit -F arch=b64 -S open -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
+## /etc/
+### Failed File Access Operations (read/open)
+-a always,exit -F arch=b32 -S open,openat -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
+-a always,exit -F arch=b64 -S open,openat -F dir=/etc/ -F success=0 -F key=unauthedfileaccess
 
+### Failed File Modification Operations (write/change)
+-a always,exit -F arch=b32 -S openat,open -F dir=/etc/ -F perm=wa -F success=0 -F key=etc_file_modify_failed
+-a always,exit -F arch=b64 -S openat,open -F dir=/etc/ -F perm=wa -F success=0 -F key=etc_file_modify_failed
+-a always,exit -F arch=b32 -S rename,renameat,truncate -F dir=/etc/ -F success=0 -F key=etc_file_modify_failed
+-a always,exit -F arch=b64 -S rename,renameat,truncate -F dir=/etc/ -F success=0 -F key=etc_file_modify_failed
+
+### Failed File Permission/Ownership Changes
+-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat,chown,fchown,fchownat,lchown,setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F dir=/etc/ -F success=0 -F key=etc_file_attr_failed
+-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat,chown,fchown,fchownat,lchown,setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F dir=/etc/ -F success=0 -F key=etc_file_attr_failed
+
+### Failed File Deletion Operations
+-a always,exit -F arch=b32 -S unlink,unlinkat,rmdir -F dir=/etc/ -F success=0 -F key=etc_file_delete_failed
+-a always,exit -F arch=b64 -S unlink,unlinkat,rmdir -F dir=/etc/ -F success=0 -F key=etc_file_delete_failed
+
+## other
 -a always,exit -F arch=b32 -S open -F dir=/bin/ -F success=0 -F key=unauthedfileaccess
 -a always,exit -F arch=b64 -S open -F dir=/bin/ -F success=0 -F key=unauthedfileaccess
 
