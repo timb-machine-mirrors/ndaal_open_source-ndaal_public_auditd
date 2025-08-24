@@ -10111,6 +10111,12 @@ for conveniant to look for busybox
 -a always,exit -F arch=b32 -S open,openat -F dir=/etc/ -F success=0 -F key=unauthorizedfileaccess
 -a always,exit -F arch=b64 -S open,openat -F dir=/etc/ -F success=0 -F key=unauthorizedfileaccess
 
+-a always,exit -F arch=b32 -S mkdir -F dir=/etc/ -F key=unauthorizedfileaccess
+-a always,exit -F arch=b64 -S mkdir -F dir=/etc/ -F key=unauthorizedfileaccess
+
+-a always,exit -F arch=b32 -S mkdirat -F dir=/etc/ -F key=unauthorizedfileaccess
+-a always,exit -F arch=b64 -S mkdirat -F dir=/etc/ -F key=unauthorizedfileaccess
+
 ### Failed File Modification Operations (write/change)
 -a always,exit -F arch=b32 -S openat,open -F dir=/etc/ -F perm=wa -F success=0 -F key=etc_file_modify_failed
 -a always,exit -F arch=b64 -S openat,open -F dir=/etc/ -F perm=wa -F success=0 -F key=etc_file_modify_failed
@@ -10152,6 +10158,12 @@ for conveniant to look for busybox
 
 -a always,exit -F arch=b32 -S open -S openat -S creat -F dir=/home/ -F success=1 -F key=unauthorizedfileaccess
 -a always,exit -F arch=b64 -S open -S openat -S creat -F dir=/home/ -F success=1 -F key=unauthorizedfileaccess
+
+-a always,exit -F arch=b32 -S mkdir -F dir=/home/ -F key=unauthorizedfileaccess
+-a always,exit -F arch=b64 -S mkdir -F dir=/home/ -F key=unauthorizedfileaccess
+
+-a always,exit -F arch=b32 -S mkdirat -F dir=/home/ -F key=unauthorizedfileaccess
+-a always,exit -F arch=b64 -S mkdirat -F dir=/home/ -F key=unauthorizedfileaccess
 
 -a always,exit -F arch=b32 -S open -S openat -S creat -F dir=/home/vagrant/ -F success=1 -F key=unauthorizedfileaccess
 -a always,exit -F arch=b64 -S open -S openat -S creat -F dir=/home/vagrant/ -F success=1 -F key=unauthorizedfileaccess
