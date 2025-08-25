@@ -3266,8 +3266,14 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/sbin/xtables-nft-multi -F perm=x -F key=sbin_susp
 -a always,exit -F arch=b64 -F path=/usr/sbin/xtables-nft-multi -F perm=x -F key=sbin_susp
 
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/xtables-nft-multi -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/xtables-nft-multi -F perm=x -F key=sbin_susp
+
 -a always,exit -F arch=b32 -F path=/usr/sbin/nft -F perm=x -F key=sbin_susp
 -a always,exit -F arch=b64 -F path=/usr/sbin/nft -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/nft -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/nft -F perm=x -F key=sbin_susp
 
 ### tcpdump
 -a always,exit -F arch=b32 -F path=/usr/bin/tcpdump -F perm=x -F key=sbin_susp
@@ -3276,12 +3282,24 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/sbin/tcpdump -F perm=x -F key=sbin_susp
 -a always,exit -F arch=b64 -F path=/usr/sbin/tcpdump -F perm=x -F key=sbin_susp
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/tcpdump -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/local/bin/tcpdump -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/tcpdump -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/tcpdump -F perm=x -F key=sbin_susp
+
 ### ufw
 -a always,exit -F arch=b32 -F path=/usr/bin/ufw -F perm=x -F key=sbin_susp
 -a always,exit -F arch=b64 -F path=/usr/bin/ufw -F perm=x -F key=sbin_susp
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/ufw -F perm=x -F key=sbin_susp
 -a always,exit -F arch=b64 -F path=/usr/sbin/ufw -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ufw -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ufw -F perm=x -F key=sbin_susp
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ufw -F perm=x -F key=sbin_susp
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ufw -F perm=x -F key=sbin_susp
 
 ## pfctl
 -a always,exit -F arch=b32 -F path=/usr/bin/pfctl -F perm=x -F key=T1518_Software_Discovery
