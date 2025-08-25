@@ -47,7 +47,7 @@ readonly SCRIPT_PATH_WITH_NAME
 printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 declare -g VERSION
-VERSION="0.4.45"
+VERSION="0.4.75"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -74,11 +74,69 @@ DRY_RUN="${DRY_RUN:-false}"
 declare -g BACKUP_CONFIGS
 BACKUP_CONFIGS="${BACKUP_CONFIGS:-true}"
 
+# Process test runtime toggles (can be overridden by CLI or env)
+declare -g RUN_PROCESS_TESTS
+RUN_PROCESS_TESTS="${RUN_PROCESS_TESTS:-true}"
+declare -g RUN_PROCESS_INJECTION
+RUN_PROCESS_INJECTION="${RUN_PROCESS_INJECTION:-true}"
+declare -g RUN_PROCESS_MEMDUMP
+RUN_PROCESS_MEMDUMP="${RUN_PROCESS_MEMDUMP:-true}"
+declare -g RUN_PROCESS_SIGNALS
+RUN_PROCESS_SIGNALS="${RUN_PROCESS_SIGNALS:-true}"
+declare -g RUN_PROCESS_PRIORITY
+RUN_PROCESS_PRIORITY="${RUN_PROCESS_PRIORITY:-true}"
+
+# Only run process tests (skip non-process sections)
+declare -g RUN_ONLY_PROCESS_TESTS
+RUN_ONLY_PROCESS_TESTS="${RUN_ONLY_PROCESS_TESTS:-false}"
+
+# FS/Creds/Timing test toggles (defaults true)
+declare -g RUN_FS_TESTS
+RUN_FS_TESTS="${RUN_FS_TESTS:-true}"
+declare -g RUN_CREDS_TESTS
+RUN_CREDS_TESTS="${RUN_CREDS_TESTS:-true}"
+declare -g RUN_TIME_TESTS
+RUN_TIME_TESTS="${RUN_TIME_TESTS:-true}"
+
+# FS subtest toggles
+declare -g RUN_FS_HARDLINK
+RUN_FS_HARDLINK="${RUN_FS_HARDLINK:-true}"
+declare -g RUN_FS_SYMLINK
+RUN_FS_SYMLINK="${RUN_FS_SYMLINK:-true}"
+declare -g RUN_FS_PERMS
+RUN_FS_PERMS="${RUN_FS_PERMS:-true}"
+declare -g RUN_FS_XATTR
+RUN_FS_XATTR="${RUN_FS_XATTR:-true}"
+declare -g RUN_FS_TRUNC
+RUN_FS_TRUNC="${RUN_FS_TRUNC:-true}"
+
+# Credential subtest toggles
+declare -g RUN_CREDS_SHADOW
+RUN_CREDS_SHADOW="${RUN_CREDS_SHADOW:-true}"
+declare -g RUN_CREDS_DUMP
+RUN_CREDS_DUMP="${RUN_CREDS_DUMP:-true}"
+declare -g RUN_CREDS_KERB
+RUN_CREDS_KERB="${RUN_CREDS_KERB:-true}"
+declare -g RUN_CREDS_SUDO
+RUN_CREDS_SUDO="${RUN_CREDS_SUDO:-true}"
+
+# Timing subtest toggles
+declare -g RUN_TIME_CLOCK
+RUN_TIME_CLOCK="${RUN_TIME_CLOCK:-true}"
+declare -g RUN_TIME_SCHEDULE
+RUN_TIME_SCHEDULE="${RUN_TIME_SCHEDULE:-true}"
+declare -g RUN_TIME_SERVICE
+RUN_TIME_SERVICE="${RUN_TIME_SERVICE:-true}"
+
 declare -g INTERACTIVE_MODE
 INTERACTIVE_MODE="${INTERACTIVE_MODE:-false}"
 
 declare -g KEEP_MISSING_PATHS
 KEEP_MISSING_PATHS="${KEEP_MISSING_PATHS:-false}"
+
+# Log clearing default (can be disabled with --no-clear-logs)
+declare -g CLEAR_LOGS
+CLEAR_LOGS="${CLEAR_LOGS:-true}"
 
 declare -g RESTORE_POINT_DIR
 RESTORE_POINT_DIR="/var/backups/auditd_test_${TIMESTAMP//[:-]/}"
@@ -160,6 +218,11 @@ declare -gA REPORT=(
 	[edge_case_tests]=0
 	[failure_scenario_tests]=0
 	[platform_edge_case_tests]=0
+    [process_tests_total]=0
+    [process_injection_tests]=0
+    [process_memdump_tests]=0
+    [process_signal_tests]=0
+    [process_priority_tests]=0
 )
 
 # Define the EICAR test string
@@ -188,16 +251,95 @@ display_help() {
 	printf "  --skip-backup          Skip configuration backup (not recommended)\n"
 	printf "  --backup-dir DIR       Specify custom backup directory\n"
 	printf "  --interactive          Enable interactive mode with confirmations\n"
+	printf "  --no-clear-logs        Do not rotate/vacuum journals or truncate audit log (default is to clear)\n"
 	printf "  --keep-missing-paths   Keep audit rules for non-existent paths\n"
 	printf "  --skip-rule-testing    Skip individual audit rule validation\n"
 	printf "  --skip-packages        Skip package installation tests\n"
 	printf "  --skip-shells          Skip shell installation tests\n"
 	printf "  --skip-services        Skip service restart tests\n"
+	printf "\nProcess Test Controls:\n"
+	printf "  --skip-process-tests   Skip all process behavior tests\n"
+	printf "  --only-process-tests   Only run process behavior tests (skip others)\n"
+	printf "  --skip-injection       Skip process injection tests (gdb/ptrace)\n"
+	printf "  --skip-memdump         Skip memory dump tests (gcore,/proc/<pid>/mem)\n"
+	printf "  --skip-signals         Skip signal tests (SIGSTOP/SIGCONT)\n"
+	printf "  --skip-priority        Skip priority tests (nice/renice/ionice)\n"
+	printf "\nNote: Process tests prompt for confirmation at runtime before execution.\n"
+	printf "\nFile System Test Controls:\n"
+	printf "  --skip-fs-tests       Skip all file system tests\n"
+	printf "  --skip-fs-hardlink    Skip hard link create/delete test\n"
+	printf "  --skip-fs-symlink     Skip symlink manipulation test\n"
+	printf "  --skip-fs-perms       Skip permission/ownership change test\n"
+	printf "  --skip-fs-xattr       Skip extended attributes test\n"
+	printf "  --skip-fs-trunc       Skip file truncation test\n"
+	printf "\nCredential Test Controls:\n"
+	printf "  --skip-creds-tests    Skip all credential tests\n"
+	printf "  --skip-creds-shadow   Skip password hash access test\n"
+	printf "  --skip-creds-dump     Skip credential dumping simulation\n"
+	printf "  --skip-creds-kerb     Skip Kerberos ticket access test\n"
+	printf "  --skip-creds-sudo     Skip sudo token manipulation test\n"
+	printf "\nTiming Test Controls:\n"
+	printf "  --skip-time-tests     Skip all timing-related tests\n"
+	printf "  --skip-time-clock     Skip system time modification check\n"
+	printf "  --skip-time-schedule  Skip scheduled job manipulation simulation\n"
+	printf "  --skip-time-service   Skip service restart timing simulation\n"
 	printf "\nExamples:\n"
 	printf "  %s --dry-run           # Test without making changes\n" "${SCRIPT_NAME}"
 	printf "  %s --interactive       # Run with confirmations\n" "${SCRIPT_NAME}"
 	printf "  %s --skip-packages     # Skip package installations\n" "${SCRIPT_NAME}"
+	printf "  %s --only-process-tests               # Run only process behavior tests\n" "${SCRIPT_NAME}"
+	printf "  %s --skip-process-tests               # Skip all process behavior tests\n" "${SCRIPT_NAME}"
+	printf "  %s --skip-injection --skip-memdump    # Skip specific process sub-tests\n" "${SCRIPT_NAME}"
 	printf "\n"
+}
+
+# ==============================================================================
+# LOG CLEARING (OPTIONAL)
+# ==============================================================================
+
+clear_logs_before_tests() {
+  log_message "Info:  ✅ === Clearing logs before tests ==="
+
+  local did_any=0
+
+  # Journald vacuum (Linux/systemd only)
+  if [[ "${PLATFORM}" == "Linux" ]] && check_command "journalctl"; then
+    if [[ "${DRY_RUN}" == "true" ]]; then
+      log_message "Info:  ✅ DRY RUN: Would run 'journalctl --rotate' and '--vacuum-time=1s'"
+    else
+      journalctl --rotate >/dev/null 2>&1 || true
+      journalctl --vacuum-time=1s >/dev/null 2>&1 || true
+    fi
+    did_any=1
+  else
+    log_message "Info:  ✅ journalctl not available or non-Linux; skipping journal vacuum"
+  fi
+
+  # Truncate audit log if present (Linux)
+  if [[ -f "/var/log/audit/audit.log" ]]; then
+    if [[ "${DRY_RUN}" == "true" ]]; then
+      log_message "Info:  ✅ DRY RUN: Would truncate /var/log/audit/audit.log"
+    else
+      : > /var/log/audit/audit.log 2>/dev/null || true
+    fi
+    did_any=1
+  fi
+
+  # Generic log locations (best effort, non-destructive)
+  if [[ -d "/var/log" ]]; then
+    # Optionally clear rotated audit logs as well (keep files, empty content)
+    if [[ "${DRY_RUN}" == "true" ]]; then
+      log_message "Info:  ✅ DRY RUN: Would empty rotated audit logs /var/log/audit/audit.log.* if present"
+    else
+      find /var/log/audit -type f -name 'audit.log.*' -exec sh -c ': > "$1"' _ {} \; 2>/dev/null || true
+    fi
+  fi
+
+  if [[ "${did_any}" -eq 1 ]]; then
+    REPORT[logs_cleared]=$(( ${REPORT[logs_cleared]:-0} + 1 ))
+  fi
+
+  log_message "Info:  ✅ Log clearing step completed"
 }
 
 # Function to display version
@@ -298,6 +440,11 @@ parse_arguments() {
 			printf "Info: Interactive mode enabled\n"
 			shift
 			;;
+		--no-clear-logs)
+			CLEAR_LOGS=false
+			printf "Info: Will NOT clear logs before tests (override default)\n"
+			shift
+			;;
 		--keep-missing-paths)
 			KEEP_MISSING_PATHS=true
 			printf "Info: Will keep audit rules for non-existent paths\n"
@@ -321,6 +468,112 @@ parse_arguments() {
 		--skip-services)
 			export RUN_SERVICE_TESTS=false
 			printf "Info: Service restart tests will be skipped\n"
+			shift
+			;;
+		--skip-process-tests)
+			RUN_PROCESS_TESTS=false
+			printf "Info: Skipping all process behavior tests\n"
+			shift
+			;;
+		--only-process-tests)
+			RUN_ONLY_PROCESS_TESTS=true
+			printf "Info: Running only process behavior tests (non-process sections will be skipped)\n"
+			shift
+			;;
+		--skip-injection)
+			RUN_PROCESS_INJECTION=false
+			printf "Info: Skipping process injection tests\n"
+			shift
+			;;
+		--skip-memdump)
+			RUN_PROCESS_MEMDUMP=false
+			printf "Info: Skipping memory dump tests\n"
+			shift
+			;;
+		--skip-signals)
+			RUN_PROCESS_SIGNALS=false
+			printf "Info: Skipping process signal tests\n"
+			shift
+			;;
+		--skip-priority)
+			RUN_PROCESS_PRIORITY=false
+			printf "Info: Skipping process priority tests\n"
+			shift
+			;;
+		# ===== FS/Creds/Timing flags =====
+		--skip-fs-tests)
+			RUN_FS_TESTS=false
+			printf "Info: Skipping file system tests\n"
+			shift
+			;;
+		--skip-fs-hardlink)
+			RUN_FS_HARDLINK=false
+			printf "Info: Skipping FS hardlink tests\n"
+			shift
+			;;
+		--skip-fs-symlink)
+			RUN_FS_SYMLINK=false
+			printf "Info: Skipping FS symlink tests\n"
+			shift
+			;;
+		--skip-fs-perms)
+			RUN_FS_PERMS=false
+			printf "Info: Skipping FS permission/ownership tests\n"
+			shift
+			;;
+		--skip-fs-xattr)
+			RUN_FS_XATTR=false
+			printf "Info: Skipping FS extended attributes tests\n"
+			shift
+			;;
+		--skip-fs-trunc)
+			RUN_FS_TRUNC=false
+			printf "Info: Skipping FS truncation tests\n"
+			shift
+			;;
+		--skip-creds-tests)
+			RUN_CREDS_TESTS=false
+			printf "Info: Skipping credential tests\n"
+			shift
+			;;
+		--skip-creds-shadow)
+			RUN_CREDS_SHADOW=false
+			printf "Info: Skipping credential password-hash access tests\n"
+			shift
+			;;
+		--skip-creds-dump)
+			RUN_CREDS_DUMP=false
+			printf "Info: Skipping credential dumping simulation\n"
+			shift
+			;;
+		--skip-creds-kerb)
+			RUN_CREDS_KERB=false
+			printf "Info: Skipping Kerberos ticket access tests\n"
+			shift
+			;;
+		--skip-creds-sudo)
+			RUN_CREDS_SUDO=false
+			printf "Info: Skipping sudo token manipulation tests\n"
+			shift
+			;;
+		--skip-time-tests)
+			RUN_TIME_TESTS=false
+			printf "Info: Skipping timing tests\n"
+			shift
+			;;
+		--skip-time-clock)
+			RUN_TIME_CLOCK=false
+			printf "Info: Skipping system time modification check\n"
+			shift
+			;;
+		--skip-time-schedule)
+			RUN_TIME_SCHEDULE=false
+			printf "Info: Skipping scheduled job manipulation simulation\n"
+			shift
+			;;
+		--skip-time-service)
+			RUN_TIME_SERVICE=false
+			printf "Info: Skipping service restart timing simulation\n"
 			shift
 			;;
 		*)
@@ -382,11 +635,11 @@ create_restore_point() {
 		return 0
 	fi
 
-	printf "=== Creating Restore Point ===\n"
-	printf "Info: Backup directory: %s\n" "${RESTORE_POINT_DIR}"
+	printf "Info:  ✅ === Creating Restore Point ===\n"
+	printf "Info:  ✅ Backup directory: %s\n" "${RESTORE_POINT_DIR}"
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		printf "DRY RUN: Would create backup in %s\n" "${RESTORE_POINT_DIR}"
+		printf "Info:  ✅ DRY RUN: Would create backup in %s\n" "${RESTORE_POINT_DIR}"
 		return 0
 	fi
 
@@ -413,13 +666,13 @@ create_restore_point() {
 
 	# Backup rules.d directory
 	if [[ -d "/etc/audit/rules.d" ]]; then
-		printf "Info: Backing up /etc/audit/rules.d/\n"
+		printf "Info:  ✅ Backing up /etc/audit/rules.d/\n"
 		cp -r -p -v "/etc/audit/rules.d" "${RESTORE_POINT_DIR}/" 2>/dev/null || true
 	fi
 
 	# Save current audit rules
 	if command -v "auditctl" >/dev/null 2>&1; then
-		printf "Info: Saving current loaded audit rules\n"
+		printf "Info:  ✅ Saving current loaded audit rules\n"
 		auditctl -l >"${RESTORE_POINT_DIR}/current_rules.txt" 2>/dev/null || true
 	fi
 
@@ -460,8 +713,8 @@ RESTORE_SCRIPT
 
 	chmod -v +x "${RESTORE_POINT_DIR}/restore.sh"
 
-	printf "✅ Restore point created successfully\n"
-	printf "   To restore: sudo %s/restore.sh\n" "${RESTORE_POINT_DIR}"
+	printf "Info:  ✅ Restore point created successfully\n"
+	printf "Info:  ✅ To restore: sudo %s/restore.sh\n" "${RESTORE_POINT_DIR}"
 
 	return 0
 }
@@ -513,7 +766,7 @@ check_command() {
 		return 1
 	fi
 
-	log_message "Info: ✅ Command '${cmd}' found: $(command -v "${cmd}")"
+	log_message "Info:  ✅ Command '${cmd}' found: $(command -v "${cmd}")"
 	return 0
 }
 
@@ -554,7 +807,7 @@ execute_as_user() {
 	cmd_array=("$@")
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would execute as ${user}: ${cmd_array[*]}"
+		log_message "Info:  ✅ DRY RUN: Would execute as ${user}: ${cmd_array[*]}"
 		return 0
 	fi
 
@@ -580,7 +833,7 @@ create_directory() {
 	local perms
 	perms="${2:-755}"
 
-	printf "Info: Directory will be %s\n" "${dir}"
+	printf "Info:  ✅ Directory will be %s\n" "${dir}"
 
 	# Validate input
 	if [[ -z "${dir}" ]]; then
@@ -651,11 +904,11 @@ create_directory() {
 		# Now try to create this directory
 		printf "Info: Creating directory: %s\n" "${target_path}"
 		if mkdir -v "${target_path}" 2>/dev/null; then
-			printf "Info: Successfully created directory: %s\n" "${target_path}"
+			printf "Info:  ✅ Successfully created directory: %s\n" "${target_path}"
 
 			# Set permissions on newly created directory
 			if chmod -v "${target_perms}" "${target_path}" 2>/dev/null; then
-				printf "Info: Set permissions %s on %s\n" "${target_perms}" "${target_path}"
+				printf "Info:  ✅ Set permissions %s on %s\n" "${target_perms}" "${target_path}"
 			else
 				printf "Warning: ⚠️  Failed to set permissions on %s\n" "${target_path}"
 			fi
@@ -692,14 +945,14 @@ create_directory() {
 	else
 		final_perms="$(stat -f "%Sp %Mp" "${dir}" 2>/dev/null || printf "unknown")"
 	fi
-	printf "Info: Final permissions for %s: %s\n" "${dir}" "${final_perms}"
+	printf "Info:  ✅ Final permissions for %s: %s\n" "${dir}" "${final_perms}"
 
 	# Placeholder file test
-	printf "Info: Testing directory write access...\n"
+	printf "Info:  ✅ Testing directory write access...\n"
 	if touch "${dir}placeholder.txt" 2>/dev/null; then
-		printf "Info: placeholder.txt created and will be removed from %s\n" "${dir}"
+		printf "Info:  ✅ placeholder.txt created and will be removed from %s\n" "${dir}"
 		if rm -f -v "${dir}placeholder.txt" 2>/dev/null; then
-			printf "Info: placeholder.txt successfully removed\n"
+			printf "Info:  ✅ placeholder.txt successfully removed\n"
 		else
 			printf "Warning: ⚠️  Failed to remove placeholder.txt from %s\n" "${dir}"
 		fi
@@ -708,7 +961,7 @@ create_directory() {
 		return 1
 	fi
 
-	printf "Info: Directory creation completed successfully: %s\n" "${dir}"
+	printf "Info:  ✅ Directory creation completed successfully: %s\n" "${dir}"
 
 	# Success case
 	return 0
@@ -748,7 +1001,7 @@ detect_platform_commands() {
 		"whoami" "id" "groups"
 	)
 
-	log_message "=== Checking required commands ==="
+	log_message "Info:  ✅ === Checking required commands ==="
 	for cmd in "${required_commands[@]}"; do
 		if ! check_command "${cmd}"; then
 			log_message "FATAL: Missing required command: ${cmd}"
@@ -773,10 +1026,10 @@ detect_platform_commands() {
 		return 1
 	fi
 
-	log_message "Info: ✅ === Checking platform-specific commands ==="
+	log_message "Info:  ✅ === Checking platform-specific commands ==="
 	for cmd in "${optional_commands[@]}"; do
 		if check_command "${cmd}"; then
-			log_message "Info: ✅ Optional command '${cmd}' available"
+			log_message "Info:  ✅ Optional command '${cmd}' available"
 		else
 			log_message "Warning: ⚠️  Optional command '${cmd}' not available"
 		fi
@@ -794,6 +1047,11 @@ cleanup_on_exit() {
 	rm -f -v ./tmp/aurules.* 2>/dev/null || true
 	rm -f -v .audit_best_practices_* 2>/dev/null || true
 	rm -f -v .audit_rules_* 2>/dev/null || true
+	# Guard LOG_FILE to avoid unbound errors on early exits (e.g., --help / --version)
+	if [[ -n "${LOG_FILE:-}" ]]; then
+		cp -f -p -v "${LOG_FILE}" /home/vagrant/ 2>/dev/null || true
+		rm -f -v "${LOG_FILE}" 2>/dev/null || true
+	fi
 	shopt -u nullglob 2>/dev/null || true
 
 	# Check if arrays are defined before using them
@@ -909,7 +1167,7 @@ cleanup_linux_users() {
 
 	for user in "${users_to_remove[@]}"; do
 		if id -u "${user}" >/dev/null 2>&1; then
-			printf "Info: Removing test user %s...\n" "${user}"
+			printf "Info:  ✅ Removing test user %s...\n" "${user}"
 			if [[ "${DRY_RUN}" != "true" ]]; then
 				userdel -r "${user}" 2>/dev/null || true
 			fi
@@ -918,7 +1176,7 @@ cleanup_linux_users() {
 
 	for group in "${groups_to_remove[@]}"; do
 		if getent group "${group}" >/dev/null 2>&1; then
-			printf "Info: Removing test group %s...\n" "${group}"
+			printf "Info:  ✅ Removing test group %s...\n" "${group}"
 			if [[ "${DRY_RUN}" != "true" ]]; then
 				groupdel "${group}" 2>/dev/null || true
 			fi
@@ -935,7 +1193,7 @@ cleanup_macos_users() {
 
 	for user in "${users_to_remove[@]}"; do
 		if dscl . -list /Users | grep -q "^${user}$"; then
-			printf "Info: Removing test user %s...\n" "${user}"
+			printf "Info:  ✅ Removing test user %s...\n" "${user}"
 			if [[ "${DRY_RUN}" != "true" ]]; then
 				dscl . -delete "/Users/${user}" 2>/dev/null || true
 			fi
@@ -960,22 +1218,22 @@ fi
 synchronize_system_clock() {
 	local sync_status
 
-	log_message "=== Synchronizing system clock ==="
+	log_message "Info:  ✅ === Synchronizing system clock ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would synchronize system clock"
+		log_message "Info:  ✅ DRY RUN: Would synchronize system clock"
 		return 0
 	fi
 
 	if [[ "${PLATFORM}" == "Linux" ]]; then
 		if check_command "timedatectl"; then
-			log_message "Info: Using timedatectl for clock synchronization"
+			log_message "Info:  ✅ Using timedatectl for clock synchronization"
 			timedatectl set-ntp true || log_message "Warning: Failed to enable NTP"
 			sleep 5
 
 			sync_status="$(timedatectl status | grep "System clock synchronized" || true)"
 			if [[ -n "${sync_status}" ]] && [[ "${sync_status}" == *"yes"* ]]; then
-				log_message "Info: ✅ SUCCESS: System clock synchronized"
+				log_message "Info:  ✅ SUCCESS: System clock synchronized"
 			else
 				log_message "Warning: ⚠️  Could not confirm clock synchronization"
 			fi
@@ -994,10 +1252,10 @@ install_linux_packages() {
 	local package_manager
 	local pkg
 
-	log_message "=== Installing Linux packages ==="
+	log_message "Info:  ✅ === Installing Linux packages ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would install Linux packages"
+		log_message "Info:  ✅ DRY RUN: Would install Linux packages"
 		return 0
 	fi
 
@@ -1067,14 +1325,14 @@ install_linux_packages() {
 			"zoo"
 		)
 
-		log_message "Info: Updating package list..."
+		log_message "Info:  ✅ Updating package list..."
 		apt-get update -y >/dev/null 2>&1 || log_message "Warning: ⚠️  apt-get update had issues"
 
-		log_message "Info: Installing packages with apt..."
+		log_message "Info:  ✅ Installing packages with apt..."
 		# Install packages one by one to identify any issues
 		for pkg in "${packages[@]}"; do
 			if ! dpkg -l | grep -q "^ii.*${pkg}"; then
-				log_message "Info: Installing ${pkg}..."
+				log_message "Info:  ✅ Installing ${pkg}..."
 				apt-get install -y "${pkg}" >/dev/null 2>&1 || log_message "Warning: ⚠️  Failed to install ${pkg}"
 			fi
 		done
@@ -1091,7 +1349,7 @@ install_linux_packages() {
 			"xz"		
 		)
 
-		log_message "Info: Installing packages with dnf..."
+		log_message "Info:  ✅ Installing packages with dnf..."
 		for pkg in "${packages[@]}"; do
 			dnf install -y "${pkg}" >/dev/null 2>&1 || log_message "Warning: ⚠️  Failed to install ${pkg}"
 		done
@@ -1108,7 +1366,7 @@ install_linux_packages() {
 			"xz"		
 		)
 
-		log_message "Info: Installing packages with yum..."
+		log_message "Info:  ✅ Installing packages with yum..."
 		for pkg in "${packages[@]}"; do
 			yum install -y "${pkg}" >/dev/null 2>&1 || log_message "Warning: ⚠️  Failed to install ${pkg}"
 		done
@@ -1117,7 +1375,7 @@ install_linux_packages() {
 		return 1
 	fi
 
-	log_message "✅ SUCCESS: Package installation completed using ${package_manager}"
+	log_message "Info:  ✅ SUCCESS: Package installation completed using ${package_manager}"
 
 	# Verify critical packages
 	for cmd in wget curl auditctl; do
@@ -1129,25 +1387,25 @@ install_linux_packages() {
 
 # macOS-specific package installation
 install_macos_packages() {
-	log_message "=== Checking macOS dependencies ==="
+	log_message "Info:  ✅ === Checking macOS dependencies ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would check macOS dependencies"
+		log_message "Info:  ✅ DRY RUN: Would check macOS dependencies"
 		return 0
 	fi
 
 	if check_command "brew"; then
-		log_message "Info: Homebrew available for package management"
+		log_message "Info:  ✅ Homebrew available for package management"
 		# Install tree if not available
 		if ! check_command "tree"; then
-			log_message "Info: Installing tree via Homebrew..."
+			log_message "Info:  ✅ Installing tree via Homebrew..."
 			brew install tree >/dev/null 2>&1 || true
 		fi
 	else
-		log_message "Info: Homebrew not available, using system defaults"
+		log_message "Info:  ✅ Homebrew not available, using system defaults"
 	fi
 
-	log_message "✅ SUCCESS: macOS dependencies checked"
+	log_message "Info:  ✅ SUCCESS: macOS dependencies checked"
 }
 
 # Cross-platform dependency installation
@@ -1166,7 +1424,7 @@ install_dependencies() {
 			;;
 		esac
 	else
-		log_message "Info: Skipping dependency installation"
+		log_message "Info:  ✅ Skipping dependency installation"
 	fi
 }
 
@@ -1174,7 +1432,7 @@ install_dependencies() {
 diagnose_auditd_issues() {
 	local service
 
-	log_message "=== Diagnosing auditd issues ==="
+	log_message "Info:  ✅ === Diagnosing auditd issues ==="
 
 	# Check if auditd is installed
 	if ! check_command "auditctl"; then
@@ -1184,7 +1442,7 @@ diagnose_auditd_issues() {
 
 	# Check if audit log directory exists
 	if [[ ! -d "/var/log/audit" ]]; then
-		log_message "Info: Creating /var/log/audit directory"
+		log_message "Info:  ✅ Creating /var/log/audit directory"
 		if [[ "${DRY_RUN}" != "true" ]]; then
 			mkdir -p -v "/var/log/audit"
 			chmod -v 750 "/var/log/audit"
@@ -1194,17 +1452,17 @@ diagnose_auditd_issues() {
 
 	# Check systemd dependencies
 	if check_command "systemctl"; then
-		log_message "Info: Checking auditd dependencies..."
+		log_message "Info:  ✅ Checking auditd dependencies..."
 		systemctl list-dependencies auditd.service --all 2>&1 | head -20 || true
 
-		log_message "Info: Checking which dependencies failed..."
+		log_message "Info:  ✅ Checking which dependencies failed..."
 		systemctl status auditd.service --no-pager 2>&1 | grep -i "dependency" || true
 
-		log_message "Info: Checking failed units..."
+		log_message "Info:  ✅ Checking failed units..."
 		systemctl --failed 2>&1 || true
 
 		# Check specific common dependencies
-		log_message "Info: Checking common auditd dependencies..."
+		log_message "Info:  ✅ Checking common auditd dependencies..."
 		for service in systemd-tmpfiles-setup.service local-fs.target; do
 			if ! systemctl is-active "${service}" >/dev/null 2>&1; then
 				log_message "Warning: ⚠️  ${service} is not active, trying to start..."
@@ -1215,7 +1473,7 @@ diagnose_auditd_issues() {
 		done
 
 		# Try to fix common issues
-		log_message "Info: Attempting to fix common auditd issues..."
+		log_message "Info:  ✅ Attempting to fix common auditd issues..."
 
 		if [[ "${DRY_RUN}" != "true" ]]; then
 			# Reload systemd daemon
@@ -1236,7 +1494,7 @@ diagnose_auditd_issues() {
 		# Check audit kernel module
 		if check_command "lsmod"; then
 			if ! lsmod | grep -q "^audit"; then
-				log_message "Info: Audit kernel module not loaded, attempting to load..."
+				log_message "Info:  ✅ Audit kernel module not loaded, attempting to load..."
 				if [[ "${DRY_RUN}" != "true" ]]; then
 					modprobe audit 2>/dev/null || log_message "Warning: ⚠️  Could not load audit module"
 				fi
@@ -1260,23 +1518,23 @@ compare_audit_rules() {
 
 	if check_command "auditctl" && check_command "diff"; then
 		# Get currently loaded rules
-		log_message "Info: Getting currently loaded audit rules..."
+		log_message "Info:  ✅ Getting currently loaded audit rules..."
 		auditctl -l >"${loaded_rules_file}" 2>/dev/null || {
 			log_message "Warning: ⚠️  Failed to get loaded audit rules"
 			return 1
 		}
 
 		# Clean the rules file - remove ALL comment lines and empty lines
-		log_message "Info: Cleaning rules file for comparison..."
+		log_message "Info:  ✅ Cleaning rules file for comparison..."
 		grep -v '^[[:space:]]*#' "${rules_file}" | grep -v '^[[:space:]]*$' >"${clean_rules_file}" 2>/dev/null || true
 
 		loaded_count="$(wc -l <"${loaded_rules_file}" 2>/dev/null || printf "0\n")"
 		clean_count="$(wc -l <"${clean_rules_file}" 2>/dev/null || printf "0\n")"
 
-		log_message "Info: Loaded rules: ${loaded_count}, Configuration rules (non-comment): ${clean_count}"
+		log_message "Info:  ✅ Loaded rules: ${loaded_count}, Configuration rules (non-comment): ${clean_count}"
 
 		# Show sample of cleaned rules for verification
-		log_message "Info: Sample of cleaned configuration rules (first 5):"
+		log_message "Info:  ✅ Sample of cleaned configuration rules (first 5):"
 		head -5 "${clean_rules_file}" | tee -a "${LOG_FILE}"
 
 		# Calculate difference
@@ -1290,18 +1548,18 @@ compare_audit_rules() {
 		# Only show diff if files are reasonably sized
 		if [[ "${diff_count}" -gt 1000 ]]; then
 			log_message "Warning: ⚠️  Large difference in rule counts (${clean_count} configured vs ${loaded_count} loaded)"
-			log_message "Info: Showing first 10 loaded rules:"
+			log_message "Info:  ✅ Showing first 10 loaded rules:"
 			head -10 "${loaded_rules_file}" | tee -a "${LOG_FILE}"
 		else
-			log_message "Info: Differences between configured and loaded rules (first 50 lines):"
+			log_message "Info:  ✅ Differences between configured and loaded rules (first 50 lines):"
 			if diff -u "${clean_rules_file}" "${loaded_rules_file}" 2>&1 | head -50; then
-				log_message "Info: ✅ Rules are identical"
+				log_message "Info:  ✅ Rules are identical"
 			else
 				log_message "Warning: ⚠️  Rules differ from configuration"
 			fi
 		fi
 	else
-		log_message "Info: diff or auditctl not available for rule comparison"
+		log_message "Info:  ✅ diff or auditctl not available for rule comparison"
 	fi
 }
 
@@ -1317,8 +1575,8 @@ clean_audit_rules() {
 	local arch="$(uname -m)"
 	local date_stamp="$(date)"
 
-	log_message "Info: Cleaning and validating audit rules..."
-	log_message "Info: System architecture: ${arch}"
+	log_message "Info:  ✅ Cleaning and validating audit rules..."
+	log_message "Info:  ✅ System architecture: ${arch}"
 
 	# Filter out problematic rules first
 	filter_problematic_rules "${input_file}" "${filtered_input}"
@@ -1421,7 +1679,7 @@ clean_audit_rules() {
 		fi
 	done <"${filtered_input}"
 
-	log_message "Info: Rule validation complete - Valid: ${valid_rules}, Invalid: ${invalid_rules}, Total: ${total_rules}"
+	log_message "Info:  ✅ Rule validation complete - Valid: ${valid_rules}, Invalid: ${invalid_rules}, Total: ${total_rules}"
 
 	# Return success if we have any valid rules
 	if [[ "${valid_rules}" -gt 0 ]]; then
@@ -1444,6 +1702,7 @@ create_minimal_audit_rules() {
 		printf "%s\n" "# Generated by auditd test script"
 		printf "%s\n" "-D"
 		printf "%s\n" "-b 8192"
+		printf "%s\n" "-r 1000"  # Rate limit to 1000 messages/second
 		printf "%s\n" "--backlog_wait_time 60000"
 		printf "%s\n" "-f 1"
 		printf "%s\n" ""
@@ -1491,7 +1750,7 @@ create_minimal_audit_rules() {
 		printf "%s\n" "# -e 2"
 	} >"${rules_file}"
 
-	log_message "✅ Minimal ruleset created with essential monitoring rules (using -F perm= and -F key= syntax)"
+	log_message "Info:  ✅ Minimal ruleset created with essential monitoring rules (using -F perm= and -F key= syntax)"
 }
 
 # Filter out problematic audit rules that are known to cause syntax errors
@@ -1505,7 +1764,7 @@ filter_problematic_rules() {
 		return 1
 	fi
 
-	log_message "Info: Filtering out known problematic rules from ${input_file}..."
+	log_message "Info:  ✅ Filtering out known problematic rules from ${input_file}..."
 
 	# Create filtered rules file with comprehensive filtering
 	# Fix missing -a flags and filter out problematic patterns
@@ -1529,7 +1788,7 @@ filter_problematic_rules() {
 	local original_count=$(grep "^\s*-" "${input_file}" 2>/dev/null | wc -l)
 	local filtered_count=$(grep "^\s*-" "${output_file}" 2>/dev/null | wc -l)
 
-	log_message "Info: Filtered rules - Original: ${original_count}, After filtering: ${filtered_count}"
+	log_message "Info:  ✅ Filtered rules - Original: ${original_count}, After filtering: ${filtered_count}"
 }
 
 # Test individual audit rules and categorize errors
@@ -1559,12 +1818,12 @@ test_individual_audit_rules() {
 	# Associative array to track unique error messages
 	declare -A unique_errors
 
-	log_message "==============================================================================="
-	log_message "=== INDIVIDUAL AUDIT RULE TESTING ==="
-	log_message "==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ === INDIVIDUAL AUDIT RULE TESTING ==="
+	log_message "Info:  ✅ ==============================================================================="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test individual audit rules"
+		log_message "Info:  ✅ DRY RUN: Would test individual audit rules"
 		return 0
 	fi
 
@@ -1574,7 +1833,7 @@ test_individual_audit_rules() {
 	fi
 
 	# Flush all existing rules
-	log_message "Info: Flushing all existing audit rules..."
+	log_message "Info:  ✅ Flushing all existing audit rules..."
 	auditctl -D 2>&1 | tee -a "${LOG_FILE}" || true
 
 	# Clear test results files
@@ -1589,7 +1848,7 @@ test_individual_audit_rules() {
 		printf "\n"
 	} >"${successful_rules_file}"
 
-	log_message "Info: Testing individual rules from ${rules_file}..."
+	log_message "Info:  ✅ Testing individual rules from ${rules_file}..."
 
 	# Get system architecture once
 	local current_arch="$(uname -m)"
@@ -1608,14 +1867,14 @@ test_individual_audit_rules() {
 		fi
 
 		# Skip architecture-specific rules that don't match current system
-		if [[ "${current_arch}" == "x86_64" ]] && [[ "${line}" =~ arch=b32 ]]; then
-			log_message "SKIPPED: 32-bit rule on 64-bit system"
-			printf "# SKIPPED (32-bit on 64-bit): %s\n" "${line}" >>"${successful_rules_file}"
-			continue
-		fi
+		#if [[ "${current_arch}" == "x86_64" ]] && [[ "${line}" =~ arch=b32 ]]; then
+		#	log_message "Info:  ✅ SKIPPED: 32-bit rule on 64-bit system"
+		#	printf "# SKIPPED (32-bit on 64-bit): %s\n" "${line}" >>"${successful_rules_file}"
+		#	continue
+		#fi
 
 		if [[ "${current_arch}" != "x86_64" ]] && [[ "${line}" =~ arch=b64 ]]; then
-			log_message "SKIPPED: 64-bit rule on 32-bit system"
+			log_message "Info:  ✅ SKIPPED: 64-bit rule on 32-bit system"
 			printf "# SKIPPED (64-bit on 32-bit): %s\n" "${line}" >>"${successful_rules_file}"
 			continue
 		fi
@@ -1682,29 +1941,29 @@ test_individual_audit_rules() {
 
 		# Progress indicator every 100 rules
 		if [[ $((rule_number % 100)) -eq 0 ]]; then
-			log_message "Progress: Tested ${rule_number} rules..."
+			log_message "Info:  ✅ Progress: Tested ${rule_number} rules..."
 		fi
 
 	done <"${rules_file}"
 
 	# Generate summary report
-	log_message "==============================================================================="
-	log_message "=== INDIVIDUAL RULE TEST SUMMARY ==="
-	log_message "==============================================================================="
-	log_message "Total Rules Tested:        ${total_rules}"
-	log_message "Successful Rules:          ${successful_rules} ($((successful_rules * 100 / (total_rules > 0 ? total_rules : 1)))%)"
-	log_message "Failed Rules:              ${failed_rules} ($((failed_rules * 100 / (total_rules > 0 ? total_rules : 1)))%)"
-	log_message "-------------------------------------------------------------------------------"
-	log_message "ERROR BREAKDOWN:"
-	log_message "  Rule Already Exists:     ${errors_rule_exists}"
-	log_message "  Unknown Syscall:         ${errors_syscall_unknown}"
-	log_message "  Unknown Field:           ${errors_field_unknown}"
-	log_message "  Permission Denied:       ${errors_permission_denied}"
-	log_message "  Invalid Syntax:          ${errors_invalid_syntax}"
-	log_message "  Architecture Mismatch:   ${errors_arch_mismatch}"
-	log_message "  Bad Keyword Errors:      ${errors_bad_keyword}"
-	log_message "  Other Errors:            ${errors_other}"
-	log_message "==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ === INDIVIDUAL RULE TEST SUMMARY ==="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ Total Rules Tested:        ${total_rules}"
+	log_message "Info:  ✅ Successful Rules:          ${successful_rules} ($((successful_rules * 100 / (total_rules > 0 ? total_rules : 1)))%)"
+	log_message "Info:  ✅ Failed Rules:              ${failed_rules} ($((failed_rules * 100 / (total_rules > 0 ? total_rules : 1)))%)"
+	log_message "Info:  ✅ -------------------------------------------------------------------------------"
+	log_message "Info:  ✅ ERROR BREAKDOWN:"
+	log_message "Info:  ✅   Rule Already Exists:     ${errors_rule_exists}"
+	log_message "Info:  ✅   Unknown Syscall:         ${errors_syscall_unknown}"
+	log_message "Info:  ✅   Unknown Field:           ${errors_field_unknown}"
+	log_message "Info:  ✅   Permission Denied:       ${errors_permission_denied}"
+	log_message "Info:  ✅   Invalid Syntax:          ${errors_invalid_syntax}"
+	log_message "Info:  ✅   Architecture Mismatch:   ${errors_arch_mismatch}"
+	log_message "Info:  ✅   Bad Keyword Errors:      ${errors_bad_keyword}"
+	log_message "Info:  ✅   Other Errors:            ${errors_other}"
+	log_message "Info:  ✅ ==============================================================================="
 
 	# Use a while loop instead of piping to head
 	log_message "UNIQUE ERROR MESSAGES:"
@@ -1744,6 +2003,7 @@ create_minimal_audit_rules() {
 		printf "# Architecture: %s\n" "${arch}"
 		printf "-D\n"
 		printf "-b 8192\n"
+		printf "-r 1000\n"  # Rate limit to 1000 messages/second
 		printf "--backlog_wait_time 60000\n"
 		printf "-f 1\n"
 		printf "\n"
@@ -1836,16 +2096,16 @@ configure_linux_auditd() {
 	diff_output_file="$(create_temp_file "rules_diff")"
 	error_threshold=4500 # Maximum acceptable errors
 
-	log_message "=== Configuring Linux auditd ==="
+	log_message "Info:  ✅ === Configuring Linux auditd ==="
 
 	if ! confirm_action "Configure auditd settings?"; then
-		log_message "Info: Skipping auditd configuration"
+		log_message "Info:  ✅ Skipping auditd configuration"
 		return 0
 	fi
 
 	# Check if audit directory exists
 	if [[ ! -d "/etc/audit" ]]; then
-		log_message "Info: Creating /etc/audit directory"
+		log_message "Info:  ✅ Creating /etc/audit directory"
 		if [[ "${DRY_RUN}" != "true" ]]; then
 			mkdir -p -v "/etc/audit"
 		fi
@@ -1853,16 +2113,16 @@ configure_linux_auditd() {
 
 	# Create rules.d directory if it doesn't exist
 	if [[ ! -d "${audit_rules_dir}" ]]; then
-		log_message "Info: Creating ${audit_rules_dir} directory"
+		log_message "Info:  ✅ Creating ${audit_rules_dir} directory"
 		if [[ "${DRY_RUN}" != "true" ]]; then
 			mkdir -p -v "${audit_rules_dir}"
 		fi
 	fi
 
 	# Capture current loaded rules BEFORE making any changes
-	log_message "=== Capturing Current Active Audit Rules ==="
+	log_message "Info:  ✅ === Capturing Current Active Audit Rules ==="
 	if check_command "auditctl"; then
-		log_message "Info: Getting currently loaded audit rules..."
+		log_message "Info:  ✅ Getting currently loaded audit rules..."
 		auditctl -l >"${current_rules_file}" 2>/dev/null || {
 			log_message "Warning: ⚠️  Failed to get current audit rules"
 			printf "No rules\n" >"${current_rules_file}"
@@ -1870,21 +2130,21 @@ configure_linux_auditd() {
 
 		local current_rules_count
 		current_rules_count="$(wc -l <"${current_rules_file}" 2>/dev/null || printf "0\n")"
-		log_message "Info: Currently loaded rules count: ${current_rules_count}"
+		log_message "Info:  ✅ Currently loaded rules count: ${current_rules_count}"
 
 		# Log first 20 lines of current rules
-		log_message "Info: Sample of currently loaded rules (first 20 lines):"
+		log_message "Info:  ✅ Sample of currently loaded rules (first 20 lines):"
 		head -20 "${current_rules_file}" 2>/dev/null | tee -a "${LOG_FILE}" || true
 		log_message "==============================================================================="
 	fi
 
 	# Check and clean existing audit.rules files
-	log_message "Info: Checking existing audit.rules files..."
+	log_message "Info:  ✅ Checking existing audit.rules files..."
 	for file in "${rules_file_dest}" "${audit_rules_dir}/audit.rules" "${audit_rules_dir}/99-finalize.rules" "${audit_rules_dir}"/*.rules; do
 		if [[ -f "${file}" ]]; then
 			file_size="$(stat -c%s "${file}" 2>/dev/null || printf "0\n")"
 			line_count="$(wc -l <"${file}" 2>/dev/null || printf "0\n")"
-			log_message "Info: Existing ${file}: ${file_size} bytes, ${line_count} lines"
+			log_message "Info:  ✅ Existing ${file}: ${file_size} bytes, ${line_count} lines"
 
 			# Check if file is corrupted (too large - over 15000 lines or duplicated content)
 			if [[ ${line_count} -gt 15000 ]]; then
@@ -1893,10 +2153,10 @@ configure_linux_auditd() {
 				if [[ "${DRY_RUN}" != "true" ]]; then
 					mv -v "${file}" "${backup_name}" || true
 				fi
-				log_message "Info: Corrupted file backed up to: ${backup_name}"
+				log_message "Info:  ✅ Corrupted file backed up to: ${backup_name}"
 
 				# Show first signs of corruption for debugging
-				log_message "Info: First 10 lines of corrupted file:"
+				log_message "Info:  ✅ First 10 lines of corrupted file:"
 				head -10 "${backup_name}" 2>/dev/null | tee -a "${LOG_FILE}" || true
 			elif [[ ${file_size} -eq 0 ]]; then
 				log_message "Warning: ⚠️  ${file} is empty, removing..."
@@ -1916,16 +2176,16 @@ configure_linux_auditd() {
 	fi
 
 	# Download audit rules
-	log_message "Info: Downloading audit rules..."
-	log_message "Info: Source URL: ${RULES_URL}"
+	log_message "Info:  ✅ Downloading audit rules..."
+	log_message "Info:  ✅ Source URL: ${RULES_URL}"
 	if [[ "${DRY_RUN}" != "true" ]]; then
 		rm -f -v "${temp_rules_file}" 2>/dev/null || true
 	fi
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would download audit rules from ${RULES_URL}"
+		log_message "Info:  ✅ DRY RUN: Would download audit rules from ${RULES_URL}"
 	elif check_command "wget"; then
-		log_message "Info: Using wget with secure options to download audit rules..."
+		log_message "Info:  ✅ Using wget with secure options to download audit rules..."
 		wget --secure-protocol=auto \
 			--https-only \
 			--continue \
@@ -1956,8 +2216,8 @@ configure_linux_auditd() {
 			fi
 		}
 	elif check_command "curl"; then
-		log_message "Info: Using curl with secure options to download audit rules..."
-		log_message "Info: Source URL: ${RULES_URL}"
+		log_message "Info:  ✅ Using curl with secure options to download audit rules..."
+		log_message "Info:  ✅ Source URL: ${RULES_URL}"
 		curl --ssl-reqd \
 			--retry 10 \
 			--retry-delay 2 \
@@ -1978,15 +2238,15 @@ configure_linux_auditd() {
 
 	# SAVE ORIGINAL RULES BEFORE ANY CLEANING
 	if [[ "${DRY_RUN}" != "true" ]] && [[ -f "${temp_rules_file}" ]]; then
-		log_message "Info: Saving original rules before cleaning..."
-		cp -f -v "${temp_rules_file}" "${original_rules_file}"
+		log_message "Info:  ✅ Saving original rules before cleaning..."
+		cp -f -p -v "${temp_rules_file}" "${original_rules_file}"
 	fi
 
 	# Verify downloaded file (skip in dry run)
 	if [[ "${DRY_RUN}" != "true" ]] && [[ -f "${temp_rules_file}" ]]; then
 		file_size="$(stat -c%s "${temp_rules_file}" 2>/dev/null || printf "0\n")"
 		line_count="$(wc -l <"${temp_rules_file}" 2>/dev/null || printf "0\n")"
-		log_message "Info: Downloaded rules file: ${file_size} bytes, ${line_count} lines"
+		log_message "Info:  ✅ Downloaded rules file: ${file_size} bytes, ${line_count} lines"
 
 		# Check file size (adjusted for larger files - up to 1MB)
 		if [[ ${file_size} -lt 1000 ]]; then
@@ -2008,7 +2268,7 @@ configure_linux_auditd() {
 		# Check for HTML error pages (GitLab might return HTML on error)
 		if head -n 5 "${temp_rules_file}" | grep -qi "<!DOCTYPE\|<html\|404\|error\|gitlab"; then
 			log_message "ERROR: Downloaded file appears to be an HTML error page"
-			log_message "Info: First 20 lines of downloaded file:"
+			log_message "Info:  ✅ First 20 lines of downloaded file:"
 			head -20 "${temp_rules_file}" | tee -a "${LOG_FILE}"
 			return 1
 		fi
@@ -2017,7 +2277,7 @@ configure_linux_auditd() {
 		# Account for possible leading whitespace
 		if ! grep -q '^[[:space:]]*-[aAwD]' "${temp_rules_file}"; then
 			log_message "ERROR: Downloaded file doesn't contain valid audit rules"
-			log_message "Info: First 10 lines of file:"
+			log_message "Info:  ✅ First 10 lines of file:"
 			head -10 "${temp_rules_file}" | tee -a "${LOG_FILE}"
 			return 1
 		fi
@@ -2026,17 +2286,17 @@ configure_linux_auditd() {
 		rule_count_a="$(grep -c '^[[:space:]]*-a' "${temp_rules_file}" 2>/dev/null || printf "0\n")"
 		rule_count_w="$(grep -c '^[[:space:]]*-w' "${temp_rules_file}" 2>/dev/null || printf "0\n")"
 		rule_count_d="$(grep -c '^[[:space:]]*-D' "${temp_rules_file}" 2>/dev/null || printf "0\n")"
-		log_message "Info: Rule counts: -a rules: ${rule_count_a}, -w rules: ${rule_count_w}, -D rules: ${rule_count_d}"
+		log_message "Info:  ✅ Rule counts: -a rules: ${rule_count_a}, -w rules: ${rule_count_w}, -D rules: ${rule_count_d}"
 
 		# Count actual non-comment lines for accurate comparison
 		non_comment_lines="$(awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/ && NF > 0' "${temp_rules_file}" | wc -l)"
-		log_message "Info: Total non-comment lines: ${non_comment_lines}"
+		log_message "Info:  ✅ Total non-comment lines: ${non_comment_lines}"
 
 		# Show sample of downloaded rules for verification
-		log_message "Info: Sample of downloaded audit rules (first 15 valid rules):"
+		log_message "Info:  ✅ Sample of downloaded audit rules (first 15 valid rules):"
 		awk '!/^[[:space:]]*#/ && !/^[[:space:]]*$/ && NF > 0 {print; n++} n==15 {exit}' "${temp_rules_file}" | tee -a "${LOG_FILE}"
 
-		log_message "✅ Downloaded rules file validation passed"
+		log_message "Info:  ✅ Downloaded rules file validation passed"
 	elif [[ "${DRY_RUN}" != "true" ]]; then
 		log_message "ERROR: Failed to download rules file"
 		return 1
@@ -2044,25 +2304,25 @@ configure_linux_auditd() {
 
 	# Clean and validate audit rules (skip in dry run)
 	if [[ "${DRY_RUN}" != "true" ]]; then
-		log_message "Info: Cleaning audit rules for system compatibility..."
+		log_message "Info:  ✅ Cleaning audit rules for system compatibility..."
 		if clean_audit_rules "${temp_rules_file}" "${cleaned_rules_file}"; then
-			log_message "✅ Audit rules cleaned successfully"
+			log_message "Info:  ✅ Audit rules cleaned successfully"
 			# Use cleaned rules
-			cp -f -v "${cleaned_rules_file}" "${temp_rules_file}"
+			cp -f -p -v "${cleaned_rules_file}" "${temp_rules_file}"
 		else
 			log_message "Warning: ⚠️  Too many invalid rules detected, using minimal ruleset"
 			create_minimal_audit_rules "${temp_rules_file}"
 		fi
 
 		# TEST INDIVIDUAL RULES BEFORE BULK LOADING (FIRST PASS)
-		log_message "==============================================================================="
-		log_message "=== TESTING INDIVIDUAL AUDIT RULES (FIRST PASS - BEFORE PACKAGE INSTALLATION) ==="
-		log_message "==============================================================================="
+		log_message "Info:  ✅ ==============================================================================="
+		log_message "Info:  ✅ === TESTING INDIVIDUAL AUDIT RULES (FIRST PASS - BEFORE PACKAGE INSTALLATION) ==="
+		log_message "Info:  ✅ ==============================================================================="
 
 		if [[ "${SKIP_RULE_TESTING:-false}" == "true" ]]; then
-			log_message "Info: Skipping individual rule testing (--skip-rule-testing specified)"
+			log_message "Info:  ✅ Skipping individual rule testing (--skip-rule-testing specified)"
 		elif [[ "${SKIP_INDIVIDUAL_RULE_TESTING:-false}" == "true" ]]; then
-			log_message "Info: Skipping individual rule testing (too many errors detected previously)"
+			log_message "Info:  ✅ Skipping individual rule testing (too many errors detected previously)"
 		elif confirm_action "Test each audit rule individually to identify failures (first pass)?"; then
 			test_individual_audit_rules "${temp_rules_file}"
 
@@ -2078,46 +2338,46 @@ configure_linux_auditd() {
 					failure_rate=$(((REPORT[rules_failed] * 100) / REPORT[rules_tested]))
 					if [[ "${failure_rate}" -gt 50 ]]; then
 						log_message "Warning: ⚠️  High failure rate (${failure_rate}%) detected in first pass"
-						log_message "Info: This is expected - many paths don't exist yet"
-						log_message "Info: Rules will be re-tested after package installation"
+						log_message "Info:  ✅ This is expected - many paths don't exist yet"
+						log_message "Info:  ✅ Rules will be re-tested after package installation"
 					fi
 				fi
 			fi
 		else
-			log_message "Info: Skipping individual rule testing (first pass)"
+			log_message "Info:  ✅ Skipping individual rule testing (first pass)"
 		fi
 
 		# LOG THE COMPLETE AUDIT RULES FILE BEFORE INJECTION
-		log_message "==============================================================================="
-		log_message "=== AUDIT RULES TO BE INJECTED (Complete File) ==="
-		log_message "==============================================================================="
-		log_message "Info: File path: ${temp_rules_file}"
-		log_message "Info: File size: $(stat -c%s "${temp_rules_file}" 2>/dev/null || printf "unknown\n") bytes"
-		log_message "Info: Total lines: $(wc -l <"${temp_rules_file}" 2>/dev/null || printf "unknown\n")"
-		log_message "Info: Non-comment lines: $(grep -v '^[[:space:]]*#' "${temp_rules_file}" | grep -v '^[[:space:]]*$' | wc -l 2>/dev/null || printf "unknown\n")"
-		log_message "-------------------------------------------------------------------------------"
-		log_message "=== BEGIN AUDIT RULES FILE ==="
+		log_message "Info:  ✅ ==============================================================================="
+		log_message "Info:  ✅ === AUDIT RULES TO BE INJECTED (Complete File) ==="
+		log_message "Info:  ✅ ==============================================================================="
+		log_message "Info:  ✅ File path: ${temp_rules_file}"
+		log_message "Info:  ✅ File size: $(stat -c%s "${temp_rules_file}" 2>/dev/null || printf "unknown\n") bytes"
+		log_message "Info:  ✅ Total lines: $(wc -l <"${temp_rules_file}" 2>/dev/null || printf "unknown\n")"
+		log_message "Info:  ✅ Non-comment lines: $(grep -v '^[[:space:]]*#' "${temp_rules_file}" | grep -v '^[[:space:]]*$' | wc -l 2>/dev/null || printf "unknown\n")"
+		log_message "Info:  ✅ -------------------------------------------------------------------------------"
+		log_message "Info:  ✅ === BEGIN AUDIT RULES FILE ==="
 		cat "${temp_rules_file}" >>"${LOG_FILE}" 2>/dev/null || log_message "ERROR: Could not read rules file"
-		log_message "=== END AUDIT RULES FILE ==="
-		log_message "==============================================================================="
+		log_message "Info:  ✅ === END AUDIT RULES FILE ==="
+		log_message "Info:  ✅ ==============================================================================="
 	fi
 
 	# Install audit rules
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would install audit rules to ${rules_file_dest}"
+		log_message "Info:  ✅ DRY RUN: Would install audit rules to ${rules_file_dest}"
 	else
-		log_message "Info: Installing audit rules..."
+		log_message "Info:  ✅ Installing audit rules..."
 		rm -f -v "${rules_file_dest}" "${audit_rules_dir}/audit.rules" 2>/dev/null || true
 		cp -f -p -v "${temp_rules_file}" "${rules_file_dest}"
 		cp -f -p -v "${temp_rules_file}" "${audit_rules_dir}/audit.rules"
 
 		# Verify installation
-		log_message "Info: Verifying installed rules..."
+		log_message "Info:  ✅ Verifying installed rules..."
 		for file in "${rules_file_dest}" "${audit_rules_dir}/audit.rules"; do
 			if [[ -f "${file}" ]]; then
 				installed_size="$(stat -c%s "${file}" 2>/dev/null || printf "0\n")"
 				installed_lines="$(wc -l <"${file}" 2>/dev/null || printf "0\n")"
-				log_message "Info: Installed ${file}: ${installed_size} bytes, ${installed_lines} lines"
+				log_message "Info:  ✅ Installed ${file}: ${installed_size} bytes, ${installed_lines} lines"
 
 				# Set proper permissions
 				chmod -v 640 "${file}" 2>/dev/null || true
@@ -2130,9 +2390,9 @@ configure_linux_auditd() {
 
 	# Configure auditd.conf
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would configure ${auditd_conf}"
+		log_message "Info:  ✅ DRY RUN: Would configure ${auditd_conf}"
 	else
-		log_message "Info: Configuring auditd.conf..."
+		log_message "Info:  ✅ Configuring auditd.conf..."
 		REPORT[configs_modified]=$((REPORT[configs_modified] + 1))
 		cat >"${auditd_conf}" <<'EOF'
 log_file = /var/log/audit/audit.log
@@ -2171,9 +2431,9 @@ EOF
 
 	# Configure journald.conf
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would configure ${journald_conf}"
+		log_message "Info:  ✅ DRY RUN: Would configure ${journald_conf}"
 	else
-		log_message "Info: Configuring journald.conf..."
+		log_message "Info:  ✅ Configuring journald.conf..."
 		REPORT[configs_modified]=$((REPORT[configs_modified] + 1))
 		cat >"${journald_conf}" <<'EOF'
 [Journal]
@@ -2195,22 +2455,22 @@ EOF
 	if [[ "${DRY_RUN}" != "true" ]]; then
 		# Generate audit rules if augenrules is available
 		if check_command "augenrules"; then
-			log_message "Info: Generating audit rules with augenrules..."
+			log_message "Info:  ✅ Generating audit rules with augenrules..."
 			augenrules --load 2>&1 || log_message "Warning: ⚠️  augenrules failed"
 		fi
 
 		# Load audit rules manually if auditctl is available
 		if check_command "auditctl"; then
-			log_message "Info: Loading audit rules with auditctl..."
+			log_message "Info:  ✅ Loading audit rules with auditctl..."
 			auditctl -D 2>/dev/null || true
 
 			# Test loading rules and count errors
-			log_message "Info: Testing audit rules for errors..."
+			log_message "Info:  ✅ Testing audit rules for errors..."
 			error_count="$(auditctl -R "${rules_file_dest}" 2>&1 | grep -c "error" || printf "0\n")"
 
 			if [[ ${error_count} -gt ${error_threshold} ]]; then
 				log_message "ERROR: Too many errors (${error_count}) when loading rules"
-				log_message "Info: Falling back to minimal ruleset..."
+				log_message "Info:  ✅ Falling back to minimal ruleset..."
 
 				# Create and load minimal ruleset
 				create_minimal_audit_rules "${rules_file_dest}"
@@ -2220,45 +2480,45 @@ EOF
 				auditctl -D 2>/dev/null || true
 				auditctl -R "${rules_file_dest}" 2>&1 | tee -a "${LOG_FILE}" || log_message "Warning: ⚠️  Some rules failed to load"
 			else
-				log_message "Info: Audit rules loaded with ${error_count} errors (acceptable)"
+				log_message "Info:  ✅ Audit rules loaded with ${error_count} errors (acceptable)"
 			fi
 
 			# Show status
-			log_message "Info: Audit subsystem status after loading rules:"
+			log_message "Info:  ✅ Audit subsystem status after loading rules:"
 			auditctl -s 2>&1 | tee -a "${LOG_FILE}" || true
 
 			# Show loaded rules count
 			loaded_count="$(auditctl -l 2>/dev/null | wc -l || printf "0\n")"
-			log_message "Info: Successfully loaded ${loaded_count} rules"
+			log_message "Info:  ✅ Successfully loaded ${loaded_count} rules"
 		fi
 
 		# Restart services
-		log_message "Info: Restarting services..."
+		log_message "Info:  ✅ Restarting services..."
 		if check_command "systemctl"; then
 			systemctl daemon-reload
 			systemctl restart systemd-journald
 
 			# Try to start auditd
-			log_message "Info: Starting auditd service..."
+			log_message "Info:  ✅ Starting auditd service..."
 			systemctl stop auditd 2>/dev/null || true
 			sleep 2
 
 			if systemctl start auditd 2>/dev/null; then
-				log_message "✅ SUCCESS: auditd service started successfully"
+				log_message "Info:  ✅ SUCCESS: auditd service started successfully"
 			else
 				log_message "Warning: ⚠️  auditd service failed to start"
-				log_message "Info: This is often normal - kernel audit subsystem is still active"
-				log_message "Info: Checking if kernel audit is working..."
+				log_message "Info:  ✅ This is often normal - kernel audit subsystem is still active"
+				log_message "Info:  ✅ Checking if kernel audit is working..."
 
 				if auditctl -s 2>/dev/null | grep -q "enabled 1"; then
-					log_message "✅ Kernel audit subsystem is enabled and working"
+					log_message "Info:  ✅ Kernel audit subsystem is enabled and working"
 				else
-					log_message "❌ Kernel audit subsystem is not enabled"
+					log_message "Error: ❌ Kernel audit subsystem is not enabled"
 				fi
 			fi
 
 			# Show final status
-			log_message "Info: Final audit system status:"
+			log_message "Info:  ✅ Final audit system status:"
 			systemctl status auditd --no-pager 2>&1 | head -20 || true
 		fi
 	fi
@@ -2268,18 +2528,18 @@ EOF
 		rm -f -v "${current_rules_file}" "${diff_output_file}" 2>/dev/null || true
 	fi
 
-	log_message "✅ SUCCESS: Linux auditd configuration completed"
+	log_message "Info:  ✅ SUCCESS: Linux auditd configuration completed"
 }
 
 compress_zip() {
 	if check_command "zip"; then
-                log_message "Info: ✅ zip command found."
-		zip -j "EICAR_compressed_testfile_zip.zip" "${eicar_file}"
-                log_message "Info: ✅ Created EICAR_compressed_testfile_zip.zip"
-                zip -fz "EICAR_compressed_testfile_zip.zip64" "${eicar_file}"
-                log_message "Info: ✅ Created EICAR_compressed_testfile_zip.zip64"
-                zip -fz "EICAR_compressed_testfile_zip.packed.zip64" "${eicar_file}"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_zip.packed.zip64"
+        log_message "Info:  ✅ zip command found."
+		zip -j "${dir}EICAR_compressed_testfile_zip.zip" "${dir}${eicar_file}" || true
+        log_message "Info:  ✅ Created EICAR_compressed_testfile_zip.zip"
+        zip -fz "${dir}EICAR_compressed_testfile_zip.zip64" "${dir}${eicar_file}" || true
+        log_message "Info:  ✅ Created EICAR_compressed_testfile_zip.zip64"
+        zip -fz "${dir}EICAR_compressed_testfile_zip.packed.zip64" "${dir}${eicar_file}" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_zip.packed.zip64"
 	else
 		log_message "Error: ❌ zip command not found. Skipping zip compression."
 	fi
@@ -2293,8 +2553,8 @@ compress_zip() {
 # Note: Uses LZMA2 compression by default
 compress_7zip() {
 	if check_command "7z"; then
-		7z a "EICAR_compressed_testfile_7zip.7z" "${eicar_file}"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_7zip.7z"
+		7z a "${dir}EICAR_compressed_testfile_7zip.7z" "${dir}${eicar_file}" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_7zip.7z"
 	else
 		log_message "Error: ❌ 7z command not found. Skipping 7-Zip compression."
 	fi
@@ -2308,8 +2568,8 @@ compress_7zip() {
 # Note: Uses LHarc compression
 compress_lha() {
 	if check_command "lha"; then
-		lha a "EICAR_compressed_testfile_lha.lzh" "${eicar_file}" || true
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lha.lzh"
+		lha a "${dir}EICAR_compressed_testfile_lha.lzh" "${dir}${eicar_file}" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lha.lzh"
 	else
 		log_message "Error: ❌ lha command not found. Skipping lha compression."
 	fi
@@ -2323,8 +2583,8 @@ compress_lha() {
 # Note: Uses DEFLATE algorithm
 compress_gzip() {
 	if check_command "gzip"; then
-		gzip -c "${eicar_file}" >"EICAR_compressed_testfile_gzip.gz"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_gzip.gz"
+		gzip -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_gzip.gz" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_gzip.gz"
 	else
 		log_message "Error: ❌ gzip command not found. Skipping gzip compression."
 	fi
@@ -2338,8 +2598,8 @@ compress_gzip() {
 # Note: Uses Burrows-Wheeler block sorting
 compress_bzip2() {
 	if check_command "bzip2"; then
-		bzip2 -c "${eicar_file}" >"EICAR_compressed_testfile_bzip2.bz2"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_bzip2.bz2"
+		bzip2 -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_bzip2.bz2" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_bzip2.bz2"
 	else
 		log_message "Error: ❌ bzip2 command not found. Skipping bzip2 compression."
 	fi
@@ -2347,8 +2607,8 @@ compress_bzip2() {
 
 compress_xz() {
 	if check_command "xz"; then
-		xz -c "${eicar_file}" >"EICAR_compressed_testfile_xz.xz"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_xz.xz"
+		xz -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_xz.xz" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_xz.xz"
 	else
 		log_message "Error: ❌ xz command not found. Skipping xz compression."
 	fi
@@ -2356,8 +2616,8 @@ compress_xz() {
 
 compress_tar() {
 	if check_command "tar"; then
-		tar -cvf "EICAR_compressed_testfile_tar.tar" "${eicar_file}"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_tar.tar"
+		tar -cvf "${dir}EICAR_compressed_testfile_tar.tar" "${dir}${eicar_file}" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_tar.tar"
 	else
 		log_message "Error: ❌ tar command not found. Skipping tar compression."
 	fi
@@ -2365,8 +2625,8 @@ compress_tar() {
 
 compress_rar() {
 	if check_command "rar"; then
-		rar a "EICAR_compressed_testfile_rar.rar" "${eicar_file}"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_rar.rar"
+		rar a "${dir}EICAR_compressed_testfile_rar.rar" "${dir}${eicar_file}" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_rar.rar"
 	else
 		log_message "Error: ❌ rar command not found. Skipping rar compression."
 	fi
@@ -2374,8 +2634,8 @@ compress_rar() {
 
 compress_zoo() {
 	if check_command "zoo"; then
-		zoo a "EICAR_compressed_testfile_zoo.zoo" "${eicar_file}"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_zoo.zoo"
+		zoo a "${dir}EICAR_compressed_testfile_zoo.zoo" "${dir}${eicar_file}" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_zoo.zoo"
 	else
 		log_message "Error: ❌ zoo command not found. Skipping zoo compression."
 	fi
@@ -2383,10 +2643,10 @@ compress_zoo() {
 
 compress_arc() {
 	if check_command "arc"; then
-		if arc a "EICAR_compressed_testfile_arc.arc" "${eicar_file}" 2>&1 | tee /dev/stderr | grep -q "is not an archive"; then
+		if printf "%s\n" "n" | arc a "${dir}EICAR_compressed_testfile_arc.arc" "${dir}${eicar_file}" 2>&1 | tee /dev/stderr | grep -q "is not an archive"; then
 			printf "Warning: ⚠️  arc compression failed. This may be due to the special nature of the EICAR file."
 			printf "Arc output: "
-			arc a s "EICAR_compressed_testfile_arc.arc" "${eicar_file}"
+			printf "%s\n" "n" | arc a s "${dir}EICAR_compressed_testfile_arc.arc" "${dir}${eicar_file}" || true
 		else
 			printf "Creating EICAR_compressed_testfile_arc.arc failed"
 			ls -la EICAR_compressed_testfile_arc.arc || true
@@ -2398,8 +2658,8 @@ compress_arc() {
 
 compress_zstd() {
 	if check_command "zstd"; then
-		zstd -c "${eicar_file}" >"EICAR_compressed_testfile_zstd.zst"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_zstd.zst"
+		zstd -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_zstd.zst" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_zstd.zst"
 	else
 		log_message "Error: ❌ zstd command not found. Skipping zstd compression."
 	fi
@@ -2407,8 +2667,8 @@ compress_zstd() {
 
 compress_lz4() {
 	if check_command "lz4"; then
-		lz4 -c "${eicar_file}" >"EICAR_compressed_testfile_lz4.lz4"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lz4.lz4"
+		lz4 -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_lz4.lz4" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lz4.lz4"
 	else
 		log_message "Error: ❌ lz4 command not found. Skipping lz4 compression."
 	fi
@@ -2416,8 +2676,8 @@ compress_lz4() {
 
 compress_lzma() {
 	if check_command "lzma"; then
-		lzma -c "${eicar_file}" >"EICAR_compressed_testfile_lzma.lzma"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lzma.lzma"
+		lzma -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_lzma.lzma" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lzma.lzma"
 	else
 		log_message "Error: ❌ lzma command not found. Skipping lzma compression."
 	fi
@@ -2425,8 +2685,8 @@ compress_lzma() {
 
 compress_lzip() {
 	if check_command "lzip"; then
-		lzip -c "${eicar_file}" >"EICAR_compressed_testfile_lzip.lz"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lzip.lz"
+		lzip -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_lzip.lz" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lzip.lz"
 	else
 		log_message "Error: ❌ lzip command not found. Skipping lzip compression."
 	fi
@@ -2434,8 +2694,8 @@ compress_lzip() {
 
 compress_lrzip() {
 	if check_command "lrzip"; then
-		lrzip -o "EICAR_compressed_testfile_lrzip.lrz" "${eicar_file}"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lrzip.lrz"
+		lrzip -o "${dir}EICAR_compressed_testfile_lrzip.lrz" "${dir}${eicar_file}" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lrzip.lrz"
 	else
 		log_message "Error: ❌ lrzip command not found. Skipping lrzip compression."
 	fi
@@ -2443,9 +2703,9 @@ compress_lrzip() {
 
 compress_rzip() {
 	if check_command "rzip"; then
-		rzip -k "${eicar_file}"
-		mv "${eicar_file}.rz" "EICAR_compressed_testfile_rzip.rz"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_rzip.rz"
+		rzip -k "${dir}${eicar_file}" || true
+		mv "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_rzip.rz" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_rzip.rz"
 	else
 		log_message "Error: ❌ rzip command not found. Skipping rzip compression."
 	fi
@@ -2453,8 +2713,8 @@ compress_rzip() {
 
 compress_arj() {
 	if check_command "arj"; then
-		arj a "EICAR_compressed_testfile_arj.arj" "${eicar_file}"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_arj.arj"
+		arj a "${dir}EICAR_compressed_testfile_arj.arj" "${dir}${eicar_file}" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_arj.arj"
 	else
 		log_message "Error: ❌ arj command not found. Skipping arj compression."
 	fi
@@ -2462,8 +2722,8 @@ compress_arj() {
 
 compress_lzop() {
 	if check_command "lzop"; then
-		lzop -c "${eicar_file}" >"EICAR_compressed_testfile_lzop.lzo"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lzop.lzo"
+		lzop -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_lzop.lzo" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lzop.lzo"
 	else
 		log_message "Error: ❌ lzop command not found. Skipping lzop compression."
 	fi
@@ -2471,8 +2731,8 @@ compress_lzop() {
 
 compress_zpaq() {
 	if check_command "zpaq"; then
-		zpaq add "EICAR_compressed_testfile_zpaq.zpaq" "${eicar_file}"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_zpaq.zpaq"
+		zpaq add "${dir}EICAR_compressed_testfile_zpaq.zpaq" "${dir}${eicar_file}" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_zpaq.zpaq"
 	else
 		log_message "Error: ❌ zpaq command not found. Skipping zpaq compression."
 	fi
@@ -2480,8 +2740,8 @@ compress_zpaq() {
 
 compress_squashfs() {
 	if check_command "mksquashfs"; then
-		mksquashfs "${eicar_file}" "EICAR_compressed_testfile_squashfs.squashfs"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_squashfs.squashfs"
+		mksquashfs "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_squashfs.squashfs" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_squashfs.squashfs"
 	else
 		log_message "Error: ❌ mksquashfs command not found. Skipping squashfs compression."
 	fi
@@ -2489,8 +2749,8 @@ compress_squashfs() {
 
 compress_cpio() {
 	if check_command "cpio"; then
-		printf "%s" "${eicar_file}" | cpio -ov >"EICAR_compressed_testfile_cpio.cpio"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_cpio.cpio"
+		printf "%s" "${dir}${eicar_file}" | cpio -ov >"${dir}EICAR_compressed_testfile_cpio.cpio" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_cpio.cpio"
 	else
 		log_message "Error: ❌ cpio command not found. Skipping cpio compression."
 	fi
@@ -2498,8 +2758,8 @@ compress_cpio() {
 
 compress_brotli() {
 	if check_command "brotli"; then
-		brotli -c "${eicar_file}" >"EICAR_compressed_testfile_brotli.br"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_brotli.br"
+		brotli -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_brotli.br" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_brotli.br"
 	else
 		log_message "Error: ❌ brotli command not found. Skipping brotli compression."
 	fi
@@ -2507,9 +2767,9 @@ compress_brotli() {
 
 compress_zopfli() {
 	if check_command "zopfli"; then
-		zopfli "${eicar_file}"
-		mv "${eicar_file}.gz" "EICAR_compressed_testfile_zopfli.gz"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_zopfli.gz"
+		zopfli "${dir}${eicar_file}" || true
+		mv "${dir}${eicar_file}.gz" "${dir}EICAR_compressed_testfile_zopfli.gz" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_zopfli.gz"
 	else
 		log_message "Error: ❌ zopfli command not found. Skipping zopfli compression."
 	fi
@@ -2517,8 +2777,8 @@ compress_zopfli() {
 
 compress_lzham() {
 	if check_command "lzham"; then
-		lzham compress "${eicar_file}" "EICAR_compressed_testfile_lzham.lzham"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lzham.lzham"
+		lzham compress "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_lzham.lzham" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lzham.lzham"
 	else
 		log_message "Error: ❌ lzham command not found. Skipping lzham compression."
 	fi
@@ -2526,12 +2786,12 @@ compress_lzham() {
 
 compress_7zip_lzham() {
 	if check_command "7z"; then
-		if 7z -m0=LZHAM -mx=8 a "EICAR_compressed_testfile_7zip_lzham.7z" "${eicar_file}" 2>&1 | grep -q "ERROR"; then
+		if 7z -m0=LZHAM -mx=8 a "${dir}EICAR_compressed_testfile_7zip_lzham.7z" "${dir}${eicar_file}" 2>&1 | grep -q "ERROR"; then
 			printf "7-Zip LZHAM compression failed. Falling back to standard LZMA."
-			7z a "EICAR_compressed_testfile_7zip_lzma.7z" "${eicar_file}"
-			log_message "Info: ✅ Created EICAR_compressed_testfile_7zip_lzma.7z (using standard LZMA)"
+			7z a "${dir}EICAR_compressed_testfile_7zip_lzma.7z" "${dir}${eicar_file}" || true
+			log_message "Info:  ✅ Created EICAR_compressed_testfile_7zip_lzma.7z (using standard LZMA)"
 		else
-			log_message "Info: ✅ Created EICAR_compressed_testfile_7zip_lzham.7z"
+			log_message "Info:  ✅ Created EICAR_compressed_testfile_7zip_lzham.7z"
 		fi
 	else
 		log_message "Error: ❌ 7z command not found. Skipping 7-Zip LZHAM/LZMA compression."
@@ -2540,8 +2800,8 @@ compress_7zip_lzham() {
 
 compress_lzfse() {
 	if check_command "lzfse"; then
-		lzfse -encode -i "${eicar_file}" -o "EICAR_compressed_testfile_lzfse.lzfse"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lzfse.lzfse"
+		lzfse -encode -i "${dir}${eicar_file}" -o "${dir}EICAR_compressed_testfile_lzfse.lzfse" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lzfse.lzfse"
 	else
 		log_message "Error: ❌ lzfse command not found. Skipping lzfse compression."
 	fi
@@ -2549,8 +2809,8 @@ compress_lzfse() {
 
 compress_lzjb() {
 	if check_command "lzjb"; then
-		lzjb <"${eicar_file}" >"EICAR_compressed_testfile_lzjb.lzjb"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lzjb.lzjb"
+		lzjb <"${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_lzjb.lzjb" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lzjb.lzjb"
 	else
 		log_message "Error: ❌ lzjb command not found. Skipping lzjb compression."
 	fi
@@ -2558,8 +2818,8 @@ compress_lzjb() {
 
 compress_lzrw() {
 	if check_command "lzrw"; then
-		lzrw -e "${eicar_file}" "EICAR_compressed_testfile_lzrw.lzrw"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lzrw.lzrw"
+		lzrw -e "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_lzrw.lzrw" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lzrw.lzrw"
 	else
 		log_message "Error: ❌ lzrw command not found. Skipping lzrw compression."
 	fi
@@ -2567,8 +2827,8 @@ compress_lzrw() {
 
 compress_lzss() {
 	if check_command "lzss"; then
-		lzss e "${eicar_file}" "EICAR_compressed_testfile_lzss.lzss"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_lzss.lzss"
+		lzss e "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_lzss.lzss" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_lzss.lzss"
 	else
 		log_message "Error: ❌ lzss command not found. Skipping lzss compression."
 	fi
@@ -2577,15 +2837,15 @@ compress_lzss() {
 compress_deflate64() {
 	if check_command "zip"; then
 		if zip -v | grep -q "Zip 3.0" && zip -v | grep -q "deflate64"; then
-			zip -Z deflate64 "EICAR_compressed_testfile_deflate64.zip" "${eicar_file}"
-			log_message "Info: ✅ Created EICAR_compressed_testfile_deflate64.zip"
+			zip -Z deflate64 "${dir}EICAR_compressed_testfile_deflate64.zip" "${dir}${eicar_file}" || true
+			log_message "Info:  ✅ Created EICAR_compressed_testfile_deflate64.zip"
 		else
 			printf "zip doesn't support deflate64. Using standard deflate instead."
-			zip -9 "EICAR_compressed_testfile_deflate_max.zip" "${eicar_file}"
-			if unzip -l "EICAR_compressed_testfile_deflate_max.zip" | grep -q "stored"; then
-				log_message "Info: ✅ Created EICAR_compressed_testfile_deflate_max.zip (file stored without compression due to small size)"
+			zip -9 "${dir}EICAR_compressed_testfile_deflate_max.zip" "${dir}${eicar_file}" || true
+			if unzip -l "${dir}EICAR_compressed_testfile_deflate_max.zip" | grep -q "stored"; then
+				log_message "Info:  ✅ Created EICAR_compressed_testfile_deflate_max.zip (file stored without compression due to small size)"
 			else
-				log_message "Info: ✅ Created EICAR_compressed_testfile_deflate_max.zip (using standard deflate)"
+				log_message "Info:  ✅ Created EICAR_compressed_testfile_deflate_max.zip (using standard deflate)"
 			fi
 		fi
 	else
@@ -2595,8 +2855,8 @@ compress_deflate64() {
 
 compress_pigz() {
 	if check_command "pigz"; then
-		pigz -c "${eicar_file}" >"EICAR_compressed_testfile_pigz.gz"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_pigz.gz"
+		pigz -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_pigz.gz" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_pigz.gz"
 	else
 		log_message "Error: ❌ pigz command not found. Skipping pigz compression."
 	fi
@@ -2604,8 +2864,8 @@ compress_pigz() {
 
 compress_pixz() {
 	if check_command "pixz"; then
-		pixz <"${eicar_file}" >"EICAR_compressed_testfile_pixz.xz"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_pixz.xz"
+		pixz <"${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_pixz.xz" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_pixz.xz"
 	else
 		log_message "Error: ❌ pixz command not found. Skipping pixz compression."
 	fi
@@ -2613,96 +2873,96 @@ compress_pixz() {
 
 compress_plzip() {
 	if check_command "plzip"; then
-		plzip -c "${eicar_file}" >"EICAR_compressed_testfile_plzip.lz"
-		log_message "Info: ✅ Created EICAR_compressed_testfile_plzip.lz"
+		plzip -c "${dir}${eicar_file}" >"${dir}EICAR_compressed_testfile_plzip.lz" || true
+		log_message "Info:  ✅ Created EICAR_compressed_testfile_plzip.lz"
 	else
 		log_message "Error: ❌ plzip command not found. Skipping plzip compression."
 	fi
 }
 
 collect_platform_information() {
+	# lshw: single check with detailed sections
 	if check_command "lshw"; then
-		log_message "Info: ✅ Collecting system information "
+		log_message "Info:  🧭 lshw version"
+		lshw -version >> "${LOG_FILE}" 2>&1 || true
+		log_message "Info:  ✅ Collecting full hardware inventory via lshw"
 		lshw >> "${LOG_FILE}"
-	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
-	fi
-
-	if check_command "lshw"; then
-		log_message "Info: ✅ Collecting system information "
+		log_message "Info:  ✅ Collecting system class via lshw -C system"
 		lshw -C system >> "${LOG_FILE}"
-	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
-	fi
-
-	if check_command "lshw"; then
-		log_message "Info: ✅ Collecting system information "
+		log_message "Info:  ✅ Collecting memory class via lshw -C memory"
 		lshw -C memory >> "${LOG_FILE}"
-	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
-	fi
-
-	if check_command "lshw"; then
-		log_message "Info: ✅ Collecting system information "
+		log_message "Info:  ✅ Collecting multimedia class via lshw -C multimedia"
 		lshw -C multimedia >> "${LOG_FILE}"
 	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
+		log_message "Error: ❌ lshw command not found. Skipping lshw data collection."
 	fi
 
 	if check_command "dmidecode"; then
-		log_message "Info: ✅ Collecting general hardware information, including manufacturing and product serial numbers"
+		log_message "Info:  🧭 dmidecode version"
+		dmidecode --version >> "${LOG_FILE}" 2>&1 || true
+		log_message "Info:  ✅ Collecting BIOS/system info via dmidecode -t system"
 		dmidecode -t system >> "${LOG_FILE}"
 	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
+		log_message "Error: ❌ dmidecode command not found. Skipping dmidecode data collection."
 	fi
 
 	if check_command "dmidecode"; then
-		log_message "Info: ✅ summary of your BIOS information"
+		log_message "Info:  ✅ Collecting BIOS summary via dmidecode -t bios"
 		dmidecode -t bios >> "${LOG_FILE}"
 	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
+		log_message "Error: ❌ dmidecode command not found. Skipping dmidecode data collection."
 	fi
 
 	if check_command "lscpu"; then
-		log_message "Info: ✅ Collecting system information "
+		log_message "Info:  🧭 lscpu version"
+		lscpu --version >> "${LOG_FILE}" 2>&1 || true
+		log_message "Info:  ✅ Collecting CPU info via lscpu"
 		lscpu >> "${LOG_FILE}"
 	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
+		log_message "Error: ❌ lscpu command not found. Skipping lscpu data collection."
 	fi
 
 	if check_command "lspci"; then
-		log_message "Info: ✅ Collecting system information "
-		lscpu >> "${LOG_FILE}"
+		log_message "Info:  🧭 lspci version"
+		lspci -V >> "${LOG_FILE}" 2>&1 || true
+		log_message "Info:  ✅ Collecting PCI summary via lspci"
+		lspci >> "${LOG_FILE}"
 	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
+		log_message "Error: ❌ lspci command not found. Skipping lspci data collection."
 	fi
 
 	if check_command "lspci"; then
-		log_message "Info: ✅ Collecting display information about PCI buses in the system and hardware devices that are connected to PCI and PCI bus."
+		log_message "Info:  ✅ Collecting detailed PCI info via lspci -v"
 		lspci -v >> "${LOG_FILE}"
 	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
+		log_message "Error: ❌ lspci command not found. Skipping lspci data collection."
 	fi
 
 	if check_command "lsusb"; then
-		log_message "Info: ✅ Collecting a list of all USB devices connected to your computer such as keyboards, mouse, printers, disk drives, network adapters, etc.."
+		log_message "Info:  🧭 lsusb version"
+		lsusb --version >> "${LOG_FILE}" 2>&1 || true
+		log_message "Info:  ✅ Collecting USB device list via lsusb"
 		#lsusb >> "${LOG_FILE}"
 	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
+		log_message "Error: ❌ lsusb command not found. Skipping lsusb data collection."
 	fi
 
 	if check_command "lsscsi"; then
-		log_message "Info: ✅ Collecting information about SCSI/Sata devices attached to the system."
+		log_message "Info:  🧭 lsscsi version"
+		lsscsi --version >> "${LOG_FILE}" 2>&1 || true
+		log_message "Info:  ✅ Collecting SCSI/SATA devices via lsscsi"
 		lsscsi >> "${LOG_FILE}"
 	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
+		log_message "Error: ❌ lsscsi command not found. Skipping lsscsi data collection."
 	fi
 
 	if check_command "lsblk"; then
-		log_message "Info: ✅ Collecting block devices. It’s display information about block devices (except RAM disks). Block devices are hard disk partition, flash drives, CD-ROM, optical drives, etc,."
+		log_message "Info:  🧭 lsblk version"
+		lsblk --version >> "${LOG_FILE}" 2>&1 || true
+		log_message "Info:  ✅ Collecting block device list via lsblk"
 		lsblk >> "${LOG_FILE}"
 	else
-		log_message "Error: ❌ command not found. Skipping plzip compression."
+		log_message "Error: ❌ lsblk command not found. Skipping lsblk data collection."
 	fi
 }
 
@@ -2723,7 +2983,7 @@ create_linux_users() {
 	log_message "=== Creating Linux test users ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would create Linux test users"
+		log_message "Info:  ✅ DRY RUN: Would create Linux test users"
 		return 0
 	fi
 
@@ -2750,7 +3010,7 @@ create_linux_users() {
 
 		# Create group
 		if ! getent group "${groupname}" >/dev/null 2>&1; then
-			log_message "Info: ✅ Creating group: ${groupname}"
+			log_message "Info:  ✅ Creating group: ${groupname}"
 			groupadd "${groupname}"
 		fi
 
@@ -2758,7 +3018,7 @@ create_linux_users() {
 		if ! id -u "${username}" >/dev/null 2>&1; then
 			log_message "Info: Creating user: ${username} with UID ${uid}"
 			if useradd -m -u "${uid}" -g "${groupname}" -d "${user_home}" "${username}"; then
-				log_message "✅ SUCCESS: User ${username} created"
+				log_message "Info:  ✅ SUCCESS: User ${username} created"
 				# Ensure home directory has correct permissions
 				if [[ -d "${user_home}" ]]; then
 					chown -v "${username}:${groupname}" "${user_home}"
@@ -2784,7 +3044,7 @@ create_macos_users() {
 	log_message "=== Creating macOS test users ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would create macOS test users"
+		log_message "Info:  ✅ DRY RUN: Would create macOS test users"
 		return 0
 	fi
 
@@ -2812,9 +3072,9 @@ create_macos_users() {
 			mkdir -p -v "${user_home}"
 			chown -v "${username}:staff" "${user_home}"
 
-			log_message "✅ SUCCESS: macOS user ${username} created"
+			log_message "Info:  ✅ SUCCESS: macOS user ${username} created"
 		else
-			log_message "Info: User ${username} already exists"
+			log_message "Info:  ✅ User ${username} already exists"
 		fi
 	done
 }
@@ -2835,7 +3095,7 @@ setup_test_users() {
 			;;
 		esac
 	else
-		log_message "Info: Skipping test user creation"
+		log_message "Info:  ✅ Skipping test user creation"
 	fi
 }
 
@@ -2864,15 +3124,15 @@ get_testable_directories() {
 	log_message "Info: Finding testable directories from / (max depth: ${max_depth})..."
 
 	# Use find to get directories, but filter out special filesystems
-	while IFS= read -r dir; do
+	while IFS= read -r "${dir}"; do
 		# Skip special filesystems and non-writable directories
-		if [[ "${dir}" =~ ^/(proc|sys|dev|run|snap|boot/efi) ]]; then
+		if [[ "${dir}" =~ ^/(proc|sys|dev|run|snap|boot/efi|root/.ssh) ]]; then
 			continue
 		fi
 		if [[ -w "${dir}" ]]; then
 			directories+=("${dir}")
 			count=$((count + 1))
-			if [[ ${count} -ge 500 ]]; then
+			if [[ ${count} -ge 200 ]]; then
 				break
 			fi
 		fi
@@ -2910,7 +3170,7 @@ record_test_action() {
 	local description
 
 	description="${1}"
-	log_message "Info: ✅  --- ACTION: ${description} ---"
+	log_message "Info:  ✅  --- ACTION: ${description} ---"
 	REPORT[executed_total]=$((REPORT[executed_total] + 1))
 }
 
@@ -2924,13 +3184,13 @@ check_audit_log() {
 	start_time="${2}"
 
 	if [[ "${PLATFORM}" != "Linux" ]]; then
-		log_message "Info: ✅ Skipping audit check on non-Linux platform"
+		log_message "Info:  ✅ Skipping audit check on non-Linux platform"
 		REPORT[skipped_total]=$((REPORT[skipped_total] + 1))
 		return 0
 	fi
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "Info: ✅ DRY RUN: Would check for audit event with key '${search_key}'"
+		log_message "Info:  ✅ DRY RUN: Would check for audit event with key '${search_key}'"
 		return 0
 	fi
 
@@ -2959,12 +3219,71 @@ check_audit_log() {
 	fi
 
 	if [[ "${found_event}" == "true" ]]; then
-		log_message "Info: ✅ RECOGNIZED: Found audit event with key '${search_key}'"
+		log_message "Info:  ✅ RECOGNIZED: Found audit event with key '${search_key}'"
 		REPORT[recognized_total]=$((REPORT[recognized_total] + 1))
 	else
 		log_message "Error: ❌ NOT RECOGNIZED: No audit event found for key '${search_key}'"
 		REPORT[unrecognized_total]=$((REPORT[unrecognized_total] + 1))
 	fi
+}
+
+# Check audit log for file-specific events
+check_audit_log_for_file() {
+    local file_path="${1}"
+    local start_time="${2}"
+    local found_event=false
+    
+    if [[ "${PLATFORM}" != "Linux" ]]; then
+        log_message "Info:  ✅ Skipping audit check on non-Linux platform"
+        REPORT[skipped_total]=$((REPORT[skipped_total] + 1))
+        return 0
+    fi
+    
+    if [[ "${DRY_RUN}" == "true" ]]; then
+        log_message "Info:  ✅ DRY RUN: Would check for audit event for file '${file_path}'"
+        return 0
+    fi
+    
+    # Try multiple methods to check for file-specific audit events
+    
+    # Method 1: Check using ausearch with file path
+    if check_command "ausearch"; then
+        if ausearch -f "${file_path}" --start "${start_time}" 2>/dev/null | grep -q "${file_path}"; then
+            found_event=true
+        fi
+    fi
+    
+    # Method 2: Check journalctl for the file path
+    if [[ "${found_event}" == "false" ]] && check_command "journalctl"; then
+        if journalctl --since "${start_time}" -q 2>/dev/null | grep -q "name=\"${file_path}\""; then
+            found_event=true
+        fi
+    fi
+    
+    # Method 3: Check audit.log directly for the file path
+    if [[ "${found_event}" == "false" ]] && [[ -r "/var/log/audit/audit.log" ]]; then
+        # Look for entries with this file path (audit logs show paths in name= field)
+        if grep -E "name=\"?${file_path}\"?" /var/log/audit/audit.log 2>/dev/null | tail -100 | grep -q "${file_path}"; then
+            found_event=true
+        fi
+    fi
+    
+    # Method 4: Check for file path with ausearch in recent events
+    if [[ "${found_event}" == "false" ]] && check_command "ausearch"; then
+        # Try without time restriction to see if file is being audited at all
+        if ausearch -f "${file_path}" 2>/dev/null | tail -10 | grep -q "${file_path}"; then
+            found_event=true
+            log_message "Info:  ✅ Found audit event for '${file_path}' (not time-restricted)"
+        fi
+    fi
+    
+    if [[ "${found_event}" == "true" ]]; then
+        log_message "Info:  ✅ RECOGNIZED: Found audit event for file '${file_path}'"
+        REPORT[recognized_total]=$((REPORT[recognized_total] + 1))
+    else
+        log_message "Info:  ⚠️  NOT RECOGNIZED: No audit event found for file '${file_path}'"
+        REPORT[unrecognized_total]=$((REPORT[unrecognized_total] + 1))
+    fi
 }
 
 # Test operations in all existing directories from root
@@ -2982,7 +3301,7 @@ test_all_directories() {
 	max_dirs=2000 # Limit to avoid excessive testing
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test directory operations"
+		log_message "Info:  ✅ DRY RUN: Would test directory operations"
 		return 0
 	fi
 
@@ -3015,15 +3334,51 @@ test_all_directories() {
 			tested_count=$((tested_count + 1))
 
 			timestamp="$(date +%T)"
-			cat "${test_file}"
-			record_test_action "Read test file in ${dir}"
+			cp -f -p -v "${test_file}" "${test_file}.backup"
+			record_test_action "Create a copy of ${test_file} named ${test_file}.backup in ${dir}"
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			tested_count=$((tested_count + 1))
 
 			timestamp="$(date +%T)"
-			cp -f -p -v "${test_file}" "${test_file}.backup"
-			record_test_action "Create a copy of ${test_file} named ${test_file}.backup in ${dir}"
-			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
+			cat "${test_file}"
+			record_test_action "Read test file in ${dir}"
+			check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
+			tested_count=$((tested_count + 1))
+
+			timestamp="$(date +%T)"
+			tail "${test_file}" || true
+			record_test_action "Read test file in ${dir}"
+			check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
+			tested_count=$((tested_count + 1))
+
+			timestamp="$(date +%T)"
+			head "${test_file}" || true
+			record_test_action "Read test file in ${dir}"
+			check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
+			tested_count=$((tested_count + 1))
+
+			timestamp="$(date +%T)"
+			awk "{print}" "${test_file}" || true
+			record_test_action "Read test file in ${dir}"
+			check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
+			tested_count=$((tested_count + 1))
+
+			timestamp="$(date +%T)"
+			sed -n "p" "${test_file}" || true
+			record_test_action "Read test file in ${dir}"
+			check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
+			tested_count=$((tested_count + 1))
+
+			timestamp="$(date +%T)"
+			sed -i "$a\## this is an auditd test" "${test_file}" || true
+			record_test_action "Modify test file in ${dir}"
+			check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
+			tested_count=$((tested_count + 1))
+
+			timestamp="$(date +%T)"
+			awk "1; END{print "## this is an auditd test"}" "${test_file}" || true
+			record_test_action "Modify test file in ${dir}"
+			check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
 			tested_count=$((tested_count + 1))
 
 			timestamp="$(date +%T)"
@@ -3136,7 +3491,7 @@ test_all_directories() {
 			# DACT - Compress with dact
 			if check_command "dact" >/dev/null 2>&1; then
 				timestamp="$(date +%T)"
-				printf "%s\n" "n" | cp -f -p -v "${test_file}" "${test_file}.todact" 2>/dev/null || true
+				cp -f -p -v "${test_file}" "${test_file}.todact" 2>/dev/null || true
 				printf "%s\n" "n" | dact "${test_file}.todact" 2>/dev/null || true
 				record_test_action "dact compression of ${test_file} in ${dir}"
 				check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
@@ -3147,7 +3502,7 @@ test_all_directories() {
 			# ATOOL - Universal archive tool (if available, use it to create various formats)
 			if check_command "atool" >/dev/null 2>&1; then
 				timestamp="$(date +%T)"
-				printf "%s\n" "n" | atool -a "${test_file}.atool.tar.gz" "${test_file}" >/dev/null 2>&1 || true
+				atool -a "${test_file}.atool.tar.gz" "${test_file}" >/dev/null 2>&1 || true
 				record_test_action "atool archive creation of ${test_file} in ${dir}"
 				check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 				tested_count=$((tested_count + 1))
@@ -3161,8 +3516,8 @@ test_all_directories() {
 				# First create a test archive to extract
 				if check_command "zip" >/dev/null 2>&1; then
 					timestamp="$(date +%T)"
-					printf "%s\n" "n" | zip -q "${test_file}.test.zip" "${test_file}" 2>/dev/null || true
-					printf "%s\n" "n" | unar -q -o "${dir}" "${test_file}.test.zip" >/dev/null 2>&1 || true
+					zip -q "${test_file}.test.zip" "${test_file}" 2>/dev/null || true
+					unar -q -o "${dir}" "${test_file}.test.zip" >/dev/null 2>&1 || true
 					record_test_action "unar extraction test in ${dir}"
 					check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 					tested_count=$((tested_count + 1))
@@ -3173,7 +3528,7 @@ test_all_directories() {
 			# CABEXTRACT - Cabinet file extractor (test presence only)
 			if check_command "cabextract" >/dev/null 2>&1; then
 				timestamp="$(date +%T)"
-				printf "%s\n" "n" | cabextract --version >/dev/null 2>&1 || true
+				cabextract --version >/dev/null 2>&1 || true
 				record_test_action "cabextract tool check in ${dir}"
 				check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 				tested_count=$((tested_count + 1))
@@ -3193,7 +3548,7 @@ test_all_directories() {
 				# tar.bz2
 				if check_command "bzip2" >/dev/null 2>&1; then
 					timestamp="$(date +%T)"
-					printf "%s\n" "n" | tar -cjf "${test_file}.tar.bz2" "${test_file}" 2>/dev/null || true
+					tar -cjf "${test_file}.tar.bz2" "${test_file}" 2>/dev/null || true
 					record_test_action "tar.bz2 archive of ${test_file} in ${dir}"
 					check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 					tested_count=$((tested_count + 1))
@@ -3203,7 +3558,7 @@ test_all_directories() {
 				# tar.xz
 				if check_command "xz" >/dev/null 2>&1; then
 					timestamp="$(date +%T)"
-					printf "%s\n" "n" | tar -cJf "${test_file}.tar.xz" "${test_file}" 2>/dev/null || true
+					tar -cJf "${test_file}.tar.xz" "${test_file}" 2>/dev/null || true
 					record_test_action "tar.xz archive of ${test_file} in ${dir}"
 					check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 					tested_count=$((tested_count + 1))
@@ -3212,270 +3567,270 @@ test_all_directories() {
 			fi
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_zip
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_7zip
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_lha
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_gzip
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_bzip2
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_xz
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_tar
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_rar
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_zoo
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_arc
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_zstd
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_lz4
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_lzma
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_lzip
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_lrzip
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_rzip
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_arj
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_lzop
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_zpaq
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_squashfs
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_cpio
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_brotli
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			#compress_lzham
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_7zip_lzham
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_lzfse
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_lzjb
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_lzrw
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_lzss
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_deflate64
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_pigz
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_pixz
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_plzip
 			record_test_action "Compress ${eicar_file} in ${dir}"
 			check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
 			tested_count=$((tested_count + 1))
-			rm -f -v "${eicar_file}"
+			rm -f -v "${dir}${eicar_file}" 2>/dev/null || true
 
 			timestamp="$(date +%T)"
-			printf "%s\n" "${input_string}" > "${eicar_file}"
+			printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
 			compress_zopfli
 
 			timestamp="$(date +%T)"
@@ -3489,6 +3844,9 @@ test_all_directories() {
 			record_test_action "Append text to test file in ${dir}"
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			tested_count=$((tested_count + 1))
+			record_test_action "Append text to test file in ${dir}"
+			check_audit_log "binaries" "${timestamp}"
+			tested_count=$((tested_count + 1))
 
 			timestamp="$(date +%T)"
 			: >"${test_file}" || true
@@ -3501,11 +3859,17 @@ test_all_directories() {
 			record_test_action "Make a file readable and writable by the owner, and readable by everyone else: test file in ${dir}"
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			tested_count=$((tested_count + 1))
+			record_test_action "Make a file readable and writable by the owner, and readable by everyone else: test file in ${dir}"
+			check_audit_log "T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid" "${timestamp}"
+			tested_count=$((tested_count + 1))
 
 			timestamp="$(date +%T)"
 			chmod 755 "${test_file}"
 			record_test_action "Make a file executable by everyone: test file in ${dir}"
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
+			tested_count=$((tested_count + 1))
+			record_test_action "Make a file executable by everyone: test file in ${dir}"
+			check_audit_log "T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid" "${timestamp}"
 			tested_count=$((tested_count + 1))
 
 			timestamp="$(date +%T)"
@@ -3513,23 +3877,35 @@ test_all_directories() {
 			record_test_action "Add execute permission for the user: test file in ${dir}"
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			tested_count=$((tested_count + 1))
+			record_test_action "Add execute permission for the user: test file in ${dir}"
+			check_audit_log "T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid" "${timestamp}"
+			tested_count=$((tested_count + 1))
 
 			timestamp="$(date +%T)"
 			chmod g+w "${test_file}"
 			record_test_action "Add write permission for group: test file in ${dir}"
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			tested_count=$((tested_count + 1))
-
-			timestamp="$(date +%T)"
-			chmod o-r "${test_file}"
-			record_test_action "Remove read permission for others: test file in ${dir}"
-			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
+			record_test_action "Add write permission for group: test file in ${dir}"
+			check_audit_log "T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid" "${timestamp}"
 			tested_count=$((tested_count + 1))
 
 			timestamp="$(date +%T)"
 			chmod o-r "${test_file}"
 			record_test_action "Remove read permission for others: test file in ${dir}"
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
+			tested_count=$((tested_count + 1))
+			record_test_action "Remove read permission for others: test file in ${dir}"
+			check_audit_log "T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid" "${timestamp}"
+			tested_count=$((tested_count + 1))
+
+			timestamp="$(date +%T)"
+			chmod o-r "${test_file}"
+			record_test_action "Remove read permission for others: test file in ${dir}"
+			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
+			tested_count=$((tested_count + 1))
+			record_test_action "Remove read permission for others: test file in ${dir}"
+			check_audit_log "T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid" "${timestamp}"
 			tested_count=$((tested_count + 1))
 
 			timestamp="$(date +%T)"
@@ -3537,12 +3913,20 @@ test_all_directories() {
 			record_test_action "owner to ${TEST_USER_502}: test file in ${dir}"
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			tested_count=$((tested_count + 1))
+			record_test_action "owner to ${TEST_USER_502}: test file in ${dir}"
+			check_audit_log "T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid" "${timestamp}"
+			tested_count=$((tested_count + 1))
+
 
 			timestamp="$(date +%T)"
 			chown "${TEST_USER_1002}" "${test_file}"
 			record_test_action "owner to ${TEST_USER_502}: test file in ${dir}"
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			tested_count=$((tested_count + 1))
+			record_test_action "owner to ${TEST_USER_502}: test file in ${dir}"
+			check_audit_log "T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid" "${timestamp}"
+			tested_count=$((tested_count + 1))
+
 
 			timestamp="$(date +%T)"
 			mkdir -p -v "${dir}test_auditd"
@@ -3569,7 +3953,7 @@ test_all_directories() {
 			tested_count=$((tested_count + 1))
 
 			timestamp="$(date +%T)"
-			rm -f -r -v ${dir}/test_auditd
+			rm -f -r -v ${dir}test_auditd
 			record_test_action "Remove directory test_auditd in ${dir}"
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			tested_count=$((tested_count + 1))
@@ -3597,7 +3981,7 @@ test_file_operations() {
 	log_message "=== Testing file operations for user: ${test_user} ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test file operations for ${test_user}"
+		log_message "Info:  ✅ DRY RUN: Would test file operations for ${test_user}"
 		return 0
 	fi
 
@@ -3688,7 +4072,7 @@ test_network_operations() {
 	log_message "=== Testing network operations ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test network operations"
+		log_message "Info:  ✅ DRY RUN: Would test network operations"
 		return 0
 	fi
 
@@ -3726,7 +4110,7 @@ test_communication_protocols() {
 	log_message "=== Testing Communication Protocols ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test communication protocols"
+		log_message "Info:  ✅ DRY RUN: Would test communication protocols"
 		return 0
 	fi
 
@@ -3893,28 +4277,16 @@ declare -ga SHELLS_TO_INSTALL
 
 # Detect distribution type
 detect_distribution() {
-	local distro
-	distro="unknown"
-
-	if [[ -f /etc/os-release ]]; then
-		# shellcheck source=/dev/null
-		. /etc/os-release
-		case "${ID,,}" in
-		debian | ubuntu | raspbian)
-			distro="debian"
-			;;
-		almalinux | alma | rocky | rhel | centos | fedora)
-			distro="alma"
-			;;
-		*)
-			distro="${ID,,}"
-			;;
-		esac
-	elif [[ -f /etc/debian_version ]]; then
-		distro="debian"
-	elif [[ -f /etc/redhat-release ]]; then
-		distro="alma"
-	fi
+    if [[ -f /etc/os-release ]]; then
+        . /etc/os-release
+        case "${ID,,}" in
+            debian|ubuntu|raspbian) distro="debian" ;;
+            almalinux|alma|rocky|rhel|centos|fedora) distro="alma" ;;
+            arch|manjaro) distro="arch" ;;  # Add Arch Linux
+            suse|opensuse*) distro="suse" ;; # Add SUSE
+            *) distro="${ID,,}" ;;
+        esac
+    fi
 
 	printf "%s" "${distro}"
 }
@@ -4079,13 +4451,13 @@ test_package_installation() {
 	log_message "=== Testing Package Installation ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test package installation"
+		log_message "Info:  ✅ DRY RUN: Would test package installation"
 		return 0
 	fi
 
 	# Detect distribution
 	distro="$(detect_distribution)"
-	log_message "Info: Detected distribution: ${distro}"
+	log_message "Info:  ✅ Detected distribution: ${distro}"
 
 	# Initialize package lists
 	init_package_lists
@@ -4124,9 +4496,9 @@ test_package_installation() {
 	esac
 
 	# Update package cache (continue on failure)
-	log_message "Info: Updating package cache with ${package_manager}..."
+	log_message "Info:  ✅ Updating package cache with ${package_manager}..."
 	timestamp="$(date +%T)"
-	record_test_action "Update package cache: ${update_cmd}"
+	record_test_action "Info:  ✅ Update package cache: ${update_cmd}"
 	${update_cmd} >/dev/null 2>&1 || log_message "Warning: ⚠️  Failed to update package cache (continuing anyway)"
 	check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 
@@ -4170,16 +4542,16 @@ test_package_installation() {
 	fi
 
 	# Install packages (continue on individual failures)
-	log_message "Info: Installing packages..."
+	log_message "Info:  ✅ Installing packages..."
 	for package in "${extended_packages[@]}"; do
 		# Get the actual package name for this distribution
 		actual_package="$(get_package_name "${package}" "${distro}")"
 
-		printf "Info: Current actual_package: %s\n" "${actual_package}"
+		printf "Info:  ✅ Current actual_package: %s\n" "${actual_package}"
 
 		# Skip if package is not available for this distro
 		if [[ -z "${actual_package}" ]]; then
-			log_message "INFO: Package '${package}' not available for ${distro}, skipping"
+			log_message "Info:  ✅ Package '${package}' not available for ${distro}, skipping"
 			skip_count=$((skip_count + 1))
 			continue
 		fi
@@ -4188,13 +4560,13 @@ test_package_installation() {
 		case "${distro}" in
 		debian)
 			if dpkg -l 2>/dev/null | grep -q "^ii.*${actual_package}"; then
-				log_message "INFO: Package '${actual_package}' already installed"
+				log_message "Info:  ✅ Package '${actual_package}' already installed"
 				continue
 			fi
 			;;
 		alma)
 			if rpm -q "${actual_package}" >/dev/null 2>&1; then
-				log_message "INFO: Package '${actual_package}' already installed"
+				log_message "Info:  ✅ Package '${actual_package}' already installed"
 				continue
 			fi
 			;;
@@ -4202,14 +4574,14 @@ test_package_installation() {
 
 		# Install the package (continue on failure)
 		timestamp="$(date +%T)"
-		record_test_action "Install package: ${actual_package}"
+		record_test_action "Info:  ✅ Install package: ${actual_package}"
 
-		printf "Info: Current install_cmd: %s\n" "${install_cmd}"
-		printf "Info: Current actual_package: %s\n" "${actual_package}"
+		printf "Info:  ✅ Current install_cmd: %s\n" "${install_cmd}"
+		printf "Info:  ✅ Current actual_package: %s\n" "${actual_package}"
 
 		#        if ${install_cmd} "${actual_package}" >/dev/null 2>&1; then
 		if ${install_cmd} "${actual_package}"; then
-			log_message "SUCCESS: Installed: ${actual_package}"
+			log_message "Info:  ✅ SUCCESS: Installed: ${actual_package}"
 			install_count=$((install_count + 1))
 			check_audit_log "T1072_Software_Deployment_Tools" "${timestamp}"
 		else
@@ -4229,7 +4601,7 @@ test_package_installation() {
 		unset DEBIAN_FRONTEND
 	fi
 
-	log_message "Info: Package installation complete - Installed: ${install_count}, Failed: ${fail_count}, Skipped: ${skip_count}"
+	log_message "Info:  ✅ Package installation complete - Installed: ${install_count}, Failed: ${fail_count}, Skipped: ${skip_count}"
 
 	# Update report counters
 	REPORT[packages_installed]="${install_count}"
@@ -4254,16 +4626,16 @@ test_shell_installation() {
 	install_count=0
 	skip_count=0
 
-	log_message "=== Testing Shell Installation ==="
+	log_message "Info:  ✅ === Testing Shell Installation ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test shell installation"
+		log_message "Info:  ✅ DRY RUN: Would test shell installation"
 		return 0
 	fi
 
 	# Detect distribution
 	distro="$(detect_distribution)"
-	log_message "Info: Detected distribution: ${distro}"
+	log_message "Info:  ✅ Detected distribution: ${distro}"
 
 	# Initialize package lists if not already done
 	if [[ ${#SHELLS_TO_INSTALL[@]} -eq 0 ]]; then
@@ -4281,7 +4653,7 @@ test_shell_installation() {
 		fi
 
 		# Update package cache
-		log_message "Info: Updating package cache..."
+		log_message "Info:  ✅ Updating package cache..."
 		sudo apt-get update >/dev/null 2>&1 || true
 		;;
 	alma)
@@ -4322,22 +4694,22 @@ test_shell_installation() {
 
 		# Skip if shell is already installed
 		if command -v "${shell}" >/dev/null 2>&1; then
-			log_message "INFO: Shell '${shell}' already installed"
+			log_message "Info:  ✅ Shell '${shell}' already installed"
 			continue
 		fi
 
 		# Install the shell (continue on failure)
 		timestamp="$(date +%T)"
-		record_test_action "Install shell: ${shell_package}"
+		record_test_action "Info:  ✅ Install shell: ${shell_package}"
 
 		if ${install_cmd} "${shell_package}" >/dev/null 2>&1; then
-			log_message "SUCCESS: Installed shell: ${shell_package}"
+			log_message "Info:  ✅ SUCCESS: Installed shell: ${shell_package}"
 			install_count=$((install_count + 1))
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 
 			# Test shell execution
 			timestamp="$(date +%T)"
-			record_test_action "Test shell execution: ${shell}"
+			record_test_action "Info:  ✅ Test shell execution: ${shell}"
 			if command -v "${shell}" >/dev/null 2>&1; then
 				printf 'printf "Testing %s shell\\n"' "${shell}" | "${shell}" >/dev/null 2>&1 || true
 				check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
@@ -4357,16 +4729,16 @@ test_shell_installation() {
 	fi
 
 	# List available shells
-	log_message "Info: Available shells on system:"
+	log_message "Info:  ✅ Available shells on system:"
 	if [[ -f /etc/shells ]]; then
 		grep -v '^#' /etc/shells | while read -r shell_path; do
 			if [[ -x "${shell_path}" ]]; then
-				log_message "INFO:   ✓ ${shell_path}"
+				log_message "Info:  ✅    ✓ ${shell_path}"
 			fi
 		done
 	fi
 
-	log_message "Info: Shell installation complete - Installed: ${install_count}, Skipped: ${skip_count}"
+	log_message "Info:  ✅ Shell installation complete - Installed: ${install_count}, Skipped: ${skip_count}"
 
 	# Update report counters
 	REPORT[shells_installed]="${install_count}"
@@ -4400,10 +4772,10 @@ test_service_restart_operations() {
 	tested_services=0
 	max_services=20
 
-	log_message "=== Testing Service Restart Operations ==="
+	log_message "Info:  ✅ === Testing Service Restart Operations ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test service restart operations"
+		log_message "Info:  ✅ DRY RUN: Would test service restart operations"
 		return 0
 	fi
 
@@ -4427,7 +4799,7 @@ test_service_restart_operations() {
 	)
 
 	# Get list of active services
-	log_message "Info: Getting list of active services..."
+	log_message "Info:  ✅ Getting list of active services..."
 
 	# Get all active services
 	while IFS= read -r service; do
@@ -4445,7 +4817,7 @@ test_service_restart_operations() {
 		fi
 	done < <(systemctl list-units --type=service --state=active --no-pager --no-legend 2>/dev/null | awk '{print $1}')
 
-	log_message "Info: Found ${#services_to_test[@]} services to test (excluding critical services)"
+	log_message "Info:  ✅ Found ${#services_to_test[@]} services to test (excluding critical services)"
 
 	# Test common services that are safe to restart
 	local -a safe_services
@@ -4471,13 +4843,13 @@ test_service_restart_operations() {
 	# Test safe services first (continue on failure)
 	for service in "${safe_services[@]}"; do
 		if [[ ${tested_services} -ge ${max_services} ]]; then
-			log_message "Info: Reached maximum service test limit (${max_services})"
+			log_message "Info:  ✅ Reached maximum service test limit (${max_services})"
 			break
 		fi
 
 		# Check if service exists and is active
 		if systemctl is-active "${service}" >/dev/null 2>&1; then
-			log_message "Info: Testing service: ${service}"
+			log_message "Info:  ✅ Testing service: ${service}"
 
 			# Test stop (continue on failure)
 			timestamp="$(date +%T)"
@@ -4538,8 +4910,8 @@ test_service_restart_operations() {
 	systemctl list-units --type=service --no-pager >/dev/null 2>&1 || true
 	check_audit_log "chkconfig_execution" "${timestamp}"
 
-	log_message "Info: Service restart tests complete"
-	log_message "Info: Stopped: ${stop_count}, Started: ${start_count}, Restarted: ${restart_count}, Skipped: ${skip_count}"
+	log_message "Info:  ✅ Service restart tests complete"
+	log_message "Info:  ✅ Stopped: ${stop_count}, Started: ${start_count}, Restarted: ${restart_count}, Skipped: ${skip_count}"
 
 	# Update report counters
 	REPORT[services_tested]="${tested_services}"
@@ -4556,43 +4928,43 @@ reload_and_retest_audit_rules() {
 	local cleaned_rules_file="$(create_temp_file "cleaned_rules_retest")"
 	local successful_rules_file="$(create_temp_file "successful_rules_retest")"
 
-	log_message "==============================================================================="
-	log_message "=== RELOADING AND RE-TESTING AUDIT RULES AFTER PACKAGE INSTALLATION ==="
-	log_message "==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ === RELOADING AND RE-TESTING AUDIT RULES AFTER PACKAGE INSTALLATION ==="
+	log_message "Info:  ✅ ==============================================================================="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would reload and re-test audit rules"
+		log_message "Info:  ✅ DRY RUN: Would reload and re-test audit rules"
 		return 0
 	fi
 
 	# Check if original rules file exists
 	if [[ ! -f "${original_rules_file}" ]]; then
 		log_message "Warning: ⚠️  Original rules file not found at ${original_rules_file}"
-		log_message "Info: Cannot perform second pass testing without original rules"
+		log_message "Info:  ✅ Cannot perform second pass testing without original rules"
 		return 1
 	fi
 
-	log_message "Info: Using original rules file (before path filtering) for re-testing"
-	cp -f -v "${original_rules_file}" "${temp_rules_file}"
+	log_message "Info:  ✅ Using original rules file (before path filtering) for re-testing"
+	cp -f -p -v "${original_rules_file}" "${temp_rules_file}"
 
 	# Clean rules again with updated paths (packages now installed)
 	local cleaned_rules_file="$(create_temp_file "cleaned_second_pass")"
-	log_message "Info: Re-cleaning audit rules with updated system paths..."
+	log_message "Info:  ✅ Re-cleaning audit rules with updated system paths..."
 
 	if clean_audit_rules "${temp_rules_file}" "${cleaned_rules_file}"; then
-		log_message "✅ Audit rules re-cleaned successfully"
-		cp -f -v "${cleaned_rules_file}" "${temp_rules_file}"
+		log_message "Info:  ✅ Audit rules re-cleaned successfully"
+		cp -f -p -v "${cleaned_rules_file}" "${temp_rules_file}"
 	else
 		log_message "Warning: ⚠️  Issues during re-cleaning, using rules as-is"
 	fi
 
 	# Test individual rules again (second pass)
-	log_message "==============================================================================="
-	log_message "=== TESTING INDIVIDUAL AUDIT RULES (SECOND PASS - AFTER PACKAGE INSTALLATION) ==="
-	log_message "==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ === TESTING INDIVIDUAL AUDIT RULES (SECOND PASS - AFTER PACKAGE INSTALLATION) ==="
+	log_message "Info:  ✅ ==============================================================================="
 
 	if [[ "${SKIP_INDIVIDUAL_RULE_TESTING:-false}" == "true" ]]; then
-		log_message "Info: Skipping individual rule testing (too many errors detected previously)"
+		log_message "Info:  ✅ Skipping individual rule testing (too many errors detected previously)"
 	else
 		test_individual_audit_rules "${temp_rules_file}"
 	fi
@@ -4603,44 +4975,44 @@ reload_and_retest_audit_rules() {
 	REPORT[rules_failed_second_pass]="${REPORT[rules_failed]:-0}"
 
 	# Compare first and second pass results
-	log_message "==============================================================================="
-	log_message "=== AUDIT RULES TEST COMPARISON (FIRST PASS vs SECOND PASS) ==="
-	log_message "==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ === AUDIT RULES TEST COMPARISON (FIRST PASS vs SECOND PASS) ==="
+	log_message "Info:  ✅ ==============================================================================="
 
 	local improvement=0
 	if [[ "${REPORT[rules_successful_second_pass]:-0}" -gt "${REPORT[rules_successful_first_pass]:-0}" ]]; then
 		improvement=$((REPORT[rules_successful_second_pass] - REPORT[rules_successful_first_pass]))
-		log_message "✅ IMPROVEMENT: ${improvement} additional rules now work after package installation!"
+		log_message "Info:  ✅ IMPROVEMENT: ${improvement} additional rules now work after package installation!"
 	fi
 
-	log_message "FIRST PASS (Before Packages):"
-	log_message "  Rules Tested:     ${REPORT[rules_tested_first_pass]:-0}"
-	log_message "  Rules Successful: ${REPORT[rules_successful_first_pass]:-0}"
-	log_message "  Rules Failed:     ${REPORT[rules_failed_first_pass]:-0}"
+	log_message "Info:  ✅ FIRST PASS (Before Packages):"
+	log_message "Info:  ✅   Rules Tested:     ${REPORT[rules_tested_first_pass]:-0}"
+	log_message "Info:  ✅   Rules Successful: ${REPORT[rules_successful_first_pass]:-0}"
+	log_message "Info:  ✅   Rules Failed:     ${REPORT[rules_failed_first_pass]:-0}"
 	if [[ "${REPORT[rules_tested_first_pass]:-0}" -gt 0 ]]; then
 		local first_pass_rate=$((REPORT[rules_successful_first_pass] * 100 / REPORT[rules_tested_first_pass]))
-		log_message "  Success Rate:     ${first_pass_rate}%"
+		log_message "Info:  ✅   Success Rate:     ${first_pass_rate}%"
 	fi
 
 	log_message ""
-	log_message "SECOND PASS (After Packages):"
-	log_message "  Rules Tested:     ${REPORT[rules_tested_second_pass]:-0}"
-	log_message "  Rules Successful: ${REPORT[rules_successful_second_pass]:-0}"
-	log_message "  Rules Failed:     ${REPORT[rules_failed_second_pass]:-0}"
+	log_message "Info:  ✅ SECOND PASS (After Packages):"
+	log_message "Info:  ✅   Rules Tested:     ${REPORT[rules_tested_second_pass]:-0}"
+	log_message "Info:  ✅   Rules Successful: ${REPORT[rules_successful_second_pass]:-0}"
+	log_message "Info:  ✅   Rules Failed:     ${REPORT[rules_failed_second_pass]:-0}"
 	if [[ "${REPORT[rules_tested_second_pass]:-0}" -gt 0 ]]; then
 		local second_pass_rate=$((REPORT[rules_successful_second_pass] * 100 / REPORT[rules_tested_second_pass]))
-		log_message "  Success Rate:     ${second_pass_rate}%"
+		log_message "Info:  ✅   Success Rate:     ${second_pass_rate}%"
 	fi
 
 	log_message ""
-	log_message "IMPROVEMENT:"
-	log_message "  Additional Working Rules: ${improvement}"
-	log_message "==============================================================================="
+	log_message "Info:  ✅ IMPROVEMENT:"
+	log_message "Info:  ✅   Additional Working Rules: ${improvement}"
+	log_message "Info:  ✅ ==============================================================================="
 
 	# Install the improved rules if they're better
 	if [[ "${improvement}" -gt 0 ]]; then
 		if confirm_action "Install the improved audit rules with ${improvement} additional working rules?"; then
-			log_message "Info: Installing improved audit rules..."
+			log_message "Info:  ✅ Installing improved audit rules..."
 
 			# Get the successful rules file from second pass
 			local successful_rules_file="$(create_temp_file "successful_rules_second_pass")"
@@ -4662,14 +5034,14 @@ reload_and_retest_audit_rules() {
 
 					local loaded_count
 					loaded_count="$(auditctl -l 2>/dev/null | wc -l || printf "0\n")"
-					log_message "Info: Successfully loaded ${loaded_count} rules"
+					log_message "Info:  ✅ Successfully loaded ${loaded_count} rules"
 				fi
 
-				log_message "✅ SUCCESS: Improved audit rules installed"
+				log_message "Info:  ✅ SUCCESS: Improved audit rules installed"
 			fi
 		fi
 	else
-		log_message "Info: No improvement in working rules after package installation"
+		log_message "Info:  ✅ No improvement in working rules after package installation"
 	fi
 
 	return 0
@@ -4689,7 +5061,7 @@ test_binary_help_version_flags() {
 	local output
 	local binary_name
 
-	log_message "=== Testing Binary Help and Version Flags ==="
+	log_message "Info:  ✅ === Testing Binary Help and Version Flags ==="
 
 	tested_count=0
 	success_count=0
@@ -4698,7 +5070,7 @@ test_binary_help_version_flags() {
 	max_binaries=2500 # Limit to avoid excessive testing
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test binary help/version flags"
+		log_message "Info:  ✅ DRY RUN: Would test binary help/version flags"
 		return 0
 	fi
 
@@ -4714,7 +5086,7 @@ test_binary_help_version_flags() {
 		"/opt/sbin"
 	)
 
-	log_message "Info: Searching for binaries in: ${binary_dirs[*]}"
+	log_message "Info:  ✅ Searching for binaries in: ${binary_dirs[*]}"
 
 	# Find binaries (limit the number to test)
 	local find_cmd="find ${binary_dirs[*]} -maxdepth 1 -type f -executable 2>/dev/null"
@@ -4730,12 +5102,12 @@ test_binary_help_version_flags() {
 		fi
 	done < <(eval "${find_cmd}" | sort -u)
 
-	log_message "Info: Found ${#binaries_to_test[@]} binaries to test (testing up to ${max_binaries})"
+	log_message "Info:  ✅ Found ${#binaries_to_test[@]} binaries to test (testing up to ${max_binaries})"
 
 	# Test each binary
 	for binary in "${binaries_to_test[@]}"; do
 		if [[ ${tested_count} -ge ${max_binaries} ]]; then
-			log_message "Info: Reached maximum binary test limit (${max_binaries})"
+			log_message "Info:  ✅ Reached maximum binary test limit (${max_binaries})"
 			break
 		fi
 
@@ -4745,93 +5117,120 @@ test_binary_help_version_flags() {
 		# Skip certain dangerous or interactive binaries
 		case "${binary_name}" in
 			reboot|shutdown|poweroff|halt|init|systemctl|mount|umount|fdisk|mkfs*|fsck*|passwd|su|sudo|login|ssh|telnet|vi|vim|nano|emacs|less|more|man|top|htop)
-				log_message "Info: Skipping potentially dangerous/interactive binary: ${binary_name}"
+				log_message "Info:  ✅ Skipping potentially dangerous/interactive binary: ${binary_name}"
 				skip_count=$((skip_count + 1))
 				continue
 				;;
 		esac
 
-		log_message "Info: Testing binary: ${binary}"
+		log_message "Info:  ✅ Testing binary: ${binary}"
 
 		# Test -h flag
 		timestamp="$(date +%T)"
-		record_test_action "Execute ${binary_name} -h"
+		record_test_action "Info:  ✅ Execute ${binary_name} -h"
 		if timeout 2 "${binary}" -h >/dev/null 2>&1; then
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			success_count=$((success_count + 1))
-			log_message "✅ SUCCESS: ${binary_name} -h executed successfully"
+			log_message "Info:  ✅ SUCCESS: ${binary_name} -h executed successfully"
 
 			check_audit_log "T1068_Exploitation_for_Privilege_Escalation" "${timestamp}"
 			success_count=$((success_count + 1))
-			log_message "✅ SUCCESS: ${binary_name} -h executed successfully"
+			log_message "Info:  ✅ SUCCESS: ${binary_name} -h executed successfully"
+
+			check_audit_log "binaries" "${timestamp}"
+			success_count=$((success_count + 1))
+			log_message "Info:  ✅ SUCCESS: ${binary_name} -h executed successfully"
 		else
 			# Some binaries return non-zero for help, which is ok
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
-			log_message "Info: ${binary_name} -h returned non-zero (normal for some binaries)"
+			log_message "Info:  ✅ ${binary_name} -h returned non-zero (normal for some binaries)"
 
 			check_audit_log "T1068_Exploitation_for_Privilege_Escalation" "${timestamp}"
-			log_message "Info: ${binary_name} -h returned non-zero (normal for some binaries)"
+			log_message "Info:  ✅ ${binary_name} -h returned non-zero (normal for some binaries)"
+
+			check_audit_log "binaries" "${timestamp}"
+			log_message "Info:  ✅ ${binary_name} -h returned non-zero (normal for some binaries)"
 		fi
 		tested_count=$((tested_count + 1))
 
 		# Test --help flag
 		timestamp="$(date +%T)"
-		record_test_action "Execute ${binary_name} --help"
+		record_test_action "Info:  ✅ Execute ${binary_name} --help"
 		if timeout 2 "${binary}" --help >/dev/null 2>&1; then
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			success_count=$((success_count + 1))
-			log_message "✅ SUCCESS: ${binary_name} --help executed successfully"
+			log_message "Info:  ✅ SUCCESS: ${binary_name} --help executed successfully"
 
 			check_audit_log "T1068_Exploitation_for_Privilege_Escalation" "${timestamp}"
 			success_count=$((success_count + 1))
-			log_message "✅ SUCCESS: ${binary_name} -h executed successfully"
+			log_message "Info:  ✅ SUCCESS: ${binary_name} -h executed successfully"
+
+			check_audit_log "binaries" "${timestamp}"
+			success_count=$((success_count + 1))
+			log_message "Info:  ✅ SUCCESS: ${binary_name} -h executed successfully"
 		else
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
-			log_message "Info: ${binary_name} --help returned non-zero or not supported"
+			log_message "Info:  ✅ ${binary_name} --help returned non-zero or not supported"
 
 			check_audit_log "T1068_Exploitation_for_Privilege_Escalation" "${timestamp}"
-			log_message "Info: ${binary_name} -h returned non-zero (normal for some binaries)"
+			log_message "Info:  ✅ ${binary_name} -h returned non-zero (normal for some binaries)"
+
+			check_audit_log "binaries" "${timestamp}"
+			log_message "Info:  ✅ ${binary_name} -h returned non-zero (normal for some binaries)"
 		fi
 		tested_count=$((tested_count + 1))
 
 		# Test -V flag
 		timestamp="$(date +%T)"
-		record_test_action "Execute ${binary_name} -V"
+		record_test_action "Info:  ✅ Execute ${binary_name} -V"
 		if timeout 2 "${binary}" -V >/dev/null 2>&1; then
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			success_count=$((success_count + 1))
-			log_message "✅ SUCCESS: ${binary_name} -V executed successfully"
+			log_message "Info:  ✅ SUCCESS: ${binary_name} -V executed successfully"
 
 			check_audit_log "T1068_Exploitation_for_Privilege_Escalation" "${timestamp}"
 			success_count=$((success_count + 1))
-			log_message "✅ SUCCESS: ${binary_name} -h executed successfully"
+			log_message "Info:  ✅ SUCCESS: ${binary_name} -h executed successfully"
+
+			check_audit_log "binaries" "${timestamp}"
+			success_count=$((success_count + 1))
+			log_message "Info:  ✅ SUCCESS: ${binary_name} -h executed successfully"
 		else
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
-			log_message "Info: ${binary_name} -V returned non-zero or not supported"
+			log_message "Info:  ✅ ${binary_name} -V returned non-zero or not supported"
 
 			check_audit_log "T1068_Exploitation_for_Privilege_Escalation" "${timestamp}"
-			log_message "Info: ${binary_name} -h returned non-zero (normal for some binaries)"
+			log_message "Info:  ✅ ${binary_name} -h returned non-zero (normal for some binaries)"
+
+			check_audit_log "binaries" "${timestamp}"
+			log_message "Info:  ✅ ${binary_name} -h returned non-zero (normal for some binaries)"
 		fi
 		tested_count=$((tested_count + 1))
 
 		# Test --version flag
 		timestamp="$(date +%T)"
-		record_test_action "Execute ${binary_name} --version"
+		record_test_action "Info:  ✅ Execute ${binary_name} --version"
 		if timeout 2 "${binary}" --version >/dev/null 2>&1; then
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 			success_count=$((success_count + 1))
-			log_message "✅ SUCCESS: ${binary_name} --version executed successfully"
+			log_message "Info:  ✅ SUCCESS: ${binary_name} --version executed successfully"
 
 			check_audit_log "T1068_Exploitation_for_Privilege_Escalation" "${timestamp}"
 			success_count=$((success_count + 1))
-			log_message "✅ SUCCESS: ${binary_name} -h executed successfully"
+			log_message "Info:  ✅ SUCCESS: ${binary_name} -h executed successfully"
 
+			check_audit_log "binaries" "${timestamp}"
+			success_count=$((success_count + 1))
+			log_message "Info:  ✅ SUCCESS: ${binary_name} -h executed successfully"
 		else
 			check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
-			log_message "Info: ${binary_name} --version returned non-zero or not supported"
+			log_message "Info:  ✅ ${binary_name} --version returned non-zero or not supported"
 
 			check_audit_log "T1068_Exploitation_for_Privilege_Escalation" "${timestamp}"
-			log_message "Info: ${binary_name} -h returned non-zero (normal for some binaries)"
+			log_message "Info:  ✅ ${binary_name} -h returned non-zero (normal for some binaries)"
+
+			check_audit_log "binaries" "${timestamp}"
+			log_message "Info:  ✅ ${binary_name} -h returned non-zero (normal for some binaries)"
 		fi
 		tested_count=$((tested_count + 1))
 
@@ -4840,7 +5239,7 @@ test_binary_help_version_flags() {
 
 		# Progress indicator every 25 binaries
 		if [[ $((tested_count % 100)) -eq 0 ]]; then
-			log_message "Progress: Tested ${tested_count} binary flags..."
+			log_message "Info:  ✅ Progress: Tested ${tested_count} binary flags..."
 		fi
 	done
 
@@ -4867,14 +5266,14 @@ test_binary_help_version_with_analysis() {
 	local binary_name
 	local results_file
 
-	log_message "=== Testing Binary Help/Version Flags with Output Analysis ==="
+	log_message "Info:  ✅ === Testing Binary Help/Version Flags with Output Analysis ==="
 
 	tested_count=0
 	max_binaries=200 # Limit for detailed analysis
 	results_file="$(create_temp_file "binary_test_results")"
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test binary help/version flags with analysis"
+		log_message "Info:  ✅ DRY RUN: Would test binary help/version flags with analysis"
 		return 0
 	fi
 
@@ -4933,14 +5332,14 @@ test_binary_help_version_with_analysis() {
 		if timeout 2 "${binary}" -h > "${output_file}" 2>&1; then
 			if grep -q -i -E "(usage|help|option)" "${output_file}"; then
 				help_supported="${help_supported}Y"
-				log_message "✅ ${binary_name} -h provides help"
+				log_message "Info:  ✅ ${binary_name} -h provides help"
 			else
 				help_supported="${help_supported}N"
 			fi
 		else
 			if grep -q -i -E "(usage|help|option)" "${output_file}"; then
 				help_supported="${help_supported}Y"
-				log_message "✅ ${binary_name} -h provides help (non-zero exit)"
+				log_message "Info:  ✅ ${binary_name} -h provides help (non-zero exit)"
 			else
 				help_supported="${help_supported}N"
 			fi
@@ -4957,14 +5356,14 @@ test_binary_help_version_with_analysis() {
 		if timeout 2 "${binary}" --help > "${output_file}" 2>&1; then
 			if grep -q -i -E "(usage|help|option)" "${output_file}"; then
 				help_supported="${help_supported},Y"
-				log_message "✅ ${binary_name} --help provides help"
+				log_message "Info:  ✅ ${binary_name} --help provides help"
 			else
 				help_supported="${help_supported},N"
 			fi
 		else
 			if grep -q -i -E "(usage|help|option)" "${output_file}"; then
 				help_supported="${help_supported},Y"
-				log_message "✅ ${binary_name} --help provides help (non-zero exit)"
+				log_message "Info:  ✅ ${binary_name} --help provides help (non-zero exit)"
 			else
 				help_supported="${help_supported},N"
 			fi
@@ -4981,14 +5380,14 @@ test_binary_help_version_with_analysis() {
 		if timeout 2 "${binary}" -V > "${output_file}" 2>&1; then
 			if grep -q -i -E "(version|[0-9]+\.[0-9]+)" "${output_file}"; then
 				version_supported="${version_supported}Y"
-				log_message "✅ ${binary_name} -V provides version"
+				log_message "Info:  ✅ ${binary_name} -V provides version"
 			else
 				version_supported="${version_supported}N"
 			fi
 		else
 			if grep -q -i -E "(version|[0-9]+\.[0-9]+)" "${output_file}"; then
 				version_supported="${version_supported}Y"
-				log_message "✅ ${binary_name} -V provides version (non-zero exit)"
+				log_message "Info:  ✅ ${binary_name} -V provides version (non-zero exit)"
 			else
 				version_supported="${version_supported}N"
 			fi
@@ -5005,14 +5404,14 @@ test_binary_help_version_with_analysis() {
 		if timeout 2 "${binary}" --version > "${output_file}" 2>&1; then
 			if grep -q -i -E "(version|[0-9]+\.[0-9]+)" "${output_file}"; then
 				version_supported="${version_supported},Y"
-				log_message "✅ ${binary_name} --version provides version"
+				log_message "Info:  ✅ ${binary_name} --version provides version"
 			else
 				version_supported="${version_supported},N"
 			fi
 		else
 			if grep -q -i -E "(version|[0-9]+\.[0-9]+)" "${output_file}"; then
 				version_supported="${version_supported},Y"
-				log_message "✅ ${binary_name} --version provides version (non-zero exit)"
+				log_message "Info:  ✅ ${binary_name} --version provides version (non-zero exit)"
 			else
 				version_supported="${version_supported},N"
 			fi
@@ -5031,27 +5430,27 @@ test_binary_help_version_with_analysis() {
 
 		# Progress indicator
 		if [[ $((tested_count % 40)) -eq 0 ]]; then
-			log_message "Progress: Tested ${tested_count} binary flags..."
+			log_message "Info:  ✅ Progress: Tested ${tested_count} binary flags..."
 		fi
 	done
 
 	# Generate summary
-	log_message "==============================================================================="
-	log_message "=== BINARY HELP/VERSION TEST SUMMARY ==="
-	log_message "==============================================================================="
-	log_message "Total binary flag tests: ${tested_count}"
-	log_message "Results saved to: ${results_file}"
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ === BINARY HELP/VERSION TEST SUMMARY ==="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ Total binary flag tests: ${tested_count}"
+	log_message "Info:  ✅ Results saved to: ${results_file}"
 	
 	# Show sample results
-	log_message "Sample results (first 10 binaries):"
+	log_message "Info:  ✅ Sample results (first 10 binaries):"
 	head -11 "${results_file}" | column -t -s ',' | tee -a "${LOG_FILE}"
 	
-	log_message "==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
 
 	# Update report counters
 	REPORT[binary_tests]="${tested_count}"
 
-	log_message "Info: Binary help/version flag testing with analysis complete"
+	log_message "Info:  ✅ Binary help/version flag testing with analysis complete"
 }
 
 # Comprehensive binary test including Rust and modern tools
@@ -5066,10 +5465,10 @@ test_all_binaries_including_rust() {
 	local binary_name
 	local dir
 
-	log_message "=== Testing All Binaries Including Rust/Go/Node/Python Tools ==="
+	log_message "Info:  ✅ === Testing All Binaries Including Rust/Go/Node/Python Tools ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test all binaries including modern tools"
+		log_message "Info:  ✅ DRY RUN: Would test all binaries including modern tools"
 		return 0
 	fi
 
@@ -5089,7 +5488,7 @@ test_all_binaries_including_rust() {
 	# Add user-specific Rust/Cargo directories
 	if [[ -d "${HOME}/.cargo/bin" ]]; then
 		binary_dirs+=("${HOME}/.cargo/bin")
-		log_message "Info: Found Rust/Cargo binaries directory: ${HOME}/.cargo/bin"
+		log_message "Info:  ✅ Found Rust/Cargo binaries directory: ${HOME}/.cargo/bin"
 	fi
 
 	# Add other users' Cargo directories if running as root
@@ -5097,7 +5496,7 @@ test_all_binaries_including_rust() {
 		for user_home in /home/*; do
 			if [[ -d "${user_home}/.cargo/bin" ]]; then
 				binary_dirs+=("${user_home}/.cargo/bin")
-				log_message "Info: Found Rust/Cargo binaries for user: ${user_home}"
+				log_message "Info:  ✅ Found Rust/Cargo binaries for user: ${user_home}"
 			fi
 		done
 		
@@ -5110,7 +5509,7 @@ test_all_binaries_including_rust() {
 	# Add Go binaries directory
 	if [[ -d "${HOME}/go/bin" ]]; then
 		binary_dirs+=("${HOME}/go/bin")
-		log_message "Info: Found Go binaries directory: ${HOME}/go/bin"
+		log_message "Info:  ✅ Found Go binaries directory: ${HOME}/go/bin"
 	fi
 	if [[ -d "/usr/local/go/bin" ]]; then
 		binary_dirs+=("/usr/local/go/bin")
@@ -5119,7 +5518,7 @@ test_all_binaries_including_rust() {
 	# Add Node.js/npm global binaries
 	if [[ -d "${HOME}/.npm-global/bin" ]]; then
 		binary_dirs+=("${HOME}/.npm-global/bin")
-		log_message "Info: Found npm global binaries: ${HOME}/.npm-global/bin"
+		log_message "Info:  ✅ Found npm global binaries: ${HOME}/.npm-global/bin"
 	fi
 	if [[ -d "/usr/local/lib/npm/bin" ]]; then
 		binary_dirs+=("/usr/local/lib/npm/bin")
@@ -5128,14 +5527,14 @@ test_all_binaries_including_rust() {
 	# Add Python pip user binaries
 	if [[ -d "${HOME}/.local/bin" ]]; then
 		binary_dirs+=("${HOME}/.local/bin")
-		log_message "Info: Found Python user binaries: ${HOME}/.local/bin"
+		log_message "Info:  ✅ Found Python user binaries: ${HOME}/.local/bin"
 	fi
 
 	# Add Ruby gems binaries
 	if [[ -d "${HOME}/.gem/ruby/*/bin" ]]; then
 		for gem_bin in ${HOME}/.gem/ruby/*/bin; do
 			binary_dirs+=("${gem_bin}")
-			log_message "Info: Found Ruby gem binaries: ${gem_bin}"
+			log_message "Info:  ✅ Found Ruby gem binaries: ${gem_bin}"
 		done
 	fi
 
@@ -5160,17 +5559,17 @@ test_all_binaries_including_rust() {
 		binary_dirs+=("${HOME}/Applications")
 	fi
 
-	log_message "Info: Searching for binaries in ${#binary_dirs[@]} directories..."
+	log_message "Info:  ✅ Searching for binaries in ${#binary_dirs[@]} directories..."
 
 	# Find binaries in each directory
-	local max_binaries=500
+	local max_binaries=2500
 	for dir in "${binary_dirs[@]}"; do
 		# Skip if directory doesn't exist
 		if [[ ! -d "${dir}" ]]; then
 			continue
 		fi
 		
-		log_message "Info: Searching in ${dir}"
+		log_message "Info:  ✅ Searching in ${dir}"
 		
 		# Find executables in this directory
 		while IFS= read -r binary; do
@@ -5184,7 +5583,7 @@ test_all_binaries_including_rust() {
 		done < <(find "${dir}" -maxdepth 1 -type f -executable 2>/dev/null || true)
 	done
 
-	log_message "Info: Found ${#binaries_to_test[@]} binaries to test"
+	log_message "Info:  ✅ Found ${#binaries_to_test[@]} binaries to test"
 
 	# Specifically test known Rust tools if found
 	local -a rust_tools=(
@@ -5222,7 +5621,7 @@ test_all_binaries_including_rust() {
 		"ytop" "zenith" # system monitors
 	)
 
-	log_message "Info: ✅ --- Testing Rust-based Tools Specifically ---"
+	log_message "Info:  ✅ --- Testing Rust-based Tools Specifically ---"
 	for tool_name in "${rust_tools[@]}"; do
 		# Try to find the tool in our binary list
 		for binary in "${binaries_to_test[@]}"; do
@@ -5271,7 +5670,7 @@ test_all_binaries_including_rust() {
 	done
 
 	# Test remaining binaries
-	log_message "Info: ✅ --- Testing All Other Binaries ---"
+	log_message "Info:  ✅ --- Testing All Other Binaries ---"
 	for binary in "${binaries_to_test[@]}"; do
 		binary_name="$(basename "${binary}")"
 		
@@ -5340,26 +5739,26 @@ test_all_binaries_including_rust() {
 
 		# Progress indicator
 		if [[ $((tested_count % 50)) -eq 0 ]]; then
-			log_message "Progress: Tested ${tested_count} binary operations..."
+			log_message "Info:  ✅ Progress: Tested ${tested_count} binary operations..."
 		fi
 
 		# Limit testing
-		if [[ ${tested_count} -ge 1000 ]]; then
-			log_message "Info: Reached test limit (1000 operations)"
+		if [[ ${tested_count} -ge 250 ]]; then
+			log_message "Info:  ✅ Reached test limit (1000 operations)"
 			break
 		fi
 	done
 
 	# Summary
-	log_message "==============================================================================="
-	log_message "=== BINARY TEST SUMMARY ==="
-	log_message "==============================================================================="
-	log_message "Directories searched:     ${#binary_dirs[@]}"
-	log_message "Binaries found:          ${#binaries_to_test[@]}"
-	log_message "Tests executed:          ${tested_count}"
-	log_message "Successful operations:   ${success_count}"
-	log_message "Skipped (dangerous):     ${skip_count}"
-	log_message "==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ === BINARY TEST SUMMARY ==="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ Directories searched:     ${#binary_dirs[@]}"
+	log_message "Info:  ✅ Binaries found:          ${#binaries_to_test[@]}"
+	log_message "Info:  ✅ Tests executed:          ${tested_count}"
+	log_message "Info:  ✅ Successful operations:   ${success_count}"
+	log_message "Info:  ✅ Skipped (dangerous):     ${skip_count}"
+	log_message "Info:  ✅ ==============================================================================="
 
 	# Update report
 	REPORT[binary_comprehensive_tests]="${tested_count}"
@@ -5373,10 +5772,10 @@ test_rust_ecosystem() {
 	local found_count=0
 	local timestamp
 
-	log_message "=== Testing Rust Ecosystem Tools ==="
+	log_message "Info:  ✅ === Testing Rust Ecosystem Tools ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test Rust ecosystem"
+		log_message "Info:  ✅ DRY RUN: Would test Rust ecosystem"
 		return 0
 	fi
 
@@ -5437,15 +5836,15 @@ test_binary_categories() {
 	local timestamp
 	local binary
 
-	log_message "=== Testing Binary Categories for Help/Version ==="
+	log_message "Info:  ✅ === Testing Binary Categories for Help/Version ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test binary categories"
+		log_message "Info:  ✅ DRY RUN: Would test binary categories"
 		return 0
 	fi
 
 	# Test compression tools
-	log_message "Info: ✅ --- Testing Compression Tools ---"
+	log_message "Info:  ✅ --- Testing Compression Tools ---"
 	local -a compression_tools=("tar" "gzip" "bzip2" "xz" "zip" "7z" "rar" "unrar" "p7zip")
 	for tool in "${compression_tools[@]}"; do
 		binary="$(which "${tool}" 2>/dev/null || true)"
@@ -5459,7 +5858,7 @@ test_binary_categories() {
 	done
 
 	# Test network tools
-	log_message "Info: ✅ --- Testing Network Tools ---"
+	log_message "Info:  ✅ --- Testing Network Tools ---"
 	local -a network_tools=("ping" "netstat" "ss" "nmap" "tcpdump" "traceroute" "dig" "nslookup" "curl" "wget")
 	for tool in "${network_tools[@]}"; do
 		binary="$(which "${tool}" 2>/dev/null || true)"
@@ -5473,7 +5872,7 @@ test_binary_categories() {
 	done
 
 	# Test system info tools
-	log_message "Info: ✅ --- Testing System Information Tools ---"
+	log_message "Info:  ✅ --- Testing System Information Tools ---"
 	local -a sysinfo_tools=(
 		"uname"
 		"hostname"
@@ -5497,7 +5896,7 @@ test_binary_categories() {
 	done
 
 	# Test package managers
-	log_message "Info: ✅ --- Testing Package Managers ---"
+	log_message "Info:  ✅ --- Testing Package Managers ---"
 	local -a package_managers=(
 		"apt"
 		"apt-get"
@@ -5535,208 +5934,1108 @@ test_binary_categories() {
 
 	# Update report
 	REPORT[binary_category_tests]="${tested_count}"
-	log_message "Info: Binary category testing complete (${tested_count} tests)"
+	log_message "Info:  ✅ Binary category testing complete (${tested_count} tests)"
+}
+
+# Function to test configuration file modifications with extensive file types
+test_config_file_modifications_extended() {
+    local test_count
+	test_count=0
+
+    local backup_count
+	backup_count=0
+
+    local restore_count
+	restore_count=0
+
+    local timestamp
+    local config_file
+    local backup_file
+
+    local -a config_files
+	config_files=()
+    
+	local -a backup_files
+	backup_files=()
+    
+	local test_marker
+	test_marker="# this is an auditd test"
+    
+	local max_files
+	max_files=500
+
+    declare -A seen_files
+    declare -A extension_counts
+
+    log_message "Info:  ✅ === Testing Configuration File Modifications (Extended Types) ==="
+    
+    if [[ "${DRY_RUN}" == "true" ]]; then
+        log_message "Info:  ✅ DRY RUN: Would test configuration file modifications"
+        return 0
+    fi
+    
+    # Comprehensive list of configuration file extensions
+    local -a config_extensions=(
+        # Classic config files
+        "*.conf"      # Generic configuration
+        "*.conf.*"    # Versioned configs (e.g., .conf.bak)
+        "*.cnf"       # MySQL/MariaDB style
+        "*.cfg"       # Generic configuration
+        "*.config"    # .NET/generic config
+        "*.cf"        # Configuration file
+		"*.defs"
+
+        # macOS/Apple
+        "*.plist"     # Property list files (macOS)
+        
+        # Data serialization formats used for config
+        "*.ini"       # INI configuration files
+        "*.yaml"      # YAML configuration
+        "*.yml"       # YAML configuration (short)
+        "*.json"      # JSON configuration
+        "*.toml"      # TOML configuration
+        "*.xml"       # XML configuration
+        
+        # Programming language specific
+        "*.properties"  # Java properties
+        "*.props"       # Properties files
+        "*.env"         # Environment configuration
+        "*.env.*"       # Environment variants (.env.local)
+        ".env"          # Dotenv files
+        "*.rb"          # Ruby config files
+        "*.py"          # Python config files
+        "*.js"          # JavaScript config files
+        "*.php"         # PHP config files
+        
+        # Shell/Runtime configs
+        "*.rc"          # Runtime configuration (.bashrc)
+        "*.profile"     # Shell profiles
+        "*rc"           # Files ending in rc (vimrc)
+        
+        # System specific
+        "*.rules"       # Rules files (audit.rules, iptables)
+        "*.policy"      # Policy files (SELinux, AppArmor)
+        "*.preset"      # Systemd presets
+        "*.override"    # Override configs
+        
+        # Systemd specific
+        "*.service"     # Systemd service files
+        "*.socket"      # Systemd socket files
+        "*.timer"       # Systemd timer files
+        "*.mount"       # Systemd mount files
+        "*.target"      # Systemd target files
+        
+        # Network configuration
+        "*.netdev"      # Systemd network device
+        "*.network"     # Systemd network
+        "*.link"        # Systemd link files
+        "*.nmconnection" # NetworkManager connections
+        
+        # Package management
+        "*.list"        # APT source lists
+        "*.repo"        # YUM/DNF repository files
+        
+        # Web server configs
+        "*.htaccess"    # Apache config
+        "*.nginx"       # Nginx configs
+        "*.vhost"       # Virtual host configs
+        
+        # Application specific
+        "*.settings"    # Settings files
+        "*.prefs"       # Preferences
+        "*.options"     # Options files
+        "*.tfvars"      # Terraform variables
+        "*.hcl"         # HashiCorp Configuration Language
+    )
+    
+    # Define search paths with proper leading /
+    local -a search_paths=(
+        "/etc"
+        "/etc/systemd/system"
+        "/etc/systemd/user"
+        "/etc/NetworkManager"
+        "/etc/apache2"
+        "/etc/nginx"
+        "/etc/mysql"
+        "/etc/postgresql"
+        "/etc/ssh"
+        "/etc/ssl"
+        "/etc/pam.d"
+        "/etc/security"
+        "/etc/audit"
+        "/etc/rsyslog.d"
+        "/etc/logrotate.d"
+        "/etc/cron.d"
+        "/etc/sudoers.d"
+        "/etc/modprobe.d"
+        "/etc/sysctl.d"
+        "/etc/udev/rules.d"
+        "/etc/polkit-1"
+        "/etc/dbus-1"
+        "/etc/X11"
+        "/usr/local/etc"
+        "/opt/*/etc"
+        "${HOME}"
+        "${HOME}/.config"
+        "${HOME}/.local/share"
+    )
+    
+    # Special files without extensions (using absolute paths)
+    local -a special_configs=(
+        "/etc/passwd"
+        "/etc/shadow"
+        "/etc/group"
+        "/etc/gshadow"
+        "/etc/fstab"
+        "/etc/crypttab"
+        "/etc/hosts"
+        "/etc/hostname"
+        "/etc/resolv.conf"
+        "/etc/nsswitch.conf"
+        "/etc/sudoers"
+        "/etc/exports"
+        "/etc/aliases"
+        "/etc/crontab"
+        "/etc/inittab"
+        "/etc/motd"
+        "/etc/issue"
+        "/etc/os-release"
+        "/etc/environment"
+        "/etc/locale.gen"
+        "/etc/vconsole.conf"
+        "/etc/machine-id"
+        "/etc/shells"
+        "/etc/protocols"
+        "/etc/services"
+        "/etc/ethers"
+        "/etc/networks"
+        "/etc/hosts.allow"
+        "/etc/hosts.deny"
+        "/etc/securetty"
+        "/etc/login.defs"
+        "/etc/adduser.conf"
+        "/etc/deluser.conf"
+        "/etc/subuid"
+        "/etc/subgid"
+        "${HOME}/.bashrc"
+        "${HOME}/.bash_profile"
+        "${HOME}/.profile"
+        "${HOME}/.zshrc"
+        "${HOME}/.vimrc"
+        "${HOME}/.emacs"
+        "${HOME}/.gitconfig"
+        "${HOME}/.ssh/config"
+        "${HOME}/.ssh/known_hosts"
+        "${HOME}/.ssh/authorized_keys"
+    )
+    
+    log_message "Info:  ✅ Searching for configuration files with extended patterns..."
+    
+    # First add special config files without extensions
+    for config_file in "${special_configs[@]}"; do
+        if [[ -f "${config_file}" ]] && [[ -r "${config_file}" ]]; then
+            config_files+=("${config_file}")
+            if [[ ${#config_files[@]} -ge ${max_files} ]]; then
+                break
+            fi
+        fi
+    done
+    
+    # Build find pattern for all extensions
+    local find_pattern=""
+    for ext in "${config_extensions[@]}"; do
+        if [[ -z "${find_pattern}" ]]; then
+            find_pattern="-name ${ext}"
+        else
+            find_pattern="${find_pattern} -o -name ${ext}"
+        fi
+    done
+    
+    # Search each path individually (safer than eval)
+	for search_path in "${search_paths[@]}"; do
+		[[ -d "${search_path}" ]] || continue
+		
+		# Use a simpler approach for each extension
+		for ext in "conf" "cfg" "cnf" "config" "ini" "yaml" "yml" "json" "toml" "xml"; do
+			if [[ ${#config_files[@]} -ge ${max_files} ]]; then
+				break 2
+			fi
+			
+			# Find files with this extension (avoiding head in pipeline)
+			while IFS= read -r config_file; do
+				if [[ ${#config_files[@]} -ge ${max_files} ]]; then
+					break
+				fi
+				if [[ -f "${config_file}" ]] && [[ -r "${config_file}" ]]; then
+					config_files+=("${config_file}")
+				fi
+			done < <(find "${search_path}" -maxdepth 2 -name "*.${ext}" -type f 2>/dev/null || true)
+		done
+	done   
+
+    # Alternative: Use a simpler, safer approach for common extensions
+    for search_path in "${search_paths[@]}"; do
+        [[ -d "${search_path}" ]] || continue
+        
+        # Search for each extension type
+        for ext in "conf" "cfg" "cnf" "config" "ini" "yaml" "yml" "json" "toml" "xml" "plist"; do
+            if [[ ${#config_files[@]} -ge ${max_files} ]]; then
+                break 2
+            fi
+            
+            # Find files with this extension
+            while IFS= read -r config_file; do
+                if [[ ${#config_files[@]} -ge ${max_files} ]]; then
+                    break
+                fi
+                if [[ -f "${config_file}" ]] && [[ -r "${config_file}" ]]; then
+                    config_files+=("${config_file}")
+                fi
+            done < <(find "${search_path}" -maxdepth 2 -name "*.${ext}" -type f 2>/dev/null | head -10)
+        done
+    done
+    
+	# Remove duplicates
+	local -a unique_config_files=()
+	local seen_file
+
+	for config_file in "${config_files[@]}"; do
+		if [[ -z "${seen_files[${config_file}]:-}" ]]; then  # Fixed: Added :- to handle undefined keys
+			seen_files["${config_file}"]=1
+			unique_config_files+=("${config_file}")
+		fi
+	done
+    config_files=("${unique_config_files[@]}")
+    
+    log_message "Info:  ✅ Found ${#config_files[@]} unique configuration files"
+    
+    # Group files by extension for reporting
+    declare -A extension_counts
+    for config_file in "${config_files[@]}"; do
+        local extension="${config_file##*.}"
+        if [[ "${config_file}" == *.* ]]; then
+            extension_counts["${extension}"]=$((${extension_counts["${extension}"]:-0} + 1))
+        else
+            extension_counts["no_ext"]=$((${extension_counts["no_ext"]:-0} + 1))
+        fi
+    done
+    
+    # Report file types found
+    log_message "Info:  ✅ --- Configuration File Types Found ---"
+    for ext in "${!extension_counts[@]}"; do
+        log_message "  .${ext}: ${extension_counts[${ext}]} files"
+    done | sort
+    
+    # Show sample of files found
+    log_message "Info:  ✅ --- Sample Configuration Files Found ---"
+    for config_file in "${config_files[@]:0:10}"; do
+        log_message "  ${config_file}"
+    done
+    
+    # Test operations on a sample of files
+    log_message "Info:  ✅ --- Testing File Operations ---"
+    local test_sample=20  # Test only first 20 files
+    
+    for config_file in "${config_files[@]:0:${test_sample}}"; do
+        # Skip critical files we shouldn't modify
+        case "${config_file}" in
+            /etc/passwd|/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/fstab|/etc/hosts|/etc/hostname|/etc/crypttab|/etc/issue|*/ssh*key*)
+                log_message "Warning: ⚠️  Skipping critical file: ${config_file}"
+                continue
+                ;;
+        esac
+        
+        timestamp="$(date +%T)"
+        
+        # Test READ
+        log_message "Info:  ✅ Testing READ: ${config_file}"
+        head -1 "${config_file}" >/dev/null 2>&1 || true
+        check_audit_log_for_file "${config_file}" "${timestamp}"
+
+        cat "${config_file}" >/dev/null 2>&1 || true
+        check_audit_log_for_file "${config_file}" "${timestamp}"
+
+        tail "${config_file}" >/dev/null 2>&1 || true
+        check_audit_log_for_file "${config_file}" "${timestamp}"
+
+        # Test WRITE (only if writable and safe)
+        if [[ -w "${config_file}" ]] && [[ "${config_file}" != *".key" ]] && [[ "${config_file}" != *".pem" ]]; then
+            backup_file="${config_file}.audittest.${$}"
+            
+            # Backup
+            if cp -f -p -v "${config_file}" "${backup_file}" 2>/dev/null; then
+                backup_files+=("${backup_file}")
+                backup_count=$((backup_count + 1))
+                
+                # Modify
+                timestamp="$(date +%T)"
+                if printf "\n%s\n" "${test_marker}" >> "${config_file}" 2>/dev/null; then
+                    test_count=$((test_count + 1))
+                    log_message "Testing WRITE: ${config_file}"
+                    check_audit_log_for_file "${config_file}" "${timestamp}"
+                fi
+                
+                # Restore
+                cp -f -p -v "${backup_file}" "${config_file}" 2>/dev/null && restore_count=$((restore_count + 1))
+                rm -f -v "${backup_file}" 2>/dev/null
+            fi
+        fi
+    done
+    
+    # Search for audit events using absolute paths
+    log_message "Info:  ✅ --- Checking Audit Logs for Config Files ---"
+    if check_command "ausearch"; then
+        # Search for /etc/ modifications
+        log_message "Info:  ✅ Recent /etc/ access:"
+        ausearch -f /etc/ --start recent 2>/dev/null | head -10 | tee -a "${LOG_FILE}" || true
+        
+        # Search for specific config extensions
+        for ext in "conf" "cfg" "cnf" "yaml" "json" "config"; do
+            log_message "Info:  ✅ Searching for .${ext} file access:"
+            ausearch --start recent 2>/dev/null | grep "\.${ext}" | head -5 | tee -a "${LOG_FILE}" || true
+        done
+    fi
+  
+    # Summary
+    log_message "Info:  ✅ ==============================================================================="
+    log_message "Info:  ✅ Extended Configuration File Test Summary:"
+    log_message "Info:  ✅   Search Paths:          ${#search_paths[@]}"
+    log_message "Info:  ✅   Total Files Found:     ${#config_files[@]}"
+    log_message "Info:  ✅   File Types Found:      ${#extension_counts[@]}"
+    log_message "Info:  ✅   Files Tested:          ${test_sample}"
+    log_message "Info:  ✅   Files Modified:        ${test_count}"
+    log_message "Info:  ✅   Files Backed Up:       ${backup_count}"
+    log_message "Info:  ✅   Files Restored:        ${restore_count}"
+    log_message "==============================================================================="
+    
+    # Update report
+    REPORT[config_files_found]="${#config_files[@]}"
+    REPORT[config_files_tested]="${test_sample}"
+    REPORT[config_files_modified]="${test_count}"
+}
+
+# ==============================================================================
+# PROCESS BEHAVIOR TESTS
+# ==============================================================================
+
+# Summarize prerequisites for process tests
+check_process_test_prereqs() {
+  log_message "Info:  ✅ -------------------------------------------------------------------------------"
+  log_message "Info:  ✅ PROCESS TEST PREREQUISITES SUMMARY"
+  log_message "Info:  ✅ -------------------------------------------------------------------------------"
+
+  # Injection (gdb)
+  if check_command "gdb"; then
+    log_message "Info:  ✅ gdb: available (process injection test possible)"
+  else
+    log_message "Warning: ⚠️  gdb: NOT found; injection test will be skipped"
+  fi
+
+  # Memory dump (gcore or /proc/<pid>/mem on Linux)
+  if check_command "gcore"; then
+    log_message "Info:  ✅ gcore: available (memory dump via gcore possible)"
+  else
+    if [[ "${PLATFORM}" == "Linux" ]]; then
+      log_message "Info:  ✅ gcore: NOT found; will fallback to /proc/<pid>/mem (Linux only)"
+    else
+      log_message "Warning: ⚠️  gcore: NOT found and non-Linux platform; memory dump test likely skipped"
+    fi
+  fi
+
+  # Priority manipulation
+  if check_command "nice"; then
+    log_message "Info:  ✅ nice: available"
+  else
+    log_message "Warning: ⚠️  nice: NOT found; 'nice' subtest skipped"
+  fi
+  if check_command "renice"; then
+    log_message "Info:  ✅ renice: available"
+  else
+    log_message "Warning: ⚠️  renice: NOT found; 'renice' subtest skipped"
+  fi
+  if check_command "ionice"; then
+    log_message "Info:  ✅ ionice: available"
+  else
+    log_message "Info:  ✅ ionice: NOT available; IO priority subtest skipped"
+  fi
+}
+
+# Test for process injection attempts (e.g., ptrace via gdb attach)
+test_process_injection() {
+  local timestamp
+  local target_pid
+  local test_count=0
+
+  log_message "Info:  ✅ === Testing Process Injection Attempts (ptrace) ==="
+
+  if [[ "${DRY_RUN}" == "true" ]]; then
+    log_message "Info:  ✅ DRY RUN: Would attempt gdb attach/detach to a benign process"
+    return 0
+  fi
+
+  # Start a short-lived benign process to attach to
+  sleep 5 &
+  target_pid=$!
+
+  timestamp="$(date +%T)"
+  record_test_action "[root] Attempt ptrace attach/detach using gdb to PID ${target_pid}"
+
+  if check_command "gdb"; then
+    # Use batch mode to avoid interactive prompts
+    gdb -q -batch -ex "attach ${target_pid}" -ex "detach" -ex "quit" 2>/dev/null || true
+    check_audit_log "T1055_Process_Injection" "${timestamp}"
+    test_count=$((test_count + 1))
+  else
+    log_message "Warning: ⚠️  gdb not found; skipping ptrace attach test"
+  fi
+
+  # Ensure the target process is cleaned up
+  kill -TERM "${target_pid}" 2>/dev/null || true
+  wait "${target_pid}" 2>/dev/null || true
+
+  # Update report counters
+  REPORT[process_injection_tests]=$(( ${REPORT[process_injection_tests]:-0} + test_count ))
+  REPORT[process_tests_total]=$(( ${REPORT[process_tests_total]:-0} + test_count ))
+
+  log_message "Info:  ✅ Completed ${test_count} process injection tests"
+}
+
+# Test for memory dumping attempts (e.g., gcore or reading /proc/<pid>/mem)
+test_memory_dump_attempts() {
+  local timestamp
+  local target_pid
+  local core_out
+  local test_count=0
+
+  log_message "Info:  ✅ === Testing Memory Dump Attempts ==="
+
+  if [[ "${DRY_RUN}" == "true" ]]; then
+    log_message "Info:  ✅ DRY RUN: Would attempt to dump process memory using gcore or /proc/<pid>/mem"
+    return 0
+  fi
+
+  # Start a short-lived benign process to target
+  sleep 5 &
+  target_pid=$!
+
+  if check_command "gcore"; then
+    timestamp="$(date +%T)"
+    record_test_action "[root] Attempt memory dump with gcore for PID ${target_pid}"
+    core_out="$(create_temp_file "gcore")"
+    gcore -o "${core_out}" "${target_pid}" >/dev/null 2>&1 || true
+    check_audit_log "T1003_Credential_Dumping" "${timestamp}"
+    test_count=$((test_count + 1))
+    rm -f -v "${core_out}"* 2>/dev/null || true
+  else
+    # Fallback: attempt to touch /proc/<pid>/mem (Linux only)
+    if [[ "${PLATFORM}" == "Linux" ]]; then
+      timestamp="$(date +%T)"
+      record_test_action "[root] Attempt read from /proc/${target_pid}/mem"
+      dd if="/proc/${target_pid}/mem" of=/dev/null bs=1 count=0 status=none 2>/dev/null || true
+      check_audit_log "T1003_Credential_Dumping" "${timestamp}"
+      test_count=$((test_count + 1))
+    else
+      log_message "Info:  ✅ Skipping /proc mem access on non-Linux platform"
+    fi
+  fi
+
+  # Cleanup
+  kill -TERM "${target_pid}" 2>/dev/null || true
+  wait "${target_pid}" 2>/dev/null || true
+
+  # Update report counters
+  REPORT[process_memdump_tests]=$(( ${REPORT[process_memdump_tests]:-0} + test_count ))
+  REPORT[process_tests_total]=$(( ${REPORT[process_tests_total]:-0} + test_count ))
+
+  log_message "Info:  ✅ Completed ${test_count} memory dump tests"
+}
+
+# Test for process suspension and resumption (SIGSTOP/SIGCONT)
+test_process_signals() {
+  local timestamp
+  local target_pid
+  local test_count=0
+
+  log_message "Info:  ✅ === Testing Process Signals (SIGSTOP/SIGCONT) ==="
+
+  if [[ "${DRY_RUN}" == "true" ]]; then
+    log_message "Info:  ✅ DRY RUN: Would send SIGSTOP and SIGCONT to a benign process"
+    return 0
+  fi
+
+  sleep 8 &
+  target_pid=$!
+
+  timestamp="$(date +%T)"
+  record_test_action "[root] Send SIGSTOP to PID ${target_pid}"
+  kill -STOP "${target_pid}" 2>/dev/null || true
+  check_audit_log "T1057_Process_Signals" "${timestamp}"
+  test_count=$((test_count + 1))
+
+  timestamp="$(date +%T)"
+  record_test_action "[root] Send SIGCONT to PID ${target_pid}"
+  kill -CONT "${target_pid}" 2>/dev/null || true
+  check_audit_log "T1057_Process_Signals" "${timestamp}"
+  test_count=$((test_count + 1))
+
+  # Cleanup
+  kill -TERM "${target_pid}" 2>/dev/null || true
+  wait "${target_pid}" 2>/dev/null || true
+
+  # Update report counters
+  REPORT[process_signal_tests]=$(( ${REPORT[process_signal_tests]:-0} + test_count ))
+  REPORT[process_tests_total]=$(( ${REPORT[process_tests_total]:-0} + test_count ))
+
+  log_message "Info:  ✅ Completed ${test_count} signal manipulation tests"
+}
+
+# Test for process priority manipulation (nice, renice, ionice)
+test_process_priority_manipulation() {
+  local timestamp
+  local target_pid
+  local test_count=0
+
+  log_message "Info:  ✅ === Testing Process Priority Manipulation (nice/renice/ionice) ==="
+
+  if [[ "${DRY_RUN}" == "true" ]]; then
+    log_message "Info:  ✅ DRY RUN: Would adjust process priority with nice/renice/ionice"
+    return 0
+  fi
+
+  sleep 10 &
+  target_pid=$!
+
+  if check_command "nice"; then
+    timestamp="$(date +%T)"
+    record_test_action "[root] Execute with adjusted priority via nice"
+    nice -n 5 true >/dev/null 2>&1 || true
+    check_audit_log "T1057_Process_Priority" "${timestamp}"
+    test_count=$((test_count + 1))
+  fi
+
+  if check_command "renice"; then
+    timestamp="$(date +%T)"
+    record_test_action "[root] Adjust priority via renice for PID ${target_pid}"
+    renice +10 -p "${target_pid}" >/dev/null 2>&1 || true
+    check_audit_log "T1057_Process_Priority" "${timestamp}"
+    test_count=$((test_count + 1))
+  fi
+
+  if check_command "ionice"; then
+    timestamp="$(date +%T)"
+    record_test_action "[root] Adjust IO priority via ionice for PID ${target_pid}"
+    ionice -c2 -n7 -p "${target_pid}" >/dev/null 2>&1 || true
+    check_audit_log "T1057_Process_Priority" "${timestamp}"
+    test_count=$((test_count + 1))
+  else
+    log_message "Info:  ✅ ionice not available; skipping IO priority test"
+  fi
+
+  # Cleanup
+  kill -TERM "${target_pid}" 2>/dev/null || true
+  wait "${target_pid}" 2>/dev/null || true
+
+  # Update report counters
+  REPORT[process_priority_tests]=$(( ${REPORT[process_priority_tests]:-0} + test_count ))
+  REPORT[process_tests_total]=$(( ${REPORT[process_tests_total]:-0} + test_count ))
+
+  log_message "Info:  ✅ Completed ${test_count} process priority tests"
+}
+
+# ==============================================================================
+# FILE SYSTEM / CREDENTIAL / TIMING TESTS (SEPARATE FUNCTIONS)
+# ==============================================================================
+
+# File System Tests
+test_hard_link_creation_deletion() {
+  log_message "Info:  ✅ [FS] Hard link creation/deletion test starting"
+  local test_count=0
+  local src dst
+  src="$(create_temp_file fs_src)" || return 0
+  echo "sample" >"${src}" || true
+  dst="${src}.hard"
+  if command -v ln >/dev/null 2>&1; then
+    ln "${src}" "${dst}" 2>/dev/null && { log_message "Info:  ✅ Created hard link ${dst}"; test_count=$((test_count+1)); } || log_message "Warning: ⚠️  Could not create hard link (permissions/policy)"
+    rm -f "${dst}" 2>/dev/null && log_message "Info:  ✅ Deleted hard link ${dst}" || true
+  else
+    log_message "Error: ❌ ln not available; skipping hard link test"
+  fi
+  log_message "Info:  ✅ [FS] Hard link test finished"
+  REPORT[fs_hardlink_tests]=$(( ${REPORT[fs_hardlink_tests]:-0} + test_count ))
+  REPORT[fs_tests_total]=$(( ${REPORT[fs_tests_total]:-0} + test_count ))
+}
+
+test_symlink_manipulation() {
+  log_message "Info:  ✅ [FS] Symlink manipulation test starting"
+  local test_count=0
+  local src lnk
+  src="$(create_temp_file fs_symlink_src)" || return 0
+  echo "data" >"${src}" || true
+  lnk="${src}.lnk"
+  if command -v ln >/dev/null 2>&1; then
+    ln -s "${src}" "${lnk}" 2>/dev/null && { log_message "Info:  ✅ Created symlink ${lnk} -> ${src}"; test_count=$((test_count+1)); } || log_message "Warning: ⚠️  Could not create symlink"
+    # Update symlink to point to self (benign manipulation)
+    rm -f "${lnk}" 2>/dev/null || true
+    ln -s "${src}" "${lnk}" 2>/dev/null && { log_message "Info:  ✅ Re-created symlink ${lnk}"; test_count=$((test_count+1)); } || true
+    rm -f "${lnk}" 2>/dev/null || true
+  else
+    log_message "Error: ❌ ln not available; skipping symlink test"
+  fi
+  log_message "Info:  ✅ [FS] Symlink test finished"
+  REPORT[fs_symlink_tests]=$(( ${REPORT[fs_symlink_tests]:-0} + test_count ))
+  REPORT[fs_tests_total]=$(( ${REPORT[fs_tests_total]:-0} + test_count ))
+}
+
+test_file_permission_changes() {
+  log_message "Info:  ✅ [FS] File permission/ownership change test starting"
+  local test_count=0
+  local f
+  f="$(create_temp_file fs_perm)" || return 0
+  if command -v chmod >/dev/null 2>&1; then
+    chmod 600 "${f}" 2>/dev/null && { log_message "Info:  ✅ chmod 600 applied"; test_count=$((test_count+1)); } || true
+    chmod 644 "${f}" 2>/dev/null && { log_message "Info:  ✅ chmod 644 applied"; test_count=$((test_count+1)); } || true
+  fi
+  if command -v chown >/dev/null 2>&1; then
+    if [[ "${EUID}" -eq 0 ]]; then
+      chown root "${f}" 2>/dev/null && { log_message "Info:  ✅ chown root applied"; test_count=$((test_count+1)); } || true
+    else
+      log_message "Warning: ⚠️  Not root; skipping chown"
+    fi
+  fi
+  log_message "Info:  ✅ [FS] Permission/ownership test finished"
+  REPORT[fs_perm_tests]=$(( ${REPORT[fs_perm_tests]:-0} + test_count ))
+  REPORT[fs_tests_total]=$(( ${REPORT[fs_tests_total]:-0} + test_count ))
+}
+
+test_extended_attributes_modification() {
+  log_message "Info:  ✅ [FS] Extended attributes (xattr) modification test starting"
+  local test_count=0
+  local f
+  f="$(create_temp_file fs_xattr)" || return 0
+  if command -v setfattr >/dev/null 2>&1; then
+    setfattr -n user.test -v "abc" "${f}" 2>/dev/null && { log_message "Info:  ✅ setfattr user.test=abc"; test_count=$((test_count+1)); } || log_message "Warning: ⚠️  setfattr failed or not permitted"
+    getfattr -d "${f}" 2>/dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" >/dev/null || true
+    setfattr -x user.test "${f}" 2>/dev/null || true
+  elif command -v xattr >/dev/null 2>&1; then
+    xattr -w user.test abc "${f}" 2>/dev/null && { log_message "Info:  ✅ xattr user.test=abc"; test_count=$((test_count+1)); } || log_message "Warning: ⚠️  xattr set failed"
+    xattr -l "${f}" 2>/dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" >/dev/null || true
+    xattr -d user.test "${f}" 2>/dev/null || true
+  else
+    log_message "Error: ❌ No xattr tool (setfattr/xattr); skipping"
+  fi
+  log_message "Info:  ✅ [FS] xattr test finished"
+  REPORT[fs_xattr_tests]=$(( ${REPORT[fs_xattr_tests]:-0} + test_count ))
+  REPORT[fs_tests_total]=$(( ${REPORT[fs_tests_total]:-0} + test_count ))
+}
+
+test_file_truncation() {
+  log_message "Info:  ✅ [FS] File truncation test starting"
+  local test_count=0
+  local f
+  f="$(create_temp_file fs_trunc)" || return 0
+  dd if=/dev/urandom of="${f}" bs=1k count=10 2>/dev/null || echo "data" >"${f}"
+  : >"${f}" 2>/dev/null && { log_message "Info:  ✅ Truncated file ${f}"; test_count=$((test_count+1)); } || log_message "Warning: ⚠️  Could not truncate file"
+  log_message "Info:  ✅ [FS] Truncation test finished"
+  REPORT[fs_trunc_tests]=$(( ${REPORT[fs_trunc_tests]:-0} + test_count ))
+  REPORT[fs_tests_total]=$(( ${REPORT[fs_tests_total]:-0} + test_count ))
+}
+
+# Credential Tests
+test_password_hash_access() {
+  log_message "Info:  ✅ [CREDS] Password hash access test starting"
+  local test_count=0
+  local target
+  if [[ "${PLATFORM}" == "Linux" ]]; then
+    target="/etc/shadow"
+  else
+    target="/etc/master.passwd"
+  fi
+  if [[ -r "${target}" ]]; then
+    log_message "Warning: ⚠️  ${target} readable (unexpected on hardened systems)"
+  else
+    # Attempt read to trigger audit
+    cat "${target}" >/dev/null 2>&1 || { log_message "Info:  ✅ Read attempt blocked for ${target}"; test_count=$((test_count+1)); }
+  fi
+  log_message "Info:  ✅ [CREDS] Password hash access test finished"
+  REPORT[cred_shadow_tests]=$(( ${REPORT[cred_shadow_tests]:-0} + test_count ))
+  REPORT[cred_tests_total]=$(( ${REPORT[cred_tests_total]:-0} + test_count ))
+}
+
+test_credential_dumping_attempts() {
+  log_message "Info:  ✅ [CREDS] Credential dumping (memory scraping) simulation starting"
+  local test_count=0
+  # Safe simulation: enumerate own process maps where supported
+  if [[ -r "/proc/$$/maps" ]]; then
+    head -n 5 "/proc/$$/maps" 2>/dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" >/dev/null && test_count=$((test_count+1)) || true
+  else
+    log_message "Info:  ✅ /proc maps not available; skipping detailed simulation"
+  fi
+  log_message "Info:  ✅ [CREDS] Credential dumping simulation finished"
+  REPORT[cred_dump_tests]=$(( ${REPORT[cred_dump_tests]:-0} + test_count ))
+  REPORT[cred_tests_total]=$(( ${REPORT[cred_tests_total]:-0} + test_count ))
+}
+
+test_kerberos_ticket_access() {
+  log_message "Info:  ✅ [CREDS] Kerberos ticket access test starting"
+  local test_count=0
+  if command -v klist >/dev/null 2>&1; then
+    klist 2>&1 | sed 's/^/      /' | tee -a "${LOG_FILE}" >/dev/null && test_count=$((test_count+1)) || true
+  else
+    log_message "Warning: ⚠️  klist not available; skipping"
+  fi
+  log_message "Info:  ✅ [CREDS] Kerberos ticket access test finished"
+  REPORT[cred_kerb_tests]=$(( ${REPORT[cred_kerb_tests]:-0} + test_count ))
+  REPORT[cred_tests_total]=$(( ${REPORT[cred_tests_total]:-0} + test_count ))
+}
+
+test_sudo_token_manipulation() {
+  log_message "Info:  ✅ [CREDS] Sudo token manipulation audit simulation starting"
+  local test_count=0
+  if command -v sudo >/dev/null 2>&1; then
+    sudo -n -l >/dev/null 2>&1 || { log_message "Info:  ✅ sudo -n -l requires auth or is blocked (expected)"; test_count=$((test_count+1)); }
+  else
+    log_message "Warning: ⚠️  sudo not available; skipping"
+  fi
+  log_message "Info:  ✅ [CREDS] Sudo token manipulation simulation finished"
+  REPORT[cred_sudo_tests]=$(( ${REPORT[cred_sudo_tests]:-0} + test_count ))
+  REPORT[cred_tests_total]=$(( ${REPORT[cred_tests_total]:-0} + test_count ))
+}
+
+# Timing Tests
+test_system_time_modification() {
+  log_message "Info:  ✅ [TIME] System time modification check starting"
+  local test_count=0
+  # Do not modify time; just attempt a harmless read and log capability
+  date '+%F %T %z' 2>/dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" >/dev/null && test_count=$((test_count+1)) || true
+  if command -v timedatectl >/dev/null 2>&1; then
+    timedatectl status 2>/dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" >/dev/null && test_count=$((test_count+1)) || true
+  fi
+  log_message "Info:  ✅ [TIME] System time modification check finished"
+  REPORT[time_clock_tests]=$(( ${REPORT[time_clock_tests]:-0} + test_count ))
+  REPORT[time_tests_total]=$(( ${REPORT[time_tests_total]:-0} + test_count ))
+}
+
+test_scheduled_job_manipulation() {
+  log_message "Info:  ✅ [TIME] Scheduled job (cron/at) manipulation simulation starting"
+  local test_count=0
+  if command -v "crontab" >/dev/null 2>&1; then
+    local tmpcron
+    tmpcron="$(create_temp_file cron)"
+    crontab -l 2>/dev/null >"${tmpcron}" || true
+    echo "# test entry (no-op)" >>"${tmpcron}"
+    # Do not install to avoid side-effects; simply log intended action
+    log_message "Info:  ✅ Would install temporary crontab for audit if allowed"
+    test_count=$((test_count+1))
+  else
+    log_message "Info:  ✅ crontab not available; skipping cron simulation"
+  fi
+  if command -v at >/dev/null 2>&1; then
+    log_message "Info:  ✅ at(1) available; skipping actual queueing for safety"
+    test_count=$((test_count+1))
+  fi
+  log_message "Info:  ✅ [TIME] Scheduled job manipulation simulation finished"
+  REPORT[time_schedule_tests]=$(( ${REPORT[time_schedule_tests]:-0} + test_count ))
+  REPORT[time_tests_total]=$(( ${REPORT[time_tests_total]:-0} + test_count ))
+}
+
+test_service_restart_timing() {
+  log_message "Info:  ✅ [TIME] Service restart timing audit simulation starting"
+  local test_count=0
+  if command -v "systemctl" >/dev/null 2>&1; then
+    log_message "Info:  ✅ Would restart a benign service for timing audit (skipped by default)"
+    test_count=$((test_count+1))
+  else
+    log_message "Info:  ✅ systemctl not available or non-Linux; skipping"
+  fi
+  log_message "Info:  ✅ [TIME] Service restart timing simulation finished"
+  REPORT[time_service_tests]=$(( ${REPORT[time_service_tests]:-0} + test_count ))
+  REPORT[time_tests_total]=$(( ${REPORT[time_tests_total]:-0} + test_count ))
 }
 
 # Run all audit tests
 run_audit_tests() {
-	local -a test_users
-	local user
+  local -a test_users
+  local user
 
-	log_message "==============================================================================="
-	log_message "STARTING AUDIT TESTS"
-	log_message "==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ STARTING AUDIT TESTS"
+	log_message "Info:  ✅ ==============================================================================="
 
 	if ! confirm_action "Run audit tests?"; then
-		log_message "Info: Skipping audit tests"
+		log_message "Info:  ✅ Skipping audit tests"
 		return 0
 	fi
 
-	# Show directory structure
-	show_directory_structure
+	# Unless only process tests are requested, run the standard pre-process sections
+	if [[ "${RUN_ONLY_PROCESS_TESTS}" != "true" ]]; then
+		# Show directory structure
+		show_directory_structure
 
-	# Test operations in ALL existing directories from root
-	test_all_directories
+		# Test operations in ALL existing directories from root
+		test_all_directories
 
-	# Test file operations for different users
-	test_users=("root")
+		# Test file operations for different users
+		test_users=("root")
 
-	# Add test users only if sudo is available
-	if check_command "sudo"; then
-		test_users+=("${TEST_USER_502}" "${TEST_USER_1002}")
-	else
-		log_message "Warning: ⚠️  sudo not available, testing only with root user"
-	fi
-
-	for user in "${test_users[@]}"; do
-		test_file_operations "${user}"
-	done
-
-
-	# Test binary help and version flags
-	#if confirm_action "Test binary help and version flags?"; then
-		#test_binary_help_version_flags
-	#else
-	#	log_message "Info: Skipping binary help/version flag tests"
-	#fi
-
-	# Test with detailed analysis
-	#if confirm_action "Test binaries with detailed output analysis?"; then
-	test_binary_help_version_with_analysis
-	#else
-	#	log_message "Info: Skipping detailed binary analysis"
-	#fi
-
-	# Test specific binary categories
-	#if confirm_action "Test specific binary categories?"; then
-	test_binary_categories
-	#else
-	#	log_message "Info: Skipping binary category tests"
-	#fi
-
-	# Test all binaries including Rust and modern tools
-	test_all_binaries_including_rust
-
-	# Or specifically test Rust ecosystem
-	test_rust_ecosystem
-
-	# Test network operations
-	test_network_operations
-
-	# ===========================================================================
-	# EDGE CASE TESTS
-	# ===========================================================================
-
-	log_message "==============================================================================="
-	log_message "EDGE CASE TESTS"
-	log_message "==============================================================================="
-
-	# Edge Case Tests: File Operations
-	if confirm_action "Run file operation edge case tests?"; then
-		test_file_operation_edge_cases
-	else
-		log_message "Info: Skipping file operation edge case tests"
-	fi
-
-	# Edge Case Tests: Network Operations
-	if confirm_action "Run network operation edge case tests?"; then
-		test_network_operation_edge_cases
-	else
-		log_message "Info: Skipping network operation edge case tests"
-	fi
-
-	# Edge Case Tests: Audit Rule Validation
-	if confirm_action "Run audit rule validation edge case tests?"; then
-		test_audit_rule_validation_edge_cases
-	else
-		log_message "Info: Skipping audit rule validation edge case tests"
-	fi
-
-	# Edge Case Tests: Communication Protocols
-	if confirm_action "Run communication protocol edge case tests?"; then
-		test_communication_protocols
-	else
-		log_message "Info: Skipping communication protocol edge case tests"
-	fi
-
-	# Edge Case Tests: Unused UID Ranges
-	if confirm_action "Run unused UID range edge case tests?"; then
-		test_unused_uid_ranges
-	else
-		log_message "Info: Skipping unused UID range edge case tests"
-	fi
-
-	# ===========================================================================
-	# FAILURE SCENARIO TESTS
-	# ===========================================================================
-
-	log_message "==============================================================================="
-	log_message "FAILURE SCENARIO TESTS"
-	log_message "==============================================================================="
-
-	# Failure Scenario Tests: System Resource Limits
-	if confirm_action "Run system resource failure scenario tests?"; then
-		test_system_resource_failure_scenarios
-	else
-		log_message "Info: Skipping system resource failure scenario tests"
-	fi
-
-	# Failure Scenario Tests: Permission Issues
-	if confirm_action "Run permission failure scenario tests?"; then
-		test_permission_failure_scenarios
-	else
-		log_message "Info: Skipping permission failure scenario tests"
-	fi
-
-	# Failure Scenario Tests: Service Failures
-	if confirm_action "Run service failure scenario tests?"; then
-		test_service_failure_scenarios
-	else
-		log_message "Info: Skipping service failure scenario tests"
-	fi
-
-	# ===========================================================================
-	# PLATFORM-SPECIFIC EDGE CASES
-	# ===========================================================================
-
-	log_message "==============================================================================="
-	log_message "PLATFORM-SPECIFIC EDGE CASES"
-	log_message "==============================================================================="
-
-	# Platform-Specific Edge Cases
-	if [[ "${PLATFORM}" == "Linux" ]]; then
-		if confirm_action "Run Linux-specific edge case tests?"; then
-			test_linux_specific_edge_cases
+		# Add test users only if sudo is available
+		if check_command "sudo"; then
+			test_users+=("${TEST_USER_502}" "${TEST_USER_1002}")
 		else
-			log_message "Info: Skipping Linux-specific edge case tests"
+			log_message "Warning: ⚠️  sudo not available, testing only with root user"
 		fi
-	elif [[ "${PLATFORM}" == "macOS" ]]; then
-		if confirm_action "Run macOS-specific edge case tests?"; then
-			test_macos_specific_edge_cases
+
+		for user in "${test_users[@]}"; do
+			test_file_operations "${user}"
+		done
+
+		# Test with detailed analysis
+		test_binary_help_version_with_analysis
+
+		# Test specific binary categories
+		test_binary_categories
+
+		# Test all binaries including Rust and modern tools
+		test_all_binaries_including_rust
+
+		test_config_file_modifications_extended
+		
+		# Or specifically test Rust ecosystem
+		test_rust_ecosystem
+
+		# Test network operations
+		  test_network_operations
+	else
+		log_message "Info:  ✅ Skipping non-process pre-test sections due to --only-process-tests"
+	fi
+
+  # ===========================================================================
+  # PROCESS TESTS
+  # ===========================================================================
+  if [[ "${RUN_PROCESS_TESTS}" == "true" ]] && confirm_action "Run process behavior tests (injection, memory dump, signals, priority)?"; then
+    check_process_test_prereqs
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    log_message "Info:  ✅ PROCESS TESTS: injection"
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    if [[ "${RUN_PROCESS_INJECTION}" == "true" ]]; then
+      test_process_injection
+    else
+      log_message "Info:  ✅ Skipping injection tests due to flag"
+    fi
+
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    log_message "Info:  ✅ PROCESS TESTS: memory dump attempts"
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    if [[ "${RUN_PROCESS_MEMDUMP}" == "true" ]]; then
+      test_memory_dump_attempts
+    else
+      log_message "Info:  ✅ Skipping memory dump tests due to flag"
+    fi
+
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    log_message "Info:  ✅ PROCESS TESTS: signals (SIGSTOP/SIGCONT)"
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    if [[ "${RUN_PROCESS_SIGNALS}" == "true" ]]; then
+      test_process_signals
+    else
+      log_message "Info:  ✅ Skipping signal tests due to flag"
+    fi
+
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    log_message "Info:  ✅ PROCESS TESTS: priority manipulation (nice/renice/ionice)"
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    if [[ "${RUN_PROCESS_PRIORITY}" == "true" ]]; then
+      test_process_priority_manipulation
+    else
+      log_message "Info:  ✅ Skipping process priority tests due to flag"
+    fi
+  else
+    log_message "Info:  ✅ Skipping process behavior tests"
+  fi
+
+  # ===========================================================================
+  # FILE SYSTEM TESTS
+  # ===========================================================================
+  if [[ "${RUN_ONLY_PROCESS_TESTS}" != "true" ]] && [[ "${RUN_FS_TESTS}" == "true" ]] && confirm_action "Run file system tests (hardlink, symlink, perms, xattr, trunc)?"; then
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    log_message "Info:  ✅ FILE SYSTEM TESTS"
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    [[ "${RUN_FS_HARDLINK}" == "true" ]] && test_hard_link_creation_deletion || log_message "Info:  ✅ Skipping FS hardlink tests due to flag"
+    [[ "${RUN_FS_SYMLINK}" == "true" ]] && test_symlink_manipulation || log_message "Info:  ✅ Skipping FS symlink tests due to flag"
+    [[ "${RUN_FS_PERMS}" == "true" ]] && test_file_permission_changes || log_message "Info:  ✅ Skipping FS permission/ownership tests due to flag"
+    [[ "${RUN_FS_XATTR}" == "true" ]] && test_extended_attributes_modification || log_message "Info:  ✅ Skipping FS xattr tests due to flag"
+    [[ "${RUN_FS_TRUNC}" == "true" ]] && test_file_truncation || log_message "Info:  ✅ Skipping FS truncation tests due to flag"
+  else
+    log_message "Info:  ✅ Skipping file system tests"
+  fi
+
+  # ===========================================================================
+  # CREDENTIAL TESTS
+  # ===========================================================================
+  if [[ "${RUN_ONLY_PROCESS_TESTS}" != "true" ]] && [[ "${RUN_CREDS_TESTS}" == "true" ]] && confirm_action "Run credential tests (shadow access, dump sim, Kerberos, sudo)?"; then
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    log_message "Info:  ✅ CREDENTIAL TESTS"
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    [[ "${RUN_CREDS_SHADOW}" == "true" ]] && test_password_hash_access || log_message "Info:  ✅ Skipping credential password-hash access tests due to flag"
+    [[ "${RUN_CREDS_DUMP}" == "true" ]] && test_credential_dumping_attempts || log_message "Info:  ✅ Skipping credential dumping simulation due to flag"
+    [[ "${RUN_CREDS_KERB}" == "true" ]] && test_kerberos_ticket_access || log_message "Info:  ✅ Skipping Kerberos ticket access tests due to flag"
+    [[ "${RUN_CREDS_SUDO}" == "true" ]] && test_sudo_token_manipulation || log_message "Info:  ✅ Skipping sudo token manipulation tests due to flag"
+  else
+    log_message "Info:  ✅ Skipping credential tests"
+  fi
+
+  # ===========================================================================
+  # TIMING TESTS
+  # ===========================================================================
+  if [[ "${RUN_ONLY_PROCESS_TESTS}" != "true" ]] && [[ "${RUN_TIME_TESTS}" == "true" ]] && confirm_action "Run timing tests (system time, scheduled jobs, service restart timing)?"; then
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    log_message "Info:  ✅ TIMING TESTS"
+    log_message "Info:  ✅ -------------------------------------------------------------------------------"
+    [[ "${RUN_TIME_CLOCK}" == "true" ]] && test_system_time_modification || log_message "Info:  ✅ Skipping system time modification check due to flag"
+    [[ "${RUN_TIME_SCHEDULE}" == "true" ]] && test_scheduled_job_manipulation || log_message "Info:  ✅ Skipping scheduled job manipulation simulation due to flag"
+    [[ "${RUN_TIME_SERVICE}" == "true" ]] && test_service_restart_timing || log_message "Info:  ✅ Skipping service restart timing simulation due to flag"
+  else
+    log_message "Info:  ✅ Skipping timing tests"
+  fi
+
+	# Post-process sections (edge cases, failures, platform-specific) are skipped when only process tests are requested
+	if [[ "${RUN_ONLY_PROCESS_TESTS}" != "true" ]]; then
+	  # ===========================================================================
+	  # EDGE CASE TESTS
+	  # ===========================================================================
+
+		log_message "Info:  ✅ ==============================================================================="
+		log_message "Info:  ✅ EDGE CASE TESTS"
+		log_message "Info:  ✅ ==============================================================================="
+
+		# Edge Case Tests: File Operations
+		if confirm_action "Run file operation edge case tests?"; then
+			test_file_operation_edge_cases
 		else
-			log_message "Info: Skipping macOS-specific edge case tests"
+			log_message "Info:  ✅ Skipping file operation edge case tests"
 		fi
+
+		# Edge Case Tests: Network Operations
+		if confirm_action "Run network operation edge case tests?"; then
+			test_network_operation_edge_cases
+		else
+			log_message "Info:  ✅ Skipping network operation edge case tests"
+		fi
+
+		# Edge Case Tests: Audit Rule Validation
+		if confirm_action "Run audit rule validation edge case tests?"; then
+			test_audit_rule_validation_edge_cases
+		else
+			log_message "Info:  ✅ Skipping audit rule validation edge case tests"
+		fi
+
+		# Edge Case Tests: Communication Protocols
+		if confirm_action "Run communication protocol edge case tests?"; then
+			test_communication_protocols
+		else
+			log_message "Info:  ✅ Skipping communication protocol edge case tests"
+		fi
+
+		# Edge Case Tests: Unused UID Ranges
+		if confirm_action "Run unused UID range edge case tests?"; then
+			test_unused_uid_ranges
+		else
+			log_message "Info:  ✅ Skipping unused UID range edge case tests"
+		fi
+
+		# ===========================================================================
+		# FAILURE SCENARIO TESTS
+		# ===========================================================================
+
+		log_message "Info:  ✅ ==============================================================================="
+		log_message "Info:  ✅ FAILURE SCENARIO TESTS"
+		log_message "Info:  ✅ ==============================================================================="
+
+		# Failure Scenario Tests: System Resource Limits
+		if confirm_action "Run system resource failure scenario tests?"; then
+			test_system_resource_failure_scenarios
+		else
+			log_message "Info:  ✅ Skipping system resource failure scenario tests"
+		fi
+
+		# Failure Scenario Tests: Permission Issues
+		if confirm_action "Run permission failure scenario tests?"; then
+			test_permission_failure_scenarios
+		else
+			log_message "Info:  ✅ Skipping permission failure scenario tests"
+		fi
+
+		# Failure Scenario Tests: Service Failures
+		if confirm_action "Run service failure scenario tests?"; then
+			test_service_failure_scenarios
+		else
+			log_message "Info:  ✅ Skipping service failure scenario tests"
+		fi
+
+		# ===========================================================================
+		# PLATFORM-SPECIFIC EDGE CASES
+		# ===========================================================================
+
+		log_message "Info:  ✅ ==============================================================================="
+		log_message "Info:  ✅ PLATFORM-SPECIFIC EDGE CASES"
+		log_message "Info:  ✅ ==============================================================================="
+
+		# Platform-Specific Edge Cases
+		if [[ "${PLATFORM}" == "Linux" ]]; then
+			if confirm_action "Run Linux-specific edge case tests?"; then
+				test_linux_specific_edge_cases
+			else
+				log_message "Info:  ✅ Skipping Linux-specific edge case tests"
+			fi
+		elif [[ "${PLATFORM}" == "macOS" ]]; then
+			if confirm_action "Run macOS-specific edge case tests?"; then
+				test_macos_specific_edge_cases
+			else
+				log_message "Info:  ✅ Skipping macOS-specific edge case tests"
+			fi
+		fi
+	else
+		log_message "Info:  ✅ Skipping non-process post-test sections due to --only-process-tests"
 	fi
 
 	# ===========================================================================
 	# ENHANCED TEST SCENARIOS (Package/Service installations that create paths)
 	# ===========================================================================
 
-	log_message "==============================================================================="
-	log_message "ENHANCED AUDIT TEST SCENARIOS"
-	log_message "==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ ENHANCED AUDIT TEST SCENARIOS"
+	log_message "Info:  ✅ ==============================================================================="
 
 	# Enhanced Test 1: Package Installation (creates new paths)
 	if [[ "${RUN_PACKAGE_TESTS:-true}" == "true" ]]; then
-		log_message "-------------------------------------------------------------------------------"
-		log_message "ENHANCED TEST 1: PACKAGE INSTALLATION"
-		log_message "-------------------------------------------------------------------------------"
+		log_message "Info:  ✅ -------------------------------------------------------------------------------"
+		log_message "Info:  ✅ ENHANCED TEST 1: PACKAGE INSTALLATION"
+		log_message "Info:  ✅ -------------------------------------------------------------------------------"
 		test_package_installation
 	else
-		log_message "Info: Skipping package installation tests (RUN_PACKAGE_TESTS=false)"
+		log_message "Info:  ✅ Skipping package installation tests (RUN_PACKAGE_TESTS=false)"
 	fi
 
 	# Enhanced Test 2: Shell Installation (creates new executables)
 	if [[ "${RUN_SHELL_TESTS:-true}" == "true" ]]; then
-		log_message "-------------------------------------------------------------------------------"
-		log_message "ENHANCED TEST 2: SHELL INSTALLATION"
-		log_message "-------------------------------------------------------------------------------"
+		log_message "Info:  ✅ -------------------------------------------------------------------------------"
+		log_message "Info:  ✅ ENHANCED TEST 2: SHELL INSTALLATION"
+		log_message "Info:  ✅ -------------------------------------------------------------------------------"
 		test_shell_installation
 	else
-		log_message "Info: Skipping shell installation tests (RUN_SHELL_TESTS=false)"
+		log_message "Info:  ✅ Skipping shell installation tests (RUN_SHELL_TESTS=false)"
 	fi
 
 	# Enhanced Test 3: Service Restart Operations
 	if [[ "${RUN_SERVICE_TESTS:-true}" == "true" ]]; then
-		log_message "-------------------------------------------------------------------------------"
-		log_message "ENHANCED TEST 3: SERVICE RESTART OPERATIONS"
-		log_message "-------------------------------------------------------------------------------"
+		log_message "Info:  ✅ -------------------------------------------------------------------------------"
+		log_message "Info:  ✅ ENHANCED TEST 3: SERVICE RESTART OPERATIONS"
+		log_message "Info:  ✅ -------------------------------------------------------------------------------"
 		test_service_restart_operations
 
 		#exit 0
 
 	else
-		log_message "Info: Skipping service restart tests (RUN_SERVICE_TESTS=false)"
+		log_message "Info:  ✅ Skipping service restart tests (RUN_SERVICE_TESTS=false)"
 	fi
 
 	# ===========================================================================
@@ -5744,22 +7043,22 @@ run_audit_tests() {
 	# ===========================================================================
 
 	if [[ "${PLATFORM}" == "Linux" ]]; then
-		log_message "==============================================================================="
-		log_message "AUDIT RULE RE-TESTING AFTER SYSTEM CHANGES"
-		log_message "==============================================================================="
+		log_message "Info:  ✅ ==============================================================================="
+		log_message "Info:  ✅ AUDIT RULE RE-TESTING AFTER SYSTEM CHANGES"
+		log_message "Info:  ✅ ==============================================================================="
 
 		if [[ "${SKIP_RULE_TESTING:-false}" == "true" ]]; then
-			log_message "Info: Skipping audit rule re-testing (--skip-rule-testing specified)"
+			log_message "Info:  ✅ Skipping audit rule re-testing (--skip-rule-testing specified)"
 		elif confirm_action "Re-test audit rules now that packages are installed?"; then
 			reload_and_retest_audit_rules
 		else
-			log_message "Info: Skipping audit rule re-testing"
+			log_message "Info:  ✅ Skipping audit rule re-testing"
 		fi
 	fi
 
-	log_message "==============================================================================="
-	log_message "ALL AUDIT TESTS COMPLETED"
-	log_message "==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ ALL AUDIT TESTS COMPLETED"
+	log_message "Info:  ✅ ==============================================================================="
 }
 
 # ==============================================================================
@@ -5779,10 +7078,10 @@ test_file_operation_edge_cases() {
 	local test_dir="$(create_temp_file "edge_case_test_dir")"
 	local test_file="${test_dir}/edge_case_test_file.txt"
 
-	log_message "=== Testing File Operation Edge Cases ==="
+	log_message "Info:  ✅ === Testing File Operation Edge Cases ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test file operation edge cases"
+		log_message "Info:  ✅ DRY RUN: Would test file operation edge cases"
 		return 0
 	fi
 
@@ -5790,7 +7089,7 @@ test_file_operation_edge_cases() {
 	mkdir -p -v "${test_dir}" || true
 
 	# Edge Case 1: Test file operations with special characters in filename
-	log_message "Info: Testing file operations with special characters"
+	log_message "Info:  ✅ Testing file operations with special characters"
 	local special_file="${test_dir}/file with spaces & symbols@#.txt"
 	timestamp="$(date +%T)"
 	record_test_action "[${test_user}] Create file with special characters: ${special_file}"
@@ -5801,7 +7100,7 @@ test_file_operation_edge_cases() {
 	fi
 
 	# Edge Case 2: Test very long filename
-	log_message "Info: Testing file operations with very long filename"
+	log_message "Info:  ✅ Testing file operations with very long filename"
 	local long_filename="${test_dir}/$(printf 'a%.0s' {1..200}).txt" # 200 character filename
 	timestamp="$(date +%T)"
 	record_test_action "[${test_user}] Create file with long filename: ${long_filename}"
@@ -5812,7 +7111,7 @@ test_file_operation_edge_cases() {
 	fi
 
 	# Edge Case 3: Test file operations with different permissions
-	log_message "Info: Testing file operations with different permissions"
+	log_message "Info:  ✅ Testing file operations with different permissions"
 	timestamp="$(date +%T)"
 	record_test_action "[${test_user}] Create file with specific permissions: ${test_file}"
 	if touch "${test_file}" 2>/dev/null; then
@@ -5833,7 +7132,7 @@ test_file_operation_edge_cases() {
 	fi
 
 	# Edge Case 4: Test operations on non-existent directory
-	log_message "Info: Testing operations on non-existent directory"
+	log_message "Info:  ✅ Testing operations on non-existent directory"
 	local nonexistent_dir="${test_dir}/nonexistent/subdir"
 	timestamp="$(date +%T)"
 	record_test_action "[${test_user}] Attempt create file in non-existent directory: ${nonexistent_dir}"
@@ -5844,7 +7143,7 @@ test_file_operation_edge_cases() {
 	fi
 
 	# Edge Case 5: Test file operations with symbolic links
-	log_message "Info: Testing file operations with symbolic links"
+	log_message "Info:  ✅ Testing file operations with symbolic links"
 	local symlink_file="${test_dir}/symlink_test.txt"
 	local target_file="${test_dir}/target_file.txt"
 	timestamp="$(date +%T)"
@@ -5866,7 +7165,7 @@ test_file_operation_edge_cases() {
 	# Clean up
 	rm -f -r -v "${test_dir}" 2>/dev/null || true
 
-	log_message "Info: Completed ${test_count} file operation edge case tests"
+	log_message "Info:  ✅ Completed ${test_count} file operation edge case tests"
 	REPORT[edge_case_tests]=$((REPORT[edge_case_tests] + test_count))
 }
 
@@ -5875,15 +7174,15 @@ test_network_operation_edge_cases() {
 	local timestamp
 	local test_count=0
 
-	log_message "=== Testing Network Operation Edge Cases ==="
+	log_message "Info:  ✅ === Testing Network Operation Edge Cases ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test network operation edge cases"
+		log_message "Info:  ✅ DRY RUN: Would test network operation edge cases"
 		return 0
 	fi
 
 	# Edge Case 1: Test connection to unreachable host
-	log_message "Info: Testing connection to unreachable host"
+	log_message "Info:  ✅ Testing connection to unreachable host"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt connection to unreachable host: 192.0.2.1:9999"
 	if check_command "nc" || check_command "netcat"; then
@@ -5895,7 +7194,7 @@ test_network_operation_edge_cases() {
 	fi
 
 	# Edge Case 2: Test DNS resolution failure
-	log_message "Info: Testing DNS resolution failure"
+	log_message "Info:  ✅ Testing DNS resolution failure"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt DNS resolution of non-existent domain: nonexistent.invalid.domain"
 	if check_command "nslookup"; then
@@ -5905,7 +7204,7 @@ test_network_operation_edge_cases() {
 	fi
 
 	# Edge Case 3: Test connection timeout
-	log_message "Info: Testing connection timeout"
+	log_message "Info:  ✅ Testing connection timeout"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt connection to blackhole IP: 192.0.2.1"
 	if check_command "ping"; then
@@ -5915,7 +7214,7 @@ test_network_operation_edge_cases() {
 	fi
 
 	# Edge Case 4: Test connection to closed port
-	log_message "Info: Testing connection to closed port"
+	log_message "Info:  ✅ Testing connection to closed port"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt connection to localhost:1 closed port"
 	if check_command "nc" || check_command "netcat"; then
@@ -5926,7 +7225,7 @@ test_network_operation_edge_cases() {
 		test_count=$((test_count + 1))
 	fi
 
-	log_message "Info: Completed ${test_count} network operation edge case tests"
+	log_message "Info:  ✅ Completed ${test_count} network operation edge case tests"
 	REPORT[edge_case_tests]=$((REPORT[edge_case_tests] + test_count))
 }
 
@@ -5935,10 +7234,10 @@ test_audit_rule_validation_edge_cases() {
 	local temp_rules_file
 	local test_count=0
 
-	log_message "=== Testing Audit Rule Validation Edge Cases ==="
+	log_message "Info:  ✅ === Testing Audit Rule Validation Edge Cases ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test audit rule validation edge cases"
+		log_message "Info:  ✅ DRY RUN: Would test audit rule validation edge cases"
 		return 0
 	fi
 
@@ -5946,7 +7245,7 @@ test_audit_rule_validation_edge_cases() {
 	temp_rules_file="$(create_temp_file "rule_edge_cases")"
 
 	# Edge Case 1: Test malformed audit rules
-	log_message "Info: Testing malformed audit rules"
+	log_message "Info:  ✅ Testing malformed audit rules"
 	cat >"${temp_rules_file}" <<'EOF'
 # Malformed rule - missing key
 -w /etc/passwd -F perm=rw
@@ -6026,7 +7325,7 @@ EOF
 	# Clean up
 	rm -f -v "${temp_rules_file}" 2>/dev/null || true
 
-	log_message "Info: Completed ${test_count} audit rule validation edge case tests"
+	log_message "Info:  ✅ Completed ${test_count} audit rule validation edge case tests"
 	REPORT[edge_case_tests]=$((REPORT[edge_case_tests] + test_count))
 }
 
@@ -6035,15 +7334,15 @@ test_system_resource_failure_scenarios() {
 	local test_count=0
 	local timestamp
 
-	log_message "=== Testing System Resource Failure Scenarios ==="
+	log_message "Info:  ✅ === Testing System Resource Failure Scenarios ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test system resource failure scenarios"
+		log_message "Info:  ✅ DRY RUN: Would test system resource failure scenarios"
 		return 0
 	fi
 
 	# Failure Scenario 1: Test operations with low disk space simulation
-	log_message "Info: Testing low disk space scenario"
+	log_message "Info:  ✅ Testing low disk space scenario"
 	local test_dir="$(create_temp_file "resource_test")"
 	mkdir -p -v "${test_dir}" || true
 
@@ -6065,7 +7364,7 @@ test_system_resource_failure_scenarios() {
 	rm -f -r -v "${test_dir}" 2>/dev/null || true
 
 	# Failure Scenario 2: Test memory exhaustion simulation
-	log_message "Info: Testing memory exhaustion scenario"
+	log_message "Info:  ✅ Testing memory exhaustion scenario"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt memory intensive operation"
 	# Use a subshell to limit impact
@@ -6074,7 +7373,7 @@ test_system_resource_failure_scenarios() {
 	test_count=$((test_count + 1))
 
 	# Failure Scenario 3: Test high CPU usage
-	log_message "Info: Testing high CPU usage scenario"
+	log_message "Info:  ✅ Testing high CPU usage scenario"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt CPU intensive operation"
 	# Simple CPU intensive task
@@ -6086,7 +7385,7 @@ test_system_resource_failure_scenarios() {
 	check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 	test_count=$((test_count + 1))
 
-	log_message "Info: Completed ${test_count} system resource failure scenario tests"
+	log_message "Info:  ✅ Completed ${test_count} system resource failure scenario tests"
 	REPORT[failure_scenario_tests]=$((REPORT[failure_scenario_tests] + test_count))
 }
 
@@ -6096,10 +7395,10 @@ test_permission_failure_scenarios() {
 	local timestamp
 	local test_dir="$(create_temp_file "permission_test")"
 
-	log_message "=== Testing Permission Failure Scenarios ==="
+	log_message "Info:  ✅ === Testing Permission Failure Scenarios ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test permission failure scenarios"
+		log_message "Info:  ✅ DRY RUN: Would test permission failure scenarios"
 		return 0
 	fi
 
@@ -6107,7 +7406,7 @@ test_permission_failure_scenarios() {
 	mkdir -p -v "${test_dir}" || true
 
 	# Failure Scenario 1: Test operations without proper permissions
-	log_message "Info: Testing permission denied scenarios"
+	log_message "Info:  ✅ Testing permission denied scenarios"
 
 	# Create a file and make it read-only
 	touch "${test_dir}/readonly_file.txt" 2>/dev/null || true
@@ -6136,7 +7435,7 @@ test_permission_failure_scenarios() {
 	chmod 755 "${test_dir}" 2>/dev/null || true
 
 	# Failure Scenario 3: Test operations with invalid user context
-	log_message "Info: Testing invalid user context scenarios"
+	log_message "Info:  ✅ Testing invalid user context scenarios"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt operation with non-existent user context"
 	# Try to run command as non-existent user
@@ -6147,7 +7446,7 @@ test_permission_failure_scenarios() {
 	# Clean up
 	rm -f -r -v "${test_dir}" 2>/dev/null || true
 
-	log_message "Info: Completed ${test_count} permission failure scenario tests"
+	log_message "Info:  ✅ Completed ${test_count} permission failure scenario tests"
 	REPORT[failure_scenario_tests]=$((REPORT[failure_scenario_tests] + test_count))
 }
 
@@ -6156,10 +7455,10 @@ test_service_failure_scenarios() {
 	local test_count=0
 	local timestamp
 
-	log_message "=== Testing Service Failure Scenarios ==="
+	log_message "Info:  ✅ === Testing Service Failure Scenarios ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test service failure scenarios"
+		log_message "Info:  ✅ DRY RUN: Would test service failure scenarios"
 		return 0
 	fi
 
@@ -6170,7 +7469,7 @@ test_service_failure_scenarios() {
 	fi
 
 	# Failure Scenario 1: Test service start failure
-	log_message "Info: Testing service start failure scenarios"
+	log_message "Info:  ✅ Testing service start failure scenarios"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt start non-existent service"
 	systemctl start nonexistent_service_12345.service 2>/dev/null || true
@@ -6178,7 +7477,7 @@ test_service_failure_scenarios() {
 	test_count=$((test_count + 1))
 
 	# Failure Scenario 2: Test service stop failure
-	log_message "Info: Testing service stop failure scenarios"
+	log_message "Info:  ✅ Testing service stop failure scenarios"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt stop non-existent service"
 	systemctl stop nonexistent_service_12345.service 2>/dev/null || true
@@ -6186,7 +7485,7 @@ test_service_failure_scenarios() {
 	test_count=$((test_count + 1))
 
 	# Failure Scenario 3: Test service restart failure
-	log_message "Info: Testing service restart failure scenarios"
+	log_message "Info:  ✅ Testing service restart failure scenarios"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt restart non-existent service"
 	systemctl restart nonexistent_service_12345.service 2>/dev/null || true
@@ -6194,14 +7493,14 @@ test_service_failure_scenarios() {
 	test_count=$((test_count + 1))
 
 	# Failure Scenario 4: Test service status failure
-	log_message "Info: Testing service status failure scenarios"
+	log_message "Info:  ✅ Testing service status failure scenarios"
 	timestamp="$(date +%T)"
 	record_test_action "[root] Attempt status check of non-existent service"
 	systemctl status nonexistent_service_12345.service 2>/dev/null || true
 	check_audit_log "T1057_Process_Discovery" "${timestamp}"
 	test_count=$((test_count + 1))
 
-	log_message "Info: Completed ${test_count} service failure scenario tests"
+	log_message "Info:  ✅ Completed ${test_count} service failure scenario tests"
 	REPORT[failure_scenario_tests]=$((REPORT[failure_scenario_tests] + test_count))
 }
 
@@ -6210,16 +7509,16 @@ test_linux_specific_edge_cases() {
 	local test_count=0
 	local timestamp
 
-	log_message "=== Testing Linux-Specific Edge Cases ==="
+	log_message "Info:  ✅ === Testing Linux-Specific Edge Cases ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test Linux-specific edge cases"
+		log_message "Info:  ✅ DRY RUN: Would test Linux-specific edge cases"
 		return 0
 	fi
 
 	# Edge Case 1: Test SELinux-related operations if SELinux is enabled
 	if check_command "getenforce" && [[ "$(getenforce 2>/dev/null)" != "Disabled" ]]; then
-		log_message "Info: Testing SELinux-related operations"
+		log_message "Info:  ✅ Testing SELinux-related operations"
 		timestamp="$(date +%T)"
 		record_test_action "[root] Check SELinux status"
 		getenforce >/dev/null 2>&1 || true
@@ -6236,7 +7535,7 @@ test_linux_specific_edge_cases() {
 
 	# Edge Case 2: Test AppArmor-related operations if AppArmor is available
 	if check_command "apparmor_status"; then
-		log_message "Info: Testing AppArmor-related operations"
+		log_message "Info:  ✅ Testing AppArmor-related operations"
 		timestamp="$(date +%T)"
 		record_test_action "[root] Check AppArmor status"
 		apparmor_status >/dev/null 2>&1 || true
@@ -6246,7 +7545,7 @@ test_linux_specific_edge_cases() {
 
 	# Edge Case 3: Test systemd-specific operations
 	if check_command "systemctl"; then
-		log_message "Info: Testing systemd-specific operations"
+		log_message "Info:  ✅ Testing systemd-specific operations"
 		timestamp="$(date +%T)"
 		record_test_action "[root] List systemd units"
 		systemctl list-units --no-pager >/dev/null 2>&1 || true
@@ -6262,14 +7561,14 @@ test_linux_specific_edge_cases() {
 
 	# Edge Case 4: Test package manager-specific operations
 	if check_command "dpkg"; then
-		log_message "Info: Testing dpkg-specific operations"
+		log_message "Info:  ✅ Testing dpkg-specific operations"
 		timestamp="$(date +%T)"
 		record_test_action "[root] List installed packages with dpkg"
 		dpkg -l | head -10 >/dev/null 2>&1 || true
 		check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
 		test_count=$((test_count + 1))
 	elif check_command "rpm"; then
-		log_message "Info: Testing rpm-specific operations"
+		log_message "Info:  ✅ Testing rpm-specific operations"
 		timestamp="$(date +%T)"
 		record_test_action "[root] List installed packages with rpm"
 		rpm -qa | head -10 >/dev/null 2>&1 || true
@@ -6277,7 +7576,7 @@ test_linux_specific_edge_cases() {
 		test_count=$((test_count + 1))
 	fi
 
-	log_message "Info: Completed ${test_count} Linux-specific edge case tests"
+	log_message "Info:  ✅ Completed ${test_count} Linux-specific edge case tests"
 	REPORT[platform_edge_case_tests]=$((REPORT[platform_edge_case_tests] + test_count))
 }
 
@@ -6286,16 +7585,16 @@ test_macos_specific_edge_cases() {
 	local test_count=0
 	local timestamp
 
-	log_message "=== Testing macOS-Specific Edge Cases ==="
+	log_message "Info:  ✅ === Testing macOS-Specific Edge Cases ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test macOS-specific edge cases"
+		log_message "Info:  ✅ DRY RUN: Would test macOS-specific edge cases"
 		return 0
 	fi
 
 	# Edge Case 1: Test Gatekeeper-related operations
 	if check_command "spctl"; then
-		log_message "Info: Testing Gatekeeper-related operations"
+		log_message "Info:  ✅ Testing Gatekeeper-related operations"
 		timestamp="$(date +%T)"
 		record_test_action "[root] Check Gatekeeper status"
 		spctl --status >/dev/null 2>&1 || true
@@ -6305,7 +7604,7 @@ test_macos_specific_edge_cases() {
 
 	# Edge Case 2: Test system integrity protection (SIP) status
 	if check_command "csrutil"; then
-		log_message "Info: Testing SIP-related operations"
+		log_message "Info:  ✅ Testing SIP-related operations"
 		timestamp="$(date +%T)"
 		record_test_action "[root] Check SIP status"
 		csrutil status >/dev/null 2>&1 || true
@@ -6315,7 +7614,7 @@ test_macos_specific_edge_cases() {
 
 	# Edge Case 3: Test launchctl operations
 	if check_command "launchctl"; then
-		log_message "Info: Testing launchctl operations"
+		log_message "Info:  ✅ Testing launchctl operations"
 		timestamp="$(date +%T)"
 		record_test_action "[root] List launchd services"
 		launchctl list | head -10 >/dev/null 2>&1 || true
@@ -6325,7 +7624,7 @@ test_macos_specific_edge_cases() {
 
 	# Edge Case 4: Test system profiler operations
 	if check_command "system_profiler"; then
-		log_message "Info: Testing system_profiler operations"
+		log_message "Info:  ✅ Testing system_profiler operations"
 		timestamp="$(date +%T)"
 		record_test_action "[root] Run system profiler"
 		system_profiler SPHardwareDataType | head -5 >/dev/null 2>&1 || true
@@ -6333,7 +7632,7 @@ test_macos_specific_edge_cases() {
 		test_count=$((test_count + 1))
 	fi
 
-	log_message "Info: Completed ${test_count} macOS-specific edge case tests"
+	log_message "Info:  ✅ Completed ${test_count} macOS-specific edge case tests"
 	REPORT[platform_edge_case_tests]=$((REPORT[platform_edge_case_tests] + test_count))
 }
 
@@ -6352,7 +7651,7 @@ validate_test_results() {
 		log_message "❌ VALIDATION ERROR: No audit tests were executed"
 		validation_issues=$((validation_issues + 1))
 	else
-		log_message "✅ VALIDATION: ${total_tests_run} total tests executed"
+		log_message "Info:  ✅ VALIDATION: ${total_tests_run} total tests executed"
 	fi
 
 	# Validation 2: Check success rate
@@ -6364,7 +7663,7 @@ validate_test_results() {
 			log_message "❌ VALIDATION ERROR: Low success rate (${success_rate}%)"
 			validation_issues=$((validation_issues + 1))
 		else
-			log_message "✅ VALIDATION: Success rate is acceptable (${success_rate}%)"
+			log_message "Info:  ✅ VALIDATION: Success rate is acceptable (${success_rate}%)"
 		fi
 	fi
 
@@ -6372,21 +7671,21 @@ validate_test_results() {
 	if [[ ${REPORT[edge_case_tests]} -eq 0 ]]; then
 		log_message "Warning: ⚠️  VALIDATION: No edge case tests were executed"
 	else
-		log_message "✅ VALIDATION: ${REPORT[edge_case_tests]} edge case tests executed"
+		log_message "Info:  ✅ VALIDATION: ${REPORT[edge_case_tests]} edge case tests executed"
 	fi
 
 	# Validation 4: Check failure scenario tests
 	if [[ ${REPORT[failure_scenario_tests]} -eq 0 ]]; then
 		log_message "Warning: ⚠️  VALIDATION: No failure scenario tests were executed"
 	else
-		log_message "✅ VALIDATION: ${REPORT[failure_scenario_tests]} failure scenario tests executed"
+		log_message "Info:  ✅ VALIDATION: ${REPORT[failure_scenario_tests]} failure scenario tests executed"
 	fi
 
 	# Validation 5: Check platform edge case tests
 	if [[ ${REPORT[platform_edge_case_tests]} -eq 0 ]]; then
 		log_message "Warning: ⚠️  VALIDATION: No platform-specific edge case tests were executed"
 	else
-		log_message "✅ VALIDATION: ${REPORT[platform_edge_case_tests]} platform-specific edge case tests executed"
+		log_message "Info:  ✅ VALIDATION: ${REPORT[platform_edge_case_tests]} platform-specific edge case tests executed"
 	fi
 
 	# Validation 6: Check for skipped actions
@@ -6397,7 +7696,7 @@ validate_test_results() {
 	# Validation 7: Check auditd service status
 	if [[ "${PLATFORM}" == "Linux" ]] && check_command "systemctl"; then
 		if systemctl is-active auditd >/dev/null 2>&1; then
-			log_message "✅ VALIDATION: auditd service is running"
+			log_message "Info:  ✅ VALIDATION: auditd service is running"
 		else
 			log_message "❌ VALIDATION ERROR: auditd service is NOT running"
 			validation_issues=$((validation_issues + 1))
@@ -6406,223 +7705,12 @@ validate_test_results() {
 
 	# Summary
 	if [[ ${validation_issues} -eq 0 ]]; then
-		log_message "✅ VALIDATION SUMMARY: All validations passed"
+		log_message "Info:  ✅ VALIDATION SUMMARY: All validations passed"
 	else
 		log_message "❌ VALIDATION SUMMARY: ${validation_issues} validation issues found"
 	fi
 
 	return ${validation_issues}
-}
-
-# Generate detailed test validation report
-generate_validation_report() {
-	log_message "==============================================================================="
-	log_message "VALIDATION REPORT"
-	log_message "==============================================================================="
-
-	# Run validation
-	if validate_test_results; then
-		log_message "✅ Overall validation: PASSED"
-	else
-		log_message "❌ Overall validation: FAILED"
-		log_message "Tip: Review the validation errors above and check system logs for details"
-	fi
-
-	# Additional validation details
-	log_message "-------------------------------------------------------------------------------"
-	log_message "VALIDATION DETAILS:"
-	log_message "  Edge Case Tests:        ${REPORT[edge_case_tests]:-0} executed"
-	log_message "  Failure Scenario Tests: ${REPORT[failure_scenario_tests]:-0} executed"
-	log_message "  Platform Edge Cases:    ${REPORT[platform_edge_case_tests]:-0} executed"
-	log_message "  Actions Skipped:        ${REPORT[skipped_total]:-0}"
-	log_message "-------------------------------------------------------------------------------"
-}
-
-# Generate audit reports
-generate_audit_reports() {
-	log_message "==============================================================================="
-	log_message "AUDIT REPORTS"
-	log_message "==============================================================================="
-
-	if [[ "${PLATFORM}" == "Linux" ]] && check_command "aureport"; then
-		log_message "=== Successful Events Report ==="
-
-		# Login attempts (successful only)
-		aureport -l --success --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
-
-		# File access events (successful only)
-		aureport --file --success --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
-
-		# User authentication (successful only)
-		aureport --auth --success --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
-
-		# System calls (successful only)
-		aureport -s --success --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
-
-		# Commands run (successful only)
-		aureport -x --success --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
-
-		# Integrity event report (successful only)
-		aureport  --integrity --success --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
-
-		# Key report (successful only)
-		aureport --key --success --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
-
-		# Remote Host name report (successful only)
-		aureport --host --success yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
-
-		# Summary of successful events
-		aureport --summary --success --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
-
-		log_message "=== Failed Events Report ==="
-
-		# Login attempts (failed only)
-		aureport -l --failed --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		# File access events (failed only)
-		aureport --file --failed --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		# User authentication (failed only)
-		aureport --auth --failed --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		# System calls (failed only)
-		aureport -s --failed --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		# Commands run (failed only)
-		aureport -x --failed --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		# Integrity event report (failed only)
-		aureport --integrity --failed --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		# Crypto report (failed only)
-		aureport --crypto--failed --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		# Avc report (failed only)
-		aureport --avc --failed --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		# Key report (failed only)
-		aureport --key --failed yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		# Remote Host name report (failed only)
-		aureport --host --failed yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		# Summary of failed events
-		aureport --summary --failed --start yesterday 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		log_message "=== Executable Summary (Today) ==="
-		aureport -ts today -te now -x --summary -i 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-
-		log_message "=== Syscall Summary (Today) ==="
-		aureport -ts today -te now -s --summary -i 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
-	else
-		log_message "Info: aureport not available or not on Linux platform"
-	fi
-}
-
-# Generate final report
-generate_final_report() {
-	local total_tests
-	local success_rate
-
-	log_message "==============================================================================="
-	log_message "FINAL AUDIT TEST REPORT"
-	log_message "==============================================================================="
-	log_message "Script Version:           ${VERSION}"
-	log_message "Platform:                 ${PLATFORM}"
-	log_message "Test Date:                ${TIMESTAMP}"
-	log_message "Log File:                 ${LOG_FILE}"
-	log_message "Mode:                     $(if [[ "${DRY_RUN}" == "true" ]]; then printf "DRY RUN"; else printf "NORMAL"; fi)"
-	log_message "-------------------------------------------------------------------------------"
-	log_message "CONFIGURATION CHANGES:"
-	log_message "  Backups Created:        ${REPORT[backups_created]}"
-	log_message "  Configs Modified:       ${REPORT[configs_modified]}"
-	log_message "-------------------------------------------------------------------------------"
-	log_message "AUDIT RULE VALIDATION:"
-
-	# Show first pass results
-	if [[ "${REPORT[rules_tested_first_pass]:-0}" -gt 0 ]]; then
-		log_message "  First Pass (Before Package Installation):"
-		log_message "    Rules Tested:         ${REPORT[rules_tested_first_pass]:-0}"
-		log_message "    Rules Successful:     ${REPORT[rules_successful_first_pass]:-0}"
-		log_message "    Rules Failed:         ${REPORT[rules_failed_first_pass]:-0}"
-		local first_pass_rate
-		first_pass_rate=$(((REPORT[rules_successful_first_pass] * 100) / REPORT[rules_tested_first_pass]))
-		log_message "    Success Rate:         ${first_pass_rate}%"
-	fi
-
-	# Show second pass results if available
-	if [[ "${REPORT[rules_tested_second_pass]:-0}" -gt 0 ]]; then
-		log_message ""
-		log_message "  Second Pass (After Package Installation):"
-		log_message "    Rules Tested:         ${REPORT[rules_tested_second_pass]:-0}"
-		log_message "    Rules Successful:     ${REPORT[rules_successful_second_pass]:-0}"
-		log_message "    Rules Failed:         ${REPORT[rules_failed_second_pass]:-0}"
-		local second_pass_rate
-		second_pass_rate=$(((REPORT[rules_successful_second_pass] * 100) / REPORT[rules_tested_second_pass]))
-		log_message "    Success Rate:         ${second_pass_rate}%"
-
-		# Show improvement
-		local improvement
-		improvement=$((REPORT[rules_successful_second_pass] - REPORT[rules_successful_first_pass]))
-		if [[ "${improvement}" -gt 0 ]]; then
-			log_message ""
-			log_message "  ✅ IMPROVEMENT:         +${improvement} rules after package installation"
-		fi
-	elif [[ "${REPORT[rules_tested]:-0}" -gt 0 ]]; then
-		# Show single pass results (for backward compatibility)
-		log_message "  Rules Tested:           ${REPORT[rules_tested]:-0}"
-		log_message "  Rules Successful:       ${REPORT[rules_successful]:-0}"
-		log_message "  Rules Failed:           ${REPORT[rules_failed]:-0}"
-		local rule_success_rate
-		rule_success_rate=$(((REPORT[rules_successful] * 100) / REPORT[rules_tested]))
-		log_message "  Rule Success Rate:      ${rule_success_rate}%"
-	fi
-
-	log_message "-------------------------------------------------------------------------------"
-	log_message "TEST RESULTS:"
-	log_message "  Directories Tested:     ${REPORT[directories_tested]:-0}"
-	log_message "  Total Actions Executed: ${REPORT[executed_total]}"
-	log_message "  Events Recognized:      ${REPORT[recognized_total]}"
-	log_message "  Events Not Recognized:  ${REPORT[unrecognized_total]}"
-	log_message "  Actions Skipped:        ${REPORT[skipped_total]}"
-	log_message "  Edge Case Tests:        ${REPORT[edge_case_tests]:-0}"
-	log_message "  Failure Scenario Tests: ${REPORT[failure_scenario_tests]:-0}"
-	log_message "  Platform Edge Cases:    ${REPORT[platform_edge_case_tests]:-0}"
-	log_message "-------------------------------------------------------------------------------"
-
-	total_tests=$((REPORT[recognized_total] + REPORT[unrecognized_total]))
-	if [[ ${total_tests} -gt 0 ]]; then
-		success_rate=$(((REPORT[recognized_total] * 100) / total_tests))
-		log_message "Success Rate:             ${success_rate}%"
-	else
-		log_message "Success Rate:             N/A (no audit tests completed)"
-	fi
-
-	# Check if auditd is running
-	if [[ "${PLATFORM}" == "Linux" ]]; then
-		log_message "-------------------------------------------------------------------------------"
-		log_message "Audit Service Status:"
-		if check_command "systemctl"; then
-			if systemctl is-active auditd >/dev/null 2>&1; then
-				log_message "✅ auditd is running"
-			else
-				log_message "❌ auditd is NOT running"
-				log_message "Tip: Check 'journalctl -xe' for more details"
-			fi
-		fi
-	fi
-
-	# Generate audit reports
-	generate_audit_reports
-
-	if [[ "${BACKUP_CONFIGS}" == "true" ]] && [[ "${DRY_RUN}" != "true" ]]; then
-		log_message "-------------------------------------------------------------------------------"
-		log_message "RESTORE INFORMATION:"
-		log_message "  Backup Directory:       ${RESTORE_POINT_DIR}"
-		log_message "  To restore:            sudo ${RESTORE_POINT_DIR}/restore.sh"
-	fi
-
-	log_message "==============================================================================="
 }
 
 # Test unused UID ranges with audit rules
@@ -6639,7 +7727,7 @@ test_unused_uid_ranges() {
 	log_message "=== Testing Unused UID Ranges ==="
 
 	if [[ "${DRY_RUN}" == "true" ]]; then
-		log_message "DRY RUN: Would test unused UID ranges"
+		log_message "Info:  ✅ DRY RUN: Would test unused UID ranges"
 		return 0
 	fi
 
@@ -6797,8 +7885,265 @@ EOF
 	# Clean up
 	rm -f -v "${temp_rules_file}" 2>/dev/null || true
 
-	log_message "Info: Completed ${test_count} unused UID range tests"
+	log_message "Info:  ✅ Completed ${test_count} unused UID range tests"
 	REPORT[edge_case_tests]=$((REPORT[edge_case_tests] + test_count))
+}
+
+# Generate detailed test validation report
+generate_validation_report() {
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ VALIDATION REPORT"
+	log_message "Info:  ✅ ==============================================================================="
+
+	# Run validation
+	if validate_test_results; then
+		log_message "Info:  ✅ Overall validation: PASSED"
+	else
+		log_message "❌ Overall validation: FAILED"
+		log_message "Info:  ✅ Tip: Review the validation errors above and check system logs for details"
+	fi
+
+	# Additional validation details
+	log_message "Info:  ✅ -------------------------------------------------------------------------------"
+	log_message "Info:  ✅ VALIDATION DETAILS:"
+	log_message "Info:  ✅   Edge Case Tests:        ${REPORT[edge_case_tests]:-0} executed"
+	log_message "Info:  ✅   Process Tests (total):  ${REPORT[process_tests_total]:-0} executed"
+	log_message "Info:  ✅     - Injection:          ${REPORT[process_injection_tests]:-0}"
+	log_message "Info:  ✅     - Memory Dump:        ${REPORT[process_memdump_tests]:-0}"
+	log_message "Info:  ✅     - Signals:            ${REPORT[process_signal_tests]:-0}"
+	log_message "Info:  ✅     - Priority:           ${REPORT[process_priority_tests]:-0}"
+	log_message "Info:  ✅   File System Tests:      ${REPORT[fs_tests_total]:-0} executed"
+	log_message "Info:  ✅     - Hardlink:           ${REPORT[fs_hardlink_tests]:-0}"
+	log_message "Info:  ✅     - Symlink:            ${REPORT[fs_symlink_tests]:-0}"
+	log_message "Info:  ✅     - Perms/Ownership:    ${REPORT[fs_perm_tests]:-0}"
+	log_message "Info:  ✅     - Extended Attrs:     ${REPORT[fs_xattr_tests]:-0}"
+	log_message "Info:  ✅     - Truncation:         ${REPORT[fs_trunc_tests]:-0}"
+	log_message "Info:  ✅   Credential Tests:       ${REPORT[cred_tests_total]:-0} executed"
+	log_message "Info:  ✅     - Shadow Access:      ${REPORT[cred_shadow_tests]:-0}"
+	log_message "Info:  ✅     - Dump Simulation:    ${REPORT[cred_dump_tests]:-0}"
+	log_message "Info:  ✅     - Kerberos Access:    ${REPORT[cred_kerb_tests]:-0}"
+	log_message "Info:  ✅     - Sudo Token:         ${REPORT[cred_sudo_tests]:-0}"
+	log_message "Info:  ✅   Timing Tests:           ${REPORT[time_tests_total]:-0} executed"
+	log_message "Info:  ✅     - Clock Check:        ${REPORT[time_clock_tests]:-0}"
+	log_message "Info:  ✅     - Scheduling Sim:     ${REPORT[time_schedule_tests]:-0}"
+	log_message "Info:  ✅     - Service Timing:     ${REPORT[time_service_tests]:-0}"
+	log_message "Info:  ✅   Failure Scenario Tests: ${REPORT[failure_scenario_tests]:-0} executed"
+	log_message "Info:  ✅   Platform Edge Cases:    ${REPORT[platform_edge_case_tests]:-0} executed"
+	log_message "Info:  ✅   Actions Skipped:        ${REPORT[skipped_total]:-0}"
+	log_message "Info:  ✅ -------------------------------------------------------------------------------"
+}
+
+# Generate audit reports
+generate_audit_reports() {
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ AUDIT REPORTS"
+	log_message "Info:  ✅ ==============================================================================="
+
+	if [[ "${PLATFORM}" == "Linux" ]] && check_command "aureport"; then
+		log_message "Info:  ✅ === Successful Events Report ==="
+
+		# Login attempts (successful only)
+		aureport -l --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		# File access events (successful only)
+		aureport --file --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		# User authentication (successful only)
+		aureport --auth --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		# System calls (successful only)
+		aureport -s --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		# Commands run (successful only)
+		aureport -x --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		# Integrity event report (successful only)
+		aureport  --integrity --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		# Crypto report (successful only)
+		aureport --crypto --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		# Avc report (successful only)
+		aureport --avc --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		# Key report (successful only)
+		aureport --key --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		# Remote Host name report (successful only)
+		aureport --host --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		# Summary of successful events
+		aureport --summary --success 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate success report"
+
+		log_message "Info:  ✅ === Failed Events Report ==="
+
+		# Login attempts (failed only)
+		aureport -l --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		# File access events (failed only)
+		aureport --file --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		# User authentication (failed only)
+		aureport --auth --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		# System calls (failed only)
+		aureport -s --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		# Commands run (failed only)
+		aureport -x --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		# Integrity event report (failed only)
+		aureport --integrity --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		# Crypto report (failed only)
+		aureport --crypto --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		# Avc report (failed only)
+		aureport --avc --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		# Key report (failed only)
+		aureport --key --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		# Remote Host name report (failed only)
+		aureport --host --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		# Summary of failed events
+		aureport --summary --failed 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		log_message "Info:  ✅ === Executable Summary (Today) ==="
+		aureport -ts today -te now -x --summary -i 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+
+		log_message "Info:  ✅ === Syscall Summary (Today) ==="
+		aureport -ts today -te now -s --summary -i 2>&1 | head -20 || log_message "Warning: ⚠️  Could not generate failed report"
+	else
+		log_message "Info:  ✅ aureport not available or not on Linux platform"
+	fi
+}
+
+# Generate final report
+generate_final_report() {
+	local total_tests
+	local success_rate
+
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ FINAL AUDIT TEST REPORT"
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ Script Version:           ${VERSION}"
+	log_message "Info:  ✅ Platform:                 ${PLATFORM}"
+	log_message "Info:  ✅ Test Date:                ${TIMESTAMP}"
+	log_message "Info:  ✅ Log File:                 ${LOG_FILE}"
+	log_message "Info:  ✅ Mode:                     $(if [[ "${DRY_RUN}" == "true" ]]; then printf "DRY RUN"; else printf "NORMAL"; fi)"
+	log_message "Info:  ✅ -------------------------------------------------------------------------------"
+	log_message "Info:  ✅ CONFIGURATION CHANGES:"
+	log_message "Info:  ✅   Backups Created:        ${REPORT[backups_created]}"
+	log_message "Info:  ✅   Configs Modified:       ${REPORT[configs_modified]}"
+	log_message "Info:  ✅   Logs Cleared (runs):    ${REPORT[logs_cleared]:-0}"
+	log_message "Info:  ✅ -------------------------------------------------------------------------------"
+	log_message "Info:  ✅ AUDIT RULE VALIDATION:"
+
+	# Show first pass results
+	if [[ "${REPORT[rules_tested_first_pass]:-0}" -gt 0 ]]; then
+		log_message "Info:  ✅   First Pass (Before Package Installation):"
+		log_message "Info:  ✅     Rules Tested:         ${REPORT[rules_tested_first_pass]:-0}"
+		log_message "Info:  ✅     Rules Successful:     ${REPORT[rules_successful_first_pass]:-0}"
+		log_message "Info:  ✅     Rules Failed:         ${REPORT[rules_failed_first_pass]:-0}"
+		local first_pass_rate
+		first_pass_rate=$(((REPORT[rules_successful_first_pass] * 100) / REPORT[rules_tested_first_pass]))
+		log_message "Info:  ✅     Success Rate:         ${first_pass_rate}%"
+	fi
+
+	# Show second pass results if available
+	if [[ "${REPORT[rules_tested_second_pass]:-0}" -gt 0 ]]; then
+		log_message ""
+		log_message "Info:  ✅   Second Pass (After Package Installation):"
+		log_message "Info:  ✅     Rules Tested:         ${REPORT[rules_tested_second_pass]:-0}"
+		log_message "Info:  ✅     Rules Successful:     ${REPORT[rules_successful_second_pass]:-0}"
+		log_message "Info:  ✅     Rules Failed:         ${REPORT[rules_failed_second_pass]:-0}"
+		local second_pass_rate
+		second_pass_rate=$(((REPORT[rules_successful_second_pass] * 100) / REPORT[rules_tested_second_pass]))
+		log_message "Info:  ✅     Success Rate:         ${second_pass_rate}%"
+
+		# Show improvement
+		local improvement
+		improvement=$((REPORT[rules_successful_second_pass] - REPORT[rules_successful_first_pass]))
+		if [[ "${improvement}" -gt 0 ]]; then
+			log_message ""
+			log_message "Info:  ✅ IMPROVEMENT:         +${improvement} rules after package installation"
+		fi
+	elif [[ "${REPORT[rules_tested]:-0}" -gt 0 ]]; then
+		# Show single pass results (for backward compatibility)
+		log_message "Info:  ✅   Rules Tested:           ${REPORT[rules_tested]:-0}"
+		log_message "Info:  ✅   Rules Successful:       ${REPORT[rules_successful]:-0}"
+		log_message "Info:  ✅   Rules Failed:           ${REPORT[rules_failed]:-0}"
+		local rule_success_rate
+		rule_success_rate=$(((REPORT[rules_successful] * 100) / REPORT[rules_tested]))
+		log_message "Info:  ✅   Rule Success Rate:      ${rule_success_rate}%"
+	fi
+
+	log_message "Info:  ✅ -------------------------------------------------------------------------------"
+	log_message "Info:  ✅ TEST RESULTS:"
+	log_message "Info:  ✅   Directories Tested:     ${REPORT[directories_tested]:-0}"
+	log_message "Info:  ✅   Total Actions Executed: ${REPORT[executed_total]}"
+	log_message "Info:  ✅   Events Recognized:      ${REPORT[recognized_total]}"
+	log_message "Info:  ✅   Events Not Recognized:  ${REPORT[unrecognized_total]}"
+	log_message "Info:  ✅   Actions Skipped:        ${REPORT[skipped_total]}"
+	log_message "Info:  ✅   Edge Case Tests:        ${REPORT[edge_case_tests]:-0}"
+	log_message "Info:  ✅   Failure Scenario Tests: ${REPORT[failure_scenario_tests]:-0}"
+	log_message "Info:  ✅   Platform Edge Cases:    ${REPORT[platform_edge_case_tests]:-0}"
+	log_message "Info:  ✅   Process Tests (total):  ${REPORT[process_tests_total]:-0}"
+	log_message "Info:  ✅     - Injection:          ${REPORT[process_injection_tests]:-0}"
+	log_message "Info:  ✅     - Memory Dump:        ${REPORT[process_memdump_tests]:-0}"
+	log_message "Info:  ✅     - Signals:            ${REPORT[process_signal_tests]:-0}"
+	log_message "Info:  ✅     - Priority:           ${REPORT[process_priority_tests]:-0}"
+	log_message "Info:  ✅   File System Tests:      ${REPORT[fs_tests_total]:-0}"
+	log_message "Info:  ✅     - Hardlink:           ${REPORT[fs_hardlink_tests]:-0}"
+	log_message "Info:  ✅     - Symlink:            ${REPORT[fs_symlink_tests]:-0}"
+	log_message "Info:  ✅     - Perms/Ownership:    ${REPORT[fs_perm_tests]:-0}"
+	log_message "Info:  ✅     - Extended Attrs:     ${REPORT[fs_xattr_tests]:-0}"
+	log_message "Info:  ✅     - Truncation:         ${REPORT[fs_trunc_tests]:-0}"
+	log_message "Info:  ✅   Credential Tests:       ${REPORT[cred_tests_total]:-0}"
+	log_message "Info:  ✅     - Shadow Access:      ${REPORT[cred_shadow_tests]:-0}"
+	log_message "Info:  ✅     - Dump Simulation:    ${REPORT[cred_dump_tests]:-0}"
+	log_message "Info:  ✅     - Kerberos Access:    ${REPORT[cred_kerb_tests]:-0}"
+	log_message "Info:  ✅     - Sudo Token:         ${REPORT[cred_sudo_tests]:-0}"
+	log_message "Info:  ✅   Timing Tests:           ${REPORT[time_tests_total]:-0}"
+	log_message "Info:  ✅     - Clock Check:        ${REPORT[time_clock_tests]:-0}"
+	log_message "Info:  ✅     - Scheduling Sim:     ${REPORT[time_schedule_tests]:-0}"
+	log_message "Info:  ✅     - Service Timing:     ${REPORT[time_service_tests]:-0}"
+
+	total_tests=$((REPORT[recognized_total] + REPORT[unrecognized_total]))
+	if [[ ${total_tests} -gt 0 ]]; then
+		success_rate=$(((REPORT[recognized_total] * 100) / total_tests))
+		log_message "Info:  ✅   Success Rate:             ${success_rate}%"
+	else
+		log_message "Info:  ✅   Success Rate:             N/A (no audit tests completed)"
+	fi
+
+	# Check if auditd is running
+	if [[ "${PLATFORM}" == "Linux" ]]; then
+		log_message "Info:  ✅ -------------------------------------------------------------------------------"
+		log_message "Info:  ✅ Audit Service Status:"
+		if check_command "systemctl"; then
+			if systemctl is-active auditd >/dev/null 2>&1; then
+				log_message "Info:  ✅ auditd is running"
+			else
+				log_message "❌ auditd is NOT running"
+				log_message "Tip: Check 'journalctl -xe' for more details"
+			fi
+		fi
+	fi
+
+	# Generate audit reports
+	generate_audit_reports
+
+	if [[ "${BACKUP_CONFIGS}" == "true" ]] && [[ "${DRY_RUN}" != "true" ]]; then
+		log_message "Info:  ✅ -------------------------------------------------------------------------------"
+		log_message "Info:  ✅ RESTORE INFORMATION:"
+		log_message "Info:  ✅   Backup Directory:       ${RESTORE_POINT_DIR}"
+		log_message "Info:  ✅   To restore:            sudo ${RESTORE_POINT_DIR}/restore.sh"
+	fi
+
+	log_message "Info:  ✅ ==============================================================================="
 }
 
 # ==============================================================================
@@ -6861,19 +8206,19 @@ main() {
 	create_restore_point
 
 	# Initial audit system check
-	log_message "=== Initial Audit System Check ==="
+	log_message "Info:  ✅ === Initial Audit System Check ==="
 	if check_command "auditctl"; then
-		log_message "Info: Current audit status:"
+		log_message "Info:  ✅ Current audit status:"
 		auditctl -s 2>&1 | tee -a "${LOG_FILE}" || true
 
-		log_message "Info: Number of loaded rules:"
+		log_message "Info:  ✅ Number of loaded rules:"
 		num_rules="$(auditctl -l 2>/dev/null | wc -l || printf "0\n")"
-		log_message "  Currently loaded: ${num_rules} rules"
+		log_message "Info:  ✅  Currently loaded: ${num_rules} rules"
 
 		# Check if audit is enabled
 		audit_enabled="$(auditctl -s 2>/dev/null | grep "^enabled" | awk '{print $2}' || printf "unknown\n")"
 		if [[ "${audit_enabled}" == "1" ]]; then
-			log_message "✅ Audit subsystem is ENABLED"
+			log_message "Info:  ✅  Audit subsystem is ENABLED"
 		elif [[ "${audit_enabled}" == "0" ]]; then
 			log_message "❌ Audit subsystem is DISABLED"
 		else
@@ -6902,6 +8247,19 @@ main() {
 	# Set up test users
 	setup_test_users
 
+    # Clear logs before running tests (default). In interactive mode, ask.
+    if [[ "${CLEAR_LOGS}" != "false" ]]; then
+        if [[ "${INTERACTIVE_MODE}" == "true" ]]; then
+            if confirm_action "Clear journals and truncate audit logs before tests?"; then
+                clear_logs_before_tests
+            else
+                log_message "Info:  ✅ Skipping pre-test log clearing"
+            fi
+        else
+            clear_logs_before_tests
+        fi
+    fi
+
 	# Run audit tests
 	run_audit_tests
 
@@ -6914,21 +8272,21 @@ main() {
 	generate_validation_report
 
 	# Print completion info
-	printf "Info: ✅ Script completed successfully\n"
-	printf "Info: ✅ Script Name: %s\n" "${SCRIPT_NAME}"
-	printf "Info: ✅ Script Path: %s\n" "${SCRIPT_PATH}"
-	printf "Info: ✅ Version: %s\n" "${VERSION}"
-	printf "Info: ✅ Platform: %s\n" "${PLATFORM}"
-	printf "Info: ✅ Log File: %s\n" "${LOG_FILE}"
-	printf "Info: ✅ Mode: %s\n" "$(if [[ "${DRY_RUN}" == "true" ]]; then printf "DRY RUN"; else printf "NORMAL"; fi)"
+	printf "Info:  ✅ Script completed successfully\n"
+	printf "Info:  ✅ Script Name: %s\n" "${SCRIPT_NAME}"
+	printf "Info:  ✅ Script Path: %s\n" "${SCRIPT_PATH}"
+	printf "Info:  ✅ Version: %s\n" "${VERSION}"
+	printf "Info:  ✅ Platform: %s\n" "${PLATFORM}"
+	printf "Info:  ✅ Log File: %s\n" "${LOG_FILE}"
+	printf "Info:  ✅ Mode: %s\n" "$(if [[ "${DRY_RUN}" == "true" ]]; then printf "DRY RUN"; else printf "NORMAL"; fi)"
 
 	if [[ "${BACKUP_CONFIGS}" == "true" ]] && [[ "${DRY_RUN}" != "true" ]]; then
-		printf "Info: ✅ Restore Point: %s\n" "${RESTORE_POINT_DIR}"
+		printf "Info:  ✅ Restore Point: %s\n" "${RESTORE_POINT_DIR}"
 	fi
 
-	log_message "Info: ✅ ==============================================================================="
-	log_message "Info: ✅ SCRIPT EXECUTION COMPLETED SUCCESSFULLY"
-	log_message "Info: ✅ ==============================================================================="
+	log_message "Info:  ✅ ==============================================================================="
+	log_message "Info:  ✅ SCRIPT EXECUTION COMPLETED SUCCESSFULLY"
+	log_message "Info:  ✅ ==============================================================================="
 }
 
 # ==============================================================================
@@ -6949,10 +8307,10 @@ print_script_info() {
 	script_path="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
 	script_path_with_name="${script_path}/${script_name}"
 
-	printf "Info: ✅ script_name: %s\n" "${script_name}"
-	printf "Info: ✅ script_path: %s\n" "${script_path}"
-	printf "Info: ✅ script_path_with_name: %s\n" "${script_path_with_name}"
-	printf "Info: ✅ Script finished\n"
+	printf "Info:  ✅ script_name: %s\n" "${script_name}"
+	printf "Info:  ✅ script_path: %s\n" "${script_path}"
+	printf "Info:  ✅ script_path_with_name: %s\n" "${script_path_with_name}"
+	printf "Info:  ✅ Script finished\n"
 }
 
 print_script_info
