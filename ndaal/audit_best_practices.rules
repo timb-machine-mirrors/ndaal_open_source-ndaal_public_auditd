@@ -8970,8 +8970,400 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/bin/freshclam -F perm=x -F key=clamav_activity
 -a always,exit -F arch=b64 -F path=/usr/bin/freshclam -F perm=x -F key=clamav_activity
 
--a always,exit -F arch=b32 -F dir=/etc/clamav/ -F perm=wa -F key=clamav_config
--a always,exit -F arch=b64 -F dir=/etc/clamav/ -F perm=wa -F key=clamav_config
+## ========================================
+## EXECUTABLE MONITORING - clamav_activity
+## ========================================
+
+## Monitor ClamAV daemon/service executables
+-a always,exit -F arch=b32 -F path=/usr/bin/clamd -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/bin/clamd -S execve  -S execve -F key=clamav_activity
+
+-a always,exit -F arch=b64 -F path=/usr/sbin/clamd -S execve -F key=clamav_activity
+-a always,exit -F arch=b32 -F path=/usr/sbin/clamd -S execve -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/clamd -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/local/bin/clamd -S execve -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/clamd -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/clamd -S execve -F key=clamav_activity
+
+## Monitor ClamAV scanner executables
+-a always,exit -F arch=b32 -F path=/usr/bin/clamscan -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/bin/clamscan -S execve -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/usr/bin/clamdscan -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/bin/clamdscan -S execve -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/clamscan -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/local/bin/clamscan -S execve -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/clamdscan -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/local/bin/clamdscan -S execve -F key=clamav_activity
+
+## Monitor ClamAV update utilities
+-a always,exit -F arch=b32 -F path=/usr/bin/freshclam -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/bin/freshclam -S execve -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/freshclam -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/sbin/freshclam -S execve -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/freshclam -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/local/bin/freshclam -S execve -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/freshclam -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/freshclam -S execve -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/usr/bin/clamav-unofficial-sigs -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/usr/bin/clamav-unofficial-sigs -S execve -F key=clamav_activity
+
+## ========================================
+## CONFIGURATION FILES - clamav_config
+## ========================================
+
+## Monitor ClamAV configuration directory
+-a always,exit -F arch=b32 -F dir=/etc/clamav/ -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F dir=/etc/clamav/ -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F dir=/etc/clamav/ -S unlink,unlinkat,rename,renameat -F key=clamav_config
+-a always,exit -F arch=b64 -F dir=/etc/clamav/ -S unlink,unlinkat,rename,renameat -F key=clamav_config
+
+-a always,exit -F arch=b32 -F dir=/etc/clamav/ -S chmod,fchmod,fchmodat -F key=clamav_config
+-a always,exit -F arch=b64 -F dir=/etc/clamav/ -S chmod,fchmod,fchmodat -F key=clamav_config
+
+-a always,exit -F arch=b32 -F dir=/etc/clamav/ -S chown,fchown,lchown,fchownat -F key=clamav_config
+-a always,exit -F arch=b64 -F dir=/etc/clamav/ -S chown,fchown,lchown,fchownat -F key=clamav_config
+
+## Monitor specific ClamAV configuration files
+-a always,exit -F arch=b32 -F path=/etc/clamav/clamd.conf -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/clamav/clamd.conf -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/clamav/freshclam.conf -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/clamav/freshclam.conf -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/clamav/clamav-milter.conf -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/clamav/clamav-milter.conf -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/clamav/clamd.conf -S unlink,unlinkat,rename,renameat -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/clamav/clamd.conf -S unlink,unlinkat,rename,renameat -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/clamav/freshclam.conf -S unlink,unlinkat,rename,renameat -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/clamav/freshclam.conf -S unlink,unlinkat,rename,renameat -F key=clamav_config
+
+## Monitor systemd service files for ClamAV
+-a always,exit -F arch=b32 -F path=/etc/systemd/system/clamav-daemon.service -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/systemd/system/clamav-daemon.service -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/systemd/system/clamav-freshclam.service -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/systemd/system/clamav-freshclam.service -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/clamav-daemon.service -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/clamav-daemon.service -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/lib/systemd/system/clamav-freshclam.service -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/lib/systemd/system/clamav-freshclam.service -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/systemd/system/clamav-daemon.service -S chmod,fchmod,fchmodat -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/systemd/system/clamav-daemon.service -S chmod,fchmod,fchmodat -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/systemd/system/clamav-freshclam.service -S chmod,fchmod,fchmodat -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/systemd/system/clamav-freshclam.service -S chmod,fchmod,fchmodat -F key=clamav_config
+
+## Monitor SELinux contexts (if SELinux is enabled)
+-a always,exit -F arch=b32 -F dir=/etc/selinux/ -S open,openat -F perm=wa -F key=MAC-policy
+-a always,exit -F arch=b64 -F dir=/etc/selinux/ -S open,openat -F perm=wa -F key=MAC-policy
+
+-a always,exit -F arch=b32 -F dir=/etc/selinux/ -S chmod,fchmod,fchmodat -F key=MAC-policy
+-a always,exit -F arch=b64 -F dir=/etc/selinux/ -S chmod,fchmod,fchmodat -F key=MAC-policy
+
+## Monitor AppArmor profiles for ClamAV (if AppArmor is enabled)
+-a always,exit -F arch=b32 -F path=/etc/apparmor.d/usr.sbin.clamd -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/apparmor.d/usr.sbin.clamd -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/apparmor.d/usr.bin.freshclam -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/apparmor.d/usr.bin.freshclam -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/apparmor.d/usr.sbin.clamd -S unlink,unlinkat,rename,renameat -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/apparmor.d/usr.sbin.clamd -S unlink,unlinkat,rename,renameat -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/apparmor.d/usr.bin.freshclam -S unlink,unlinkat,rename,renameat -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/apparmor.d/usr.bin.freshclam -S unlink,unlinkat,rename,renameat -F key=clamav_config
+
+## Monitor ClamAV cron jobs
+-a always,exit -F arch=b32 -F path=/etc/cron.d/clamav -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/cron.d/clamav -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/cron.daily/clamav -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/cron.daily/clamav -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/cron.hourly/clamav -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/cron.hourly/clamav -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/var/spool/cron/clamav -S open,openat -F perm=wa -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/var/spool/cron/clamav -S open,openat -F perm=wa -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/cron.d/clamav -S unlink,unlinkat,rename,renameat -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/cron.d/clamav -S unlink,unlinkat,rename,renameat -F key=clamav_config
+
+-a always,exit -F arch=b32 -F path=/etc/cron.d/clamav -S chmod,fchmod,fchmodat -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/cron.d/clamav -S chmod,fchmod,fchmodat -F key=clamav_config
+
+## ========================================
+## DATABASE/SIGNATURES - clamav_activity
+## ========================================
+
+## Monitor ClamAV database/signature directories
+-a always,exit -F arch=b32 -F dir=/var/lib/clamav/ -S open,openat,creat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/lib/clamav/ -S open,openat,creat -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/var/lib/clamav/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/lib/clamav/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/var/lib/clamav/ -S chmod,fchmod,fchmodat -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/lib/clamav/ -S chmod,fchmod,fchmodat -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/var/lib/clamav/ -S chown,fchown,lchown,fchownat -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/lib/clamav/ -S chown,fchown,lchown,fchownat -F key=clamav_activity
+
+## Monitor specific signature files
+-a always,exit -F arch=b32 -F path=/var/lib/clamav/daily.cvd -S open,openat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/var/lib/clamav/daily.cvd -S open,openat -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/var/lib/clamav/daily.cld -S open,openat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/var/lib/clamav/daily.cld -S open,openat -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/var/lib/clamav/main.cvd -S open,openat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/var/lib/clamav/main.cvd -S open,openat -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/var/lib/clamav/main.cld -S open,openat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/var/lib/clamav/main.cld -S open,openat -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/var/lib/clamav/bytecode.cvd -S open,openat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/var/lib/clamav/bytecode.cvd -S open,openat -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/var/lib/clamav/bytecode.cld -S open,openat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/var/lib/clamav/bytecode.cld -S open,openat -F perm=wa -F key=clamav_activity
+
+## ========================================
+## LOG FILES - clamav_activity
+## ========================================
+
+## Monitor ClamAV log files
+-a always,exit -F arch=b32 -F dir=/var/log/clamav/ -S open,openat,creat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/log/clamav/ -S open,openat,creat -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/var/log/clamav/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/log/clamav/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/var/log/clamav/clamav.log -S open,openat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/var/log/clamav/clamav.log -S open,openat -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/var/log/clamav/freshclam.log -S open,openat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/var/log/clamav/freshclam.log -S open,openat -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F path=/var/log/clamav/clamd.log -S open,openat -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -F path=/var/log/clamav/clamd.log -S open,openat -F perm=wa -F key=clamav_activity
+
+## ========================================
+## QUARANTINE - clamav_activity
+## ========================================
+
+## Monitor ClamAV quarantine directory (all operations)
+-a always,exit -F arch=b32 -F dir=/var/lib/clamav/quarantine/ -S open,openat,creat -F perm=rwxa -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/lib/clamav/quarantine/ -S open,openat,creat -F perm=rwxa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/var/lib/clamav/quarantine/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/lib/clamav/quarantine/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/var/lib/clamav/quarantine/ -S chmod,fchmod,fchmodat -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/lib/clamav/quarantine/ -S chmod,fchmod,fchmodat -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/var/lib/clamav/quarantine/ -S chown,fchown,lchown,fchownat -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/lib/clamav/quarantine/ -S chown,fchown,lchown,fchownat -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/var/lib/clamav/quarantine/ -S execve -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/lib/clamav/quarantine/ -S execve -F key=clamav_activity
+
+## Alternative quarantine locations
+-a always,exit -F arch=b32 -F dir=/var/quarantine/ -S open,openat,creat -F perm=rwxa -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/quarantine/ -S open,openat,creat -F perm=rwxa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/var/quarantine/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/var/quarantine/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/opt/clamav/quarantine/ -S open,openat,creat -F perm=rwxa -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/opt/clamav/quarantine/ -S open,openat,creat -F perm=rwxa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -F dir=/opt/clamav/quarantine/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
+-a always,exit -F arch=b64 -F dir=/opt/clamav/quarantine/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
+
+## ========================================
+## RUNTIME FILES - clamav_activity
+## ========================================
+
+## Monitor ClamAV PID files
+-a always,exit -F arch=b32 -S open,openat,creat -F dir=/var/run/clamav/ -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -S open,openat,creat -F dir=/var/run/clamav/ -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S unlink,unlinkat -F dir=/var/run/clamav/ -F key=clamav_activity
+-a always,exit -F arch=b64 -S unlink,unlinkat -F dir=/var/run/clamav/ -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/var/run/clamav/clamd.pid -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -S open,openat,creat -F path=/var/run/clamav/clamd.pid -F perm=wa -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S open,openat,creat -F path=/var/run/clamav/freshclam.pid -F perm=wa -F key=clamav_activity
+-a always,exit -F arch=b64 -S open,openat,creat -F path=/var/run/clamav/freshclam.pid -F perm=wa -F key=clamav_activity
+
+## Monitor ClamAV socket files
+-a always,exit -F arch=b32 -S bind,connect -F path=/var/run/clamav/clamd.sock -F key=clamav_activity
+-a always,exit -F arch=b64 -S bind,connect -F path=/var/run/clamav/clamd.sock -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S bind,connect -F path=/var/run/clamav/clamd.ctl -F key=clamav_activity
+-a always,exit -F arch=b64 -S bind,connect -F path=/var/run/clamav/clamd.ctl -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S bind,connect -F path=/tmp/clamd.socket -F key=clamav_activity
+-a always,exit -F arch=b64 -S bind,connect -F path=/tmp/clamd.socket -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S unlink,unlinkat -F path=/var/run/clamav/clamd.sock -F key=clamav_activity
+-a always,exit -F arch=b64 -S unlink,unlinkat -F path=/var/run/clamav/clamd.sock -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S unlink,unlinkat -F path=/var/run/clamav/clamd.ctl -F key=clamav_activity
+-a always,exit -F arch=b64 -S unlink,unlinkat -F path=/var/run/clamav/clamd.ctl -F key=clamav_activity
+
+## ========================================
+## USER/GROUP FILES - clamav_config
+## ========================================
+
+## Monitor user and group files for ClamAV-related changes
+-a always,exit -F arch=b32 -S open,openat -F path=/etc/passwd -F perm=wa -F "auid!=4294967295" -F key=clamav_config
+-a always,exit -F arch=b64 -S open,openat -F path=/etc/passwd -F perm=wa -F "auid!=4294967295" -F key=clamav_config
+
+-a always,exit -F arch=b32 -S open,openat -F path=/etc/group -F perm=wa -F "auid!=4294967295" -F key=clamav_config
+-a always,exit -F arch=b64 -S open,openat -F path=/etc/group -F perm=wa -F "auid!=4294967295" -F key=clamav_config
+
+-a always,exit -F arch=b32 -S open,openat -F path=/etc/shadow -F perm=wa -F "auid!=4294967295" -F key=clamav_config
+-a always,exit -F arch=b64 -S open,openat -F path=/etc/shadow -F perm=wa -F "auid!=4294967295" -F key=clamav_config
+
+## ========================================
+## CLAMAV USER ACTIVITY MONITORING (UID: 502)
+## ========================================
+
+## Monitor file operations by ClamAV user (UID: 502)
+-a always,exit -F arch=b32 -S open,openat -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S open,openat -F "auid=502" -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S unlink,unlinkat,rename,renameat -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S unlink,unlinkat,rename,renameat -F "auid=502" -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F "auid=502" -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S chown,fchown,lchown,fchownat -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F "auid=502" -F key=clamav_activity
+
+## Monitor network connections by ClamAV user (UID: 502)
+-a always,exit -F arch=b32 -S connect -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S connect -F "auid=502" -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S socket -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S socket -F "auid=502" -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S bind -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S bind -F "auid=502" -F key=clamav_activity
+
+-a always,exit -F arch=b64 -S listen -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S accept,accept4 -F "auid=502" -F key=clamav_activity
+
+## Monitor process execution by ClamAV user (UID: 502)
+-a always,exit -F arch=b32 -S execve -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S execve -F "auid=502" -F key=clamav_activity
+
+-a always,exit -F arch=b64 -S execveat -F "auid=502" -F key=clamav_activity
+
+## Monitor privilege escalation attempts by ClamAV user (UID: 502)
+-a always,exit -F arch=b32 -S setuid,setgid,setreuid,setregid -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S setuid,setgid,setreuid,setregid -F "auid=502" -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S setresuid32,setresgid32,setfsuid32,setfsgid32 -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S setresuid,setresgid,setfsuid,setfsgid -F "auid=502" -F key=clamav_activity
+
+## Monitor capability changes by ClamAV user (UID: 502)
+-a always,exit -F arch=b32 -S capset -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S capset -F "auid=502" -F key=clamav_activity
+
+## Monitor module loading attempts by ClamAV user (UID: 502)
+-a always,exit -F arch=b32 -S init_module,finit_module -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S init_module,finit_module -F "auid=502" -F key=clamav_activity
+
+-a always,exit -F arch=b64 -S delete_module -F "auid=502" -F key=clamav_activity
+
+## Monitor mount operations by ClamAV user (UID: 502)
+-a always,exit -F arch=b32 -S mount,umount,umount2 -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S mount,umount2 -F "auid=502" -F key=clamav_activity
+
+## Monitor memory protection changes by ClamAV user (UID: 502)
+-a always,exit -F arch=b32 -S mprotect -F "auid=502" -F key=clamav_activity
+-a always,exit -F arch=b64 -S mprotect,pkey_mprotect -F "auid=502" -F key=clamav_activity
+
+## ========================================
+## CLAMAV USER ACTIVITY MONITORING (UID: 104)
+## ========================================
+
+## Monitor file operations by ClamAV user (UID: 104)
+-a always,exit -F arch=b32 -S open,openat  -F key=clamav_activity
+-a always,exit -F arch=b32 -S unlink,unlinkat,rename,renameat -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S open,openat -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S unlink,unlinkat,rename,renameat -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F "auid=104" -F key=clamav_activity
+
+## Monitor network connections by ClamAV user (UID: 104)
+-a always,exit -F arch=b32 -S connect -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b32 -S socket -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b32 -S bind -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S connect -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S socket -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S bind -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S listen -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S accept,accept4 -F "auid=104" -F key=clamav_activity
+
+## Monitor process execution by ClamAV user (UID: 104)
+-a always,exit -F arch=b32 -S execve -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S execve -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S execveat -F "auid=104" -F key=clamav_activity
+
+## Monitor privilege escalation attempts by ClamAV user (UID: 104)
+-a always,exit -F arch=b32 -S setuid,setgid,setreuid,setregid -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b32 -S setresuid32,setresgid32,setfsuid32,setfsgid32 -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S setuid,setgid,setreuid,setregid -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S setresuid,setresgid,setfsuid,setfsgid -F "auid=104" -F key=clamav_activity
+
+## Monitor capability changes by ClamAV user (UID: 104)
+-a always,exit -F arch=b32 -S capset -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S capset -F "auid=104" -F key=clamav_activity
+
+## Monitor module loading attempts by ClamAV user (UID: 104)
+-a always,exit -F arch=b32 -S init_module,finit_module -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S init_module,finit_module -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S delete_module -F "auid=104" -F key=clamav_activity
+
+## Monitor mount operations by ClamAV user (UID: 104)
+-a always,exit -F arch=b32 -S mount,umount,umount2 -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S mount,umount2 -F "auid=104" -F key=clamav_activity
+
+## Monitor memory protection changes by ClamAV user (UID: 104)
+-a always,exit -F arch=b32 -S mprotect -F "auid=104" -F key=clamav_activity
+-a always,exit -F arch=b64 -S mprotect,pkey_mprotect -F "auid=104" -F key=clamav_activity
+
+## ========================================
+## SECURITY MONITORING - clamav_activity
+## ========================================
+
+## Monitor ptrace attempts (debugging/injection attempts)
+-a always,exit -F arch=b32 -S ptrace -F a0=0x10 -F key=clamav_activity
+-a always,exit -F arch=b64 -S ptrace -F a0=0x10 -F key=clamav_activity
+
+-a always,exit -F arch=b32 -S ptrace -F a0=0x11 -F key=clamav_activity
+-a always,exit -F arch=b64 -S ptrace -F a0=0x11 -F key=clamav_activity
 
 ## Kaspersky
 -a always,exit -F arch=b32 -F dir=/etc/kaspersky/ -F perm=wa -F key=kaspersky_config
