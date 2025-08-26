@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-
 # ==============================================================================
 # SECURE AND ROBUST AUDITD TEST SCRIPT - ENHANCED VERSION
 # ==============================================================================
@@ -47,7 +46,7 @@ readonly SCRIPT_PATH_WITH_NAME
 printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 declare -g VERSION
-VERSION="0.4.95"
+VERSION="0.5.109"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -77,8 +76,56 @@ BACKUP_CONFIGS="${BACKUP_CONFIGS:-true}"
 # Package workflow flags
 declare -g INCLUDE_PACKAGE_TESTS
 INCLUDE_PACKAGE_TESTS="${INCLUDE_PACKAGE_TESTS:-false}"
+
 declare -g DRY_RUN_PACKAGE_TESTS
 DRY_RUN_PACKAGE_TESTS="${DRY_RUN_PACKAGE_TESTS:-false}"
+
+# Non-destructive test toggles (defaults true)
+declare -g RUN_AUDITCTL_TESTS
+RUN_AUDITCTL_TESTS="${RUN_AUDITCTL_TESTS:-true}"
+
+declare -g RUN_SYSTEMD_SAFE_TESTS
+RUN_SYSTEMD_SAFE_TESTS="${RUN_SYSTEMD_SAFE_TESTS:-true}"
+
+declare -g RUN_BOOT_READ_TESTS
+RUN_BOOT_READ_TESTS="${RUN_BOOT_READ_TESTS:-true}"
+
+declare -g RUN_INTEGRITY_TESTS
+RUN_INTEGRITY_TESTS="${RUN_INTEGRITY_TESTS:-true}"
+
+declare -g RUN_SSH_TESTS
+RUN_SSH_TESTS="${RUN_SSH_TESTS:-true}"
+
+# Additional non-destructive read-only toggles (defaults true)
+declare -g RUN_JOURNAL_READ_TESTS
+RUN_JOURNAL_READ_TESTS="${RUN_JOURNAL_READ_TESTS:-true}"
+
+declare -g RUN_SUDOERS_TESTS
+RUN_SUDOERS_TESTS="${RUN_SUDOERS_TESTS:-true}"
+
+declare -g RUN_PAM_READ_TESTS
+RUN_PAM_READ_TESTS="${RUN_PAM_READ_TESTS:-true}"
+
+declare -g RUN_FIREWALL_READ_TESTS
+RUN_FIREWALL_READ_TESTS="${RUN_FIREWALL_READ_TESTS:-true}"
+
+declare -g RUN_SYSCTL_READ_TESTS
+RUN_SYSCTL_READ_TESTS="${RUN_SYSCTL_READ_TESTS:-true}"
+
+declare -g RUN_CRON_READ_TESTS
+RUN_CRON_READ_TESTS="${RUN_CRON_READ_TESTS:-true}"
+
+declare -g RUN_KERNEL_CMDLINE_TESTS
+RUN_KERNEL_CMDLINE_TESTS="${RUN_KERNEL_CMDLINE_TESTS:-true}"
+
+declare -g RUN_LOGROTATE_TESTS
+RUN_LOGROTATE_TESTS="${RUN_LOGROTATE_TESTS:-true}"
+
+declare -g RUN_SSH_CONFIG_READ_TESTS
+RUN_SSH_CONFIG_READ_TESTS="${RUN_SSH_CONFIG_READ_TESTS:-true}"
+
+declare -g RUN_NET_MOUNT_READ_TESTS
+RUN_NET_MOUNT_READ_TESTS="${RUN_NET_MOUNT_READ_TESTS:-true}"
 
 # Process test runtime toggles (can be overridden by CLI or env)
 declare -g RUN_PROCESS_TESTS
@@ -311,6 +358,229 @@ declare -g eicar_file
 eicar_file="eicar.txt"
 readonly eicar_file
 
+# Set comprehensive resource limits for security and stability
+set_resource_limits() {
+	printf "%s\n" "Info: Setting resource limits for security and stability..."
+
+	local limit_errors
+	limit_errors=0
+
+	local critical_errors
+	critical_errors=0
+
+	local file_size_limit
+	file_size_limit=1000000    # ~488MB in 512-byte blocks
+
+	local virtual_mem_limit
+	virtual_mem_limit=4194304  # 4GB in KB
+
+	local physical_mem_limit
+	physical_mem_limit=2097152 # 2GB in KB (may not be supported)
+
+	local max_processes
+	max_processes=2500         # Only apply if current limit is >10000
+
+	local max_open_files
+	max_open_files=1024
+
+	local cpu_time_limit
+	cpu_time_limit=300 # 5 minutes in seconds
+
+	local core_dump_limit
+	core_dump_limit=0  # Disabled
+
+	# Detect platform for better error handling
+	local platform
+	platform="$(uname -s 2>/dev/null || printf "unknown")"
+	printf "Info: Detected platform: %s\n" "${platform}"
+
+	# File size limit in kilobytes. 1000000 KB = 1 GB
+
+	if ulimit -f "${file_size_limit}" >/dev/null 2>&1; then
+		printf "Info:  ✅ File size limit set to %s (512-byte blocks)\n" "${file_size_limit}"
+	else
+		printf "%s\n" "Warning: ⚠️  Could not set file size limit. This may require 'sudo' privileges."
+		limit_errors=$((limit_errors + 1))
+		critical_errors=$((critical_errors + 1))
+	fi
+
+	# Virtual memory limit - 2GB in KB (skip on macOS where it always fails)
+	if [[ "${platform}" == "Darwin" ]]; then
+		printf "%s\n" "Info: ⚠️  Virtual memory limit not available on macOS (platform limitation)"
+	else
+		# Only try on non-macOS systems
+		if ulimit -v "${virtual_mem_limit}" >/dev/null 2>&1; then
+			printf "Info:  ✅ Virtual memory limit set to %s KB (2GB)\n" "${virtual_mem_limit}"
+		else
+			printf "%s\n" "Warning: ⚠️  Could not set virtual memory limit"
+			limit_errors=$((limit_errors + 1))
+		fi
+	fi
+
+	# Physical memory limit - 1GB in KB (often not supported)
+	if ulimit -m "${physical_mem_limit}" >/dev/null 2>&1; then
+		printf "Info:  ✅ Physical memory limit set to %s KB (1GB)\n" "${physical_mem_limit}"
+	else
+		printf "%s\n" "Info: ⚠️  Physical memory limit not supported on this system (this is normal)"
+	fi
+
+	# Maximum number of processes - be smart about current limits
+	local current_process_limit
+	current_process_limit="$(ulimit -u 2>/dev/null || printf "unlimited")"
+
+	if [[ "${current_process_limit}" == "unlimited" ]]; then
+		# Apply our limit if currently unlimited
+		if ulimit -u "${max_processes}" >/dev/null 2>&1; then
+			printf "Info:  ✅ Max processes limit set to %s (was unlimited)\n" "${max_processes}"
+		else
+			printf "%s\n" "Warning: ⚠️  Could not set process limit"
+			limit_errors=$((limit_errors + 1))
+			critical_errors=$((critical_errors + 1))
+		fi
+	elif [[ "${current_process_limit}" -gt 10000 ]] 2>/dev/null; then
+		# Only restrict if current limit is very high (>1000)
+		if ulimit -u "${max_processes}" >/dev/null 2>&1; then
+			printf "Info:  ✅ Max processes limit reduced from %s to %s\n" "${current_process_limit}" "${max_processes}"
+		else
+			printf "%s\n" "Warning: ⚠️  Could not set process limit"
+			limit_errors=$((limit_errors + 1))
+			critical_errors=$((critical_errors + 1))
+		fi
+	else
+		# Current limit is reasonable, don't change it
+		printf "Info:  ✅ Max processes limit already reasonable: %s (not changing)\n" "${current_process_limit}"
+	fi
+
+	# Maximum number of open files (may need higher privileges on some systems)
+	if ulimit -n "${max_open_files}" >/dev/null 2>&1; then
+		printf "Info:  ✅ Max open files limit set to %s\n" "${max_open_files}"
+	else
+		# Try a lower value that's more likely to work
+		local lower_files_limit
+		lower_files_limit=256
+		if ulimit -n "${lower_files_limit}" >/dev/null 2>&1; then
+			printf "Info: ⚠️  Max open files set to %s (reduced from %s due to system limits)\n" "${lower_files_limit}" "${max_open_files}"
+		else
+			printf "%s\n" "Warning: ⚠️  Could not set open files limit"
+			limit_errors=$((limit_errors + 1))
+		fi
+	fi
+
+	# CPU time limit - 5 minutes
+	if ulimit -t "${cpu_time_limit}" >/dev/null 2>&1; then
+		printf "Info:  ✅ CPU time limit set to %s seconds (5 minutes)\n" "${cpu_time_limit}"
+	else
+		printf "%s\n" "Warning: ⚠️  Could not set CPU time limit"
+		limit_errors=$((limit_errors + 1))
+		critical_errors=$((critical_errors + 1))
+	fi
+
+	# Disable core dumps for security
+	if ulimit -c "${core_dump_limit}" >/dev/null 2>&1; then
+		printf "Info:  ✅ Core dumps disabled (size: %s)\n" "${core_dump_limit}"
+	else
+		printf "%s\n" "Warning: ⚠️  Could not disable core dumps"
+		limit_errors=$((limit_errors + 1))
+	fi
+
+	# Summary of current limits with better formatting
+	printf "\n%s\n" "Info: Current resource limits summary:"
+
+	# Show readable format with error handling
+	show_limit_summary() {
+		local file_size_raw
+		file_size_raw="$(ulimit -f 2>/dev/null || printf "error")"
+
+		local vm_raw
+		vm_raw="$(ulimit -v 2>/dev/null || printf "error")"
+
+		local phys_mem_raw
+		phys_mem_raw="$(ulimit -m 2>/dev/null || printf "error")"
+
+		local cpu_raw
+		cpu_raw="$(ulimit -t 2>/dev/null || printf "error")"
+
+		local process_raw
+		process_raw="$(ulimit -u 2>/dev/null || printf "error")"
+
+		local files_raw
+		files_raw="$(ulimit -n 2>/dev/null || printf "error")"
+
+		local core_raw
+		core_raw="$(ulimit -c 2>/dev/null || printf "error")"
+
+		# File size
+		if [[ "${file_size_raw}" == "unlimited" ]]; then
+			printf "  %-20s: %s\n" "File size" "unlimited"
+		elif [[ "${file_size_raw}" != "error" ]] && [[ "${file_size_raw}" -gt 0 ]] 2>/dev/null; then
+			printf "  %-20s: %s MB\n" "File size" "$((file_size_raw / 2048))"
+		else
+			printf "  %-20s: %s\n" "File size" "error/unavailable"
+		fi
+
+		# Virtual memory
+		if [[ "${vm_raw}" == "unlimited" ]]; then
+			printf "  %-20s: %s\n" "Virtual memory" "unlimited"
+		elif [[ "${vm_raw}" != "error" ]] && [[ "${vm_raw}" -gt 0 ]] 2>/dev/null; then
+			printf "  %-20s: %s GB\n" "Virtual memory" "$((vm_raw / 1048576))"
+		else
+			printf "  %-20s: %s\n" "Virtual memory" "error/unavailable"
+		fi
+
+		# Physical memory
+		if [[ "${phys_mem_raw}" == "unlimited" ]]; then
+			printf "  %-20s: %s\n" "Physical memory" "unlimited"
+		elif [[ "${phys_mem_raw}" != "error" ]] && [[ "${phys_mem_raw}" -gt 0 ]] 2>/dev/null; then
+			printf "  %-20s: %s GB\n" "Physical memory" "$((phys_mem_raw / 1048576))"
+		else
+			printf "  %-20s: %s\n" "Physical memory" "not supported"
+		fi
+
+		# Simple values
+		printf "  %-20s: %s\n" "Max processes" "${process_raw}"
+		printf "  %-20s: %s\n" "Max open files" "${files_raw}"
+		printf "  %-20s: %s seconds\n" "CPU time" "${cpu_raw}"
+		printf "  %-20s: %s\n" "Core dump size" "${core_raw}"
+	}
+
+	show_limit_summary
+
+	# Show detailed limits only if VERBOSE_MODE is set
+	if [[ "${VERBOSE_MODE:-0}" == "1" ]]; then
+		printf "\n%s\n" "Info: Detailed limits (ulimit -a):"
+		ulimit -a 2>/dev/null || printf "%s\n" "  ulimit -a not available"
+	fi
+
+	# Provide platform-specific guidance
+	if [[ "${platform}" == "Darwin" ]]; then
+		printf "\n%s\n" "Info: macOS Platform Notes:"
+		printf "%s\n" "  - Virtual memory limits cannot be modified (system restriction)"
+		printf "%s\n" "  - Some limits may require 'sudo' or system configuration changes"
+		printf "%s\n" "  - Physical memory limits are not supported"
+		printf "%s\n" "  - Process limits are only reduced if currently excessive (>1000)"
+	fi
+
+	# Warn based on critical errors (ignore expected platform limitations)
+	if [[ "${critical_errors}" -gt 2 ]]; then
+		printf "\n%s\n" "Warning: Multiple critical resource limits failed to set. Script may be vulnerable to resource exhaustion."
+		printf "%s\n" "Warning: Consider running with elevated privileges or adjusting system limits."
+		return 1
+	elif [[ "${critical_errors}" -gt 0 ]]; then
+		printf "\n%s\n" "Info: Some resource limits failed to set, but continuing with available protections."
+	fi
+
+	if [[ "${limit_errors}" -gt 0 ]]; then
+		printf "Info: Total limit warnings: %s (includes expected platform limitations)\n" "${limit_errors}"
+	fi
+
+	printf "%s\n\n" "Info: Resource limits configuration completed."
+
+	# Success case
+	return 0
+}
+
+set_resource_limits
+
 # ==============================================================================
 # CRON UTILITIES (scalable helpers)
 # ==============================================================================
@@ -341,7 +611,7 @@ set -o pipefail
 IFS=$'\n\t'
 TS=$(date -u +"%Y%m%dT%H%M%SZ")
 OUT="/tmp/tree_${TS}.log"
-if command -v tree >/dev/null 2>&1; then
+if command -v "tree" >/dev/null 2>&1; then
   timeout 60 tree -L 2 -n -x -a / >"${OUT}" 2>&1 || true
 else
   timeout 60 find / -maxdepth 2 -xdev -print >"${OUT}" 2>&1 || true
@@ -442,53 +712,68 @@ display_help() {
     printf "Usage: %s [OPTIONS]\n\n" "${SCRIPT_NAME}"
     printf "Secure Auditd Test Script v%s\n\n" "${VERSION}"
     printf "OPTIONS:\n"
-    printf "  --help, -h             Show this help message\n"
-    printf "  --version, -V          Show version information and exit\n"
-    printf "  --verbose, -v          Enable verbose mode (detailed debug output)\n"
-    printf "  --dry-run              Run in simulation mode without making changes\n"
-    printf "  --skip-backup          Skip configuration backup (not recommended)\n"
-    printf "  --backup-dir DIR       Specify custom backup directory\n"
-    printf "  --interactive          Enable interactive mode with confirmations\n"
-    printf "  --no-clear-logs        Do not rotate/vacuum journals or truncate audit log (default is to clear)\n"
-    printf "  --keep-missing-paths   Keep audit rules for non-existent paths\n"
-    printf "  --skip-rule-testing    Skip individual audit rule validation\n"
-    printf "  --skip-packages        Skip package installation tests\n"
-    printf "  --skip-shells          Skip shell installation tests\n"
-    printf "  --skip-services        Skip service restart tests\n"
-    printf "  --include-package-tests  Run package manager workflow tests (list/update/clean/install)\n"
-    printf "  --dry-run-package-tests  Skip the install step in package workflow tests (safe audit validation)\n"
+    printf "  --help, -h                    Show this help message\n"
+    printf "  --version, -V                 Show version information and exit\n"
+    printf "  --verbose, -v                 Enable verbose mode (detailed debug output)\n"
+    printf "  --dry-run                     Run in simulation mode without making changes\n"
+    printf "  --skip-backup                 Skip configuration backup (not recommended)\n"
+    printf "  --backup-dir DIR              Specify custom backup directory\n"
+    printf "  --interactive                 Enable interactive mode with confirmations\n"
+    printf "  --no-clear-logs               Do not rotate/vacuum journals or truncate audit log (default is to clear)\n"
+    printf "  --keep-missing-paths          Keep audit rules for non-existent paths\n"
+    printf "  --skip-rule-testing           Skip individual audit rule validation\n"
+    printf "  --skip-packages               Skip package installation tests\n"
+    printf "  --skip-shells                 Skip shell installation tests\n"
+    printf "  --skip-services               Skip service restart tests\n"
+    printf "  --include-package-tests       Run package manager workflow tests (list/update/clean/install)\n"
+    printf "  --dry-run-package-tests       Skip the install step in package workflow tests (safe audit validation)\n"
+    printf "  --skip-auditctl-tests         Skip auditctl lifecycle read-only tests\n"
+    printf "  --skip-systemd-safe-tests     Skip systemd unit safe verification tests\n"
+    printf "  --skip-boot-read-tests        Skip boot artifacts read-only checks\n"
+    printf "  --skip-integrity-tests        Skip integrity checks in TEMP_DIR\n"
+    printf "  --skip-ssh-tests              Skip SSH key file touch tests in TEMP_DIR\n"
+    printf "  --skip-journal-read-tests     Skip journald read-only checks\n"
+    printf "  --skip-sudoers-tests          Skip sudoers validation read-only checks\n"
+    printf "  --skip-pam-read-tests         Skip PAM config read-only checks\n"
+    printf "  --skip-firewall-read-tests    Skip firewall rules read-only checks\n"
+    printf "  --skip-sysctl-read-tests      Skip sysctl read-only checks\n"
+    printf "  --skip-cron-read-tests        Skip cron/anacron read-only checks\n"
+    printf "  --skip-kernel-cmdline-tests   Skip kernel cmdline read-only checks\n"
+    printf "  --skip-logrotate-tests        Skip logrotate config dry-run checks\n"
+    printf "  --skip-ssh-config-tests       Skip SSH config read-only checks\n"
+    printf "  --skip-net-mount-read-tests   Skip network/mounts read-only checks\n"
     printf "\nProcess Test Controls:\n"
-    printf "  --skip-process-tests   Skip all process behavior tests\n"
-    printf "  --only-process-tests   Only run process behavior tests (skip others)\n"
-    printf "  --skip-injection       Skip process injection tests (gdb/ptrace)\n"
-    printf "  --skip-memdump         Skip memory dump tests (gcore,/proc/<pid>/mem)\n"
-    printf "  --skip-signals         Skip signal tests (SIGSTOP/SIGCONT)\n"
-    printf "  --skip-priority        Skip priority tests (nice/renice/ionice)\n"
+    printf "  --skip-process-tests          Skip all process behavior tests\n"
+    printf "  --only-process-tests          Only run process behavior tests (skip others)\n"
+    printf "  --skip-injection              Skip process injection tests (gdb/ptrace)\n"
+    printf "  --skip-memdump                Skip memory dump tests (gcore,/proc/<pid>/mem)\n"
+    printf "  --skip-signals                Skip signal tests (SIGSTOP/SIGCONT)\n"
+    printf "  --skip-priority               Skip priority tests (nice/renice/ionice)\n"
     printf "\nNote: Process tests prompt for confirmation at runtime before execution.\n"
     printf "\nFile System Test Controls:\n"
-    printf "  --skip-fs-tests       Skip all file system tests\n"
-    printf "  --skip-fs-hardlink    Skip hard link create/delete test\n"
-    printf "  --skip-fs-symlink     Skip symlink manipulation test\n"
-    printf "  --skip-fs-perms       Skip permission/ownership change test\n"
-    printf "  --skip-fs-xattr       Skip extended attributes test\n"
-    printf "  --skip-fs-trunc       Skip file truncation test\n"
+    printf "  --skip-fs-tests               Skip all file system tests\n"
+    printf "  --skip-fs-hardlink            Skip hard link create/delete test\n"
+    printf "  --skip-fs-symlink             Skip symlink manipulation test\n"
+    printf "  --skip-fs-perms               Skip permission/ownership change test\n"
+    printf "  --skip-fs-xattr               Skip extended attributes test\n"
+    printf "  --skip-fs-trunc               Skip file truncation test\n"
     printf "\nCredential Test Controls:\n"
-    printf "  --skip-creds-tests    Skip all credential tests\n"
-    printf "  --skip-creds-shadow   Skip password hash access test\n"
-    printf "  --skip-creds-dump     Skip credential dumping simulation\n"
-    printf "  --skip-creds-kerb     Skip Kerberos ticket access test\n"
-    printf "  --skip-creds-sudo     Skip sudo token manipulation test\n"
+    printf "  --skip-creds-tests            Skip all credential tests\n"
+    printf "  --skip-creds-shadow           Skip password hash access test\n"
+    printf "  --skip-creds-dump             Skip credential dumping simulation\n"
+    printf "  --skip-creds-kerb             Skip Kerberos ticket access test\n"
+    printf "  --skip-creds-sudo             Skip sudo token manipulation test\n"
     printf "\nTiming Test Controls:\n"
-    printf "  --skip-time-tests     Skip all timing-related tests\n"
-    printf "  --skip-time-clock     Skip system time modification check\n"
-    printf "  --skip-time-schedule  Skip scheduled job manipulation simulation\n"
-    printf "  --skip-time-service   Skip service restart timing simulation\n"
+    printf "  --skip-time-tests             Skip all timing-related tests\n"
+    printf "  --skip-time-clock             Skip system time modification check\n"
+    printf "  --skip-time-schedule          Skip scheduled job manipulation simulation\n"
+    printf "  --skip-time-service           Skip service restart timing simulation\n"
     printf "\nExamples:\n"
-    printf "  %s --dry-run           # Test without making changes\n" "${SCRIPT_NAME}"
-    printf "  %s --interactive       # Run with confirmations\n" "${SCRIPT_NAME}"
-    printf "  %s --skip-packages     # Skip package installations\n" "${SCRIPT_NAME}"
-    printf "  %s --only-process-tests               # Run only process behavior tests\n" "${SCRIPT_NAME}"
-    printf "  %s --skip-process-tests               # Skip all process behavior tests\n" "${SCRIPT_NAME}"
+    printf "  %s --dry-run                  # Test without making changes\n" "${SCRIPT_NAME}"
+    printf "  %s --interactive              # Run with confirmations\n" "${SCRIPT_NAME}"
+    printf "  %s --skip-packages            # Skip package installations\n" "${SCRIPT_NAME}"
+    printf "  %s --only-process-tests       # Run only process behavior tests\n" "${SCRIPT_NAME}"
+    printf "  %s --skip-process-tests       # Skip all process behavior tests\n" "${SCRIPT_NAME}"
     printf "  %s --skip-injection --skip-memdump    # Skip specific process sub-tests\n" "${SCRIPT_NAME}"
     printf "  %s --include-package-tests --dry-run-package-tests  # Run package workflows but skip installs\n" "${SCRIPT_NAME}"
     printf "\n"
@@ -518,7 +803,7 @@ install_rust_toolchain() {
         ${SUDO} apt-get update -y || true
         ${SUDO} apt-get install -y curl build-essential gcc make || true
     else
-        log_message "Warn: apt not available; skipping system package install for Rust prerequisites"
+        log_message "Warning: ⚠️  apt not available; skipping system package install for Rust prerequisites"
     fi
 
     # Install rustup (idempotent)
@@ -533,7 +818,7 @@ install_rust_toolchain() {
             log_message "Info:  ✅ $(rustc -V 2> /dev/null)"
             REPORT[rust_toolchain_installed]=$((${REPORT[rust_toolchain_installed]:-0} + 1))
         else
-            log_message "Warn: rustc not found after installation attempt"
+            log_message "Warning: ⚠️  rustc not found after installation attempt"
         fi
     else
         log_message "Error: curl not available to fetch rustup installer"
@@ -550,7 +835,7 @@ install_rust_crates() {
     fi
 
     if ! check_command cargo; then
-        log_message "Warn: cargo not found; skipping crate installation"
+        log_message "Warning: ⚠️  cargo not found; skipping crate installation"
         return 0
     fi
 
@@ -571,7 +856,7 @@ install_rust_crates() {
             installed=$((installed + 1))
             log_message "Info:  ✅ Installed crate: ${crate}"
         else
-            log_message "Warn: Failed to install crate: ${crate} (may already be installed)"
+            log_message "Warning: ⚠️  Failed to install crate: ${crate} (may already be installed)"
         fi
     done
 
@@ -682,7 +967,7 @@ display_version() {
         "csum"
         "jq"
         "brotli"
-        "ripgrep"
+        "rg"
     )
     printf "\nInfo: Optional Dependencies:\n"
     for dep in "${optional_deps[@]}"; do
@@ -875,6 +1160,82 @@ parse_arguments() {
             --skip-time-service)
                 RUN_TIME_SERVICE=false
                 printf "Info: Skipping service restart timing simulation\n"
+                shift
+                ;;
+            # ===== Non-destructive suites (skip flags) =====
+            --skip-auditctl-tests)
+                RUN_AUDITCTL_TESTS=false
+                printf "Info: Skipping auditctl lifecycle read-only tests\n"
+                shift
+                ;;
+            --skip-systemd-safe-tests)
+                RUN_SYSTEMD_SAFE_TESTS=false
+                printf "Info: Skipping systemd unit safe verification tests\n"
+                shift
+                ;;
+            --skip-boot-read-tests)
+                RUN_BOOT_READ_TESTS=false
+                printf "Info: Skipping boot artifacts read-only checks\n"
+                shift
+                ;;
+            --skip-integrity-tests)
+                RUN_INTEGRITY_TESTS=false
+                printf "Info: Skipping integrity checks in TEMP_DIR\n"
+                shift
+                ;;
+            --skip-ssh-tests)
+                RUN_SSH_TESTS=false
+                printf "Info: Skipping SSH key file touch tests in TEMP_DIR\n"
+                shift
+                ;;
+            --skip-journal-read-tests)
+                RUN_JOURNAL_READ_TESTS=false
+                printf "Info: Skipping journald read-only checks\n"
+                shift
+                ;;
+            --skip-sudoers-tests)
+                RUN_SUDOERS_TESTS=false
+                printf "Info: Skipping sudoers validation read-only checks\n"
+                shift
+                ;;
+            --skip-pam-read-tests)
+                RUN_PAM_READ_TESTS=false
+                printf "Info: Skipping PAM config read-only checks\n"
+                shift
+                ;;
+            --skip-firewall-read-tests)
+                RUN_FIREWALL_READ_TESTS=false
+                printf "Info: Skipping firewall rules read-only checks\n"
+                shift
+                ;;
+            --skip-sysctl-read-tests)
+                RUN_SYSCTL_READ_TESTS=false
+                printf "Info: Skipping sysctl read-only checks\n"
+                shift
+                ;;
+            --skip-cron-read-tests)
+                RUN_CRON_READ_TESTS=false
+                printf "Info: Skipping cron/anacron read-only checks\n"
+                shift
+                ;;
+            --skip-kernel-cmdline-tests)
+                RUN_KERNEL_CMDLINE_TESTS=false
+                printf "Info: Skipping kernel cmdline read-only checks\n"
+                shift
+                ;;
+            --skip-logrotate-tests)
+                RUN_LOGROTATE_TESTS=false
+                printf "Info: Skipping logrotate config dry-run checks\n"
+                shift
+                ;;
+            --skip-ssh-config-tests)
+                RUN_SSH_CONFIG_READ_TESTS=false
+                printf "Info: Skipping SSH config read-only checks\n"
+                shift
+                ;;
+            --skip-net-mount-read-tests)
+                RUN_NET_MOUNT_READ_TESTS=false
+                printf "Info: Skipping network/mounts read-only checks\n"
                 shift
                 ;;
             *)
@@ -1351,14 +1712,15 @@ cleanup_on_exit() {
         cp -f -p -v "${LOG_FILE}" /home/vagrant/ 2>&1 || true
         rm -f -v "${LOG_FILE}" 2>&1 || true
     fi
-    rm -f -v ./*.tmp /tmp/server.sock 2>&1 || true
-    rm -f -v ./tmp/aurules.* 2>&1 || true
-    rm -f -v .audit_best_practices_* 2>&1 || true
-    rm -f -v .audit_rules_* 2>&1 || true
-    rm -f -r -v /tmp/cargo-install* 2>&1 || true
-    rm -f -v tmp.* 2>&1 || true
-	rm -f -v tree_* 2>&1 || true
-	rm -f -v systemd-private-* 2>&1 || true
+    sudo rm -f -v ./*.tmp /tmp/server.sock 2>&1 || true
+    sudo rm -f -v ./tmp/aurules.* 2>&1 || true
+    sudo rm -f -v .audit_best_practices_* 2>&1 || true
+    sudo rm -f -v .audit_rules_* 2>&1 || true
+    sudo rm -f -r -v /tmp/cargo-install* 2>&1 || true
+    sudo rm -f -v /tmp/tmp.* 2>&1 || true
+	sudo rm -f -v /tmp/tree_* 2>&1 || true
+	sudo rm -f -v /tmp/systemd-private-* 2>&1 || true
+    sudo rm -f -v /tmp/* 2>&1 || true
 
     shopt -u nullglob 2> /dev/null || true
 
@@ -2429,8 +2791,13 @@ create_minimal_audit_rules() {
 # Linux auditd configuration with enhanced logging
 configure_linux_auditd() {
     local auditd_conf
+    auditd_conf="/etc/audit/auditd.conf"
+
     local journald_conf
+    journald_conf="/etc/systemd/journald.conf"
+
     local temp_rules_file
+    temp_rules_file="$(create_temp_file "best_practices")"
 
     local original_rules_file
     original_rules_file="$(create_temp_file "original_rules_retest")"
@@ -2439,7 +2806,11 @@ configure_linux_auditd() {
     temp_rules_file="$(create_temp_file "best_practices_retest")"
 
     local rules_file_dest
+    rules_file_dest="/etc/audit/audit.rules"
+
     local audit_rules_dir
+    audit_rules_dir="/etc/audit/rules.d"
+
     local file_size
     local line_count
     local file
@@ -2455,20 +2826,16 @@ configure_linux_auditd() {
     local max_attempts
     local error_count
     local error_threshold
+    error_threshold=4500 # Maximum acceptable errors
+
     local non_comment_lines
     local current_rules_file
     local diff_output_file
+    diff_output_file="$(create_temp_file "rules_diff")"
 
-    auditd_conf="/etc/audit/auditd.conf"
-    journald_conf="/etc/systemd/journald.conf"
-    temp_rules_file="$(create_temp_file "best_practices")"
     original_rules_file="$(create_temp_file "original_rules")" # Keep original copy
     cleaned_rules_file="$(create_temp_file "cleaned_rules")"
-    rules_file_dest="/etc/audit/audit.rules"
-    audit_rules_dir="/etc/audit/rules.d"
     current_rules_file="$(create_temp_file "current_loaded")"
-    diff_output_file="$(create_temp_file "rules_diff")"
-    error_threshold=4500 # Maximum acceptable errors
 
     log_message "Info:  ✅ === Configuring Linux auditd ==="
 
@@ -2504,6 +2871,7 @@ configure_linux_auditd() {
 
         local current_rules_count
         current_rules_count="$(wc -l < "${current_rules_file}" 2> /dev/null || printf "0\n")"
+
         log_message "Info:  ✅ Currently loaded rules count: ${current_rules_count}"
 
         # Log first 20 lines of current rules
@@ -4774,8 +5142,8 @@ show_directory_structure() {
 # Record action for testing
 record_test_action() {
     local description
-
     description="${1}"
+
     log_message "Info:  ✅  --- ACTION: ${description} ---"
     REPORT[executed_total]=$((REPORT[executed_total] + 1))
 }
@@ -4783,11 +5151,12 @@ record_test_action() {
 # Check audit log (Linux only)
 check_audit_log() {
     local search_key
-    local start_time
-    local found_event
-
     search_key="${1}"
+
+    local start_time
     start_time="${2}"
+
+    local found_event
 
     if [[ "${PLATFORM}" != "Linux" ]]; then
         log_message "Info:  ✅ Skipping audit check on non-Linux platform"
@@ -4835,9 +5204,14 @@ check_audit_log() {
 
 # Check audit log for file-specific events
 check_audit_log_for_file() {
-    local file_path="${1}"
-    local start_time="${2}"
-    local found_event=false
+    local file_path
+    file_path="${1}"
+
+    local start_time
+    start_time="${2}"
+
+    local found_event
+    found_event=false
 
     if [[ "${PLATFORM}" != "Linux" ]]; then
         log_message "Info:  ✅ Skipping audit check on non-Linux platform"
@@ -4890,6 +5264,73 @@ check_audit_log_for_file() {
         log_message "Info:  ⚠️  NOT RECOGNIZED: No audit event found for file '${file_path}'"
         REPORT[unrecognized_total]=$((REPORT[unrecognized_total] + 1))
     fi
+}
+
+create_common_home_directories() {
+
+    # root - The superuser account, always present on Linux systems with home directory at /root (not /home/root)
+    create_directory "/root"
+
+    # Regular system service users that sometimes get home directories:
+    # nobody - Used for unprivileged operations (home: /nonexistent or /var/empty)
+    create_directory "/var/empty"
+    create_directory "/nonexistent"
+
+    # www-data (Debian/Ubuntu) or apache (RHEL/CentOS) - Web server user
+    create_directory "/var/www/html"
+    create_directory "/var/www"
+    create_directory "/home/www-data"
+    
+    # mysql - Database server user
+    create_directory "/home/mysql"
+    
+    # postgres - PostgreSQL database user
+    create_directory "/home/postgres"
+
+    # Context-specific users like vagrant:
+
+    # vagrant - Created specifically in Vagrant virtual machines (home: /home/vagrant)
+    
+    # The "vagrant" user you mentioned is indeed a special case - 
+    # it's specifically created by Vagrant with:
+    # Home directory at /home/vagrant
+    # Passwordless sudo privileges
+    # SSH key authentication pre-configured
+    # Often UID 1000 (first regular user)
+    create_directory "/home/vagrant"
+
+    # ubuntu - Default user on Ubuntu cloud images and AWS EC2 Ubuntu instances
+    create_directory "/home/ubuntu"
+    
+    # ec2-user - Default user on Amazon Linux AMIs
+    create_directory "/home/ec2-user"
+    
+    # centos - Default user on CentOS cloud images
+    create_directory "/home/centos"
+    
+    # cloud-user - Common on various cloud images
+    create_directory "/home/cloud-user"
+    
+    # pi - Default user on Raspberry Pi OS
+    create_directory "/home/pi"
+}
+
+count_test_read_file_with_T1083_File_and_Directory_Discovery() {
+    record_test_action "Read test file in ${dir} with gtfobins technique"
+    check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
+    tested_count=$((tested_count + 1))
+    record_test_action "Read test file in ${dir} with gtfobins technique"
+    check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
+    tested_count=$((tested_count + 1))
+}
+
+count_test_read_file_with_binaries() {
+    record_test_action "Read test file in ${dir} with gtfobins technique"
+    check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
+    tested_count=$((tested_count + 1))
+    record_test_action "Read test file in ${dir} with gtfobins technique"
+    check_audit_log "binaries" "${timestamp}"
+    tested_count=$((tested_count + 1))
 }
 
 # Test operations in all existing directories from root
@@ -5466,6 +5907,16 @@ test_all_directories() {
             record_test_action "Removing content of test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
+
+            timestamp="$(date +%T)"
+            #alpine -F "${test_file}" 2>&1 || true
+            count_test_read_file_with_T1083_File_and_Directory_Discovery
+
+            timestamp="$(date +%T)"
+            apache2ctl -c "${test_file}" 2>&1 || true
+            count_test_read_file_with_binaries
+
+            # exit 0
 
             timestamp="$(date +%T)"
             chmod 644 "${test_file}"
@@ -7421,7 +7872,7 @@ test_rust_ecosystem() {
     local cargo_path=""
     if [[ -f "${HOME}/.cargo/bin/cargo" ]]; then
         cargo_path="${HOME}/.cargo/bin/cargo"
-    elif command -v cargo > /dev/null 2>&1; then
+    elif command -v "cargo" > /dev/null 2>&1; then
         cargo_path="$(which cargo)"
     fi
 
@@ -8337,7 +8788,7 @@ test_file_permission_changes() {
             test_count=$((test_count + 1))
         } || true
     fi
-    if command -v chown > /dev/null 2>&1; then
+    if command -v "chown" > /dev/null 2>&1; then
         if [[ "${EUID}" -eq 0 ]]; then
             chown root "${f}" 2> /dev/null && {
                 log_message "Info:  ✅ chown root applied"
@@ -8364,7 +8815,7 @@ test_extended_attributes_modification() {
         } || log_message "Warning: ⚠️  setfattr failed or not permitted"
         getfattr -d "${f}" 2> /dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" > /dev/null || true
         setfattr -x user.test "${f}" 2> /dev/null || true
-    elif command -v xattr > /dev/null 2>&1; then
+    elif command -v "xattr" > /dev/null 2>&1; then
         xattr -w user.test abc "${f}" 2> /dev/null && {
             log_message "Info:  ✅ xattr user.test=abc"
             test_count=$((test_count + 1))
@@ -8435,7 +8886,7 @@ test_credential_dumping_attempts() {
 test_kerberos_ticket_access() {
     log_message "Info:  ✅ [CREDS] Kerberos ticket access test starting"
     local test_count=0
-    if command -v klist > /dev/null 2>&1; then
+    if command -v "klist" > /dev/null 2>&1; then
         klist 2>&1 | sed 's/^/      /' | tee -a "${LOG_FILE}" > /dev/null && test_count=$((test_count + 1)) || true
     else
         log_message "Warning: ⚠️  klist not available; skipping"
@@ -8448,7 +8899,7 @@ test_kerberos_ticket_access() {
 test_sudo_token_manipulation() {
     log_message "Info:  ✅ [CREDS] Sudo token manipulation audit simulation starting"
     local test_count=0
-    if command -v sudo > /dev/null 2>&1; then
+    if command -v "sudo" > /dev/null 2>&1; then
         sudo -n -l > /dev/null 2>&1 || {
             log_message "Info:  ✅ sudo -n -l requires auth or is blocked (expected)"
             test_count=$((test_count + 1))
@@ -8467,7 +8918,7 @@ test_system_time_modification() {
     local test_count=0
     # Do not modify time; just attempt a harmless read and log capability
     date '+%F %T %z' 2> /dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" > /dev/null && test_count=$((test_count + 1)) || true
-    if command -v timedatectl > /dev/null 2>&1; then
+    if command -v "timedatectl" > /dev/null 2>&1; then
         timedatectl status 2> /dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" > /dev/null && test_count=$((test_count + 1)) || true
     fi
     log_message "Info:  ✅ [TIME] System time modification check finished"
@@ -8503,7 +8954,7 @@ set -o pipefail
 IFS=$'\n\t'
 TS=$(date -u +"%Y%m%dT%H%M%SZ")
 OUT="/tmp/tree_${TS}.log"
-if command -v tree >/dev/null 2>&1; then
+if command -v "tree" >/dev/null 2>&1; then
   timeout 60 tree -L 2 -n -x -a / >"${OUT}" 2>&1 || true
 else
   timeout 60 find / -maxdepth 2 -xdev -print >"${OUT}" 2>&1 || true
@@ -8552,7 +9003,7 @@ EOS
             log_message "Info:  ✅ FOUND in /var/log/audit/audit.log: ${AUDIT_KEY_CRON}"
         fi
     fi
-    if command -v journalctl > /dev/null 2>&1; then
+    if command -v "journalctl" > /dev/null 2>&1; then
         if journalctl -q -o short-iso 2> /dev/null | grep -F "${AUDIT_KEY_CRON}" > /dev/null 2>&1; then
             log_message "Info:  ✅ FOUND in journalctl: ${AUDIT_KEY_CRON}"
         fi
@@ -8604,6 +9055,92 @@ test_service_restart_timing() {
     log_message "Info:  ✅ [TIME] Service restart timing simulation finished"
     REPORT[time_service_tests]=$((${REPORT[time_service_tests]:-0} + test_count))
     REPORT[time_tests_total]=$((${REPORT[time_tests_total]:-0} + test_count))
+}
+
+# Non-destructive test suites
+
+test_auditctl_lifecycle_safe() {
+    log_message "Info:  ✅ [AUDITCTL] Lifecycle read-only checks starting"
+    if [[ "${PLATFORM}" != "Linux" ]] || ! check_command auditctl; then
+        log_message "Info:  ✅ auditctl not available or non-Linux; skipping"
+        REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
+        return 0
+    fi
+
+    record_test_action "auditctl status and list"
+    auditctl -s > /dev/null 2>&1 || true
+    auditctl -l > /dev/null 2>&1 || true
+    log_message "Info:  ✅ [AUDITCTL] Completed"
+}
+
+test_systemd_unit_safe_verification() {
+    log_message "Info:  ✅ [SYSTEMD] Unit safe verification starting"
+    if ! check_command systemctl; then
+        log_message "Info:  ✅ systemctl not available; skipping"
+        REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
+        return 0
+    fi
+
+    record_test_action "systemd list-unit-files and cat ssh.service (if present)"
+    systemctl list-unit-files --no-legend --no-pager > /dev/null 2>&1 || true
+    systemctl cat ssh.service > /dev/null 2>&1 || true
+    log_message "Info:  ✅ [SYSTEMD] Completed"
+}
+
+test_boot_artifacts_readonly() {
+    log_message "Info:  ✅ [BOOT] Read-only artifact checks starting"
+    local paths=(
+        "/etc/default/grub"
+        "/boot/grub/grub.cfg"
+        "/boot/grub2/grub.cfg"
+        "/boot/efi/EFI"
+    )
+    local p ts
+    for p in "${paths[@]}"; do
+        if [[ -r "${p}" ]]; then
+            ts="$(date +%T)"
+            record_test_action "read ${p}"
+            head -n 1 "${p}" > /dev/null 2>&1 || true
+            check_audit_log_for_file "${p}" "${ts}"
+        else
+            log_message "Info:  ✅ ${p} not present/readable; skipping"
+        fi
+    done
+    log_message "Info:  ✅ [BOOT] Completed"
+}
+
+test_integrity_checks_tempdir() {
+    log_message "Info:  ✅ [INTEGRITY] Checks in TEMP_DIR starting"
+    local f1 f2 ts
+    if [[ "${DRY_RUN}" == "true" ]]; then
+        log_message "Info:  ✅ DRY RUN: Would create files and compute hashes in ${TEMP_DIR}"
+        return 0
+    fi
+    f1="$(create_temp_file integ1)"
+    f2="$(create_temp_file integ2)"
+    printf "alpha\n" > "${f1}"
+    printf "beta\n" > "${f2}"
+    ts="$(date +%T)"; record_test_action "sha512sum on temp files"; sha512sum "${f1}" > /dev/null 2>&1 || true; sha512sum "${f2}" > /dev/null 2>&1 || true; check_audit_log_for_file "${f1}" "${ts}"; check_audit_log_for_file "${f2}" "${ts}"
+    printf "gamma\n" >> "${f1}"
+    ts="$(date +%T)"; record_test_action "re-hash modified file"; sha512sum "${f1}" > /dev/null 2>&1 || true; check_audit_log_for_file "${f1}" "${ts}"
+    log_message "Info:  ✅ [INTEGRITY] Completed (hashes computed)"
+}
+
+test_ssh_key_file_touches_tempdir() {
+    log_message "Info:  ✅ [SSH] Key file touches in TEMP_DIR starting"
+    local sshdir ak ts
+    sshdir="${TEMP_DIR}/ssh"
+    ak="${sshdir}/authorized_keys"
+    if [[ "${DRY_RUN}" == "true" ]]; then
+        log_message "Info:  ✅ DRY RUN: Would create ${ak}, append and truncate entries"
+        return 0
+    fi
+    mkdir -p -m 700 "${sshdir}" || true
+    : > "${ak}"
+    chmod 600 "${ak}" || true
+    ts="$(date +%T)"; record_test_action "append ssh authorized_keys entry (TEMP_DIR)"; printf "ssh-ed25519 AAAA... test@host\n" >> "${ak}"; check_audit_log_for_file "${ak}" "${ts}"
+    ts="$(date +%T)"; record_test_action "truncate ssh authorized_keys (TEMP_DIR)"; : > "${ak}"; check_audit_log_for_file "${ak}" "${ts}"
+    log_message "Info:  ✅ [SSH] Completed"
 }
 
 # Run all audit tests
@@ -8660,6 +9197,197 @@ run_audit_tests() {
         test_all_binaries_including_rust
 
         test_config_file_modifications_extended
+
+        # Non-destructive suites (guarded)
+        if [[ "${RUN_AUDITCTL_TESTS}" == "true" ]]; then
+            test_auditctl_lifecycle_safe
+        else
+            log_message "Info:  ✅ Skipping auditctl lifecycle tests due to flag"
+        fi
+
+        if [[ "${RUN_SYSTEMD_SAFE_TESTS}" == "true" ]]; then
+            test_systemd_unit_safe_verification
+        else
+            log_message "Info:  ✅ Skipping systemd unit safe verification due to flag"
+        fi
+
+        if [[ "${RUN_BOOT_READ_TESTS}" == "true" ]]; then
+            test_boot_artifacts_readonly
+        else
+            log_message "Info:  ✅ Skipping boot artifacts read-only checks due to flag"
+        fi
+
+        if [[ "${RUN_INTEGRITY_TESTS}" == "true" ]]; then
+            test_integrity_checks_tempdir
+        else
+            log_message "Info:  ✅ Skipping integrity checks due to flag"
+        fi
+
+        if [[ "${RUN_SSH_TESTS}" == "true" ]]; then
+            test_ssh_key_file_touches_tempdir
+        else
+            log_message "Info:  ✅ Skipping SSH key file touches due to flag"
+        fi
+
+        # ------------------------------------------------------------------------------
+        # Additional read-only suites (safe, non-destructive)
+        # ------------------------------------------------------------------------------
+
+        test_journal_read_only() {
+            log_message "Info:  ✅ [JOURNAL] Read-only queries starting"
+            if check_command "journalctl"; then
+                record_test_action "journalctl --list-boots and -n 10"
+                journalctl --list-boots > /dev/null 2>&1 || true
+                journalctl -n 10 --no-pager > /dev/null 2>&1 || true
+            else
+                log_message "Info:  ✅ journalctl not available; skipping"
+                REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
+            fi
+            log_message "Info:  ✅ [JOURNAL] Completed"
+        }
+
+        test_sudoers_validation_readonly() {
+            log_message "Info:  ✅ [SUDOERS] Validation starting"
+            local ts p
+            if check_command visudo; then
+                record_test_action "visudo -cf /etc/sudoers"
+                visudo -cf /etc/sudoers > /dev/null 2>&1 || true
+                if [[ -r "/etc/sudoers" ]]; then
+                    ts="$(date +%T)"; head -n 1 /etc/sudoers > /dev/null 2>&1 || true; check_audit_log_for_file "/etc/sudoers" "${ts}"
+                fi
+                for p in /etc/sudoers.d/*; do
+                    [[ -r "${p}" ]] || continue
+                    ts="$(date +%T)"; record_test_action "visudo -cf ${p}"; visudo -cf "${p}" > /dev/null 2>&1 || true; head -n 1 "${p}" > /dev/null 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
+                done
+            else
+                log_message "Info:  ✅ visudo not available; skipping"
+                REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
+            fi
+            log_message "Info:  ✅ [SUDOERS] Completed"
+        }
+
+        test_pam_read_only() {
+            log_message "Info:  ✅ [PAM] Read-only checks starting"
+            local p ts
+            if [[ -d "/etc/pam.d" ]]; then
+                for p in /etc/pam.d/common-auth /etc/pam.d/sshd /etc/pam.d/system-auth; do
+                    [[ -r "${p}" ]] || continue
+                    ts="$(date +%T)"; record_test_action "read ${p}"; head -n 1 "${p}" > /dev/null 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
+                done
+            else
+                log_message "Info:  ✅ /etc/pam.d not present; skipping"
+                REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
+            fi
+            log_message "Info:  ✅ [PAM] Completed"
+        }
+
+        test_firewall_read_only() {
+            log_message "Info:  ✅ [FIREWALL] Read-only checks starting"
+            if check_command "nft"; then
+                record_test_action "nft list ruleset"
+                nft list ruleset > /dev/null 2>&1 || true
+            elif check_command "iptables"; then
+                record_test_action "iptables -S; ip6tables -S"
+                iptables -S > /dev/null 2>&1 || true
+                if check_command ip6tables; then ip6tables -S > /dev/null 2>&1 || true; fi
+            else
+                log_message "Info:  ✅ No firewall tooling found; skipping"
+                REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
+            fi
+            log_message "Info:  ✅ [FIREWALL] Completed"
+        }
+
+        test_sysctl_read_only() {
+            log_message "Info:  ✅ [SYSCTL] Read-only checks starting"
+            local keys=(kernel.randomize_va_space fs.protected_hardlinks fs.protected_symlinks kernel.kptr_restrict)
+            local k
+            for k in "${keys[@]}"; do
+                sysctl -n "$k" > /dev/null 2>&1 || true
+            done
+            if [[ -r "/etc/sysctl.conf" ]]; then
+                local ts; ts="$(date +%T)"; record_test_action "read /etc/sysctl.conf"; head -n 1 /etc/sysctl.conf > /dev/null 2>&1 || true; check_audit_log_for_file "/etc/sysctl.conf" "${ts}"
+            fi
+            log_message "Info:  ✅ [SYSCTL] Completed"
+        }
+
+        test_cron_anacron_read_only() {
+            log_message "Info:  ✅ [CRON] Read-only checks starting"
+            local p ts
+            for p in /etc/crontab /etc/anacrontab /etc/cron.d/*; do
+                [[ -r "${p}" ]] || continue
+                ts="$(date +%T)"; record_test_action "read ${p}"; head -n 1 "${p}" > /dev/null 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
+            done
+            log_message "Info:  ✅ [CRON] Completed"
+        }
+
+        test_kernel_cmdline_read_only() {
+            log_message "Info:  ✅ [KERNEL] Cmdline read-only starting"
+            if [[ -r "/proc/cmdline" ]]; then
+                local ts; ts="$(date +%T)"; record_test_action "read /proc/cmdline"; cat /proc/cmdline > /dev/null 2>&1 || true; check_audit_log_for_file "/proc/cmdline" "${ts}"
+            else
+                log_message "Info:  ✅ /proc/cmdline not readable; skipping"
+                REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
+            fi
+            log_message "Info:  ✅ [KERNEL] Completed"
+        }
+
+        test_logrotate_read_only() {
+            log_message "Info:  ✅ [LOGROTATE] Dry-run starting"
+            if check_command "logrotate"; then
+                record_test_action "logrotate -d /etc/logrotate.conf"
+                logrotate -d /etc/logrotate.conf > /dev/null 2>&1 || true
+                if [[ -r "/etc/logrotate.conf" ]]; then
+                    local ts; ts="$(date +%T)"; head -n 1 /etc/logrotate.conf > /dev/null 2>&1 || true; check_audit_log_for_file "/etc/logrotate.conf" "${ts}"
+                fi
+            else
+                log_message "Info:  ✅ logrotate not available; skipping"
+                REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
+            fi
+            log_message "Info:  ✅ [LOGROTATE] Completed"
+        }
+
+        test_ssh_config_read_only() {
+            log_message "Info:  ✅ [SSH-CONFIG] Read-only starting"
+            local p ts
+            for p in /etc/ssh/sshd_config "${HOME}/.ssh/config"; do
+                [[ -r "${p}" ]] || continue
+                ts="$(date +%T)"; record_test_action "read ${p}"; head -n 1 "${p}" > /dev/null 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
+            done
+            if check_command "sshd"; then
+                record_test_action "sshd -T (effective config)"
+                sshd -T > /dev/null 2>&1 || true
+            fi
+            log_message "Info:  ✅ [SSH-CONFIG] Completed"
+        }
+
+        test_net_mounts_read_only() {
+            log_message "Info:  ✅ [NET/MOUNTS] Read-only starting"
+            if check_command ip; then
+                record_test_action "ip -d link; ip route"
+                ip -d link > /dev/null 2>&1 || true
+                ip route > /dev/null 2>&1 || true
+            fi
+            if check_command "ss"; then
+                record_test_action "ss -tuna"
+                ss -tuna > /dev/null 2>&1 || true
+            fi
+            record_test_action "mount and findmnt"
+            mount > /dev/null 2>&1 || true
+            if check_command findmnt; then findmnt -A > /dev/null 2>&1 || true; fi
+            log_message "Info:  ✅ [NET/MOUNTS] Completed"
+        }
+
+        # Additional read-only suites
+        [[ "${RUN_JOURNAL_READ_TESTS}" == "true" ]] && test_journal_read_only || log_message "Info:  ✅ Skipping journald checks due to flag"
+        [[ "${RUN_SUDOERS_TESTS}" == "true" ]] && test_sudoers_validation_readonly || log_message "Info:  ✅ Skipping sudoers checks due to flag"
+        [[ "${RUN_PAM_READ_TESTS}" == "true" ]] && test_pam_read_only || log_message "Info:  ✅ Skipping PAM checks due to flag"
+        [[ "${RUN_FIREWALL_READ_TESTS}" == "true" ]] && test_firewall_read_only || log_message "Info:  ✅ Skipping firewall checks due to flag"
+        [[ "${RUN_SYSCTL_READ_TESTS}" == "true" ]] && test_sysctl_read_only || log_message "Info:  ✅ Skipping sysctl checks due to flag"
+        [[ "${RUN_CRON_READ_TESTS}" == "true" ]] && test_cron_anacron_read_only || log_message "Info:  ✅ Skipping cron/anacron checks due to flag"
+        [[ "${RUN_KERNEL_CMDLINE_TESTS}" == "true" ]] && test_kernel_cmdline_read_only || log_message "Info:  ✅ Skipping kernel cmdline checks due to flag"
+        [[ "${RUN_LOGROTATE_TESTS}" == "true" ]] && test_logrotate_read_only || log_message "Info:  ✅ Skipping logrotate checks due to flag"
+        [[ "${RUN_SSH_CONFIG_READ_TESTS}" == "true" ]] && test_ssh_config_read_only || log_message "Info:  ✅ Skipping SSH config checks due to flag"
+        [[ "${RUN_NET_MOUNT_READ_TESTS}" == "true" ]] && test_net_mounts_read_only || log_message "Info:  ✅ Skipping network/mounts checks due to flag"
 
         # Or specifically test Rust ecosystem
         test_rust_ecosystem
@@ -10119,6 +10847,8 @@ main() {
 
     # Create restore point
     create_restore_point
+
+    create_common_home_directories
 
     # Initial audit system check
     log_message "Info:  ✅ === Initial Audit System Check ==="
