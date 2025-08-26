@@ -3416,12 +3416,18 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/bin/ash -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/bin/ash -F perm=x -F key=susp_shell
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ash -F perm=x -F key=susp_shell
+
 ### https://gtfobins.github.io/gtfobins/bash/
 -a always,exit -F arch=b32 -F path=/bin/bash -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/bin/bash -F perm=x -F key=susp_shell
 
 -a always,exit -F arch=b32 -F path=/usr/bin/bash -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/bin/bash -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/bash -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/bash -F perm=x -F key=susp_shell
 
 ### https://gtfobins.github.io/gtfobins/busybox/
 -a always,exit -F arch=b32 -F path=/bin/busybox -F perm=x -F key=susp_shell
@@ -3435,6 +3441,12 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/busybox -F perm=x -F key=susp_shell
 -a always,exit -F arch=b64 -F path=/usr/sbin/busybox -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/busybox -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/bin/busybox -F perm=x -F key=susp_shell
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/busybox -F perm=x -F key=susp_shell
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/busybox -F perm=x -F key=susp_shell
 
 ### https://clustershell.readthedocs.io/
 -a always,exit -F arch=b32 -F path=/etc/clustershell/clush.conf -F perm=wa -F key=susp_shell
@@ -4800,15 +4812,14 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/local/openssl/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/local/openssl/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
 
--a always,exit -F arch=b32 -F path=/usr/lib/ssl/openssl.cnf -F perm=wa -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/lib/ssl/openssl.cnf -F perm=wa -F key=T1140_Deobfuscate
-
-## macOS
--a always,exit -F arch=b32 -F path=/usr/bin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/bin/openssl -F perm=x -F key=T1140_Deobfuscate
-
 -a always,exit -F arch=b32 -F path=/usr/local/bin/openssl -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/local/bin/openssl -F perm=x -F key=T1140_Deobfuscate
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
+
+-a always,exit -F arch=b32 -F path=/usr/lib/ssl/openssl.cnf -F perm=wa -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F path=/usr/lib/ssl/openssl.cnf -F perm=wa -F key=T1140_Deobfuscate
 
 # LibreSSL
 ## T1140_Deobfuscate
