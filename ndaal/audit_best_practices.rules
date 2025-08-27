@@ -171,12 +171,31 @@
 #-a never,user -F subj_type=crond_t
 
 ## https://chrony-project.org/
--a always,exit -F arch=b32 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
--a always,exit -F arch=b64 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=T1053.003_Scheduled_Task_Job_Cron
+-a always,exit -F arch=b32 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=chrony
+-a always,exit -F arch=b64 -F path=/etc/chrony/chrony.conf -F perm=wa -F key=chrony
 
 ### This prevents chrony from overwhelming the logs
 -a never,exit -F arch=b32 -S adjtimex -F "auid=-1" -F uid=chrony -F subj_type=chronyd_t -F key=chrony
 -a never,exit -F arch=b64 -S adjtimex -F "auid=-1" -F uid=chrony -F subj_type=chronyd_t -F key=chrony
+
+## ntpdate
+-a always,exit -F arch=b32 -F path=/bin/ntpdate -F perm=x -F key=ntpdate
+-a always,exit -F arch=b64 -F path=/bin/ntpdate -F perm=x -F key=ntpdate
+
+-a always,exit -F arch=b32 -F path=/sbin/ntpdate -F perm=x -F key=ntpdate
+-a always,exit -F arch=b64 -F path=/sbin/ntpdate -F perm=x -F key=ntpdate
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ntpdate -F perm=x -F key=ntpdate
+-a always,exit -F arch=b64 -F path=/usr/bin/ntpdate -F perm=x -F key=ntpdate
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ntpdate -F perm=x -F key=ntpdate
+-a always,exit -F arch=b64 -F path=/usr/sbin/ntpdate -F perm=x -F key=ntpdate
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ntpdate -F perm=x -F key=ntpdate
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ntpdate -F perm=x -F key=ntpdate
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ntpdate -F perm=x -F key=ntpdate
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ntpdate -F perm=x -F key=ntpdate
 
 ### This is not very interesting and wastes a lot of space if
 ### the server is public facing
@@ -7450,6 +7469,82 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/nm -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/nm -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+## nroff
+-a always,exit -F arch=b32 -F path=/bin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/nroff -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+## octave
+-a always,exit -F arch=b32 -F path=/bin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/octave -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+## od
+-a always,exit -F arch=b32 -F path=/bin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/od -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+## paste
+-a always,exit -F arch=b32 -F path=/bin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/paste -F perm=x -F key=T1083_File_and_Directory_Discovery
 
 ## T1135 Network Share Discovery
 
