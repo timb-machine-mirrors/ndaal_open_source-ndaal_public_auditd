@@ -46,7 +46,7 @@ readonly SCRIPT_PATH_WITH_NAME
 printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 declare -g VERSION
-VERSION="0.5.113"
+VERSION="0.5.119"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -7303,8 +7303,9 @@ reload_and_retest_audit_rules() {
     log_message "Info:  ✅   Rules Failed:     ${REPORT[rules_failed_first_pass]:-0}"
     local first_pass_rate
     if [[ "${REPORT[rules_tested_first_pass]:-0}" -gt 0 ]]; then
-        first_pass_rate=$((REPORT[rules_successful_first_pass] * 100 / REPORT[rules_tested_first_pass]))
-        log_message "Info:  ✅   Success Rate:     ${first_pass_rate}%"
+        first_pass_rate_str=$(awk -v s="${REPORT[rules_successful_first_pass]:-0}" -v t="${REPORT[rules_tested_first_pass]:-0}" 'BEGIN{ if(t>0){ printf "%.2f", (s*100)/t } else { printf "0.00" } }')
+        first_pass_rate_str=${first_pass_rate_str/./,}
+        log_message "Info:  ✅   Success Rate:     ${first_pass_rate_str}%"
     fi
 
     log_message ""
@@ -7313,8 +7314,9 @@ reload_and_retest_audit_rules() {
     log_message "Info:  ✅   Rules Successful: ${REPORT[rules_successful_second_pass]:-0}"
     log_message "Info:  ✅   Rules Failed:     ${REPORT[rules_failed_second_pass]:-0}"
     if [[ "${REPORT[rules_tested_second_pass]:-0}" -gt 0 ]]; then
-        second_pass_rate=$((REPORT[rules_successful_second_pass] * 100 / REPORT[rules_tested_second_pass]))
-        log_message "Info:  ✅   Success Rate:     ${second_pass_rate}%"
+        second_pass_rate_str=$(awk -v s="${REPORT[rules_successful_second_pass]:-0}" -v t="${REPORT[rules_tested_second_pass]:-0}" 'BEGIN{ if(t>0){ printf "%.2f", (s*100)/t } else { printf "0.00" } }')
+        second_pass_rate_str=${second_pass_rate_str/./,}
+        log_message "Info:  ✅   Success Rate:     ${second_pass_rate_str}%"
     fi
 
     log_message ""
@@ -10511,14 +10513,19 @@ validate_test_results() {
 
     # Validation 2: Check success rate
     if [[ ${total_tests_run} -gt 0 ]]; then
-        local success_rate
-        success_rate=$(((REPORT[recognized_total] * 100) / total_tests_run))
+        local success_rate_str
+        success_rate_str=$(awk -v s="${REPORT[recognized_total]:-0}" -v t="${total_tests_run:-0}" 'BEGIN{ if(t>0){ printf "%.2f", (s*100)/t } else { printf "0.00" } }')
+        success_rate_str=${success_rate_str/./,}
 
-        if [[ ${success_rate} -lt 50 ]]; then
-            log_message "❌ VALIDATION ERROR: Low success rate (${success_rate}%)"
+        # Compare using integer threshold (50%) while logging precise value
+        local success_rate_int
+        success_rate_int=$(((REPORT[recognized_total] * 100) / total_tests_run))
+
+        if [[ ${success_rate_int} -lt 50 ]]; then
+            log_message "❌ VALIDATION ERROR: Low success rate (${success_rate_str}%)"
             validation_issues=$((validation_issues + 1))
         else
-            log_message "Info:  ✅ VALIDATION: Success rate is acceptable (${success_rate}%)"
+            log_message "Info:  ✅ VALIDATION: Success rate is acceptable (${success_rate_str}%)"
         fi
     fi
 
@@ -10923,9 +10930,10 @@ generate_final_report() {
         log_message "Info:  ✅     Rules Tested:         ${REPORT[rules_tested_first_pass]:-0}"
         log_message "Info:  ✅     Rules Successful:     ${REPORT[rules_successful_first_pass]:-0}"
         log_message "Info:  ✅     Rules Failed:         ${REPORT[rules_failed_first_pass]:-0}"
-        local first_pass_rate
-        first_pass_rate=$(((REPORT[rules_successful_first_pass] * 100) / REPORT[rules_tested_first_pass]))
-        log_message "Info:  ✅     Success Rate:         ${first_pass_rate}%"
+        local first_pass_rate_str
+        first_pass_rate_str=$(awk -v s="${REPORT[rules_successful_first_pass]:-0}" -v t="${REPORT[rules_tested_first_pass]:-0}" 'BEGIN{ if(t>0){ printf "%.2f", (s*100)/t } else { printf "0.00" } }')
+        first_pass_rate_str=${first_pass_rate_str/./,}
+        log_message "Info:  ✅     Success Rate:         ${first_pass_rate_str}%"
     fi
 
     # Show second pass results if available
@@ -10935,9 +10943,10 @@ generate_final_report() {
         log_message "Info:  ✅     Rules Tested:         ${REPORT[rules_tested_second_pass]:-0}"
         log_message "Info:  ✅     Rules Successful:     ${REPORT[rules_successful_second_pass]:-0}"
         log_message "Info:  ✅     Rules Failed:         ${REPORT[rules_failed_second_pass]:-0}"
-        local second_pass_rate
-        second_pass_rate=$(((REPORT[rules_successful_second_pass] * 100) / REPORT[rules_tested_second_pass]))
-        log_message "Info:  ✅     Success Rate:         ${second_pass_rate}%"
+        local second_pass_rate_str
+        second_pass_rate_str=$(awk -v s="${REPORT[rules_successful_second_pass]:-0}" -v t="${REPORT[rules_tested_second_pass]:-0}" 'BEGIN{ if(t>0){ printf "%.2f", (s*100)/t } else { printf "0.00" } }')
+        second_pass_rate_str=${second_pass_rate_str/./,}
+        log_message "Info:  ✅     Success Rate:         ${second_pass_rate_str}%"
 
         # Show improvement
         local improvement
@@ -10951,9 +10960,10 @@ generate_final_report() {
         log_message "Info:  ✅   Rules Tested:           ${REPORT[rules_tested]:-0}"
         log_message "Info:  ✅   Rules Successful:       ${REPORT[rules_successful]:-0}"
         log_message "Info:  ✅   Rules Failed:           ${REPORT[rules_failed]:-0}"
-        local rule_success_rate
-        rule_success_rate=$(((REPORT[rules_successful] * 100) / REPORT[rules_tested]))
-        log_message "Info:  ✅   Rule Success Rate:      ${rule_success_rate}%"
+        local rule_success_rate_str
+        rule_success_rate_str=$(awk -v s="${REPORT[rules_successful]:-0}" -v t="${REPORT[rules_tested]:-0}" 'BEGIN{ if(t>0){ printf "%.2f", (s*100)/t } else { printf "0.00" } }')
+        rule_success_rate_str=${rule_success_rate_str/./,}
+        log_message "Info:  ✅   Rule Success Rate:      ${rule_success_rate_str}%"
     fi
 
     log_message "Info:  ✅ -------------------------------------------------------------------------------"
@@ -10989,8 +10999,10 @@ generate_final_report() {
 
     total_tests=$((REPORT[recognized_total] + REPORT[unrecognized_total]))
     if [[ ${total_tests} -gt 0 ]]; then
-        success_rate=$(((REPORT[recognized_total] * 100) / total_tests))
-        log_message "Info:  ✅   Success Rate:             ${success_rate}%"
+        local success_rate_str
+        success_rate_str=$(awk -v s="${REPORT[recognized_total]:-0}" -v t="${total_tests:-0}" 'BEGIN{ if(t>0){ printf "%.2f", (s*100)/t } else { printf "0.00" } }')
+        success_rate_str=${success_rate_str/./,}
+        log_message "Info:  ✅   Success Rate:             ${success_rate_str}%"
     else
         log_message "Info:  ✅   Success Rate:             N/A (no audit tests completed)"
     fi
