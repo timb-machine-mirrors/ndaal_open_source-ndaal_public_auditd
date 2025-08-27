@@ -46,9 +46,17 @@ readonly SCRIPT_PATH_WITH_NAME
 printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 declare -g VERSION
-VERSION="0.5.119"
+VERSION="0.5.123"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
+
+# Configurable load test iterations (override with env LOAD_TEST_ITERS)
+declare -g LOAD_TEST_ITERS
+LOAD_TEST_ITERS="${LOAD_TEST_ITERS:-1000}"
+
+# Toggle load test execution (override with env RUN_LOAD_TEST)
+declare -g RUN_LOAD_TEST
+RUN_LOAD_TEST="${RUN_LOAD_TEST:-true}"
 
 # Platform detection
 declare -g PLATFORM
@@ -579,7 +587,7 @@ set_resource_limits() {
 	return 0
 }
 
-set_resource_limits
+#set_resource_limits
 
 # ==============================================================================
 # CRON UTILITIES (scalable helpers)
@@ -716,6 +724,9 @@ display_help() {
     printf "  --version, -V                 Show version information and exit\n"
     printf "  --verbose, -v                 Enable verbose mode (detailed debug output)\n"
     printf "  --dry-run                     Run in simulation mode without making changes\n"
+    printf "  --load-test                   Enable load test (override env RUN_LOAD_TEST)\n"
+    printf "  --no-load-test                Disable load test\n"
+    printf "  --iters N                     Set load test iterations (overrides LOAD_TEST_ITERS)\n"
     printf "  --skip-backup                 Skip configuration backup (not recommended)\n"
     printf "  --backup-dir DIR              Specify custom backup directory\n"
     printf "  --interactive                 Enable interactive mode with confirmations\n"
@@ -742,6 +753,7 @@ display_help() {
     printf "  --skip-logrotate-tests        Skip logrotate config dry-run checks\n"
     printf "  --skip-ssh-config-tests       Skip SSH config read-only checks\n"
     printf "  --skip-net-mount-read-tests   Skip network/mounts read-only checks\n"
+    printf "\nSafety: Using -h/--help only prints this message and exits. No tests, cleanup, or system changes are executed.\n"
     printf "\nProcess Test Controls:\n"
     printf "  --skip-process-tests          Skip all process behavior tests\n"
     printf "  --only-process-tests          Only run process behavior tests (skip others)\n"
@@ -769,7 +781,10 @@ display_help() {
     printf "  --skip-time-schedule          Skip scheduled job manipulation simulation\n"
     printf "  --skip-time-service           Skip service restart timing simulation\n"
     printf "\nExamples:\n"
+    printf "  %s --help                    # Print help only; perform no actions or cleanup\n" "${SCRIPT_NAME}"
     printf "  %s --dry-run                  # Test without making changes\n" "${SCRIPT_NAME}"
+    printf "  %s --no-load-test             # Disable load test section\n" "${SCRIPT_NAME}"
+    printf "  %s --load-test --iters 500    # Enable load test with 500 iterations\n" "${SCRIPT_NAME}"
     printf "  %s --interactive              # Run with confirmations\n" "${SCRIPT_NAME}"
     printf "  %s --skip-packages            # Skip package installations\n" "${SCRIPT_NAME}"
     printf "  %s --only-process-tests       # Run only process behavior tests\n" "${SCRIPT_NAME}"
@@ -1000,6 +1015,25 @@ parse_arguments() {
                 DRY_RUN=true
                 printf "Info: DRY RUN mode enabled - no changes will be made\n"
                 shift
+                ;;
+            --load-test)
+                RUN_LOAD_TEST=true
+                printf "Info: Load test enabled\n"
+                shift
+                ;;
+            --no-load-test)
+                RUN_LOAD_TEST=false
+                printf "Info: Load test disabled\n"
+                shift
+                ;;
+            --iters)
+                if [[ $# -lt 2 ]]; then printf "Error: --iters requires a value\n" >&2; exit 2; fi
+                case "$2" in
+                    ''|*[!0-9]*) printf "Error: --iters must be a non-negative integer\n" >&2; exit 2 ;;
+                    *) LOAD_TEST_ITERS="$2" ;;
+                esac
+                printf "Info: Load test iterations set to %s\n" "${LOAD_TEST_ITERS}"
+                shift 2
                 ;;
             --skip-backup)
                 BACKUP_CONFIGS=false
@@ -5324,6 +5358,18 @@ count_test_read_file_with_T1083_File_and_Directory_Discovery() {
     tested_count=$((tested_count + 1))
 }
 
+count_test_copy_file_with_T1005_Data_From_Local_System() {
+    record_test_action "Copying or moving test file in ${SCRIPT_PATH}"
+    check_audit_log "T1005_Data_From_Local_System" "${timestamp}"
+    tested_count=$((tested_count + 1))
+}
+
+count_test_removing_file_with_T1005_Data_From_Local_System() {
+    record_test_action "Removing test file in ${SCRIPT_PATH}"
+    check_audit_log "T1005_Data_From_Local_System" "${timestamp}"
+    tested_count=$((tested_count + 1))
+}
+
 count_test_read_file_with_binaries() {
     record_test_action "Read test file in ${dir} with gtfobins technique"
     check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
@@ -5331,6 +5377,76 @@ count_test_read_file_with_binaries() {
     record_test_action "Read test file in ${dir} with gtfobins technique"
     check_audit_log "binaries" "${timestamp}"
     tested_count=$((tested_count + 1))
+}
+
+# Perform load test in SCRIPT_PATH: repeated cp/mv/rm with T1005 counting
+perform_load_test_in_script_path() {
+    local timestamp
+    local test_file
+    local start_ts
+    local end_ts
+
+    if [[ "${DRY_RUN}" == "true" ]]; then
+        log_message "Info:  ✅ DRY RUN: Would perform LOAD TEST in ${SCRIPT_PATH} for ${LOAD_TEST_ITERS} iterations"
+        return 0
+    fi
+
+    # Ensure base dir ends with '/'
+    local base_dir
+    base_dir="${SCRIPT_PATH%/}/"
+
+    test_file="${base_dir}auditd_load_test.tmp"
+    touch "${test_file}" 2> /dev/null || {
+        log_message "Warning: ⚠️  Could not create load test file in ${SCRIPT_PATH}, using temp"
+        test_file="$(create_temp_file "load_test")"
+    }
+    chmod 600 "${test_file}" 2> /dev/null || true
+
+    log_message "Info:  ✅ Starting LOAD TEST in ${SCRIPT_PATH} (${LOAD_TEST_ITERS} iterations)"
+    start_ts="$(date +%s)"
+    local i
+    # Batch counters locally for performance; update REPORT after loop
+    local copies=0 moves=0 deletes=0 iters=0
+    # Detect if Bash builtin time formatting is supported; fallback to external date if not
+    local use_builtin_ts=0 _ts
+    if printf -v _ts '%(%T)T' -1 2> /dev/null; then
+        use_builtin_ts=1
+    fi
+    for ((i=1; i<=LOAD_TEST_ITERS; i++)); do
+        if (( use_builtin_ts )); then printf -v timestamp '%(%T)T' -1; else timestamp="$(date +%T)"; fi
+        cp -f -p -v "${test_file}" "${test_file}.backup" 2> /dev/null || true
+        count_test_copy_file_with_T1005_Data_From_Local_System
+        copies=$((copies + 1))
+
+        if (( use_builtin_ts )); then printf -v timestamp '%(%T)T' -1; else timestamp="$(date +%T)"; fi
+        mv -f -v  "${test_file}.backup"  "${test_file}.backup.move" 2> /dev/null || true
+        count_test_copy_file_with_T1005_Data_From_Local_System
+        moves=$((moves + 1))
+
+        if (( use_builtin_ts )); then printf -v timestamp '%(%T)T' -1; else timestamp="$(date +%T)"; fi
+        rm -f -v "${test_file}.backup.move" 2> /dev/null || true
+        count_test_removing_file_with_T1005_Data_From_Local_System
+        deletes=$((deletes + 1))
+
+        iters=$((iters + 1))
+    done
+    # Update REPORT counters once
+    REPORT[load_test_copies]=$(( ${REPORT[load_test_copies]:-0} + copies ))
+    REPORT[load_test_moves]=$(( ${REPORT[load_test_moves]:-0} + moves ))
+    REPORT[load_test_deletes]=$(( ${REPORT[load_test_deletes]:-0} + deletes ))
+    REPORT[load_test_iterations]=$(( ${REPORT[load_test_iterations]:-0} + iters ))
+    LOAD_TEST_DONE="true"
+    end_ts="$(date +%s)"
+    # Store elapsed seconds and total ops
+    REPORT[load_test_start_ts]="${start_ts}"
+    REPORT[load_test_end_ts]="${end_ts}"
+    if [[ -n "${start_ts}" && -n "${end_ts}" && ${end_ts} -ge ${start_ts} ]]; then
+        REPORT[load_test_elapsed_secs]=$(( end_ts - start_ts ))
+    else
+        REPORT[load_test_elapsed_secs]=0
+    fi
+    REPORT[load_test_ops_total]=$(( ${REPORT[load_test_copies]:-0} + ${REPORT[load_test_moves]:-0} + ${REPORT[load_test_deletes]:-0} ))
+    log_message "Info:  ✅ LOAD TEST complete"
 }
 
 test_file_read() {
@@ -5406,6 +5522,11 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
             # Count this directory as tested once at the first successful action
             dirs_tested=$((dirs_tested + 1))
+
+            # Ensure LOAD TEST runs only once in SCRIPT_PATH and only if enabled
+            if [[ "${RUN_LOAD_TEST}" == "true" && "${LOAD_TEST_DONE:-false}" != "true" ]]; then
+                perform_load_test_in_script_path
+            fi
 
             timestamp="$(date +%T)"
             cp -f -p -v "${test_file}" "${test_file}.backup"
@@ -10996,6 +11117,41 @@ generate_final_report() {
     log_message "Info:  ✅     - Clock Check:        ${REPORT[time_clock_tests]:-0}"
     log_message "Info:  ✅     - Scheduling Sim:     ${REPORT[time_schedule_tests]:-0}"
     log_message "Info:  ✅     - Service Timing:     ${REPORT[time_service_tests]:-0}"
+
+    # LOAD TEST report
+    if [[ ${REPORT[load_test_iterations]:-0} -gt 0 ]]; then
+        log_message "Info:  ✅   Load Test:             Executed"
+        log_message "Info:  ✅     - Iterations:        ${REPORT[load_test_iterations]:-0}"
+        log_message "Info:  ✅     - Copies:            ${REPORT[load_test_copies]:-0}"
+        log_message "Info:  ✅     - Moves:             ${REPORT[load_test_moves]:-0}"
+        log_message "Info:  ✅     - Deletes:           ${REPORT[load_test_deletes]:-0}"
+
+        # Elapsed time and throughput
+        local lt_elapsed
+        lt_elapsed=${REPORT[load_test_elapsed_secs]:-0}
+        log_message "Info:  ✅     - Elapsed (s):       ${lt_elapsed}"
+        log_message "Info:  ✅     - Ops Total:         ${REPORT[load_test_ops_total]:-0}"
+
+        if [[ ${lt_elapsed} -gt 0 ]]; then
+            local copies_per_s moves_per_s deletes_per_s total_per_s
+            copies_per_s=$(awk -v n="${REPORT[load_test_copies]:-0}" -v e="${lt_elapsed}" 'BEGIN{ if(e>0){ printf "%.2f", n/e } else { printf "0.00" } }')
+            moves_per_s=$(awk -v n="${REPORT[load_test_moves]:-0}" -v e="${lt_elapsed}" 'BEGIN{ if(e>0){ printf "%.2f", n/e } else { printf "0.00" } }')
+            deletes_per_s=$(awk -v n="${REPORT[load_test_deletes]:-0}" -v e="${lt_elapsed}" 'BEGIN{ if(e>0){ printf "%.2f", n/e } else { printf "0.00" } }')
+            total_per_s=$(awk -v n="${REPORT[load_test_ops_total]:-0}" -v e="${lt_elapsed}" 'BEGIN{ if(e>0){ printf "%.2f", n/e } else { printf "0.00" } }')
+
+            copies_per_s=${copies_per_s/./,}
+            moves_per_s=${moves_per_s/./,}
+            deletes_per_s=${deletes_per_s/./,}
+            total_per_s=${total_per_s/./,}
+
+            log_message "Info:  ✅     - Copies/sec:        ${copies_per_s}"
+            log_message "Info:  ✅     - Moves/sec:         ${moves_per_s}"
+            log_message "Info:  ✅     - Deletes/sec:       ${deletes_per_s}"
+            log_message "Info:  ✅     - Total ops/sec:     ${total_per_s}"
+        fi
+    else
+        log_message "Info:  ✅   Load Test:             Skipped"
+    fi
 
     total_tests=$((REPORT[recognized_total] + REPORT[unrecognized_total]))
     if [[ ${total_tests} -gt 0 ]]; then
