@@ -4876,10 +4876,16 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/bin/openssl -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/bin/openssl -F perm=x -F key=T1140_Deobfuscate
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F path=/usr/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
+
 -a always,exit -F arch=b32 -F path=/usr/local/bin/openssl -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/local/bin/openssl -F perm=x -F key=T1140_Deobfuscate
 
-# wolfssl
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
+
+# 
 ## T1140_Deobfuscate
 ## https://github.com/wolfSSL
 
@@ -4889,9 +4895,172 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/sbin/wolfssl -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/sbin/wolfssl -F perm=x -F key=T1140_Deobfuscate
 
-## macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/wolfssl -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/local/bin/wolfssl -F perm=x -F key=T1140_Deobfuscate
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/wolfssl -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/wolfssl -F perm=x -F key=T1140_Deobfuscate
+
+## Monitor file operations on WolfSSL libraries
+-a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libwolfssl.so -F perm=rwxa -F key=wolfssl_lib_access
+-a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libwolfssl.so -F perm=rwxa -F key=wolfssl_lib_access
+
+-a always,exit -F arch=b32 -S open,openat -F path=/usr/local/lib/libwolfssl.so -F perm=rwxa -F key=wolfssl_lib_access
+-a always,exit -F arch=b64 -S open,openat -F path=/usr/local/lib64/libwolfssl.so -F perm=rwxa -F key=wolfssl_lib_access
+
+-a always,exit -F arch=b32 -S open,openat -F dir=/usr/include/wolfssl/ -F perm=r -F key=wolfssl_headers
+-a always,exit -F arch=b64 -S open,openat -F dir=/usr/include/wolfssl/ -F perm=r -F key=wolfssl_headers
+
+-a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/include/wolfssl/ -F perm=r -F key=wolfssl_headers
+-a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/include/wolfssl/ -F perm=r -F key=wolfssl_headers
+
+## Monitor execve calls for WolfSSL binaries
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/wolfssl-client -F key=wolfssl_client_exec
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/wolfssl-client -F key=wolfssl_client_exec
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/wolfssl-server -F key=wolfssl_server_exec
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/wolfssl-server -F key=wolfssl_server_exec
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/wolfssl-client -F key=wolfssl_client_exec
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/wolfssl-client -F key=wolfssl_client_exec
+
+-a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/wolfssl-server -F key=wolfssl_server_exec
+-a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/wolfssl-server -F key=wolfssl_server_exec
+
+## Monitor socket creation for SSL/TLS
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=1 -F success=1 -F key=wolfssl_tcp_socket
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=1 -F success=1 -F key=wolfssl_tcp_socket
+
+-a always,exit -F arch=b32 -S socket -F a0=10 -F a1=1 -F success=1 -F key=wolfssl_tcp6_socket
+-a always,exit -F arch=b64 -S socket -F a0=10 -F a1=1 -F success=1 -F key=wolfssl_tcp6_socket
+
+## Monitor bind calls on SSL/TLS ports
+-a always,exit -F arch=b32 -S bind -F exit=0 -F key=ssl
+-a always,exit -F arch=b64 -S bind -F exit=0 -F key=ssl
+
+## Monitor listen calls (for server applications)
+-a always,exit -F arch=b32 -S listen -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S listen -F success=1 -F key=ssl
+
+## Monitor accept/accept4 calls (incoming connections)
+-a always,exit -F arch=b32 -S accept,accept4 -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S accept,accept4 -F success=1 -F key=ssl
+
+## Monitor connect calls (outgoing connections)
+-a always,exit -F arch=b32 -S connect -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S connect -F success=1 -F key=ssl
+
+-a always,exit -F arch=b32 -S connect -F exit=-ECONNREFUSED -F key=ssl
+-a always,exit -F arch=b64 -S connect -F exit=-ECONNREFUSED -F key=ssl
+
+-a always,exit -F arch=b64 -S connect -F exit=-ETIMEDOUT -F key=ssl
+
+## Monitor certificate and key file operations
+-a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=ssl
+-a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=ssl
+
+-a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=ssl
+-a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=ssl
+
+-a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/ -F perm=r -F key=ssl
+-a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/ -F perm=r -F key=ssl
+
+-a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/tls/ -F perm=r -F key=ssl
+-a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/tls/ -F perm=r -F key=ssl
+
+-a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/ca-trust/ -F perm=r -F key=ssl
+-a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/ca-trust/ -F perm=r -F key=ssl
+
+## Monitor failed access to sensitive directories
+-a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EACCES -F key=ssl
+-a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EACCES -F key=ssl
+
+-a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EPERM -F key=ssl
+-a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EPERM -F key=ssl
+
+## Monitor WolfSSL configuration directories
+-a always,exit -F arch=b32 -S open,openat -F dir=/etc/wolfssl/ -F perm=rwa -F key=wolfssl_config
+-a always,exit -F arch=b64 -S open,openat -F dir=/etc/wolfssl/ -F perm=rwa -F key=wolfssl_config
+
+-a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/etc/wolfssl/ -F perm=rwa -F key=wolfssl_config
+-a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/etc/wolfssl/ -F perm=rwa -F key=wolfssl_config
+
+## Monitor memory mapping of crypto libraries
+-a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libwolfssl.so -F key=wolfssl_lib_mmap
+-a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libwolfssl.so -F key=wolfssl_lib_mmap
+
+-a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/local/lib64/libwolfssl.so -F key=wolfssl_lib_mmap
+-a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/local/lib64/libwolfssl.so -F key=wolfssl_lib_mmap
+
+## Monitor random number generation access
+-a always,exit -F arch=b32 -S open,openat -F path=/dev/random -F perm=r -F key=ssl
+-a always,exit -F arch=b64 -S open,openat -F path=/dev/random -F perm=r -F key=ssl
+
+-a always,exit -F arch=b32 -S open,openat -F path=/dev/urandom -F perm=r -F key=ssl
+-a always,exit -F arch=b64 -S open,openat -F path=/dev/urandom -F perm=r -F key=ssl
+
+-a always,exit -F arch=b32 -S getrandom -F key=ssl
+-a always,exit -F arch=b64 -S getrandom -F key=ssl
+
+## Monitor shared memory operations (for session caching)
+-a always,exit -F arch=b32 -S shmget -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S shmget -F success=1 -F key=ssl
+
+-a always,exit -F arch=b32 -S shmat -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S shmat -F success=1 -F key=ssl
+
+-a always,exit -F arch=b32 -S shmctl -F key=ssl
+-a always,exit -F arch=b64 -S shmctl -F key=ssl
+
+## Monitor semaphore operations (for thread synchronization)
+-a always,exit -F arch=b32 -S semget,semop,semctl -F key=ssl
+-a always,exit -F arch=b64 -S semget,semop,semctl -F key=ssl
+
+## Monitor file descriptor operations
+-a always,exit -F arch=b32 -S dup,dup2,dup3 -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S dup,dup2,dup3 -F success=1 -F key=ssl
+
+-a always,exit -F arch=b32 -S fcntl -F a1=1 -F key=ssl
+-a always,exit -F arch=b64 -S fcntl -F a1=1 -F key=ssl
+
+-a always,exit -F arch=b32 -S fcntl -F a1=2 -F key=ssl
+-a always,exit -F arch=b64 -S fcntl -F a1=2 -F key=ssl
+
+## Monitor socket options
+-a always,exit -F arch=b32 -S setsockopt -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S setsockopt -F success=1 -F key=ssl
+
+-a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=ssl
+
+## Monitor I/O operations on sockets
+-a always,exit -F arch=b32 -S sendto,sendmsg -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S sendto,sendmsg -F success=1 -F key=ssl
+
+-a always,exit -F arch=b32 -S recvfrom,recvmsg -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S recvfrom,recvmsg -F success=1 -F key=ssl
+
+-a always,exit -F arch=b32 -S read,write -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S read,write -F success=1 -F key=ssl
+
+## Monitor poll/select operations (for async I/O)
+-a always,exit -F arch=b32 -S poll,select -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S poll,ppoll,select,pselect6 -F success=1 -F key=ssl
+
+## Monitor epoll operations (for high-performance servers)
+-a always,exit -F arch=b32 -S epoll_create -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S epoll_create,epoll_create1 -F success=1 -F key=ssl
+
+-a always,exit -F arch=b32 -S epoll_ctl -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S epoll_ctl -F success=1 -F key=ssl
+
+-a always,exit -F arch=b32 -S epoll_wait,epoll_pwait -F success=1 -F key=ssl
+-a always,exit -F arch=b64 -S epoll_wait,epoll_pwait -F success=1 -F key=ssl
+
+## Monitor certificate operations in common directories
+-a always,exit -F arch=b32 -S open,openat,unlink -F dir=/var/lib/wolfssl/ -F perm=rwa -F key=wolfssl_var_lib
+-a always,exit -F arch=b64 -S open,openat,unlink -F dir=/var/lib/wolfssl/ -F perm=rwa -F key=wolfssl_var_lib
+-a always,exit -F arch=b64 -S open,openat,unlink -F dir=/opt/wolfssl/ -F perm=rwa -F key=wolfssl_opt
 
 # certutil
 -a always,exit -F arch=b32 -F path=/usr/bin/certutil -F perm=x -F key=T1140_Deobfuscate
