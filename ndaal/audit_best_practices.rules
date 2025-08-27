@@ -7846,15 +7846,61 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/dd -F perm=x -F key=T1005_Data_From_Local_System
 
 ### mv
+-a always,exit -F arch=b32 -F path=/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
+
 -a always,exit -F arch=b32 -F path=/usr/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
 -a always,exit -F arch=b64 -F path=/usr/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/mv -F perm=x -F key=T1005_Data_From_Local_System
 -a always,exit -F arch=b64 -F path=/usr/sbin/mv -F perm=x -F key=T1005_Data_From_Local_System
 
-#### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
 -a always,exit -F arch=b64 -F path=/usr/local/bin/mv -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/mv -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/mv -F perm=x -F key=T1005_Data_From_Local_System
+
+### touch
+-a always,exit -F arch=b32 -F path=/bin/touch -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/bin/touch -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/bin/touch -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/bin/touch -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/bin/touch -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/bin/touch -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/touch -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/sbin/touch -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/touch -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/bin/touch -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/touch -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/touch -F perm=x -F key=T1005_Data_From_Local_System
+
+### rm
+-a always,exit -F arch=b32 -F path=/bin/rm -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/bin/rm -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/bin/rm -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/bin/rm -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/bin/rm -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/bin/rm -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/rm -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/sbin/rm -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rm -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rm -F perm=x -F key=T1005_Data_From_Local_System
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/rm -F perm=x -F key=T1005_Data_From_Local_System
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/rm -F perm=x -F key=T1005_Data_From_Local_System
 
 ## T1105_Remote_File_Copy
 
