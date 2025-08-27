@@ -46,7 +46,7 @@ readonly SCRIPT_PATH_WITH_NAME
 printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 declare -g VERSION
-VERSION="0.5.109"
+VERSION="0.5.113"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -5333,6 +5333,26 @@ count_test_read_file_with_binaries() {
     tested_count=$((tested_count + 1))
 }
 
+test_file_read() {
+    local binary
+    binary="${1}"
+    local cmd
+    cmd="${2}"
+    
+    # Set timestamp for this test
+    timestamp="$(date +%T)"
+
+log_message "Info:  ✅ Test ${cmd}"
+
+    # Execute the file reading command using bash -c to handle complex commands
+    # This is safer than eval as it creates a new shell context
+    bash -c "$cmd" 2>&1 || true
+    
+    # Call the counting functions
+    count_test_read_file_with_T1083_File_and_Directory_Discovery
+    count_test_read_file_with_binaries
+}
+
 # Test operations in all existing directories from root
 test_all_directories() {
     local -a test_dirs
@@ -5360,7 +5380,7 @@ test_all_directories() {
     # Get testable directories
     mapfile -t test_dirs < <(get_testable_directories)
 
-    log_message "Info: Found ${#test_dirs[@]} testable directories (testing up to ${max_dirs})"
+    log_message "Info:  ✅ Found ${#test_dirs[@]} testable directories (testing up to ${max_dirs})"
 
     for dir in "${test_dirs[@]}"; do
         if [[ ${tested_count} -ge ${max_dirs} ]]; then
@@ -5916,7 +5936,216 @@ test_all_directories() {
             apache2ctl -c "${test_file}" 2>&1 || true
             count_test_read_file_with_binaries
 
-            # exit 0
+            # Test all file reading commands
+            test_file_read "7z" "7z l \"${test_file}\""
+            #test_file_read "alpine" "alpine -F \"${test_file}\""
+            test_file_read "apache2ctl" "apache2ctl -S -f \"${test_file}\""
+            test_file_read "ar" "ar r x.ar \"${test_file}\"; ar p x.ar"
+            test_file_read "arj" "arj p \"${test_file}\""
+            test_file_read "arp" "arp -f \"${test_file}\""
+            test_file_read "as" "as \"${test_file}\" -o /dev/null"
+            test_file_read "ascii-xfr" "ascii-xfr -s \"${test_file}\""
+            test_file_read "ascii85" "ascii85 \"${test_file}\" | ascii85 -d"
+            test_file_read "aspell" "aspell --list < \"${test_file}\""
+            test_file_read "atobm" "atobm \"${test_file}\" 2>&1 | grep -A100 '^'"
+            test_file_read "awk" "awk '1' \"${test_file}\""
+            test_file_read "base32" "base32 \"${test_file}\""
+            test_file_read "base58" "base58 \"${test_file}\""
+            test_file_read "base64" "base64 \"${test_file}\""
+            test_file_read "basenc" "basenc --base64 \"${test_file}\""
+            test_file_read "basez" "basez \"${test_file}\""
+            #exit 0
+
+            #test_file_read "bash" "bash -c \"cat \\\"${test_file}\\\"\""
+            test_file_read "bc" "bc -s \"${test_file}\""
+            test_file_read "bconsole" "bconsole -c \"${test_file}\""
+            test_file_read "bridge" "bridge -b \"${test_file}\""
+            test_file_read "busybox" "busybox cat \"${test_file}\""
+            test_file_read "bzip2" "bzip2 -c \"${test_file}\" | bzip2 -d"
+            test_file_read "c89" "c89 -x c -E \"${test_file}\""
+            test_file_read "c99" "c99 -x c -E \"${test_file}\""
+            test_file_read "cat" "cat \"${test_file}\""
+            test_file_read "check_cups" "check_cups file://\"${test_file}\""
+            test_file_read "check_log" "check_log -F \"${test_file}\" -O /dev/stdout"
+            test_file_read "check_memory" "check_memory -F \"${test_file}\""
+            test_file_read "check_raid" "check_raid -F \"${test_file}\""
+            test_file_read "check_statusfile" "check_statusfile \"${test_file}\""
+            test_file_read "clamscan" "clamscan \"${test_file}\""
+            test_file_read "cmp" "cmp \"${test_file}\" /dev/null -b"
+            test_file_read "column" "column \"${test_file}\""
+            test_file_read "comm" "comm \"${test_file}\" /dev/null"
+            test_file_read "cp" "cp \"${test_file}\" /dev/stdout"
+            test_file_read "cpio" "echo \"${test_file}\" | cpio -o | cpio -idmv"
+            test_file_read "csplit" "csplit \"${test_file}\" 1 -q; cat xx00"
+            test_file_read "csvtool" "csvtool cat \"${test_file}\""
+            test_file_read "cupsfilter" "cupsfilter -i text/plain -m text/plain \"${test_file}\""
+            test_file_read "curl" "curl file://\"${test_file}\""
+            test_file_read "cut" "cut -d '' -f1 \"${test_file}\""
+            test_file_read "date" "date -f \"${test_file}\""
+            test_file_read "dd" "dd if=\"${test_file}\""
+            test_file_read "dialog" "dialog --textbox \"${test_file}\" 0 0"
+            test_file_read "diff" "diff --line-format=%L /dev/null \"${test_file}\""
+            test_file_read "dig" "dig -f \"${test_file}\""
+            test_file_read "dmesg" "dmesg -F \"${test_file}\""
+            test_file_read "docker" "docker run -v \"${test_file}\":\"${test_file}\" alpine cat \"${test_file}\""
+            test_file_read "dosbox" "dosbox -c 'mount c /' -c \"type ${test_file}\""
+            test_file_read "dotnet" "dotnet fsi --eval \"System.IO.File.ReadAllText @\\\"${test_file}\\\"\""
+            test_file_read "easy_install" "easy_install -c \"${test_file}\""
+            test_file_read "ed" "ed \"${test_file}\""
+            test_file_read "elvish" "elvish -c \"cat \\\"${test_file}\\\"\""
+            test_file_read "emacs" "emacs \"${test_file}\" --eval '(print (buffer-string))' -Q --batch"
+            test_file_read "eqn" "eqn \"${test_file}\""
+            test_file_read "espeak" "espeak -s 1 -f \"${test_file}\""
+            test_file_read "ex" "ex \"${test_file}\" -c 'w /dev/stdout' -c 'q!'"
+            test_file_read "exiftool" "exiftool -a \"${test_file}\""
+            test_file_read "expand" "expand \"${test_file}\""
+            test_file_read "expect" "expect \"${test_file}\""
+            test_file_read "file" "file -f \"${test_file}\""
+            test_file_read "fmt" "fmt \"${test_file}\""
+            test_file_read "fold" "fold \"${test_file}\""
+            test_file_read "fping" "fping < \"${test_file}\""
+            test_file_read "gawk" "gawk '1' \"${test_file}\""
+            test_file_read "gcc" "gcc -x c -E \"${test_file}\""
+            test_file_read "gcore" "gcore -a -o /dev/stdout \$\$ | grep -C9999 '^'"
+            test_file_read "gdb" "gdb -ex \"shell cat \\\"${test_file}\\\"\" -ex q"
+            test_file_read "genisoimage" "genisoimage -q -o - \"${test_file}\""
+            test_file_read "gimp" "gimp -idf --batch-interpreter python-fu-eval -b 'import sys; sys.stdout.write(open(\"${test_file}\").read());'"
+            test_file_read "git" "git diff /dev/null \"${test_file}\""
+            test_file_read "grep" "grep '' \"${test_file}\""
+            test_file_read "gzip" "gzip -c \"${test_file}\" | gzip -d"
+            test_file_read "hd" "hd \"${test_file}\""
+            test_file_read "head" "head -c-0 \"${test_file}\""
+            test_file_read "hexdump" "hexdump -C \"${test_file}\""
+            test_file_read "highlight" "highlight -i \"${test_file}\""
+            test_file_read "iconv" "iconv -f 8859_1 -t 8859_1 \"${test_file}\""
+            test_file_read "ip" "ip -f \"${test_file}\" a"
+            #test_file_read "irb" "irb -r \"${test_file}\""
+            test_file_read "jjs" "echo 'print(readFully(\"${test_file}\"))' | jjs"
+            test_file_read "join" "join -a2 /dev/null \"${test_file}\""
+            test_file_read "jq" "jq -Rs . \"${test_file}\""
+            #test_file_read "jrunscript" "jrunscript -e \"print(readFully('${test_file}'))\""
+            #test_file_read "julia" "julia -e 'print(open(f->read(f, String), \"${test_file}\"))'"
+            #test_file_read "ksh" "ksh -c \"cat \\\"${test_file}\\\"\""
+            #test_file_read "ksshell" "ksshell -i \"${test_file}\""
+            #test_file_read "latex" "latex --interaction=nonstopmode '\\documentclass{article}\\usepackage{verbatim}\\begin{document}\\verbatiminput{${test_file}}\\end{document}'"
+            #test_file_read "latexmk" "latexmk -e '\\$latex=q/\\verbatiminput{${test_file}}\\stop/' x"
+            #test_file_read "less" "less \"${test_file}\""
+            
+            #exit 0
+
+            test_file_read "links" "links \"${test_file}\""
+            test_file_read "look" "look '' \"${test_file}\""
+            test_file_read "ltrace" "ltrace -F \"${test_file}\" /bin/true"
+            test_file_read "lua" "lua -e 'print(io.open(\"${test_file}\"):read(\"*a\"))'"
+            test_file_read "lwp-download" "lwp-download \"file://${test_file}\" /dev/stdout"
+            test_file_read "lwp-request" "lwp-request \"file://${test_file}\""
+            #test_file_read "man" "man \"${test_file}\""
+            test_file_read "mawk" "mawk '1' \"${test_file}\""
+            test_file_read "more" "more \"${test_file}\""
+            test_file_read "mosquitto" "mosquitto -c \"${test_file}\" -v"
+            test_file_read "msgattrib" "msgattrib -P \"${test_file}\""
+            test_file_read "msgcat" "msgcat -P \"${test_file}\""
+            test_file_read "msgconv" "msgconv -P \"${test_file}\""
+            test_file_read "msgfilter" "msgfilter -P -i \"${test_file}\" sh -c cat"
+            test_file_read "msgmerge" "msgmerge -P \"${test_file}\" /dev/null"
+            test_file_read "msguniq" "msguniq -P \"${test_file}\""
+            test_file_read "mtr" "mtr --raw -F \"${test_file}\""
+            #test_file_read "nano" "nano \"${test_file}\""
+            #exit 0
+            test_file_read "nasm" "nasm -@ \"${test_file}\""
+            test_file_read "nawk" "nawk '1' \"${test_file}\""
+            test_file_read "neofetch" "neofetch --config \"${test_file}\""
+            test_file_read "nft" "nft -f \"${test_file}\""
+            test_file_read "nl" "nl \"${test_file}\""
+            test_file_read "nm" "nm \"${test_file}\""
+            #test_file_read "nmap" "nmap -iL \"${test_file}\""
+            #test_file_read "node" "node -e \"fs=require('fs');console.log(fs.readFileSync('${test_file}').toString())\""
+            #exit 0
+            test_file_read "nroff" "nroff \"${test_file}\""
+            test_file_read "ntpdate" "ntpdate -q \"${test_file}\""
+            test_file_read "octave" "octave --eval 'printf(\"%s\\n\", fileread(\"${test_file}\"));'"
+            test_file_read "od" "od \"${test_file}\""
+            test_file_read "openssl" "openssl enc -in \"${test_file}\""
+            test_file_read "openvpn" "openvpn --config \"${test_file}\""
+            test_file_read "pandoc" "pandoc \"${test_file}\""
+            test_file_read "paste" "paste \"${test_file}\""
+            test_file_read "pax" "pax -w \"${test_file}\" | pax -r"
+            test_file_read "pdflatex" "pdflatex '\\documentclass{article}\\usepackage{verbatim}\\begin{document}\\verbatiminput{${test_file}}\\end{document}'"
+            #test_file_read "perl" "perl -ne 'print' \"${test_file}\""
+            #test_file_read "pg" "pg \"${test_file}\""
+            #test_file_read "php" "php -r \"readfile('${test_file}');\""
+            test_file_read "pic" "pic \"${test_file}\""
+            #test_file_read "pico" "pico \"${test_file}\""
+            test_file_read "pip" "pip install -r \"${test_file}\" --dry-run"
+            test_file_read "pr" "pr \"${test_file}\""
+            test_file_read "ptx" "ptx \"${test_file}\""
+            #test_file_read "puppet" "puppet filebucket -l diff \"${test_file}\" /dev/null"
+            #test_file_read "python" "python -c \"print(open('${test_file}').read())\""
+            test_file_read "rake" "rake -f \"${test_file}\""
+            test_file_read "readelf" "readelf -a \"${test_file}\""
+            test_file_read "red" "red \"${test_file}\""
+            test_file_read "redcarpet" "redcarpet \"${test_file}\""
+            test_file_read "rev" "rev \"${test_file}\""
+            #test_file_read "ruby" "ruby -e \"puts File.read('${test_file}')\""
+            test_file_read "run-mailcap" "run-mailcap --action=cat \"${test_file}\""
+            #test_file_read "rview" "rview \"${test_file}\" -c ':p|q!'"
+            #test_file_read "rvim" "rvim \"${test_file}\" -c ':p|q!'"
+            test_file_read "sed" "sed '' \"${test_file}\""
+            test_file_read "shuf" "shuf \"${test_file}\""
+            test_file_read "socat" "socat -u \"FILE:${test_file}\" STDOUT"
+            #test_file_read "soelim" "soelim \"${test_file}\""
+            test_file_read "sort" "sort \"${test_file}\""
+            #test_file_read "split" "split -l 9999999999 \"${test_file}\" && cat x*"
+            #test_file_read "sqlite3" "sqlite3 << EOF
+            #.open ${test_file}
+            #SELECT * FROM sqlite_master WHERE type!='meta';
+            #EOF"
+            test_file_read "ss" "ss -a -F \"${test_file}\""
+            #test_file_read "ssh" "ssh -F \"${test_file}\" localhost"
+            test_file_read "ssh-keyscan" "ssh-keyscan -f \"${test_file}\""
+            test_file_read "strings" "strings \"${test_file}\""
+            test_file_read "sysctl" "sysctl -p \"${test_file}\""
+            test_file_read "tac" "tac \"${test_file}\""
+            test_file_read "tail" "tail -c+1 \"${test_file}\""
+            test_file_read "tar" "tar xf \"${test_file}\" -O"
+            test_file_read "tbl" "tbl \"${test_file}\""
+            #test_file_read "terraform" "terraform console -state=\"${test_file}\""
+            test_file_read "tic" "tic -C \"${test_file}\""
+            test_file_read "tmux" "tmux load-buffer \"${test_file}\" \\; show-buffer"
+            test_file_read "troff" "troff \"${test_file}\""
+            test_file_read "ul" "ul \"${test_file}\""
+            test_file_read "unzip" "unzip -p \"${test_file}\""
+            test_file_read "uuencode" "uuencode \"${test_file}\" -"
+            test_file_read "valgrind" "valgrind --tool=memcheck -- \"${test_file}\""
+            #test_file_read "vdir" "vdir \"${test_file}\""
+            #test_file_read "vim" "vim \"${test_file}\" -c ':p|q!'"
+            #exit 0
+            #test_file_read "vipe" "vipe \"${test_file}\""
+            #test_file_read "vlock" "vlock \"${test_file}\""
+            #test_file_read "vmstat" "vmstat -f \"${test_file}\""
+            #test_file_read "vncserver" "vncserver -rfbauth \"${test_file}\""
+            #test_file_read "vsort" "vsort \"${test_file}\""
+            #test_file_read "vsplit" "vsplit \"${test_file}\""
+            #test_file_read "vtop" "vtop \"${test_file}\""
+            #test_file_read "vwait" "vwait \"${test_file}\""
+            #test_file_read "w" "w \"${test_file}\""
+            #exit 0
+            #test_file_read "watch" "watch \"${test_file}\""
+            #test_file_read "wc" "wc \"${test_file}\""
+            #test_file_read "wget" "wget -O - \"${test_file}\""
+            #test_file_read "whatis" "whatis \"${test_file}\""
+            #test_file_read "who" "who \"${test_file}\""
+            #test_file_read "whoami" "whoami \"${test_file}\""
+            #test_file_read "write" "write \"${test_file}\""
+            #test_file_read "xargs" "xargs \"${test_file}\""
+            #test_file_read "xxd" "xxd \"${test_file}\""
+            #test_file_read "yes" "yes \"${test_file}\""
+            #test_file_read "zip" "zip -p \"${test_file}\""
+            #test_file_read "zless" "zless \"${test_file}\""
+            #test_file_read "zmore" "zmore \"${test_file}\""
+            #test_file_read "zsh" "zsh -c \"cat \"${test_file}\"\""
+
+            #exit 0
 
             timestamp="$(date +%T)"
             chmod 644 "${test_file}"
@@ -6373,6 +6602,7 @@ init_package_lists() {
         "xz-utils"
         "bzip2"
         "7z"
+        "7zip-standalone"
         "atool"
         "arc"
         "dact"
@@ -8542,7 +8772,8 @@ check_process_test_prereqs() {
 test_process_injection() {
     local timestamp
     local target_pid
-    local test_count=0
+    local 
+    test_count=0
 
     log_message "Info:  ✅ === Testing Process Injection Attempts (ptrace) ==="
 
@@ -8632,7 +8863,9 @@ test_memory_dump_attempts() {
 test_process_signals() {
     local timestamp
     local target_pid
-    local test_count=0
+
+    local test_count
+    test_count=0
 
     log_message "Info:  ✅ === Testing Process Signals (SIGSTOP/SIGCONT) ==="
 
@@ -10659,6 +10892,9 @@ generate_final_report() {
     local total_tests
     local success_rate
 
+    # Generate audit reports
+    generate_audit_reports
+
     log_message "Info:  ✅ ==============================================================================="
     log_message "Info:  ✅ FINAL AUDIT TEST REPORT"
     log_message "Info:  ✅ ==============================================================================="
@@ -10772,9 +11008,6 @@ generate_final_report() {
             fi
         fi
     fi
-
-    # Generate audit reports
-    generate_audit_reports
 
     if [[ "${BACKUP_CONFIGS}" == "true" ]] && [[ "${DRY_RUN}" != "true" ]]; then
         log_message "Info:  ✅ -------------------------------------------------------------------------------"
