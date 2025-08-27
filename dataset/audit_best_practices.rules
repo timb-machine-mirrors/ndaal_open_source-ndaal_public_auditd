@@ -2402,8 +2402,26 @@
 -a always,exit -F arch=b32 -F path=/bin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/bin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
+-a always,exit -F arch=b32 -F path=/sbin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/bin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/fping -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
 -a always,exit -F arch=b32 -F path=/bin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/bin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/sbin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/bin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/fping6 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
 ### umount
 -a always,exit -F arch=b32 -F path=/bin/umount -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
@@ -6864,6 +6882,78 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/fold -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/fold -F perm=x -F key=T1083_File_and_Directory_Discovery
 
+## gcore
+-a always,exit -F arch=b32 -F path=/bin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b32 -F path=/sbin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b32 -F path=/usr/bin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b32 -F path=/usr/sbin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b32 -F path=/usr/local/bin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/gcore -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+## gdb
+-a always,exit -F arch=b32 -F path=/bin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/gdb -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+## genisoimage
+-a always,exit -F arch=b32 -F path=/bin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/genisoimage -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+## gimp
+-a always,exit -F arch=b32 -F path=/bin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/gimp -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+
 ## T1135 Network Share Discovery
 
 ### showmount
@@ -8891,9 +8981,23 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/sbin/git -F perm=x -F key=git
 -a always,exit -F arch=b64 -F path=/usr/sbin/git -F perm=x -F key=git
 
-## macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/git -F perm=x -F key=git
 -a always,exit -F arch=b64 -F path=/usr/local/bin/git -F perm=x -F key=git
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/git -F perm=x -F key=git
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/git -F perm=x -F key=git
+
+-a always,exit -F arch=b32 -F path=/usr/bin/git-lfs -F perm=x -F key=git
+-a always,exit -F arch=b64 -F path=/usr/bin/git-lfs -F perm=x -F key=git
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/git-lfs -F perm=x -F key=git
+-a always,exit -F arch=b64 -F path=/usr/sbin/git-lfs -F perm=x -F key=git
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/git-lfs -F perm=x -F key=git
+-a always,exit -F arch=b64 -F path=/usr/local/bin/git-lfs -F perm=x -F key=git
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/git-lfs -F perm=x -F key=git
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/git-lfs -F perm=x -F key=git
 
 # Jenkins
 ## https://www.jenkins.io/
