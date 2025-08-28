@@ -5118,223 +5118,78 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/wolfssl -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/wolfssl -F perm=x -F key=T1140_Deobfuscate
 
-## Monitor file operations on WolfSSL libraries
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libwolfssl.so -F perm=rwxa -F key=wolfssl_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libwolfssl.so -F perm=rwxa -F key=wolfssl_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/local/lib/libwolfssl.so -F perm=rwxa -F key=wolfssl_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/local/lib64/libwolfssl.so -F perm=rwxa -F key=wolfssl_lib_access
-
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/include/wolfssl/ -F perm=r -F key=wolfssl_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/include/wolfssl/ -F perm=r -F key=wolfssl_headers
-
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/include/wolfssl/ -F perm=r -F key=wolfssl_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/include/wolfssl/ -F perm=r -F key=wolfssl_headers
-
-## Monitor execve calls for WolfSSL binaries
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/wolfssl-client -F key=wolfssl_client_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/wolfssl-client -F key=wolfssl_client_exec
-
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/wolfssl-server -F key=wolfssl_server_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/wolfssl-server -F key=wolfssl_server_exec
-
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/wolfssl-client -F key=wolfssl_client_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/wolfssl-client -F key=wolfssl_client_exec
-
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/wolfssl-server -F key=wolfssl_server_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/wolfssl-server -F key=wolfssl_server_exec
-
-## Monitor socket creation for SSL/TLS
--a always,exit -F arch=b32 -S socket -F a0=2 -F a1=1 -F success=1 -F key=wolfssl_tcp_socket
--a always,exit -F arch=b64 -S socket -F a0=2 -F a1=1 -F success=1 -F key=wolfssl_tcp_socket
-
--a always,exit -F arch=b32 -S socket -F a0=10 -F a1=1 -F success=1 -F key=wolfssl_tcp6_socket
--a always,exit -F arch=b64 -S socket -F a0=10 -F a1=1 -F success=1 -F key=wolfssl_tcp6_socket
-
-## Monitor bind calls on SSL/TLS ports
--a always,exit -F arch=b32 -S bind -F exit=0 -F key=ssl
--a always,exit -F arch=b64 -S bind -F exit=0 -F key=ssl
-
-## Monitor listen calls (for server applications)
--a always,exit -F arch=b32 -S listen -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S listen -F success=1 -F key=ssl
-
-## Monitor accept/accept4 calls (incoming connections)
--a always,exit -F arch=b32 -S accept,accept4 -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S accept,accept4 -F success=1 -F key=ssl
-
-## Monitor connect calls (outgoing connections)
--a always,exit -F arch=b32 -S connect -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S connect -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S connect -F exit=-ECONNREFUSED -F key=ssl
--a always,exit -F arch=b64 -S connect -F exit=-ECONNREFUSED -F key=ssl
-
--a always,exit -F arch=b64 -S connect -F exit=-ETIMEDOUT -F key=ssl
-
-## Monitor certificate and key file operations
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=ssl
-
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=ssl
-
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/ -F perm=r -F key=ssl
-
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/tls/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/tls/ -F perm=r -F key=ssl
-
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/ca-trust/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/ca-trust/ -F perm=r -F key=ssl
-
-## Monitor failed access to sensitive directories
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EACCES -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EACCES -F key=ssl
-
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EPERM -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EPERM -F key=ssl
-
-## Monitor WolfSSL configuration directories
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/wolfssl/ -F perm=rwa -F key=wolfssl_config
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/wolfssl/ -F perm=rwa -F key=wolfssl_config
-
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/etc/wolfssl/ -F perm=rwa -F key=wolfssl_config
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/etc/wolfssl/ -F perm=rwa -F key=wolfssl_config
-
-## Monitor memory mapping of crypto libraries
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libwolfssl.so -F key=wolfssl_lib_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libwolfssl.so -F key=wolfssl_lib_mmap
-
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/local/lib64/libwolfssl.so -F key=wolfssl_lib_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/local/lib64/libwolfssl.so -F key=wolfssl_lib_mmap
-
-## Monitor random number generation access
--a always,exit -F arch=b32 -F path=/dev/random -S open,openat -F perm=r -F key=ssl
--a always,exit -F arch=b64 -F path=/dev/random -S open,openat -F perm=r -F key=ssl
-
--a always,exit -F arch=b32 -F path=/dev/urandom -S open,openat -F perm=r -F key=ssl
--a always,exit -F arch=b64 -F path=/dev/urandom -S open,openat -F perm=r -F key=ssl
-
--a always,exit -F arch=b32 -S getrandom -F key=ssl
--a always,exit -F arch=b64 -S getrandom -F key=ssl
-
-## Monitor shared memory operations (for session caching)
--a always,exit -F arch=b32 -S shmget -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmget -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S shmat -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmat -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S shmctl -F key=ssl
--a always,exit -F arch=b64 -S shmctl -F key=ssl
-
-## Monitor semaphore operations (for thread synchronization)
--a always,exit -F arch=b32 -S semget,semop,semctl -F key=ssl
--a always,exit -F arch=b64 -S semget,semop,semctl -F key=ssl
-
-## Monitor file descriptor operations
--a always,exit -F arch=b32 -S dup,dup2,dup3 -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S dup,dup2,dup3 -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S fcntl -F a1=1 -F key=ssl
--a always,exit -F arch=b64 -S fcntl -F a1=1 -F key=ssl
-
--a always,exit -F arch=b32 -S fcntl -F a1=2 -F key=ssl
--a always,exit -F arch=b64 -S fcntl -F a1=2 -F key=ssl
-
-## Monitor socket options
--a always,exit -F arch=b32 -S setsockopt -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S setsockopt -F success=1 -F key=ssl
-
--a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=ssl
-
-## Monitor I/O operations on sockets
--a always,exit -F arch=b32 -S sendto,sendmsg -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S sendto,sendmsg -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S recvfrom,recvmsg -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S recvfrom,recvmsg -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S read,write -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S read,write -F success=1 -F key=ssl
-
-## Monitor poll/select operations (for async I/O)
--a always,exit -F arch=b32 -S poll,select -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S poll,ppoll,select,pselect6 -F success=1 -F key=ssl
-
-## Monitor epoll operations (for high-performance servers)
--a always,exit -F arch=b32 -S epoll_create -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S epoll_create,epoll_create1 -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S epoll_ctl -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S epoll_ctl -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S epoll_wait,epoll_pwait -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S epoll_wait,epoll_pwait -F success=1 -F key=ssl
-
-## Monitor certificate operations in common directories
--a always,exit -F arch=b32 -S open,openat,unlink -F dir=/var/lib/wolfssl/ -F perm=rwa -F key=wolfssl_var_lib
--a always,exit -F arch=b64 -S open,openat,unlink -F dir=/var/lib/wolfssl/ -F perm=rwa -F key=wolfssl_var_lib
-
--a always,exit -F arch=b64 -S open,openat,unlink -F dir=/opt/wolfssl/ -F perm=rwa -F key=wolfssl_opt
-
-## GnuTLS Audit Rules for auditd (Syscall Rules Only)
+## GnuTLS (Syscall Rules Only)
 
 ## Monitor file operations on GnuTLS libraries
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libgnutls.so.30 -F perm=rwxa -F key=gnutls_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libgnutls.so.30 -F perm=rwxa -F key=gnutls_lib_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libgnutls.so -F perm=rwxa -S open,openat -F key=gnutls_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libgnutls.so -F perm=rwxa -S open,openat -F key=gnutls_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libgnutls.so.28 -F perm=rwxa -F key=gnutls28_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libgnutls.so.28 -F perm=rwxa -F key=gnutls28_lib_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libgnutls.so.30 -F perm=rwxa -S open,openat -F key=gnutls_lib30_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libgnutls.so.30 -F perm=rwxa -S open,openat -F key=gnutls_lib30_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libgnutls-dane.so -F perm=rwxa -F key=gnutls_dane_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libgnutls-dane.so -F perm=rwxa -F key=gnutls_dane_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libgnutls-openssl.so -F perm=rwxa -S open,openat -F key=gnutls_openssl_compat
+-a always,exit -F arch=b64 -F path=/usr/lib64/libgnutls-openssl.so -F perm=rwxa -S open,openat -F key=gnutls_openssl_compat
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libgnutls-openssl.so -F perm=rwxa -F key=gnutls_openssl_compat
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libgnutls-openssl.so -F perm=rwxa -F key=gnutls_openssl_compat
+-a always,exit -F arch=b32 -F path=/usr/lib/libgnutlsxx.so -F perm=rwxa -S open,openat -F key=gnutls_cpp_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libgnutlsxx.so -F perm=rwxa -S open,openat -F key=gnutls_cpp_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libgnutlsxx.so -F perm=rwxa -F key=gnutls_cpp_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libgnutlsxx.so -F perm=rwxa -F key=gnutls_cpp_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libgnutls-dane.so -F perm=rwxa -S open,openat -F key=gnutls_dane_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libgnutls-dane.so -F perm=rwxa -S open,openat -F key=gnutls_dane_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/local/lib/libgnutls.so -F perm=rwxa -F key=gnutls_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/local/lib64/libgnutls.so -F perm=rwxa -F key=gnutls_lib_access
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libgnutls.so -F perm=rwxa -S open,openat -F key=gnutls_lib_access
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libgnutls.so -F perm=rwxa -S open,openat -F key=gnutls_lib_access
+
+## Monitor GnuTLS dependencies
+-a always,exit -F arch=b32 -F path=/usr/lib/libnettle.so -F perm=rwxa -S open,openat -F key=gnutls_nettle_lib
+-a always,exit -F arch=b64 -F path=/usr/lib64/libnettle.so -F perm=rwxa -S open,openat -F key=gnutls_nettle_lib
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libhogweed.so -F perm=rwxa -S open,openat -F key=gnutls_hogweed_lib
+-a always,exit -F arch=b64 -F path=/usr/lib64/libhogweed.so -F perm=rwxa -S open,openat -F key=gnutls_hogweed_lib
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libgmp.so -F perm=rwxa -S open,openat -F key=gnutls_gmp_lib
+-a always,exit -F arch=b64 -F path=/usr/lib64/libgmp.so -F perm=rwxa -S open,openat -F key=gnutls_gmp_lib
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libtasn1.so -F perm=rwxa -S open,openat -F key=gnutls_tasn1_lib
+-a always,exit -F arch=b64 -F path=/usr/lib64/libtasn1.so -F perm=rwxa -S open,openat -F key=gnutls_tasn1_lib
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libp11-kit.so -F perm=rwxa -S open,openat -F key=gnutls_p11kit_lib
+-a always,exit -F arch=b64 -F path=/usr/lib64/libp11-kit.so -F perm=rwxa -S open,openat -F key=gnutls_p11kit_lib
 
 ## Monitor GnuTLS header files
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/include/gnutls/ -F perm=r -F key=gnutls_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/include/gnutls/ -F perm=r -F key=gnutls_headers
+-a always,exit -F arch=b32 -F dir=/usr/include/gnutls/ -F perm=r -S open,openat -F key=gnutls_headers
+-a always,exit -F arch=b64 -F dir=/usr/include/gnutls/ -F perm=r -S open,openat -F key=gnutls_headers
 
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/include/gnutls/ -F perm=r -F key=gnutls_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/include/gnutls/ -F perm=r -F key=gnutls_headers
+-a always,exit -F arch=b32 -F dir=/usr/local/include/gnutls/ -F perm=r -S open,openat -F key=gnutls_headers
+-a always,exit -F arch=b64 -F dir=/usr/local/include/gnutls/ -F perm=r -S open,openat -F key=gnutls_headers
 
-## Monitor execve calls for GnuTLS binaries
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/gnutls-cli -F key=gnutls_cli_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/gnutls-cli -F key=gnutls_cli_exec
+## Monitor execve calls for GnuTLS utilities
+-a always,exit -F arch=b32 -F path=/usr/bin/gnutls-cli -S execve -F key=gnutls_cli_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/gnutls-cli -S execve -F key=gnutls_cli_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/gnutls-serv -F key=gnutls_serv_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/gnutls-serv -F key=gnutls_serv_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/gnutls-serv -S execve -F key=gnutls_serv_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/gnutls-serv -S execve -F key=gnutls_serv_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/gnutls-cli-debug -F key=gnutls_debug_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/gnutls-cli-debug -F key=gnutls_debug_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/gnutls-cli-debug -S execve -F key=gnutls_cli_debug_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/gnutls-cli-debug -S execve -F key=gnutls_cli_debug_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/certtool -F key=gnutls_certtool_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/certtool -F key=gnutls_certtool_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/certtool -S execve -F key=gnutls_certtool_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/certtool -S execve -F key=gnutls_certtool_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/psktool -F key=gnutls_psktool_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/psktool -F key=gnutls_psktool_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/psktool -S execve -F key=gnutls_psktool_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/psktool -S execve -F key=gnutls_psktool_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/srptool -F key=gnutls_srptool_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/srptool -F key=gnutls_srptool_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/p11tool -S execve -F key=gnutls_p11tool_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/p11tool -S execve -F key=gnutls_p11tool_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/ocsptool -F key=gnutls_ocsptool_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/ocsptool -F key=gnutls_ocsptool_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/ocsptool -S execve -F key=gnutls_ocsptool_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/ocsptool -S execve -F key=gnutls_ocsptool_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/danetool -F key=gnutls_danetool_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/danetool -F key=gnutls_danetool_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/danetool -S execve -F key=gnutls_danetool_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/danetool -S execve -F key=gnutls_danetool_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/p11tool -F key=gnutls_p11tool_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/p11tool -F key=gnutls_p11tool_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/tpmtool -S execve -F key=gnutls_tpmtool_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/tpmtool -S execve -F key=gnutls_tpmtool_exec
 
 ## Monitor socket creation for SSL/TLS
 -a always,exit -F arch=b32 -S socket -F a0=2 -F a1=1 -F success=1 -F key=gnutls_tcp_socket
@@ -5343,7 +5198,10 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -S socket -F a0=10 -F a1=1 -F success=1 -F key=gnutls_tcp6_socket
 -a always,exit -F arch=b64 -S socket -F a0=10 -F a1=1 -F success=1 -F key=gnutls_tcp6_socket
 
-## Monitor bind calls on SSL/TLS ports
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=2 -F success=1 -F key=gnutls_udp_socket
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=2 -F success=1 -F key=gnutls_udp_socket
+
+## Monitor bind calls on SSL/TLS and DTLS ports
 -a always,exit -F arch=b32 -S bind -F exit=0 -F key=gnutls_bind_success
 -a always,exit -F arch=b64 -S bind -F exit=0 -F key=gnutls_bind_success
 
@@ -5365,108 +5223,116 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b64 -S connect -F exit=-ETIMEDOUT -F key=gnutls_connect_timeout
 
 ## Monitor certificate and key file operations
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/gnutls/ -F perm=r -S open,openat -F key=gnutls_config_read
+-a always,exit -F arch=b64 -F dir=/etc/gnutls/ -F perm=r -S open,openat -F key=gnutls_config_read
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=gnutls_cert_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=gnutls_cert_read
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/ -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=gnutls_key_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=gnutls_key_read
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/tls/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/tls/ -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/pki/ -F perm=r -S open,openat -F key=gnutls_pki_access
+-a always,exit -F arch=b64 -F dir=/etc/pki/ -F perm=r -S open,openat -F key=gnutls_pki_access
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/ca-trust/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/ca-trust/ -F perm=r -F key=ssl
+-a always,exit -F arch=b64 -F dir=/etc/pki/ca-trust/ -F perm=r -S open,openat -F key=gnutls_ca_trust_access
 
 ## Monitor failed access to sensitive directories
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EACCES -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EACCES -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EACCES -F key=gnutls_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EACCES -F key=gnutls_key_denied
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EPERM -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EPERM -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EPERM -F key=gnutls_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EPERM -F key=gnutls_key_denied
 
 ## Monitor GnuTLS configuration files
--a always,exit -F arch=b32 -S open,openat -F path=/etc/gnutls/config -F perm=rwa -F key=gnutls_config
--a always,exit -F arch=b64 -S open,openat -F path=/etc/gnutls/config -F perm=rwa -F key=gnutls_config
+-a always,exit -F arch=b32 -F path=/etc/gnutls/config -F perm=rwa -S open,openat -F key=gnutls_config_file
+-a always,exit -F arch=b64 -F path=/etc/gnutls/config -F perm=rwa -S open,openat -F key=gnutls_config_file
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/gnutls/ -F perm=r -F key=gnutls_etc_access
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/gnutls/ -F perm=r -F key=gnutls_etc_access
+-a always,exit -F arch=b32 -F dir=/usr/share/gnutls/ -F perm=r -S open,openat -F key=gnutls_share_dir
+-a always,exit -F arch=b64 -F dir=/usr/share/gnutls/ -F perm=r -S open,openat -F key=gnutls_share_dir
 
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/share/gnutls/ -F perm=r -F key=gnutls_share_data
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/share/gnutls/ -F perm=r -F key=gnutls_share_data
+## Monitor PKCS#11 module operations
+-a always,exit -F arch=b32 -F dir=/usr/lib/pkcs11/ -F perm=r -S open,openat -F key=gnutls_pkcs11_modules
+-a always,exit -F arch=b64 -F dir=/usr/lib64/pkcs11/ -F perm=r -S open,openat -F key=gnutls_pkcs11_modules
 
-## Monitor PKCS#11 operations (GnuTLS has strong PKCS#11 support)
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pkcs11/ -F perm=r -F key=pkcs11
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pkcs11/ -F perm=r -F key=pkcs11
-
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/lib/pkcs11/ -F perm=r -F key=pkcs11
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/lib64/pkcs11/ -F perm=r -F key=pkcs11
+-a always,exit -F arch=b32 -F path=/etc/pkcs11/modules/ -F perm=r -S open,openat -F key=gnutls_pkcs11_config
+-a always,exit -F arch=b64 -F path=/etc/pkcs11/modules/ -F perm=r -S open,openat -F key=gnutls_pkcs11_config
 
 ## Monitor memory mapping of crypto libraries
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libgnutls.so.30 -F key=gnutls_lib_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libgnutls.so.30 -F key=gnutls_lib_mmap
+-a always,exit -F arch=b32 -F path=/usr/lib/libgnutls.so -S mmap,mprotect -F key=gnutls_lib_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libgnutls.so -S mmap,mprotect -F key=gnutls_lib_mmap
 
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libgnutls.so.28 -F key=gnutls28_lib_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libgnutls.so.28 -F key=gnutls28_lib_mmap
+-a always,exit -F arch=b32 -F path=/usr/lib/libnettle.so -S mmap,mprotect -F key=gnutls_nettle_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libnettle.so -S mmap,mprotect -F key=gnutls_nettle_mmap
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libhogweed.so -S mmap,mprotect -F key=gnutls_hogweed_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libhogweed.so -S mmap,mprotect -F key=gnutls_hogweed_mmap
 
 ## Monitor random number generation access
--a always,exit -F arch=b32 -F path=/dev/random -S open,openat -F perm=r -F key=ssl
--a always,exit -F arch=b64 -F path=/dev/random -S open,openat -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F path=/dev/random -F perm=r -S open,openat -F key=gnutls_random
+-a always,exit -F arch=b64 -F path=/dev/random -F perm=r -S open,openat -F key=gnutls_random
 
--a always,exit -F arch=b32 -F path=/dev/urandom -S open,openat -F perm=r -F key=ssl
--a always,exit -F arch=b64 -F path=/dev/urandom -S open,openat -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F path=/dev/urandom -F perm=r -S open,openat -F key=gnutls_urandom
+-a always,exit -F arch=b64 -F path=/dev/urandom -F perm=r -S open,openat -F key=gnutls_urandom
 
--a always,exit -F arch=b32 -S getrandom -F key=ssl
--a always,exit -F arch=b64 -S getrandom -F key=ssl
-
-## Monitor shared memory operations (for session caching)
--a always,exit -F arch=b32 -S shmget -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmget -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S shmat -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmat -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S shmctl -F key=ssl
--a always,exit -F arch=b64 -S shmctl -F key=ssl
-
-## Monitor semaphore operations (for thread synchronization)
--a always,exit -F arch=b32 -S semget,semop,semctl -F key=ssl
--a always,exit -F arch=b64 -S semget,semop,semctl -F key=ssl
-
-## Monitor nettle library access (GnuTLS crypto backend)
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libnettle.so -F perm=r -F key=gnutls_nettle_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libnettle.so -F perm=r -F key=gnutls_nettle_access
-
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libhogweed.so -F perm=r -F key=gnutls_hogweed_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libhogweed.so -F perm=r -F key=gnutls_hogweed_access
-
-## Monitor GMP library access (for crypto operations)
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libgmp.so -F perm=r -F key=gnutls_gmp_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libgmp.so -F perm=r -F key=gnutls_gmp_access
+-a always,exit -F arch=b32 -S getrandom -F key=gnutls_getrandom
+-a always,exit -F arch=b64 -S getrandom -F key=gnutls_getrandom
 
 ## Monitor shared memory operations (for session caching)
--a always,exit -F arch=b32 -S shmget -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmget -F success=1 -F key=ssl
+-a always,exit -F arch=b32 -S shmget -F success=1 -F key=gnutls_shmget
+-a always,exit -F arch=b64 -S shmget -F success=1 -F key=gnutls_shmget
 
--a always,exit -F arch=b32 -S shmat -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmat -F success=1 -F key=ssl
+-a always,exit -F arch=b32 -S shmat -F success=1 -F key=gnutls_shmat
+-a always,exit -F arch=b64 -S shmat -F success=1 -F key=gnutls_shmat
 
--a always,exit -F arch=b32 -S shmctl -F key=ssl
--a always,exit -F arch=b64 -S shmctl -F key=ssl
+-a always,exit -F arch=b64 -S shmctl -F key=gnutls_shmctl
+
+## Example with exe filter: Monitor shared memory from GnuTLS applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/exim -S shmget -F success=1 -F key=gnutls_exim_shmget
+-a always,exit -F arch=b64 -F exe=/usr/sbin/exim -S shmget -F success=1 -F key=gnutls_exim_shmget
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/proftpd -S shmat -F success=1 -F key=gnutls_proftpd_shmat
+-a always,exit -F arch=b64 -F exe=/usr/sbin/proftpd -S shmat -F success=1 -F key=gnutls_proftpd_shmat
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/weechat -S shmctl -F key=gnutls_weechat_shmctl
 
 ## Monitor semaphore operations (for thread synchronization)
 -a always,exit -F arch=b32 -S semget,semop,semctl -F key=gnutls_semaphore
 -a always,exit -F arch=b64 -S semget,semop,semctl -F key=gnutls_semaphore
 
+## Example with exe filter: Monitor semaphore operations from GnuTLS servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/exim -S semget,semop,semctl -F key=gnutls_exim_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/exim -S semget,semop,semctl -F key=gnutls_exim_semaphore
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/cups -S semget,semop,semctl -F key=gnutls_cups_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/cups -S semget,semop,semctl -F key=gnutls_cups_semaphore
+
 ## Monitor file descriptor operations
 -a always,exit -F arch=b32 -S dup,dup2,dup3 -F success=1 -F key=gnutls_fd_dup
 -a always,exit -F arch=b64 -S dup,dup2,dup3 -F success=1 -F key=gnutls_fd_dup
 
+-a always,exit -F arch=b64 -S fcntl -F a1=1 -F key=gnutls_fcntl_dupfd
+-a always,exit -F arch=b64 -S fcntl -F a1=2 -F key=gnutls_fcntl_setfd
+
+## Example with exe filter: Monitor FD operations from GnuTLS applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/wget -S dup,dup2,dup3 -F success=1 -F key=gnutls_wget_fd_dup
+-a always,exit -F arch=b64 -F exe=/usr/bin/wget -S dup,dup2,dup3 -F success=1 -F key=gnutls_wget_fd_dup
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/lftp -S fcntl -F a1=1 -F key=gnutls_lftp_fcntl_dupfd
+-a always,exit -F arch=b64 -F exe=/usr/bin/git -S fcntl -F a1=2 -F key=gnutls_git_fcntl_setfd
+
 ## Monitor socket options
 -a always,exit -F arch=b32 -S setsockopt -F success=1 -F key=gnutls_setsockopt
 -a always,exit -F arch=b64 -S setsockopt -F success=1 -F key=gnutls_setsockopt
+
+-a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=gnutls_getsockopt
+
+## Example with exe filter: Monitor socket options from GnuTLS clients
+-a always,exit -F arch=b32 -F exe=/usr/bin/wget -S setsockopt -F success=1 -F key=gnutls_wget_setsockopt
+-a always,exit -F arch=b64 -F exe=/usr/bin/wget -S setsockopt -F success=1 -F key=gnutls_wget_setsockopt
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S getsockopt -F success=1 -F key=gnutls_curl_getsockopt
+-a always,exit -F arch=b64 -F exe=/usr/bin/aria2c -S setsockopt -F success=1 -F key=gnutls_aria2c_setsockopt
 
 ## Monitor I/O operations on sockets
 -a always,exit -F arch=b32 -S sendto,sendmsg -F success=1 -F key=gnutls_send
@@ -5475,53 +5341,213 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -S recvfrom,recvmsg -F success=1 -F key=gnutls_recv
 -a always,exit -F arch=b64 -S recvfrom,recvmsg -F success=1 -F key=gnutls_recv
 
+-a always,exit -F arch=b64 -S read,write -F success=1 -F key=gnutls_io
+
+## Example with exe filter: Monitor I/O from GnuTLS applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/exim -S sendto,sendmsg -F success=1 -F key=gnutls_exim_send
+-a always,exit -F arch=b64 -F exe=/usr/sbin/exim -S sendto,sendmsg -F success=1 -F key=gnutls_exim_send
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/weechat -S recvfrom,recvmsg -F success=1 -F key=gnutls_weechat_recv
+-a always,exit -F arch=b64 -F exe=/usr/bin/weechat -S recvfrom,recvmsg -F success=1 -F key=gnutls_weechat_recv
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/emacs -S read,write -F success=1 -F key=gnutls_emacs_io
+
 ## Monitor poll/select operations (for async I/O)
 -a always,exit -F arch=b32 -S poll,select -F success=1 -F key=gnutls_poll
 -a always,exit -F arch=b64 -S poll,ppoll,select,pselect6 -F success=1 -F key=gnutls_poll
 
-## BoringSSL Audit Rules for auditd (Syscall Rules Only)
+## Example with exe filter: Monitor async I/O from GnuTLS servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/proftpd -S poll,select -F success=1 -F key=gnutls_proftpd_poll
+-a always,exit -F arch=b64 -F exe=/usr/sbin/proftpd -S poll,ppoll,select,pselect6 -F success=1 -F key=gnutls_proftpd_poll
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/vlc -S poll,select -F success=1 -F key=gnutls_vlc_poll
+-a always,exit -F arch=b64 -F exe=/usr/bin/vlc -S poll,ppoll,select,pselect6 -F success=1 -F key=gnutls_vlc_poll
+
+## Monitor epoll operations (for high-performance servers)
+-a always,exit -F arch=b32 -S epoll_create -F success=1 -F key=gnutls_epoll_create
+-a always,exit -F arch=b64 -S epoll_create,epoll_create1 -F success=1 -F key=gnutls_epoll_create
+
+-a always,exit -F arch=b64 -S epoll_ctl -F success=1 -F key=gnutls_epoll_ctl
+-a always,exit -F arch=b64 -S epoll_wait,epoll_pwait -F success=1 -F key=gnutls_epoll_wait
+
+## Example with exe filter: Monitor epoll from GnuTLS-enabled servers
+-a always,exit -F arch=b32 -F exe=/usr/bin/caddy -S epoll_create -F success=1 -F key=gnutls_caddy_epoll_create
+-a always,exit -F arch=b64 -F exe=/usr/bin/caddy -S epoll_create,epoll_create1 -F success=1 -F key=gnutls_caddy_epoll_create
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/exim -S epoll_ctl -F success=1 -F key=gnutls_exim_epoll_ctl
+-a always,exit -F arch=b64 -F exe=/usr/bin/neomutt -S epoll_wait,epoll_pwait -F success=1 -F key=gnutls_neomutt_epoll_wait
+
+## Monitor privilege changes
+-a always,exit -F arch=b32 -S setuid,setreuid -F success=1 -F key=gnutls_setuid
+-a always,exit -F arch=b64 -S setuid,setreuid,setresuid -F success=1 -F key=gnutls_setuid
+
+-a always,exit -F arch=b32 -S setgid,setregid -F success=1 -F key=gnutls_setgid
+-a always,exit -F arch=b64 -S setgid,setregid,setresgid -F success=1 -F key=gnutls_setgid
+
+## Example with exe filter: Monitor privilege drops from GnuTLS services
+-a always,exit -F arch=b32 -F exe=/usr/sbin/exim -S setuid,setreuid -F success=1 -F key=gnutls_exim_setuid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/exim -S setuid,setreuid,setresuid -F success=1 -F key=gnutls_exim_setuid
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/proftpd -S setgid,setregid -F success=1 -F key=gnutls_proftpd_setgid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/proftpd -S setgid,setregid,setresgid -F success=1 -F key=gnutls_proftpd_setgid
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/cups -S setuid,setreuid,setresuid -F success=1 -F key=gnutls_cups_setuid
+
+## Monitor capability changes
+-a always,exit -F arch=b32 -S capset -F success=1 -F key=gnutls_capabilities
+-a always,exit -F arch=b64 -S capset -F success=1 -F key=gnutls_capabilities
+
+## Example with exe filter: Monitor capability changes from GnuTLS applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/exim -S capset -F success=1 -F key=gnutls_exim_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/sbin/exim -S capset -F success=1 -F key=gnutls_exim_capabilities
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/wireshark -S capset -F success=1 -F key=gnutls_wireshark_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/bin/wireshark -S capset -F success=1 -F key=gnutls_wireshark_capabilities
+
+## Monitor process creation and termination
+-a always,exit -F arch=b32 -S clone,fork,vfork -F success=1 -F key=gnutls_process_create
+-a always,exit -F arch=b64 -S clone,fork,vfork -F success=1 -F key=gnutls_process_create
+
+-a always,exit -F arch=b64 -S exit,exit_group -F key=gnutls_process_exit
+
+## Example with exe filter: Monitor process operations from GnuTLS applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/exim -S clone,fork,vfork -F success=1 -F key=gnutls_exim_fork
+-a always,exit -F arch=b64 -F exe=/usr/sbin/exim -S clone,fork,vfork -F success=1 -F key=gnutls_exim_fork
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/git -S clone,fork,vfork -F success=1 -F key=gnutls_git_fork
+-a always,exit -F arch=b64 -F exe=/usr/bin/git -S clone,fork,vfork -F success=1 -F key=gnutls_git_fork
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/certtool -S exit,exit_group -F key=gnutls_certtool_exit
+
+## Monitor signal handling (for graceful shutdown)
+-a always,exit -F arch=b32 -S kill,tkill,tgkill -F a1=15 -F key=gnutls_sigterm
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=15 -F key=gnutls_sigterm
+
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=2 -F key=gnutls_sigint
+
+## Example with exe filter: Monitor signals to/from GnuTLS applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=gnutls_systemctl_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=gnutls_systemctl_sigterm
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/service -S kill,tkill,tgkill -F a1=15 -F key=gnutls_service_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/sbin/service -S kill,tkill,tgkill -F a1=15 -F key=gnutls_service_sigterm
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/killall -S kill,tkill,tgkill -F a1=2 -F key=gnutls_killall_sigint
+
+## Monitor time operations (for certificate validity checking)
+-a always,exit -F arch=b32 -S clock_gettime -F a0=0 -F key=gnutls_clock_realtime
+-a always,exit -F arch=b64 -S clock_gettime -F a0=0 -F key=gnutls_clock_realtime
+
+-a always,exit -F arch=b64 -S gettimeofday -F key=gnutls_gettimeofday
+
+## Example with exe filter: Monitor time operations from GnuTLS applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/wget -S clock_gettime -F a0=0 -F key=gnutls_wget_time
+-a always,exit -F arch=b64 -F exe=/usr/bin/wget -S clock_gettime -F a0=0 -F key=gnutls_wget_time
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/curl -S clock_gettime -F a0=0 -F key=gnutls_curl_time
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S clock_gettime -F a0=0 -F key=gnutls_curl_time
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/certtool -S gettimeofday -F key=gnutls_certtool_time
+
+## Monitor memory operations
+-a always,exit -F arch=b32 -S mlock,mlockall -F success=1 -F key=gnutls_mlock
+-a always,exit -F arch=b64 -S mlock,mlock2,mlockall -F success=1 -F key=gnutls_mlock
+
+-a always,exit -F arch=b64 -S munlock,munlockall -F success=1 -F key=gnutls_munlock
+
+## Monitor namespace operations (for containerized deployments)
+-a always,exit -F arch=b32 -S setns,unshare -F success=1 -F key=gnutls_namespace
+-a always,exit -F arch=b64 -S setns,unshare -F success=1 -F key=gnutls_namespace
+
+## Monitor chroot operations (for jailed environments)
+-a always,exit -F arch=b32 -S chroot -F key=gnutls_chroot
+-a always,exit -F arch=b64 -S chroot -F key=gnutls_chroot
+
+## Monitor library loading
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libgnutls -S open,openat -F key=gnutls_lib_load
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libgnutls -S open,openat -F key=gnutls_lib_load
+
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libgnutls -S open,openat -F key=gnutls_lib_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libgnutls -S open,openat -F key=gnutls_lib_load
+
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libnettle -S open,openat -F key=gnutls_nettle_load
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libnettle -S open,openat -F key=gnutls_nettle_load
+
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libnettle -S open,openat -F key=gnutls_nettle_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libnettle -S open,openat -F key=gnutls_nettle_load
+
+## Monitor application-specific GnuTLS usage
+-a always,exit -F arch=b32 -F dir=/var/lib/gnutls/ -F perm=rwa -S open,openat -F key=gnutls_var_lib
+-a always,exit -F arch=b64 -F dir=/var/lib/gnutls/ -F perm=rwa -S open,openat -F key=gnutls_var_lib
+
+-a always,exit -F arch=b32 -F dir=/opt/gnutls/ -F perm=rwa -S open,openat -F key=gnutls_opt
+-a always,exit -F arch=b64 -F dir=/opt/gnutls/ -F perm=rwa -S open,openat -F key=gnutls_opt
+
+## Monitor TPM operations (for hardware security)
+-a always,exit -F arch=b32 -F path=/dev/tpm0 -F perm=rw -S open,openat -F key=gnutls_tpm_access
+-a always,exit -F arch=b64 -F path=/dev/tpm0 -F perm=rw -S open,openat -F key=gnutls_tpm_access
+
+-a always,exit -F arch=b32 -F path=/dev/tpmrm0 -F perm=rw -S open,openat -F key=gnutls_tpmrm_access
+-a always,exit -F arch=b64 -F path=/dev/tpmrm0 -F perm=rw -S open,openat -F key=gnutls_tpmrm_access
+
+## Monitor DANE/DNSSEC operations
+-a always,exit -F arch=b32 -F path=/etc/unbound/root.key -F perm=r -S open,openat -F key=gnutls_dnssec_root_key
+-a always,exit -F arch=b64 -F path=/etc/unbound/root.key -F perm=r -S open,openat -F key=gnutls_dnssec_root_key
+
+## BoringSSL (Syscall Rules Only)
 
 ## Monitor file operations on BoringSSL libraries
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libboringssl.so -F perm=rwxa -F key=boringssl_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libboringssl.so -F perm=rwxa -F key=boringssl_lib_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libssl.so -F perm=rwxa -S open,openat -F key=boringssl_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libssl.so -F perm=rwxa -F key=boringssl_ssl_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libssl.so -F perm=rwxa -F key=boringssl_ssl_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libssl.so -F perm=rwxa -S open,openat -F key=boringssl_lib_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libcrypto.so -F perm=rwxa -S open,openat -F key=boringssl_crypto_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libcrypto.so -F perm=rwxa -F key=boringssl_crypto_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libcrypto.so -F perm=rwxa -F key=boringssl_crypto_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libcrypto.so -F perm=rwxa -S open,openat -F key=boringssl_crypto_lib_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libboringssl.so -F perm=rwxa -S open,openat -F key=boringssl_boring_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/local/lib/libboringssl.so -F perm=rwxa -F key=boringssl_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/local/lib64/libboringssl.so -F perm=rwxa -F key=boringssl_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libboringssl.so -F perm=rwxa -S open,openat -F key=boringssl_boring_lib_access
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libssl.so -F perm=rwxa -S open,openat -F key=boringssl_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/opt/boringssl/lib/libssl.so -F perm=rwxa -F key=boringssl_opt_ssl
--a always,exit -F arch=b64 -S open,openat -F path=/opt/boringssl/lib64/libssl.so -F perm=rwxa -F key=boringssl_opt_ssl
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libssl.so -F perm=rwxa -S open,openat -F key=boringssl_lib_access
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libcrypto.so -F perm=rwxa -S open,openat -F key=boringssl_crypto_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/opt/boringssl/lib/libcrypto.so -F perm=rwxa -F key=boringssl_opt_crypto
--a always,exit -F arch=b64 -S open,openat -F path=/opt/boringssl/lib64/libcrypto.so -F perm=rwxa -F key=boringssl_opt_crypto
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libcrypto.so -F perm=rwxa -S open,openat -F key=boringssl_crypto_lib_access
+-a always,exit -F arch=b32 -F path=/opt/boringssl/lib/libssl.so -F perm=rwxa -S open,openat -F key=boringssl_opt_lib_access
+
+-a always,exit -F arch=b64 -F path=/opt/boringssl/lib64/libssl.so -F perm=rwxa -S open,openat -F key=boringssl_opt_lib_access
+-a always,exit -F arch=b32 -F path=/opt/boringssl/lib/libcrypto.so -F perm=rwxa -S open,openat -F key=boringssl_opt_crypto_access
+
+-a always,exit -F arch=b64 -F path=/opt/boringssl/lib64/libcrypto.so -F perm=rwxa -S open,openat -F key=boringssl_opt_crypto_access
+
+## Monitor BoringSSL static libraries (commonly used in static builds)
+-a always,exit -F arch=b32 -F path=/usr/lib/libssl.a -F perm=r -S open,openat -F key=boringssl_static_lib
+-a always,exit -F arch=b64 -F path=/usr/lib64/libssl.a -F perm=r -S open,openat -F key=boringssl_static_lib
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libcrypto.a -F perm=r -S open,openat -F key=boringssl_static_crypto
+-a always,exit -F arch=b64 -F path=/usr/lib64/libcrypto.a -F perm=r -S open,openat -F key=boringssl_static_crypto
 
 ## Monitor BoringSSL header files
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/include/boringssl/ -F perm=r -F key=boringssl_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/include/boringssl/ -F perm=r -F key=boringssl_headers
+-a always,exit -F arch=b32 -F dir=/usr/include/openssl/ -F perm=r -S open,openat -F key=boringssl_headers
+-a always,exit -F arch=b64 -F dir=/usr/include/openssl/ -F perm=r -S open,openat -F key=boringssl_headers
 
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/include/openssl/ -F perm=r -F key=boringssl_openssl_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/include/openssl/ -F perm=r -F key=boringssl_openssl_headers
+-a always,exit -F arch=b32 -F dir=/usr/include/boringssl/ -F perm=r -S open,openat -F key=boringssl_headers
+-a always,exit -F arch=b64 -F dir=/usr/include/boringssl/ -F perm=r -S open,openat -F key=boringssl_headers
 
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/include/boringssl/ -F perm=r -F key=boringssl_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/include/boringssl/ -F perm=r -F key=boringssl_headers
+-a always,exit -F arch=b32 -F dir=/usr/local/include/openssl/ -F perm=r -S open,openat -F key=boringssl_headers
+-a always,exit -F arch=b64 -F dir=/usr/local/include/openssl/ -F perm=r -S open,openat -F key=boringssl_headers
 
--a always,exit -F arch=b32 -S open,openat -F dir=/opt/boringssl/include/ -F perm=r -F key=boringssl_opt_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/opt/boringssl/include/ -F perm=r -F key=boringssl_opt_headers
+-a always,exit -F arch=b32 -F dir=/opt/boringssl/include/ -F perm=r -S open,openat -F key=boringssl_opt_headers
+-a always,exit -F arch=b64 -F dir=/opt/boringssl/include/ -F perm=r -S open,openat -F key=boringssl_opt_headers
 
-## Monitor execve calls for BoringSSL binaries
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/bssl -F key=boringssl_bssl_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/bssl -F key=boringssl_bssl_exec
+## Monitor execve calls for BoringSSL utilities
+-a always,exit -F arch=b32 -F path=/usr/bin/bssl -S execve -F key=boringssl_bssl_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/bssl -S execve -F key=boringssl_bssl_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/bssl -F key=boringssl_bssl_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/bssl -F key=boringssl_bssl_exec
+-a always,exit -F arch=b32 -F path=/usr/local/bin/bssl -S execve -F key=boringssl_bssl_exec
+-a always,exit -F arch=b64 -F path=/usr/local/bin/bssl -S execve -F key=boringssl_bssl_exec
 
--a always,exit -F arch=b32 -S execve -F path=/opt/boringssl/bin/bssl -F key=boringssl_bssl_exec
--a always,exit -F arch=b64 -S execve -F path=/opt/boringssl/bin/bssl -F key=boringssl_bssl_exec
+-a always,exit -F arch=b32 -F path=/opt/boringssl/bin/bssl -S execve -F key=boringssl_bssl_exec
+-a always,exit -F arch=b64 -F path=/opt/boringssl/bin/bssl -S execve -F key=boringssl_bssl_exec
 
 ## Monitor socket creation for SSL/TLS
 -a always,exit -F arch=b32 -S socket -F a0=2 -F a1=1 -F success=1 -F key=boringssl_tcp_socket
@@ -5530,7 +5556,10 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -S socket -F a0=10 -F a1=1 -F success=1 -F key=boringssl_tcp6_socket
 -a always,exit -F arch=b64 -S socket -F a0=10 -F a1=1 -F success=1 -F key=boringssl_tcp6_socket
 
-## Monitor bind calls on SSL/TLS ports
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=2 -F success=1 -F key=boringssl_udp_socket
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=2 -F success=1 -F key=boringssl_udp_socket
+
+## Monitor bind calls on SSL/TLS and QUIC ports
 -a always,exit -F arch=b32 -S bind -F exit=0 -F key=boringssl_bind_success
 -a always,exit -F arch=b64 -S bind -F exit=0 -F key=boringssl_bind_success
 
@@ -5552,77 +5581,100 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b64 -S connect -F exit=-ETIMEDOUT -F key=boringssl_connect_timeout
 
 ## Monitor certificate and key file operations
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=boringssl_cert_read
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=boringssl_cert_read
+-a always,exit -F arch=b32 -F dir=/etc/boringssl/ -F perm=r -S open,openat -F key=boringssl_config_read
+-a always,exit -F arch=b64 -F dir=/etc/boringssl/ -F perm=r -S open,openat -F key=boringssl_config_read
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=boringssl_key_read
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=boringssl_key_read
+-a always,exit -F arch=b32 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=boringssl_cert_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=boringssl_cert_read
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/ -F perm=r -F key=boringssl_pki_access
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/ -F perm=r -F key=boringssl_pki_access
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=boringssl_key_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=boringssl_key_read
+
+-a always,exit -F arch=b32 -F dir=/etc/pki/ -F perm=r -S open,openat -F key=boringssl_pki_access
+-a always,exit -F arch=b64 -F dir=/etc/pki/ -F perm=r -S open,openat -F key=boringssl_pki_access
+
+-a always,exit -F arch=b64 -F dir=/etc/pki/ca-trust/ -F perm=r -S open,openat -F key=boringssl_ca_trust_access
 
 ## Monitor failed access to sensitive directories
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EACCES -F key=boringssl_key_denied
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EACCES -F key=boringssl_key_denied
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EACCES -F key=boringssl_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EACCES -F key=boringssl_key_denied
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EPERM -F key=boringssl_key_denied
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EPERM -F key=boringssl_key_denied
-
-## Monitor BoringSSL configuration directories
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/boringssl/ -F perm=rwa -F key=boringssl_config
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/boringssl/ -F perm=rwa -F key=boringssl_config
-
--a always,exit -F arch=b32 -S open,openat -F dir=/opt/boringssl/etc/ -F perm=rwa -F key=boringssl_opt_config
--a always,exit -F arch=b64 -S open,openat -F dir=/opt/boringssl/etc/ -F perm=rwa -F key=boringssl_opt_config
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EPERM -F key=boringssl_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EPERM -F key=boringssl_key_denied
 
 ## Monitor memory mapping of crypto libraries
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libboringssl.so -F key=boringssl_lib_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libboringssl.so -F key=boringssl_lib_mmap
+-a always,exit -F arch=b32 -F path=/usr/lib/libssl.so -S mmap,mprotect -F key=boringssl_lib_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libssl.so -S mmap,mprotect -F key=boringssl_lib_mmap
 
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libssl.so -F key=boringssl_ssl_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libssl.so -F key=boringssl_ssl_mmap
+-a always,exit -F arch=b32 -F path=/usr/lib/libcrypto.so -S mmap,mprotect -F key=boringssl_crypto_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libcrypto.so -S mmap,mprotect -F key=boringssl_crypto_mmap
 
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libcrypto.so -F key=boringssl_crypto_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libcrypto.so -F key=boringssl_crypto_mmap
+## Monitor random number generation access
+-a always,exit -F arch=b32 -F path=/dev/random -F perm=r -S open,openat -F key=boringssl_random
+-a always,exit -F arch=b64 -F path=/dev/random -F perm=r -S open,openat -F key=boringssl_random
 
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/opt/boringssl/lib/libssl.so -F key=boringssl_opt_ssl_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/opt/boringssl/lib64/libssl.so -F key=boringssl_opt_ssl_mmap
+-a always,exit -F arch=b32 -F path=/dev/urandom -F perm=r -S open,openat -F key=boringssl_urandom
+-a always,exit -F arch=b64 -F path=/dev/urandom -F perm=r -S open,openat -F key=boringssl_urandom
 
-## Monitor shared memory operations (for session caching)
--a always,exit -F arch=b32 -S shmget -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmget -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S shmat -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmat -F success=1 -F key=ssl
-
--a always,exit -F arch=b32 -S shmctl -F key=ssl
--a always,exit -F arch=b64 -S shmctl -F key=ssl
-
-## Monitor FIPS mode operations (BoringSSL has FIPS support)
--a always,exit -F arch=b32 -S open,openat -F path=/proc/sys/crypto/fips_enabled -F perm=r -F key=boringssl_fips_check
--a always,exit -F arch=b64 -S open,openat -F path=/proc/sys/crypto/fips_enabled -F perm=r -F key=boringssl_fips_check
+-a always,exit -F arch=b32 -S getrandom -F key=boringssl_getrandom
+-a always,exit -F arch=b64 -S getrandom -F key=boringssl_getrandom
 
 ## Monitor shared memory operations (for session caching)
--a always,exit -F arch=b32 -S shmget -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmget -F success=1 -F key=ssl
+-a always,exit -F arch=b32 -S shmget -F success=1 -F key=boringssl_shmget
+-a always,exit -F arch=b64 -S shmget -F success=1 -F key=boringssl_shmget
 
--a always,exit -F arch=b32 -S shmat -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmat -F success=1 -F key=ssl
+-a always,exit -F arch=b32 -S shmat -F success=1 -F key=boringssl_shmat
+-a always,exit -F arch=b64 -S shmat -F success=1 -F key=boringssl_shmat
 
--a always,exit -F arch=b32 -S shmctl -F key=ssl
--a always,exit -F arch=b64 -S shmctl -F key=ssl
+-a always,exit -F arch=b64 -S shmctl -F key=boringssl_shmctl
+
+## Example with exe filter: Monitor shared memory from BoringSSL applications
+-a always,exit -F arch=b32 -F exe=/opt/google/chrome/chrome -S shmget -F success=1 -F key=boringssl_chrome_shmget
+-a always,exit -F arch=b64 -F exe=/opt/google/chrome/chrome -S shmget -F success=1 -F key=boringssl_chrome_shmget
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/chromium-browser -S shmat -F success=1 -F key=boringssl_chromium_shmat
+-a always,exit -F arch=b64 -F exe=/usr/bin/chromium-browser -S shmat -F success=1 -F key=boringssl_chromium_shmat
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S shmctl -F key=boringssl_nginx_shmctl
 
 ## Monitor semaphore operations (for thread synchronization)
 -a always,exit -F arch=b32 -S semget,semop,semctl -F key=boringssl_semaphore
 -a always,exit -F arch=b64 -S semget,semop,semctl -F key=boringssl_semaphore
 
+## Example with exe filter: Monitor semaphore operations from BoringSSL servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S semget,semop,semctl -F key=boringssl_nginx_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S semget,semop,semctl -F key=boringssl_nginx_semaphore
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/envoy -S semget,semop,semctl -F key=boringssl_envoy_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/bin/envoy -S semget,semop,semctl -F key=boringssl_envoy_semaphore
+
 ## Monitor file descriptor operations
 -a always,exit -F arch=b32 -S dup,dup2,dup3 -F success=1 -F key=boringssl_fd_dup
 -a always,exit -F arch=b64 -S dup,dup2,dup3 -F success=1 -F key=boringssl_fd_dup
 
+-a always,exit -F arch=b64 -S fcntl -F a1=1 -F key=boringssl_fcntl_dupfd
+
+-a always,exit -F arch=b64 -S fcntl -F a1=2 -F key=boringssl_fcntl_setfd
+
+## Example with exe filter: Monitor FD operations from BoringSSL applications
+-a always,exit -F arch=b32 -F exe=/opt/google/chrome/chrome -S dup,dup2,dup3 -F success=1 -F key=boringssl_chrome_fd_dup
+-a always,exit -F arch=b64 -F exe=/opt/google/chrome/chrome -S dup,dup2,dup3 -F success=1 -F key=boringssl_chrome_fd_dup
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/grpc_cli -S fcntl -F a1=1 -F key=boringssl_grpc_fcntl_dupfd
+-a always,exit -F arch=b64 -F exe=/usr/bin/gsutil -S fcntl -F a1=2 -F key=boringssl_gsutil_fcntl_setfd
+
 ## Monitor socket options
 -a always,exit -F arch=b32 -S setsockopt -F success=1 -F key=boringssl_setsockopt
 -a always,exit -F arch=b64 -S setsockopt -F success=1 -F key=boringssl_setsockopt
+
+-a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=boringssl_getsockopt
+
+## Example with exe filter: Monitor socket options from BoringSSL clients
+-a always,exit -F arch=b32 -F exe=/opt/google/chrome/chrome -S setsockopt -F success=1 -F key=boringssl_chrome_setsockopt
+-a always,exit -F arch=b64 -F exe=/opt/google/chrome/chrome -S setsockopt -F success=1 -F key=boringssl_chrome_setsockopt
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S getsockopt -F success=1 -F key=boringssl_nginx_getsockopt
+-a always,exit -F arch=b64 -F exe=/usr/bin/envoy -S setsockopt -F success=1 -F key=boringssl_envoy_setsockopt
 
 ## Monitor I/O operations on sockets
 -a always,exit -F arch=b32 -S sendto,sendmsg -F success=1 -F key=boringssl_send
@@ -5631,41 +5683,181 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -S recvfrom,recvmsg -F success=1 -F key=boringssl_recv
 -a always,exit -F arch=b64 -S recvfrom,recvmsg -F success=1 -F key=boringssl_recv
 
+-a always,exit -F arch=b64 -S read,write -F success=1 -F key=boringssl_io
+
+## Example with exe filter: Monitor I/O from BoringSSL applications
+-a always,exit -F arch=b32 -F exe=/opt/google/chrome/chrome -S sendto,sendmsg -F success=1 -F key=boringssl_chrome_send
+-a always,exit -F arch=b64 -F exe=/opt/google/chrome/chrome -S sendto,sendmsg -F success=1 -F key=boringssl_chrome_send
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/chromium-browser -S recvfrom,recvmsg -F success=1 -F key=boringssl_chromium_recv
+-a always,exit -F arch=b64 -F exe=/usr/bin/chromium-browser -S recvfrom,recvmsg -F success=1 -F key=boringssl_chromium_recv
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/grpcurl -S read,write -F success=1 -F key=boringssl_grpcurl_io
+
 ## Monitor poll/select operations (for async I/O)
 -a always,exit -F arch=b32 -S poll,select -F success=1 -F key=boringssl_poll
 -a always,exit -F arch=b64 -S poll,ppoll,select,pselect6 -F success=1 -F key=boringssl_poll
+
+## Example with exe filter: Monitor async I/O from BoringSSL servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S poll,select -F success=1 -F key=boringssl_nginx_poll
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S poll,ppoll,select,pselect6 -F success=1 -F key=boringssl_nginx_poll
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/envoy -S poll,select -F success=1 -F key=boringssl_envoy_poll
+-a always,exit -F arch=b64 -F exe=/usr/bin/envoy -S poll,ppoll,select,pselect6 -F success=1 -F key=boringssl_envoy_poll
 
 ## Monitor epoll operations (for high-performance servers)
 -a always,exit -F arch=b32 -S epoll_create -F success=1 -F key=boringssl_epoll_create
 -a always,exit -F arch=b64 -S epoll_create,epoll_create1 -F success=1 -F key=boringssl_epoll_create
 
 -a always,exit -F arch=b64 -S epoll_ctl -F success=1 -F key=boringssl_epoll_ctl
+
 -a always,exit -F arch=b64 -S epoll_wait,epoll_pwait -F success=1 -F key=boringssl_epoll_wait
+
+## Example with exe filter: Monitor epoll from BoringSSL-enabled servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S epoll_create -F success=1 -F key=boringssl_nginx_epoll_create
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S epoll_create,epoll_create1 -F success=1 -F key=boringssl_nginx_epoll_create
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/envoy -S epoll_ctl -F success=1 -F key=boringssl_envoy_epoll_ctl
+-a always,exit -F arch=b64 -F exe=/usr/bin/istio-proxy -S epoll_wait,epoll_pwait -F success=1 -F key=boringssl_istio_epoll_wait
 
 ## Monitor privilege changes
 -a always,exit -F arch=b32 -S setuid,setreuid -F success=1 -F key=boringssl_setuid
 -a always,exit -F arch=b64 -S setuid,setreuid,setresuid -F success=1 -F key=boringssl_setuid
+
 -a always,exit -F arch=b32 -S setgid,setregid -F success=1 -F key=boringssl_setgid
 -a always,exit -F arch=b64 -S setgid,setregid,setresgid -F success=1 -F key=boringssl_setgid
 
-## Monitor process creation
+## Example with exe filter: Monitor privilege drops from BoringSSL services
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S setuid,setreuid -F success=1 -F key=boringssl_nginx_setuid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S setuid,setreuid,setresuid -F success=1 -F key=boringssl_nginx_setuid
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/envoy -S setgid,setregid -F success=1 -F key=boringssl_envoy_setgid
+-a always,exit -F arch=b64 -F exe=/usr/bin/envoy -S setgid,setregid,setresgid -F success=1 -F key=boringssl_envoy_setgid
+
+-a always,exit -F arch=b64 -F exe=/opt/google/chrome/chrome-sandbox -S setuid,setreuid,setresuid -F success=1 -F key=boringssl_chrome_sandbox_setuid
+
+## Monitor capability changes
+-a always,exit -F arch=b32 -S capset -F success=1 -F key=boringssl_capabilities
+-a always,exit -F arch=b64 -S capset -F success=1 -F key=boringssl_capabilities
+
+## Example with exe filter: Monitor capability changes from BoringSSL applications
+-a always,exit -F arch=b32 -F exe=/opt/google/chrome/chrome -S capset -F success=1 -F key=boringssl_chrome_capabilities
+-a always,exit -F arch=b64 -F exe=/opt/google/chrome/chrome -S capset -F success=1 -F key=boringssl_chrome_capabilities
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S capset -F success=1 -F key=boringssl_nginx_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S capset -F success=1 -F key=boringssl_nginx_capabilities
+
+## Monitor process creation and termination
 -a always,exit -F arch=b32 -S clone,fork,vfork -F success=1 -F key=boringssl_process_create
 -a always,exit -F arch=b64 -S clone,fork,vfork -F success=1 -F key=boringssl_process_create
+
+-a always,exit -F arch=b64 -S exit,exit_group -F key=boringssl_process_exit
+
+## Example with exe filter: Monitor process operations from BoringSSL applications
+-a always,exit -F arch=b32 -F exe=/opt/google/chrome/chrome -S clone,fork,vfork -F success=1 -F key=boringssl_chrome_fork
+-a always,exit -F arch=b64 -F exe=/opt/google/chrome/chrome -S clone,fork,vfork -F success=1 -F key=boringssl_chrome_fork
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S clone,fork,vfork -F success=1 -F key=boringssl_nginx_fork
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S clone,fork,vfork -F success=1 -F key=boringssl_nginx_fork
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/bssl -S exit,exit_group -F key=boringssl_bssl_exit
+
+## Monitor signal handling (for graceful shutdown)
+-a always,exit -F arch=b32 -S kill,tkill,tgkill -F a1=15 -F key=boringssl_sigterm
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=15 -F key=boringssl_sigterm
+
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=2 -F key=boringssl_sigint
+
+## Example with exe filter: Monitor signals to/from BoringSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=boringssl_systemctl_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=boringssl_systemctl_sigterm
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/service -S kill,tkill,tgkill -F a1=15 -F key=boringssl_service_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/sbin/service -S kill,tkill,tgkill -F a1=15 -F key=boringssl_service_sigterm
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/killall -S kill,tkill,tgkill -F a1=2 -F key=boringssl_killall_sigint
+
+## Monitor time operations (for certificate validity checking)
+-a always,exit -F arch=b32 -S clock_gettime -F a0=0 -F key=boringssl_clock_realtime
+-a always,exit -F arch=b64 -S clock_gettime -F a0=0 -F key=boringssl_clock_realtime
+
+-a always,exit -F arch=b64 -S gettimeofday -F key=boringssl_gettimeofday
+
+## Example with exe filter: Monitor time operations from BoringSSL applications
+-a always,exit -F arch=b32 -F exe=/opt/google/chrome/chrome -S clock_gettime -F a0=0 -F key=boringssl_chrome_time
+-a always,exit -F arch=b64 -F exe=/opt/google/chrome/chrome -S clock_gettime -F a0=0 -F key=boringssl_chrome_time
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S clock_gettime -F a0=0 -F key=boringssl_nginx_time
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S clock_gettime -F a0=0 -F key=boringssl_nginx_time
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/bssl -S gettimeofday -F key=boringssl_bssl_time
+
+## Monitor memory operations
+-a always,exit -F arch=b32 -S mlock,mlockall -F success=1 -F key=boringssl_mlock
+-a always,exit -F arch=b64 -S mlock,mlock2,mlockall -F success=1 -F key=boringssl_mlock
+
+-a always,exit -F arch=b64 -S munlock,munlockall -F success=1 -F key=boringssl_munlock
 
 ## Monitor namespace operations (for containerized deployments)
 -a always,exit -F arch=b32 -S setns,unshare -F success=1 -F key=boringssl_namespace
 -a always,exit -F arch=b64 -S setns,unshare -F success=1 -F key=boringssl_namespace
 
-## Monitor chroot operations
+## Monitor chroot operations (for jailed environments)
 -a always,exit -F arch=b32 -S chroot -F key=boringssl_chroot
 -a always,exit -F arch=b64 -S chroot -F key=boringssl_chroot
 
-## Monitor library loading
--a always,exit -F arch=b32 -S open,openat -F dir=/lib/ -F path=boring -F key=boringssl_lib_load
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/lib/ -F path=boring -F key=boringssl_lib_load
+## Monitor seccomp operations (Chrome sandboxing)
+-a always,exit -F arch=b32 -S seccomp -F key=boringssl_seccomp
+-a always,exit -F arch=b64 -S seccomp -F key=boringssl_seccomp
 
--a always,exit -F arch=b64 -S open,openat -F dir=/lib64/ -F path=boring -F key=boringssl_lib_load
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/lib64/ -F path=boring -F key=boringssl_lib_load
+-a always,exit -F arch=b32 -S prctl -F a0=22 -F key=boringssl_prctl_seccomp
+-a always,exit -F arch=b64 -S prctl -F a0=22 -F key=boringssl_prctl_seccomp
+
+## Monitor library loading
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libssl -S open,openat -F key=boringssl_lib_load
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libssl -S open,openat -F key=boringssl_lib_load
+
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libssl -S open,openat -F key=boringssl_lib_load
+
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libssl -S open,openat -F key=boringssl_lib_load
+
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libcrypto -S open,openat -F key=boringssl_crypto_load
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libcrypto -S open,openat -F key=boringssl_crypto_load
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libcrypto -S open,openat -F key=boringssl_crypto_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libcrypto -S open,openat -F key=boringssl_crypto_load
+
+## Monitor Chrome/Chromium BoringSSL usage
+-a always,exit -F arch=b32 -F dir=/opt/google/chrome/ -F path=libssl -S open,openat -F key=boringssl_chrome_load
+-a always,exit -F arch=b64 -F dir=/opt/google/chrome/ -F path=libssl -S open,openat -F key=boringssl_chrome_load
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/chromium/ -F path=libssl -S open,openat -F key=boringssl_chromium_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/chromium/ -F path=libssl -S open,openat -F key=boringssl_chromium_load
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/chromium-browser/ -F path=libssl -S open,openat -F key=boringssl_chromium_browser_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/chromium-browser/ -F path=libssl -S open,openat -F key=boringssl_chromium_browser_load
+
+## Monitor Android BoringSSL usage
+-a always,exit -F arch=b32 -F dir=/system/lib/ -F path=libssl -S open,openat -F key=boringssl_android_load
+-a always,exit -F arch=b64 -F dir=/system/lib64/ -F path=libssl -S open,openat -F key=boringssl_android_load
+
+-a always,exit -F arch=b32 -F dir=/vendor/lib/ -F path=libssl -S open,openat -F key=boringssl_android_vendor_load
+-a always,exit -F arch=b64 -F dir=/vendor/lib64/ -F path=libssl -S open,openat -F key=boringssl_android_vendor_load
+
+## Monitor gRPC BoringSSL usage
+-a always,exit -F arch=b32 -F dir=/usr/lib/grpc/ -F perm=r -S open,openat -F key=boringssl_grpc_lib
+-a always,exit -F arch=b64 -F dir=/usr/lib64/grpc/ -F perm=r -S open,openat -F key=boringssl_grpc_lib
+
+## Monitor QUIC protocol operations
+-a always,exit -F arch=b32 -F dir=/var/lib/quic/ -F perm=rwa -S open,openat -F key=boringssl_quic_data
+-a always,exit -F arch=b64 -F dir=/var/lib/quic/ -F perm=rwa -S open,openat -F key=boringssl_quic_data
+
+## Monitor application-specific BoringSSL usage
+-a always,exit -F arch=b32 -F dir=/var/lib/boringssl/ -F perm=rwa -S open,openat -F key=boringssl_var_lib
+-a always,exit -F arch=b64 -F dir=/var/lib/boringssl/ -F perm=rwa -S open,openat -F key=boringssl_var_lib
+
+-a always,exit -F arch=b32 -F dir=/opt/boringssl/ -F perm=rwa -S open,openat -F key=boringssl_opt
+-a always,exit -F arch=b64 -F dir=/opt/boringssl/ -F perm=rwa -S open,openat -F key=boringssl_opt
 
 # NSS (Network Security Services)(Syscall Rules Only)
 
