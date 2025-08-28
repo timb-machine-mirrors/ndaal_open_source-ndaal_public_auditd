@@ -3072,9 +3072,22 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/curl -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/curl -F perm=x -F key=T1219_Remote_Access_Tools
 
+### wcurl
+-a always,exit -F arch=b32 -F path=/usr/bin/wcurl -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/wcurl -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/wcurl -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/wcurl -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/wcurl -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/wcurl -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/wcurl -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/wcurl -F perm=x -F key=T1219_Remote_Access_Tools
+
 #### macOS
--a always,exit -F arch=b32 -F path=/usr/local/opt/curl/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
--a always,exit -F arch=b64 -F path=/usr/local/opt/curl/bin/curl -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b32 -F path=/usr/local/opt/curl/bin/wcurl -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/opt/curl/bin/wcurl -F perm=x -F key=T1219_Remote_Access_Tools
 
 ### base64
 -a always,exit -F arch=b32 -F path=/usr/bin/base64 -F perm=x -F key=T1140_Deobfuscate
@@ -4846,89 +4859,63 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/sbin/update-ca-certificates -F perm=x -F key=update-ca-certificates
 -a always,exit -F arch=b64 -F path=/usr/sbin/update-ca-certificates -F perm=x -F key=update-ca-certificates
 
-# openssl
-## T1140_Deobfuscate
-## https://www.openssl.org
--a always,exit -F arch=b32 -F path=/usr/bin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/bin/openssl -F perm=x -F key=T1140_Deobfuscate
+# openssl (Syscall Rules Only)
 
--a always,exit -F arch=b32 -F path=/usr/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
 
--a always,exit -F arch=b32 -F path=/usr/local/openssl/bin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/local/openssl/bin/openssl -F perm=x -F key=T1140_Deobfuscate
-
--a always,exit -F arch=b32 -F path=/usr/local/openssl/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/local/openssl/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
-
--a always,exit -F arch=b32 -F path=/usr/local/bin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/local/bin/openssl -F perm=x -F key=T1140_Deobfuscate
-
--a always,exit -F arch=b32 -F path=/usr/local/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/local/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
-
--a always,exit -F arch=b32 -F path=/usr/lib/ssl/openssl.cnf -F perm=wa -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/lib/ssl/openssl.cnf -F perm=wa -F key=T1140_Deobfuscate
-
-# LibreSSL
-## T1140_Deobfuscate
-## https://www.libressl.org/
-
-## macOS
-## https://superuser.com/questions/usr/lib/ssl/openssl.cnf/1784424/is-openssl-is-an-alias-for-libressl-on-macos
--a always,exit -F arch=b32 -F path=/usr/bin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/bin/openssl -F perm=x -F key=T1140_Deobfuscate
-
--a always,exit -F arch=b32 -F path=/usr/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
-
--a always,exit -F arch=b32 -F path=/usr/local/bin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/local/bin/openssl -F perm=x -F key=T1140_Deobfuscate
-
--a always,exit -F arch=b32 -F path=/usr/local/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/local/sbin/openssl -F perm=x -F key=T1140_Deobfuscate
-
-## LibreSSL (Syscall Rules Only)
+# LibreSSL (Syscall Rules Only)
 
 ## Monitor file operations on LibreSSL libraries
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libssl.so -F perm=rwxa -F key=libressl_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libssl.so -F perm=rwxa -F key=libressl_lib_access
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libcrypto.so -F perm=rwxa -F key=libressl_crypto_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libcrypto.so -F perm=rwxa -F key=libressl_crypto_lib_access
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libtls.so -F perm=rwxa -F key=libressl_tls_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libtls.so -F perm=rwxa -F key=libressl_tls_lib_access
--a always,exit -F arch=b32 -S open,openat -F path=/usr/local/lib/libssl.so -F perm=rwxa -F key=libressl_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/local/lib64/libssl.so -F perm=rwxa -F key=libressl_lib_access
--a always,exit -F arch=b32 -S open,openat -F path=/usr/local/lib/libcrypto.so -F perm=rwxa -F key=libressl_crypto_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/local/lib64/libcrypto.so -F perm=rwxa -F key=libressl_crypto_lib_access
--a always,exit -F arch=b32 -S open,openat -F path=/usr/local/lib/libtls.so -F perm=rwxa -F key=libressl_tls_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/local/lib64/libtls.so -F perm=rwxa -F key=libressl_tls_lib_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libssl.so -F perm=rwxa -S open,openat -F key=libressl_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libssl.so -F perm=rwxa -S open,openat -F key=libressl_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libcrypto.so -F perm=rwxa -S open,openat -F key=libressl_crypto_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libcrypto.so -F perm=rwxa -S open,openat -F key=libressl_crypto_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libtls.so -F perm=rwxa -S open,openat -F key=libressl_tls_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libtls.so -F perm=rwxa -S open,openat -F key=libressl_tls_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libssl.so -F perm=rwxa -S open,openat -F key=libressl_lib_access
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libssl.so -F perm=rwxa -S open,openat -F key=libressl_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libcrypto.so -F perm=rwxa -S open,openat -F key=libressl_crypto_lib_access
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libcrypto.so -F perm=rwxa -S open,openat -F key=libressl_crypto_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libtls.so -F perm=rwxa -S open,openat -F key=libressl_tls_lib_access
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libtls.so -F perm=rwxa -S open,openat -F key=libressl_tls_lib_access
 
 ## Monitor LibreSSL header files
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/include/openssl/ -F perm=r -F key=libressl_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/include/openssl/ -F perm=r -F key=libressl_headers
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/include/tls/ -F perm=r -F key=libressl_tls_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/include/tls/ -F perm=r -F key=libressl_tls_headers
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/include/openssl/ -F perm=r -F key=libressl_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/include/openssl/ -F perm=r -F key=libressl_headers
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/include/tls/ -F perm=r -F key=libressl_tls_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/include/tls/ -F perm=r -F key=libressl_tls_headers
+-a always,exit -F arch=b32 -F dir=/usr/include/openssl/ -F perm=r -S open,openat -F key=libressl_headers
+-a always,exit -F arch=b64 -F dir=/usr/include/openssl/ -F perm=r -S open,openat -F key=libressl_headers
+
+-a always,exit -F arch=b32 -F dir=/usr/include/tls/ -F perm=r -S open,openat -F key=libressl_tls_headers
+-a always,exit -F arch=b64 -F dir=/usr/include/tls/ -F perm=r -S open,openat -F key=libressl_tls_headers
+
+-a always,exit -F arch=b32 -F dir=/usr/local/include/openssl/ -F perm=r -S open,openat -F key=libressl_headers
+-a always,exit -F arch=b64 -F dir=/usr/local/include/openssl/ -F perm=r -S open,openat -F key=libressl_headers
+
+-a always,exit -F arch=b32 -F dir=/usr/local/include/tls/ -F perm=r -S open,openat -F key=libressl_tls_headers
+-a always,exit -F arch=b64 -F dir=/usr/local/include/tls/ -F perm=r -S open,openat -F key=libressl_tls_headers
 
 ## Monitor execve calls for LibreSSL/OpenSSL binaries
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/openssl -F key=libressl_openssl_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/openssl -F key=libressl_openssl_exec
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/openssl -F key=libressl_openssl_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/openssl -F key=libressl_openssl_exec
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/ocspcheck -F key=libressl_ocspcheck_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/ocspcheck -F key=libressl_ocspcheck_exec
--a always,exit -F arch=b32 -S execve -F path=/usr/local/bin/ocspcheck -F key=libressl_ocspcheck_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/local/bin/ocspcheck -F key=libressl_ocspcheck_exec
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/nc -F key=libressl_nc_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/nc -F key=libressl_nc_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/openssl -S execve -F key=libressl_openssl_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/openssl -S execve -F key=libressl_openssl_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/openssl -S execve -F key=libressl_openssl_exec
+-a always,exit -F arch=b64 -F path=/usr/local/bin/openssl -S execve -F key=libressl_openssl_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ocspcheck -S execve -F key=libressl_ocspcheck_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/ocspcheck -S execve -F key=libressl_ocspcheck_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ocspcheck -S execve -F key=libressl_ocspcheck_exec
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ocspcheck -S execve -F key=libressl_ocspcheck_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/nc -S execve -F key=libressl_nc_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/nc -S execve -F key=libressl_nc_exec
 
 ## Monitor socket creation for SSL/TLS
 -a always,exit -F arch=b32 -S socket -F a0=2 -F a1=1 -F success=1 -F key=libressl_tcp_socket
 -a always,exit -F arch=b64 -S socket -F a0=2 -F a1=1 -F success=1 -F key=libressl_tcp_socket
+
 -a always,exit -F arch=b32 -S socket -F a0=10 -F a1=1 -F success=1 -F key=libressl_tcp6_socket
 -a always,exit -F arch=b64 -S socket -F a0=10 -F a1=1 -F success=1 -F key=libressl_tcp6_socket
 
@@ -4947,91 +4934,125 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 ## Monitor connect calls (outgoing connections)
 -a always,exit -F arch=b32 -S connect -F success=1 -F key=libressl_connect_success
 -a always,exit -F arch=b64 -S connect -F success=1 -F key=libressl_connect_success
+
 -a always,exit -F arch=b32 -S connect -F exit=-ECONNREFUSED -F key=libressl_connect_refused
 -a always,exit -F arch=b64 -S connect -F exit=-ECONNREFUSED -F key=libressl_connect_refused
+
 -a always,exit -F arch=b64 -S connect -F exit=-ETIMEDOUT -F key=libressl_connect_timeout
 
 ## Monitor certificate and key file operations
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=libressl_cert_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=libressl_cert_read
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=libressl_key_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=libressl_key_read
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/ -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/pki/ -F perm=r -S open,openat -F key=libressl_pki_access
+-a always,exit -F arch=b64 -F dir=/etc/pki/ -F perm=r -S open,openat -F key=libressl_pki_access
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/tls/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/tls/ -F perm=r -F key=ssl
+-a always,exit -F arch=b64 -F dir=/etc/pki/tls/ -F perm=r -S open,openat -F key=libressl_pki_tls_access
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/pki/ca-trust/ -F perm=r -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/pki/ca-trust/ -F perm=r -F key=ssl
+-a always,exit -F arch=b64 -F dir=/etc/pki/ca-trust/ -F perm=r -S open,openat -F key=libressl_ca_trust_access
 
 ## Monitor failed access to sensitive directories
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EACCES -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EACCES -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EACCES -F key=libressl_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EACCES -F key=libressl_key_denied
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EPERM -F key=ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F exit=-EPERM -F key=ssl
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EPERM -F key=libressl_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EPERM -F key=libressl_key_denied
 
 ## Monitor LibreSSL configuration directories
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/libressl/ -F perm=rwa -F key=libressl_config
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/libressl/ -F perm=rwa -F key=libressl_config
+-a always,exit -F arch=b32 -F dir=/etc/libressl/ -F perm=rwa -S open,openat -F key=libressl_config
+-a always,exit -F arch=b64 -F dir=/etc/libressl/ -F perm=rwa -S open,openat -F key=libressl_config
 
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/etc/libressl/ -F perm=rwa -F key=libressl_config
--a always,exit -F arch=b32 -S open,openat -F path=/etc/ssl/openssl.cnf -F perm=rwa -F key=libressl_openssl_config
+-a always,exit -F arch=b64 -F dir=/usr/local/etc/libressl/ -F perm=rwa -S open,openat -F key=libressl_config
 
--a always,exit -F arch=b64 -S open,openat -F path=/etc/ssl/openssl.cnf -F perm=rwa -F key=libressl_openssl_config
+-a always,exit -F arch=b32 -F path=/etc/ssl/openssl.cnf -F perm=rwa -S open,openat -F key=libressl_openssl_config
+-a always,exit -F arch=b64 -F path=/etc/ssl/openssl.cnf -F perm=rwa -S open,openat -F key=libressl_openssl_config
 
 ## Monitor memory mapping of crypto libraries
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libssl.so -F key=libressl_lib_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libssl.so -F key=libressl_lib_mmap
+-a always,exit -F arch=b32 -F path=/usr/lib/libssl.so -S mmap,mprotect -F key=libressl_lib_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libssl.so -S mmap,mprotect -F key=libressl_lib_mmap
 
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libcrypto.so -F key=libressl_crypto_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libcrypto.so -F key=libressl_crypto_mmap
+-a always,exit -F arch=b32 -F path=/usr/lib/libcrypto.so -S mmap,mprotect -F key=libressl_crypto_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libcrypto.so -S mmap,mprotect -F key=libressl_crypto_mmap
 
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libtls.so -F key=libressl_tls_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libtls.so -F key=libressl_tls_mmap
+-a always,exit -F arch=b32 -F path=/usr/lib/libtls.so -S mmap,mprotect -F key=libressl_tls_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libtls.so -S mmap,mprotect -F key=libressl_tls_mmap
 
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/local/lib64/libssl.so -F key=libressl_lib_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/local/lib64/libcrypto.so -F key=libressl_crypto_mmap
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libssl.so -S mmap,mprotect -F key=libressl_lib_mmap
+
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libcrypto.so -S mmap,mprotect -F key=libressl_crypto_mmap
 
 ## Monitor random number generation access
--a always,exit -F arch=b32 -F path=/dev/random -S open,openat -F perm=r -F key=ssl
--a always,exit -F arch=b64 -F path=/dev/random -S open,openat -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F path=/dev/random -F perm=r -S open,openat -F key=libressl_random
+-a always,exit -F arch=b64 -F path=/dev/random -F perm=r -S open,openat -F key=libressl_random
 
--a always,exit -F arch=b32 -F path=/dev/urandom -S open,openat -F perm=r -F key=ssl
--a always,exit -F arch=b64 -F path=/dev/urandom -S open,openat -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F path=/dev/urandom -F perm=r -S open,openat -F key=libressl_urandom
+-a always,exit -F arch=b64 -F path=/dev/urandom -F perm=r -S open,openat -F key=libressl_urandom
 
--a always,exit -F arch=b32 -S getrandom -F key=ssl
--a always,exit -F arch=b64 -S getrandom -F key=ssl
+-a always,exit -F arch=b32 -S getrandom -F key=libressl_getrandom
+-a always,exit -F arch=b64 -S getrandom -F key=libressl_getrandom
+
+-a always,exit -F arch=b32 -S getentropy -F key=libressl_getentropy
+-a always,exit -F arch=b64 -S getentropy -F key=libressl_getentropy
 
 ## Monitor shared memory operations (for session caching)
--a always,exit -F arch=b32 -S shmget -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmget -F success=1 -F key=ssl
+-a always,exit -F arch=b32 -S shmget -F success=1 -F key=libressl_shmget
+-a always,exit -F arch=b64 -S shmget -F success=1 -F key=libressl_shmget
 
--a always,exit -F arch=b32 -S shmat -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmat -F success=1 -F key=ssl
+-a always,exit -F arch=b32 -S shmat -F success=1 -F key=libressl_shmat
+-a always,exit -F arch=b64 -S shmat -F success=1 -F key=libressl_shmat
 
--a always,exit -F arch=b32 -S shmctl -F key=ssl
--a always,exit -F arch=b64 -S shmctl -F key=ssl
+-a always,exit -F arch=b64 -S shmctl -F key=libressl_shmctl
+
+## Example with exe filter: Monitor shared memory from LibreSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/httpd -S shmget -F success=1 -F key=libressl_httpd_shmget
+-a always,exit -F arch=b64 -F exe=/usr/sbin/httpd -S shmget -F success=1 -F key=libressl_httpd_shmget
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S shmat -F success=1 -F key=libressl_nginx_shmat
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S shmat -F success=1 -F key=libressl_nginx_shmat
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/smtpd -S shmctl -F key=libressl_smtpd_shmctl
 
 ## Monitor semaphore operations (for thread synchronization)
--a always,exit -F arch=b32 -S semget,semop,semctl -F key=ssl
--a always,exit -F arch=b64 -S semget,semop,semctl -F key=ssl
+-a always,exit -F arch=b32 -S semget,semop,semctl -F key=libressl_semaphore
+-a always,exit -F arch=b64 -S semget,semop,semctl -F key=libressl_semaphore
+
+## Example with exe filter: Monitor semaphore operations from LibreSSL servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/httpd -S semget,semop,semctl -F key=libressl_httpd_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/httpd -S semget,semop,semctl -F key=libressl_httpd_semaphore
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/ntpd -S semget,semop,semctl -F key=libressl_ntpd_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/ntpd -S semget,semop,semctl -F key=libressl_ntpd_semaphore
 
 ## Monitor file descriptor operations
 -a always,exit -F arch=b32 -S dup,dup2,dup3 -F success=1 -F key=libressl_fd_dup
 -a always,exit -F arch=b64 -S dup,dup2,dup3 -F success=1 -F key=libressl_fd_dup
 
 -a always,exit -F arch=b64 -S fcntl -F a1=1 -F key=libressl_fcntl_dupfd
+
 -a always,exit -F arch=b64 -S fcntl -F a1=2 -F key=libressl_fcntl_setfd
+
+## Example with exe filter: Monitor FD operations from LibreSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/ftp -S dup,dup2,dup3 -F success=1 -F key=libressl_ftp_fd_dup
+-a always,exit -F arch=b64 -F exe=/usr/bin/ftp -S dup,dup2,dup3 -F success=1 -F key=libressl_ftp_fd_dup
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/sshd -S fcntl -F a1=1 -F key=libressl_sshd_fcntl_dupfd
+-a always,exit -F arch=b64 -F exe=/usr/bin/nc -S fcntl -F a1=2 -F key=libressl_nc_fcntl_setfd
 
 ## Monitor socket options
 -a always,exit -F arch=b32 -S setsockopt -F success=1 -F key=libressl_setsockopt
 -a always,exit -F arch=b64 -S setsockopt -F success=1 -F key=libressl_setsockopt
 
 -a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=libressl_getsockopt
+
+## Example with exe filter: Monitor socket options from LibreSSL clients
+-a always,exit -F arch=b32 -F exe=/usr/bin/ftp -S setsockopt -F success=1 -F key=libressl_ftp_setsockopt
+-a always,exit -F arch=b64 -F exe=/usr/bin/ftp -S setsockopt -F success=1 -F key=libressl_ftp_setsockopt
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/ldapsearch -S getsockopt -F success=1 -F key=libressl_ldap_getsockopt
+-a always,exit -F arch=b64 -F exe=/usr/bin/lynx -S setsockopt -F success=1 -F key=libressl_lynx_setsockopt
 
 ## Monitor I/O operations on sockets
 -a always,exit -F arch=b32 -S sendto,sendmsg -F success=1 -F key=libressl_send
@@ -5042,16 +5063,40 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 
 -a always,exit -F arch=b64 -S read,write -F success=1 -F key=libressl_io
 
+## Example with exe filter: Monitor I/O from LibreSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/smtpd -S sendto,sendmsg -F success=1 -F key=libressl_smtpd_send
+-a always,exit -F arch=b64 -F exe=/usr/sbin/smtpd -S sendto,sendmsg -F success=1 -F key=libressl_smtpd_send
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/httpd -S recvfrom,recvmsg -F success=1 -F key=libressl_httpd_recv
+-a always,exit -F arch=b64 -F exe=/usr/sbin/httpd -S recvfrom,recvmsg -F success=1 -F key=libressl_httpd_recv
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/tmux -S read,write -F success=1 -F key=libressl_tmux_io
+
 ## Monitor poll/select operations (for async I/O)
 -a always,exit -F arch=b32 -S poll,select -F success=1 -F key=libressl_poll
 -a always,exit -F arch=b64 -S poll,ppoll,select,pselect6 -F success=1 -F key=libressl_poll
+
+## Example with exe filter: Monitor async I/O from LibreSSL servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/httpd -S poll,select -F success=1 -F key=libressl_httpd_poll
+-a always,exit -F arch=b64 -F exe=/usr/sbin/httpd -S poll,ppoll,select,pselect6 -F success=1 -F key=libressl_httpd_poll
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/relayd -S poll,select -F success=1 -F key=libressl_relayd_poll
+-a always,exit -F arch=b64 -F exe=/usr/sbin/relayd -S poll,ppoll,select,pselect6 -F success=1 -F key=libressl_relayd_poll
 
 ## Monitor epoll operations (for high-performance servers)
 -a always,exit -F arch=b32 -S epoll_create -F success=1 -F key=libressl_epoll_create
 -a always,exit -F arch=b64 -S epoll_create,epoll_create1 -F success=1 -F key=libressl_epoll_create
 
 -a always,exit -F arch=b64 -S epoll_ctl -F success=1 -F key=libressl_epoll_ctl
+
 -a always,exit -F arch=b64 -S epoll_wait,epoll_pwait -F success=1 -F key=libressl_epoll_wait
+
+## Example with exe filter: Monitor epoll from LibreSSL-enabled servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S epoll_create -F success=1 -F key=libressl_nginx_epoll_create
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S epoll_create,epoll_create1 -F success=1 -F key=libressl_nginx_epoll_create
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/haproxy -S epoll_ctl -F success=1 -F key=libressl_haproxy_epoll_ctl
+-a always,exit -F arch=b64 -F exe=/usr/sbin/varnish -S epoll_wait,epoll_pwait -F success=1 -F key=libressl_varnish_epoll_wait
 
 ## Monitor kqueue operations (BSD compatibility)
 -a always,exit -F arch=b32 -S kqueue -F success=1 -F key=libressl_kqueue
@@ -5067,11 +5112,70 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -S setgid,setregid -F success=1 -F key=libressl_setgid
 -a always,exit -F arch=b64 -S setgid,setregid,setresgid -F success=1 -F key=libressl_setgid
 
+## Example with exe filter: Monitor privilege drops from LibreSSL services
+-a always,exit -F arch=b32 -F exe=/usr/sbin/httpd -S setuid,setreuid -F success=1 -F key=libressl_httpd_setuid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/httpd -S setuid,setreuid,setresuid -F success=1 -F key=libressl_httpd_setuid
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/smtpd -S setgid,setregid -F success=1 -F key=libressl_smtpd_setgid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/smtpd -S setgid,setregid,setresgid -F success=1 -F key=libressl_smtpd_setgid
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/ntpd -S setuid,setreuid,setresuid -F success=1 -F key=libressl_ntpd_setuid
+
+## Monitor capability changes
+-a always,exit -F arch=b32 -S capset -F success=1 -F key=libressl_capabilities
+-a always,exit -F arch=b64 -S capset -F success=1 -F key=libressl_capabilities
+
+## Example with exe filter: Monitor capability changes from LibreSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/httpd -S capset -F success=1 -F key=libressl_httpd_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/sbin/httpd -S capset -F success=1 -F key=libressl_httpd_capabilities
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S capset -F success=1 -F key=libressl_nginx_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S capset -F success=1 -F key=libressl_nginx_capabilities
+
+## Monitor process creation and termination
+-a always,exit -F arch=b32 -S clone,fork,vfork -F success=1 -F key=libressl_process_create
+-a always,exit -F arch=b64 -S clone,fork,vfork -F success=1 -F key=libressl_process_create
+
+-a always,exit -F arch=b64 -S exit,exit_group -F key=libressl_process_exit
+
+## Example with exe filter: Monitor process operations from LibreSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/httpd -S clone,fork,vfork -F success=1 -F key=libressl_httpd_fork
+-a always,exit -F arch=b64 -F exe=/usr/sbin/httpd -S clone,fork,vfork -F success=1 -F key=libressl_httpd_fork
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/smtpd -S clone,fork,vfork -F success=1 -F key=libressl_smtpd_fork
+-a always,exit -F arch=b64 -F exe=/usr/sbin/smtpd -S clone,fork,vfork -F success=1 -F key=libressl_smtpd_fork
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/openssl -S exit,exit_group -F key=libressl_openssl_exit
+
+## Monitor signal handling (for graceful shutdown)
+-a always,exit -F arch=b32 -S kill,tkill,tgkill -F a1=15 -F key=libressl_sigterm
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=15 -F key=libressl_sigterm
+
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=2 -F key=libressl_sigint
+
+## Example with exe filter: Monitor signals to/from LibreSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=libressl_systemctl_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=libressl_systemctl_sigterm
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/rcctl -S kill,tkill,tgkill -F a1=15 -F key=libressl_rcctl_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/sbin/rcctl -S kill,tkill,tgkill -F a1=15 -F key=libressl_rcctl_sigterm
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/pkill -S kill,tkill,tgkill -F a1=2 -F key=libressl_pkill_sigint
+
 ## Monitor time operations (for certificate validity checking)
 -a always,exit -F arch=b32 -S clock_gettime -F a0=0 -F key=libressl_clock_realtime
 -a always,exit -F arch=b64 -S clock_gettime -F a0=0 -F key=libressl_clock_realtime
 
 -a always,exit -F arch=b64 -S gettimeofday -F key=libressl_gettimeofday
+
+## Example with exe filter: Monitor time operations from LibreSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/ntpd -S clock_gettime -F a0=0 -F key=libressl_ntpd_time
+-a always,exit -F arch=b64 -F exe=/usr/sbin/ntpd -S clock_gettime -F a0=0 -F key=libressl_ntpd_time
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/ftp -S clock_gettime -F a0=0 -F key=libressl_ftp_time
+-a always,exit -F arch=b64 -F exe=/usr/bin/ftp -S clock_gettime -F a0=0 -F key=libressl_ftp_time
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/openssl -S gettimeofday -F key=libressl_openssl_time
 
 ## Monitor memory operations
 -a always,exit -F arch=b32 -S mlock,mlockall -F success=1 -F key=libressl_mlock
@@ -5094,30 +5198,418 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -S unveil -F key=libressl_unveil
 -a always,exit -F arch=b64 -S unveil -F key=libressl_unveil
 
-## Monitor certificate operations in common directories
--a always,exit -F arch=b32 -S open,openat,unlink -F dir=/var/lib/libressl/ -F perm=rwa -F key=libressl_var_lib
--a always,exit -F arch=b64 -S open,openat,unlink -F dir=/var/lib/libressl/ -F perm=rwa -F key=libressl_var_lib
+## Monitor library loading
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libssl -S open,openat -F key=libressl_lib_load
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libssl -S open,openat -F key=libressl_lib_load
 
--a always,exit -F arch=b64 -S open,openat,unlink -F dir=/opt/libressl/ -F perm=rwa -F key=libressl_opt
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libssl -S open,openat -F key=libressl_lib_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libssl -S open,openat -F key=libressl_lib_load
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/ -F perm=rwa -F key=libressl_etc_ssl
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/ -F perm=rwa -F key=libressl_etc_ssl
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libcrypto -S open,openat -F key=libressl_crypto_load
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libcrypto -S open,openat -F key=libressl_crypto_load
 
-## T1140_Deobfuscate
-## https://github.com/wolfSSL
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libcrypto -S open,openat -F key=libressl_crypto_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libcrypto -S open,openat -F key=libressl_crypto_load
 
--a always,exit -F arch=b32 -F path=/usr/bin/wolfssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/bin/wolfssl -F perm=x -F key=T1140_Deobfuscate
+## Monitor application-specific paths
+-a always,exit -F arch=b32 -F dir=/var/lib/libressl/ -F perm=rwa -S open,openat -F key=libressl_var_lib
+-a always,exit -F arch=b64 -F dir=/var/lib/libressl/ -F perm=rwa -S open,openat -F key=libressl_var_lib
 
--a always,exit -F arch=b32 -F path=/usr/sbin/wolfssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/sbin/wolfssl -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F dir=/opt/libressl/ -F perm=rwa -S open,openat -F key=libressl_opt
+-a always,exit -F arch=b32 -F dir=/etc/ssl/ -F perm=rwa -S open,openat -F key=libressl_etc_ssl
 
--a always,exit -F arch=b32 -F path=/usr/local/bin/wolfssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/local/bin/wolfssl -F perm=x -F key=T1140_Deobfuscate
+-a always,exit -F arch=b64 -F dir=/etc/ssl/ -F perm=rwa -S open,openat -F key=libressl_etc_ssl
 
--a always,exit -F arch=b32 -F path=/usr/local/sbin/wolfssl -F perm=x -F key=T1140_Deobfuscate
--a always,exit -F arch=b64 -F path=/usr/local/sbin/wolfssl -F perm=x -F key=T1140_Deobfuscate
+## Monitor OpenBSD base system with LibreSSL
+-a always,exit -F arch=b32 -F exe=/usr/sbin/httpd -S open,openat -F path=libssl -F key=libressl_openbsd_httpd
+-a always,exit -F arch=b64 -F exe=/usr/sbin/httpd -S open,openat -F path=libssl -F key=libressl_openbsd_httpd
 
+-a always,exit -F arch=b32 -F exe=/usr/sbin/smtpd -S open,openat -F path=libssl -F key=libressl_opensmtpd
+-a always,exit -F arch=b64 -F exe=/usr/sbin/smtpd -S open,openat -F path=libssl -F key=libressl_opensmtpd
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/ntpd -S open,openat -F path=libssl -F key=libressl_openntpd
+-a always,exit -F arch=b64 -F exe=/usr/sbin/ntpd -S open,openat -F path=libssl -F key=libressl_openntpd
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/relayd -S open,openat -F path=libssl -F key=libressl_relayd
+-a always,exit -F arch=b64 -F exe=/usr/sbin/relayd -S open,openat -F path=libssl -F key=libressl_relayd
+
+## Monitor Portable LibreSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/rpki-client -S open,openat -F path=libssl -F key=libressl_rpki_client
+-a always,exit -F arch=b64 -F exe=/usr/bin/rpki-client -S open,openat -F path=libssl -F key=libressl_rpki_client
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/acme-client -S open,openat -F path=libssl -F key=libressl_acme_client
+-a always,exit -F arch=b64 -F exe=/usr/sbin/acme-client -S open,openat -F path=libssl -F key=libressl_acme_client
+
+## Monitor engine/provider loading (LibreSSL engines)
+-a always,exit -F arch=b32 -F dir=/usr/lib/engines/ -F perm=r -S open,openat -F key=libressl_engines
+-a always,exit -F arch=b64 -F dir=/usr/lib64/engines/ -F perm=r -S open,openat -F key=libressl_engines
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/engines/ -F perm=r -S open,openat -F key=libressl_engines
+-a always,exit -F arch=b64 -F dir=/usr/local/lib64/engines/ -F perm=r -S open,openat -F key=libressl_engines
+
+# WolfSSL (Syscall Rules Only)
+
+## Monitor file operations on WolfSSL libraries
+-a always,exit -F arch=b32 -F path=/usr/lib/libwolfssl.so -F perm=rwxa -S open,openat -F key=wolfssl_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libwolfssl.so -F perm=rwxa -S open,openat -F key=wolfssl_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libwolfssl.so -F perm=rwxa -S open,openat -F key=wolfssl_lib_access
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libwolfssl.so -F perm=rwxa -S open,openat -F key=wolfssl_lib_access
+
+-a always,exit -F arch=b32 -F path=/opt/wolfssl/lib/libwolfssl.so -F perm=rwxa -S open,openat -F key=wolfssl_opt_lib_access
+-a always,exit -F arch=b64 -F path=/opt/wolfssl/lib64/libwolfssl.so -F perm=rwxa -S open,openat -F key=wolfssl_opt_lib_access
+
+## Monitor WolfSSL static libraries (commonly used in embedded)
+-a always,exit -F arch=b32 -F path=/usr/lib/libwolfssl.a -F perm=r -S open,openat -F key=wolfssl_static_lib
+-a always,exit -F arch=b64 -F path=/usr/lib64/libwolfssl.a -F perm=r -S open,openat -F key=wolfssl_static_lib
+
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libwolfssl.a -F perm=r -S open,openat -F key=wolfssl_static_lib
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libwolfssl.a -F perm=r -S open,openat -F key=wolfssl_static_lib
+
+## Monitor WolfSSL header files
+-a always,exit -F arch=b32 -F dir=/usr/include/wolfssl/ -F perm=r -S open,openat -F key=wolfssl_headers
+-a always,exit -F arch=b64 -F dir=/usr/include/wolfssl/ -F perm=r -S open,openat -F key=wolfssl_headers
+
+-a always,exit -F arch=b32 -F dir=/usr/local/include/wolfssl/ -F perm=r -S open,openat -F key=wolfssl_headers
+-a always,exit -F arch=b64 -F dir=/usr/local/include/wolfssl/ -F perm=r -S open,openat -F key=wolfssl_headers
+
+-a always,exit -F arch=b32 -F dir=/usr/include/cyassl/ -F perm=r -S open,openat -F key=wolfssl_cyassl_compat
+-a always,exit -F arch=b64 -F dir=/usr/include/cyassl/ -F perm=r -S open,openat -F key=wolfssl_cyassl_compat
+
+## Monitor execve calls for WolfSSL binaries
+-a always,exit -F arch=b32 -F path=/usr/bin/wolfssl-client -S execve -F key=wolfssl_client_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/wolfssl-client -S execve -F key=wolfssl_client_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/wolfssl-server -S execve -F key=wolfssl_server_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/wolfssl-server -S execve -F key=wolfssl_server_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/wolfssl-client -S execve -F key=wolfssl_client_exec
+-a always,exit -F arch=b64 -F path=/usr/local/bin/wolfssl-client -S execve -F key=wolfssl_client_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/wolfssl-server -S execve -F key=wolfssl_server_exec
+-a always,exit -F arch=b64 -F path=/usr/local/bin/wolfssl-server -S execve -F key=wolfssl_server_exec
+
+## Monitor socket creation for SSL/TLS
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=1 -F success=1 -F key=wolfssl_tcp_socket
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=1 -F success=1 -F key=wolfssl_tcp_socket
+
+-a always,exit -F arch=b32 -S socket -F a0=10 -F a1=1 -F success=1 -F key=wolfssl_tcp6_socket
+-a always,exit -F arch=b64 -S socket -F a0=10 -F a1=1 -F success=1 -F key=wolfssl_tcp6_socket
+
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=2 -F success=1 -F key=wolfssl_udp_socket
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=2 -F success=1 -F key=wolfssl_udp_socket
+
+## Monitor bind calls on SSL/TLS and DTLS ports
+-a always,exit -F arch=b32 -S bind -F exit=0 -F key=wolfssl_bind_success
+-a always,exit -F arch=b64 -S bind -F exit=0 -F key=wolfssl_bind_success
+
+## Monitor listen calls (for server applications)
+-a always,exit -F arch=b32 -S listen -F success=1 -F key=wolfssl_listen
+-a always,exit -F arch=b64 -S listen -F success=1 -F key=wolfssl_listen
+
+## Monitor accept/accept4 calls (incoming connections)
+-a always,exit -F arch=b32 -S accept,accept4 -F success=1 -F key=wolfssl_accept
+-a always,exit -F arch=b64 -S accept,accept4 -F success=1 -F key=wolfssl_accept
+
+## Monitor connect calls (outgoing connections)
+-a always,exit -F arch=b32 -S connect -F success=1 -F key=wolfssl_connect_success
+-a always,exit -F arch=b64 -S connect -F success=1 -F key=wolfssl_connect_success
+
+-a always,exit -F arch=b32 -S connect -F exit=-ECONNREFUSED -F key=wolfssl_connect_refused
+-a always,exit -F arch=b64 -S connect -F exit=-ECONNREFUSED -F key=wolfssl_connect_refused
+
+-a always,exit -F arch=b64 -S connect -F exit=-ETIMEDOUT -F key=wolfssl_connect_timeout
+
+## Monitor certificate and key file operations
+-a always,exit -F arch=b32 -F dir=/etc/wolfssl/ -F perm=r -S open,openat -F key=wolfssl_config_read
+-a always,exit -F arch=b64 -F dir=/etc/wolfssl/ -F perm=r -S open,openat -F key=wolfssl_config_read
+
+-a always,exit -F arch=b32 -F dir=/usr/local/etc/wolfssl/ -F perm=r -S open,openat -F key=wolfssl_config_read
+-a always,exit -F arch=b64 -F dir=/usr/local/etc/wolfssl/ -F perm=r -S open,openat -F key=wolfssl_config_read
+
+-a always,exit -F arch=b32 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=wolfssl_cert_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=wolfssl_cert_read
+
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=wolfssl_key_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=wolfssl_key_read
+
+-a always,exit -F arch=b32 -F dir=/etc/pki/wolfssl/ -F perm=r -S open,openat -F key=wolfssl_pki_access
+-a always,exit -F arch=b64 -F dir=/etc/pki/wolfssl/ -F perm=r -S open,openat -F key=wolfssl_pki_access
+
+## Monitor failed access to sensitive directories
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EACCES -F key=wolfssl_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EACCES -F key=wolfssl_key_denied
+
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EPERM -F key=wolfssl_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EPERM -F key=wolfssl_key_denied
+
+## Monitor memory mapping of crypto libraries
+-a always,exit -F arch=b32 -F path=/usr/lib/libwolfssl.so -S mmap,mprotect -F key=wolfssl_lib_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libwolfssl.so -S mmap,mprotect -F key=wolfssl_lib_mmap
+
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libwolfssl.so -S mmap,mprotect -F key=wolfssl_lib_mmap
+
+## Monitor random number generation access
+-a always,exit -F arch=b32 -F path=/dev/random -F perm=r -S open,openat -F key=wolfssl_random
+-a always,exit -F arch=b64 -F path=/dev/random -F perm=r -S open,openat -F key=wolfssl_random
+
+-a always,exit -F arch=b32 -F path=/dev/urandom -F perm=r -S open,openat -F key=wolfssl_urandom
+-a always,exit -F arch=b64 -F path=/dev/urandom -F perm=r -S open,openat -F key=wolfssl_urandom
+
+-a always,exit -F arch=b32 -S getrandom -F key=wolfssl_getrandom
+-a always,exit -F arch=b64 -S getrandom -F key=wolfssl_getrandom
+
+## Monitor hardware RNG/crypto access (for embedded)
+-a always,exit -F arch=b32 -F path=/dev/hwrng -F perm=r -S open,openat -F key=wolfssl_hwrng
+-a always,exit -F arch=b64 -F path=/dev/hwrng -F perm=r -S open,openat -F key=wolfssl_hwrng
+
+-a always,exit -F arch=b32 -F path=/dev/crypto -F perm=rw -S open,openat -F key=wolfssl_devcrypto
+-a always,exit -F arch=b64 -F path=/dev/crypto -F perm=rw -S open,openat -F key=wolfssl_devcrypto
+
+## Monitor shared memory operations (for session caching)
+-a always,exit -F arch=b32 -S shmget -F success=1 -F key=wolfssl_shmget
+-a always,exit -F arch=b64 -S shmget -F success=1 -F key=wolfssl_shmget
+
+-a always,exit -F arch=b32 -S shmat -F success=1 -F key=wolfssl_shmat
+-a always,exit -F arch=b64 -S shmat -F success=1 -F key=wolfssl_shmat
+
+-a always,exit -F arch=b64 -S shmctl -F key=wolfssl_shmctl
+
+## Example with exe filter: Monitor shared memory from WolfSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/lighttpd -S shmget -F success=1 -F key=wolfssl_lighttpd_shmget
+-a always,exit -F arch=b64 -F exe=/usr/sbin/lighttpd -S shmget -F success=1 -F key=wolfssl_lighttpd_shmget
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S shmat -F success=1 -F key=wolfssl_nginx_shmat
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S shmat -F success=1 -F key=wolfssl_nginx_shmat
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/mariadb -S shmctl -F key=wolfssl_mariadb_shmctl
+
+## Monitor semaphore operations (for thread synchronization)
+-a always,exit -F arch=b32 -S semget,semop,semctl -F key=wolfssl_semaphore
+-a always,exit -F arch=b64 -S semget,semop,semctl -F key=wolfssl_semaphore
+
+## Example with exe filter: Monitor semaphore operations from WolfSSL servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/lighttpd -S semget,semop,semctl -F key=wolfssl_lighttpd_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/lighttpd -S semget,semop,semctl -F key=wolfssl_lighttpd_semaphore
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/haproxy -S semget,semop,semctl -F key=wolfssl_haproxy_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/haproxy -S semget,semop,semctl -F key=wolfssl_haproxy_semaphore
+
+## Monitor file descriptor operations
+-a always,exit -F arch=b32 -S dup,dup2,dup3 -F success=1 -F key=wolfssl_fd_dup
+-a always,exit -F arch=b64 -S dup,dup2,dup3 -F success=1 -F key=wolfssl_fd_dup
+
+-a always,exit -F arch=b64 -S fcntl -F a1=1 -F key=wolfssl_fcntl_dupfd
+
+-a always,exit -F arch=b64 -S fcntl -F a1=2 -F key=wolfssl_fcntl_setfd
+
+## Example with exe filter: Monitor FD operations from WolfSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/curl -S dup,dup2,dup3 -F success=1 -F key=wolfssl_curl_fd_dup
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S dup,dup2,dup3 -F success=1 -F key=wolfssl_curl_fd_dup
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/strongswan -S fcntl -F a1=1 -F key=wolfssl_strongswan_fcntl_dupfd
+-a always,exit -F arch=b64 -F exe=/usr/bin/wget -S fcntl -F a1=2 -F key=wolfssl_wget_fcntl_setfd
+
+## Monitor socket options
+-a always,exit -F arch=b32 -S setsockopt -F success=1 -F key=wolfssl_setsockopt
+-a always,exit -F arch=b64 -S setsockopt -F success=1 -F key=wolfssl_setsockopt
+
+-a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=wolfssl_getsockopt
+
+## Example with exe filter: Monitor socket options from WolfSSL clients
+-a always,exit -F arch=b32 -F exe=/usr/bin/curl -S setsockopt -F success=1 -F key=wolfssl_curl_setsockopt
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S setsockopt -F success=1 -F key=wolfssl_curl_setsockopt
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S getsockopt -F success=1 -F key=wolfssl_nginx_getsockopt
+-a always,exit -F arch=b64 -F exe=/usr/bin/ffmpeg -S setsockopt -F success=1 -F key=wolfssl_ffmpeg_setsockopt
+
+## Monitor I/O operations on sockets
+-a always,exit -F arch=b32 -S sendto,sendmsg -F success=1 -F key=wolfssl_send
+-a always,exit -F arch=b64 -S sendto,sendmsg -F success=1 -F key=wolfssl_send
+
+-a always,exit -F arch=b32 -S recvfrom,recvmsg -F success=1 -F key=wolfssl_recv
+-a always,exit -F arch=b64 -S recvfrom,recvmsg -F success=1 -F key=wolfssl_recv
+
+-a always,exit -F arch=b64 -S read,write -F success=1 -F key=wolfssl_io
+
+## Example with exe filter: Monitor I/O from WolfSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/lighttpd -S sendto,sendmsg -F success=1 -F key=wolfssl_lighttpd_send
+-a always,exit -F arch=b64 -F exe=/usr/sbin/lighttpd -S sendto,sendmsg -F success=1 -F key=wolfssl_lighttpd_send
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/mariadb -S recvfrom,recvmsg -F success=1 -F key=wolfssl_mariadb_recv
+-a always,exit -F arch=b64 -F exe=/usr/bin/mariadb -S recvfrom,recvmsg -F success=1 -F key=wolfssl_mariadb_recv
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/qt5-app -S read,write -F success=1 -F key=wolfssl_qt5_io
+
+## Monitor poll/select operations (for async I/O)
+-a always,exit -F arch=b32 -S poll,select -F success=1 -F key=wolfssl_poll
+-a always,exit -F arch=b64 -S poll,ppoll,select,pselect6 -F success=1 -F key=wolfssl_poll
+
+## Example with exe filter: Monitor async I/O from WolfSSL servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/lighttpd -S poll,select -F success=1 -F key=wolfssl_lighttpd_poll
+-a always,exit -F arch=b64 -F exe=/usr/sbin/lighttpd -S poll,ppoll,select,pselect6 -F success=1 -F key=wolfssl_lighttpd_poll
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/haproxy -S poll,select -F success=1 -F key=wolfssl_haproxy_poll
+-a always,exit -F arch=b64 -F exe=/usr/sbin/haproxy -S poll,ppoll,select,pselect6 -F success=1 -F key=wolfssl_haproxy_poll
+
+## Monitor epoll operations (for high-performance servers)
+-a always,exit -F arch=b32 -S epoll_create -F success=1 -F key=wolfssl_epoll_create
+-a always,exit -F arch=b64 -S epoll_create,epoll_create1 -F success=1 -F key=wolfssl_epoll_create
+
+-a always,exit -F arch=b64 -S epoll_ctl -F success=1 -F key=wolfssl_epoll_ctl
+
+-a always,exit -F arch=b64 -S epoll_wait,epoll_pwait -F success=1 -F key=wolfssl_epoll_wait
+
+## Example with exe filter: Monitor epoll from WolfSSL-enabled servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S epoll_create -F success=1 -F key=wolfssl_nginx_epoll_create
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S epoll_create,epoll_create1 -F success=1 -F key=wolfssl_nginx_epoll_create
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/haproxy -S epoll_ctl -F success=1 -F key=wolfssl_haproxy_epoll_ctl
+-a always,exit -F arch=b64 -F exe=/usr/bin/asio-app -S epoll_wait,epoll_pwait -F success=1 -F key=wolfssl_asio_epoll_wait
+
+## Monitor privilege changes
+-a always,exit -F arch=b32 -S setuid,setreuid -F success=1 -F key=wolfssl_setuid
+-a always,exit -F arch=b64 -S setuid,setreuid,setresuid -F success=1 -F key=wolfssl_setuid
+
+-a always,exit -F arch=b32 -S setgid,setregid -F success=1 -F key=wolfssl_setgid
+-a always,exit -F arch=b64 -S setgid,setregid,setresgid -F success=1 -F key=wolfssl_setgid
+
+## Example with exe filter: Monitor privilege drops from WolfSSL services
+-a always,exit -F arch=b32 -F exe=/usr/sbin/lighttpd -S setuid,setreuid -F success=1 -F key=wolfssl_lighttpd_setuid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/lighttpd -S setuid,setreuid,setresuid -F success=1 -F key=wolfssl_lighttpd_setuid
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S setgid,setregid -F success=1 -F key=wolfssl_nginx_setgid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S setgid,setregid,setresgid -F success=1 -F key=wolfssl_nginx_setgid
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/strongswan -S setuid,setreuid,setresuid -F success=1 -F key=wolfssl_strongswan_setuid
+
+## Monitor capability changes
+-a always,exit -F arch=b32 -S capset -F success=1 -F key=wolfssl_capabilities
+-a always,exit -F arch=b64 -S capset -F success=1 -F key=wolfssl_capabilities
+
+## Example with exe filter: Monitor capability changes from WolfSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/lighttpd -S capset -F success=1 -F key=wolfssl_lighttpd_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/sbin/lighttpd -S capset -F success=1 -F key=wolfssl_lighttpd_capabilities
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S capset -F success=1 -F key=wolfssl_nginx_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S capset -F success=1 -F key=wolfssl_nginx_capabilities
+
+## Monitor process creation and termination
+-a always,exit -F arch=b32 -S clone,fork,vfork -F success=1 -F key=wolfssl_process_create
+-a always,exit -F arch=b64 -S clone,fork,vfork -F success=1 -F key=wolfssl_process_create
+
+-a always,exit -F arch=b64 -S exit,exit_group -F key=wolfssl_process_exit
+
+## Example with exe filter: Monitor process operations from WolfSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/lighttpd -S clone,fork,vfork -F success=1 -F key=wolfssl_lighttpd_fork
+-a always,exit -F arch=b64 -F exe=/usr/sbin/lighttpd -S clone,fork,vfork -F success=1 -F key=wolfssl_lighttpd_fork
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/mariadb -S clone,fork,vfork -F success=1 -F key=wolfssl_mariadb_fork
+-a always,exit -F arch=b64 -F exe=/usr/bin/mariadb -S clone,fork,vfork -F success=1 -F key=wolfssl_mariadb_fork
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/wolfssl-server -S exit,exit_group -F key=wolfssl_server_exit
+
+## Monitor signal handling (for graceful shutdown)
+-a always,exit -F arch=b32 -S kill,tkill,tgkill -F a1=15 -F key=wolfssl_sigterm
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=15 -F key=wolfssl_sigterm
+
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=2 -F key=wolfssl_sigint
+
+## Example with exe filter: Monitor signals to/from WolfSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=wolfssl_systemctl_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=wolfssl_systemctl_sigterm
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/service -S kill,tkill,tgkill -F a1=15 -F key=wolfssl_service_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/sbin/service -S kill,tkill,tgkill -F a1=15 -F key=wolfssl_service_sigterm
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/killall -S kill,tkill,tgkill -F a1=2 -F key=wolfssl_killall_sigint
+
+## Monitor time operations (for certificate validity checking)
+-a always,exit -F arch=b32 -S clock_gettime -F a0=0 -F key=wolfssl_clock_realtime
+-a always,exit -F arch=b64 -S clock_gettime -F a0=0 -F key=wolfssl_clock_realtime
+
+-a always,exit -F arch=b64 -S gettimeofday -F key=wolfssl_gettimeofday
+
+## Example with exe filter: Monitor time operations from WolfSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/curl -S clock_gettime -F a0=0 -F key=wolfssl_curl_time
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S clock_gettime -F a0=0 -F key=wolfssl_curl_time
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S clock_gettime -F a0=0 -F key=wolfssl_nginx_time
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S clock_gettime -F a0=0 -F key=wolfssl_nginx_time
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/wolfssl-client -S gettimeofday -F key=wolfssl_client_time
+
+## Monitor memory operations
+-a always,exit -F arch=b32 -S mlock,mlockall -F success=1 -F key=wolfssl_mlock
+-a always,exit -F arch=b64 -S mlock,mlock2,mlockall -F success=1 -F key=wolfssl_mlock
+
+-a always,exit -F arch=b64 -S munlock,munlockall -F success=1 -F key=wolfssl_munlock
+
+## Monitor namespace operations (for containerized deployments)
+-a always,exit -F arch=b32 -S setns,unshare -F success=1 -F key=wolfssl_namespace
+-a always,exit -F arch=b64 -S setns,unshare -F success=1 -F key=wolfssl_namespace
+
+## Monitor chroot operations (for jailed environments)
+-a always,exit -F arch=b32 -S chroot -F key=wolfssl_chroot
+-a always,exit -F arch=b64 -S chroot -F key=wolfssl_chroot
+
+## Monitor library loading
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libwolfssl -S open,openat -F key=wolfssl_lib_load
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libwolfssl -S open,openat -F key=wolfssl_lib_load
+
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libwolfssl -S open,openat -F key=wolfssl_lib_load
+
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libwolfssl -S open,openat -F key=wolfssl_lib_load
+
+## Monitor embedded/IoT specific paths
+-a always,exit -F arch=b32 -F dir=/opt/wolfssl/ -F perm=rwa -S open,openat -F key=wolfssl_opt
+-a always,exit -F arch=b64 -F dir=/opt/wolfssl/ -F perm=rwa -S open,openat -F key=wolfssl_opt
+
+-a always,exit -F arch=b32 -F dir=/var/lib/wolfssl/ -F perm=rwa -S open,openat -F key=wolfssl_var_lib
+-a always,exit -F arch=b64 -F dir=/var/lib/wolfssl/ -F perm=rwa -S open,openat -F key=wolfssl_var_lib
+
+## Monitor automotive/embedded paths
+-a always,exit -F arch=b32 -F dir=/usr/share/autosar/ -F perm=r -S open,openat -F key=wolfssl_autosar
+-a always,exit -F arch=b64 -F dir=/usr/share/autosar/ -F perm=r -S open,openat -F key=wolfssl_autosar
+
+-a always,exit -F arch=b32 -F dir=/opt/qnx/ -F path=wolfssl -S open,openat -F key=wolfssl_qnx
+-a always,exit -F arch=b64 -F dir=/opt/qnx/ -F path=wolfssl -S open,openat -F key=wolfssl_qnx
+
+## Monitor RTOS paths (FreeRTOS, VxWorks)
+-a always,exit -F arch=b32 -F dir=/opt/freertos/ -F path=wolfssl -S open,openat -F key=wolfssl_freertos
+-a always,exit -F arch=b64 -F dir=/opt/freertos/ -F path=wolfssl -S open,openat -F key=wolfssl_freertos
+
+-a always,exit -F arch=b32 -F dir=/opt/vxworks/ -F path=wolfssl -S open,openat -F key=wolfssl_vxworks
+-a always,exit -F arch=b64 -F dir=/opt/vxworks/ -F path=wolfssl -S open,openat -F key=wolfssl_vxworks
+
+## Monitor MySQL/MariaDB with WolfSSL
+-a always,exit -F arch=b32 -F exe=/usr/sbin/mysqld -S open,openat -F path=wolfssl -F key=wolfssl_mysql_load
+-a always,exit -F arch=b64 -F exe=/usr/sbin/mysqld -S open,openat -F path=wolfssl -F key=wolfssl_mysql_load
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/mariadbd -S open,openat -F path=wolfssl -F key=wolfssl_mariadb_load
+-a always,exit -F arch=b64 -F exe=/usr/sbin/mariadbd -S open,openat -F path=wolfssl -F key=wolfssl_mariadb_load
+
+## Monitor Qt applications with WolfSSL
+-a always,exit -F arch=b32 -F dir=/usr/lib/qt5/ -F path=wolfssl -S open,openat -F key=wolfssl_qt5_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/qt5/ -F path=wolfssl -S open,openat -F key=wolfssl_qt5_load
+
+## Monitor strongSwan with WolfSSL
+-a always,exit -F arch=b32 -F exe=/usr/sbin/strongswan -S open,openat -F path=wolfssl -F key=wolfssl_strongswan_load
+-a always,exit -F arch=b64 -F exe=/usr/sbin/strongswan -S open,openat -F path=wolfssl -F key=wolfssl_strongswan_load
+
+-a always,exit -F arch=b32 -F dir=/etc/strongswan/ -F perm=r -S open,openat -F key=wolfssl_strongswan_config
+-a always,exit -F arch=b64 -F dir=/etc/strongswan/ -F perm=r -S open,openat -F key=wolfssl_strongswan_config
+
+## Monitor cURL with WolfSSL
+-a always,exit -F arch=b32 -F exe=/usr/bin/curl -S open,openat -F path=wolfssl -F key=wolfssl_curl_load
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S open,openat -F path=wolfssl -F key=wolfssl_curl_load
+
+## Monitor FIPS 140-2/3 module operations
+-a always,exit -F arch=b32 -F path=/usr/lib/wolfssl/.fipsverified -F perm=r -S open,openat -F key=wolfssl_fips_verify
+-a always,exit -F arch=b64 -F path=/usr/lib64/wolfssl/.fipsverified -F perm=r -S open,openat -F key=wolfssl_fips_verify
+
+-a always,exit -F arch=b32 -F path=/proc/sys/crypto/fips_enabled -F perm=r -S open,openat -F key=wolfssl_fips_enabled
+-a always,exit -F arch=b64 -F path=/proc/sys/crypto/fips_enabled -F perm=r -S open,openat -F key=wolfssl_fips_enabled
 
 ## GnuTLS (Syscall Rules Only)
 
