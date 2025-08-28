@@ -10490,6 +10490,7 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
 
+
 ## tac
 -a always,exit -F arch=b32 -F path=/bin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/bin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
