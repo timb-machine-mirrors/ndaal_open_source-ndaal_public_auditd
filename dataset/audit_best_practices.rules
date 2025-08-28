@@ -1471,6 +1471,24 @@
 -a always,exit -F arch=b32 -F dir=/lib/sysctl.d/ -F perm=wa -F key=sysctl
 -a always,exit -F arch=b64 -F dir=/lib/sysctl.d/ -F perm=wa -F key=sysctl
 
+-a always,exit -F arch=b32 -F path=/bin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/sysctl -F perm=x -F key=T1083_File_and_Directory_Discovery
+
 ## Ensure auditd Collects Information on Kernel Module Loading and Unloading
 
 -a always,exit -F arch=b32 -F path=/bin/insmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
@@ -3164,9 +3182,15 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
 
+-a always,exit -F arch=b32 -F path=/usr/sbin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+
 #### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ss -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ss -F perm=x -F key=T1219_Remote_Access_Tools
 
 # Double placeholder
 # -w /usr/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
@@ -10447,6 +10471,44 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/split -F perm=x -F key=T1083_File_and_Directory_Discovery
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/split -F perm=x -F key=T1083_File_and_Directory_Discovery
 
+## strings
+-a always,exit -F arch=b32 -F path=/bin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/strings -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+## tac
+-a always,exit -F arch=b32 -F path=/bin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/bin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/tac -F perm=x -F key=T1083_File_and_Directory_Discovery
+
 ## T1135 Network Share Discovery
 
 ### showmount
@@ -11140,6 +11202,12 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 #-a always,exit -F arch=b64 -F path=/sbin/nc -F perm=x -F key=T1219_Remote_Access_Tools
 
 ## ssh
+-a always,exit -F arch=b32 -F path=/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+
 -a always,exit -F arch=b32 -F path=/usr/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/bin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
 
@@ -11151,6 +11219,25 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/ssh -F perm=x -F key=T1219_Remote_Access_Tools
+
+## ssh-keyscan
+-a always,exit -F arch=b32 -F path=/bin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/bin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/sbin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/sbin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/bin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ssh-keyscan -F perm=x -F key=T1219_Remote_Access_Tools
 
 ### socat
 -a always,exit -F arch=b32 -F path=/usr/bin/socat -F perm=x -F key=T1219_Remote_Access_Tools
