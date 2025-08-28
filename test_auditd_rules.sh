@@ -46,7 +46,7 @@ readonly SCRIPT_PATH_WITH_NAME
 printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 declare -g VERSION
-VERSION="0.5.123"
+VERSION="0.5.128"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -2859,17 +2859,20 @@ configure_linux_auditd() {
     local attempt
     local max_attempts
     local error_count
+
     local error_threshold
     error_threshold=4500 # Maximum acceptable errors
 
     local non_comment_lines
+
     local current_rules_file
+    current_rules_file="$(create_temp_file "current_loaded")"
+
     local diff_output_file
     diff_output_file="$(create_temp_file "rules_diff")"
 
     original_rules_file="$(create_temp_file "original_rules")" # Keep original copy
     cleaned_rules_file="$(create_temp_file "cleaned_rules")"
-    current_rules_file="$(create_temp_file "current_loaded")"
 
     log_message "Info:  ✅ === Configuring Linux auditd ==="
 
@@ -5404,9 +5407,21 @@ perform_load_test_in_script_path() {
 
     log_message "Info:  ✅ Starting LOAD TEST in ${SCRIPT_PATH} (${LOAD_TEST_ITERS} iterations)"
     start_ts="$(date +%s)"
+
     local i
     # Batch counters locally for performance; update REPORT after loop
-    local copies=0 moves=0 deletes=0 iters=0
+    local copies
+    copies=0
+
+    local moves
+    moves=0
+
+    local deletes
+    deletes=0
+
+    local iters
+    iters=0
+
     # Detect if Bash builtin time formatting is supported; fallback to external date if not
     local use_builtin_ts=0 _ts
     if printf -v _ts '%(%T)T' -1 2> /dev/null; then
@@ -5429,6 +5444,9 @@ perform_load_test_in_script_path() {
         deletes=$((deletes + 1))
 
         iters=$((iters + 1))
+
+        log_message "Info:  ✅ Iteration ${iters} in ${SCRIPT_PATH}"
+
     done
     # Update REPORT counters once
     REPORT[load_test_copies]=$(( ${REPORT[load_test_copies]:-0} + copies ))
@@ -5452,6 +5470,7 @@ perform_load_test_in_script_path() {
 test_file_read() {
     local binary
     binary="${1}"
+
     local cmd
     cmd="${2}"
     
@@ -7035,10 +7054,11 @@ test_shell_installation() {
     local timestamp
     local shell
     local shell_package
-    local install_count
-    local skip_count
 
+    local install_count
     install_count=0
+
+    local skip_count
     skip_count=0
 
     log_message "Info:  ✅ === Testing Shell Installation ==="
@@ -7168,24 +7188,32 @@ test_shell_installation() {
 test_service_restart_operations() {
     local service
     local timestamp
+
     local stop_count
+    stop_count=0
+
     local start_count
+    start_count=0
+
     local restart_count
+    restart_count=0
+
     local skip_count
+    skip_count=0
+
     local -a services_to_test
     local -a excluded_services
+
     local tested_services
+    tested_services=0
+
     local max_services
+    max_services=20
+
     local skip
     local excluded
     local service_status
 
-    stop_count=0
-    start_count=0
-    restart_count=0
-    skip_count=0
-    tested_services=0
-    max_services=20
 
     log_message "Info:  ✅ === Testing Service Restart Operations ==="
 
@@ -7337,16 +7365,19 @@ test_service_restart_operations() {
 # Function to reload and re-test audit rules after package installation
 reload_and_retest_audit_rules() {
     local original_rules_file
-    local temp_rules_file
-    local rules_file_dest
-    local audit_rules_dir
-    local cleaned_rules_file
-    local successful_rules_file
 
+    local temp_rules_file
     temp_rules_file="$(create_temp_file "best_practices_retest")"
+
+    local rules_file_dest
     rules_file_dest="/etc/audit/audit.rules"
+    local audit_rules_dir
     audit_rules_dir="/etc/audit/rules.d"
+
+    local cleaned_rules_file
     cleaned_rules_file="$(create_temp_file "cleaned_rules_retest")"
+
+    local successful_rules_file
     successful_rules_file="$(create_temp_file "successful_rules_retest")"
 
     log_message "Info:  ✅ ==============================================================================="
@@ -7380,6 +7411,7 @@ reload_and_retest_audit_rules() {
 
     local cleaned_rules_file
     cleaned_rules_file="$(create_temp_file "cleaned_second_pass")"
+
     log_message "Info:  ✅ Re-cleaning audit rules with updated system paths..."
 
     if clean_audit_rules "${temp_rules_file}" "${cleaned_rules_file}"; then
@@ -7698,19 +7730,29 @@ test_binary_help_version_with_analysis() {
     local -a binaries_to_test
     local binary
     local timestamp
+
     local tested_count
+    tested_count=0
+
     local max_binaries
+    max_binaries=200 # Limit for detailed analysis
+
     local help_supported
+    help_supported=""
+
     local version_supported
+    version_supported=""
+
     local output_file
+    output_file="$(create_temp_file "binary_output")"
+
     local binary_name
+
     local results_file
+    results_file="$(create_temp_file "binary_test_results")"
 
     log_message "Info:  ✅ === Testing Binary Help/Version Flags with Output Analysis ==="
 
-    tested_count=0
-    max_binaries=200 # Limit for detailed analysis
-    results_file="$(create_temp_file "binary_test_results")"
 
     if [[ "${DRY_RUN}" == "true" ]]; then
         log_message "Info:  ✅ DRY RUN: Would test binary help/version flags with analysis"
@@ -7761,10 +7803,6 @@ test_binary_help_version_with_analysis() {
         fi
 
         log_message "Info: Testing binary: ${binary_name} (${binary})"
-
-        help_supported=""
-        version_supported=""
-        output_file="$(create_temp_file "binary_output")"
 
         # Test -h flag
         timestamp="$(date +%T)"
@@ -8210,8 +8248,12 @@ test_all_binaries_including_rust() {
 
 # Function to specifically test Rust ecosystem tools
 test_rust_ecosystem() {
-    local tested_count=0
-    local found_count=0
+    local tested_count
+    tested_count=0
+
+    local found_count
+    found_count=0
+
     local timestamp
 
     log_message "Info:  ✅ === Testing Rust Ecosystem Tools ==="
@@ -8274,7 +8316,9 @@ test_rust_ecosystem() {
 
 # Focused test for specific binary categories
 test_binary_categories() {
-    local tested_count=0
+    local tested_count
+    tested_count=0
+
     local timestamp
     local binary
 
@@ -8315,6 +8359,7 @@ test_binary_categories() {
 
     # Test system info tools
     log_message "Info:  ✅ --- Testing System Information Tools ---"
+
     local -a sysinfo_tools=(
         "uname"
         "hostname"
@@ -8403,6 +8448,10 @@ test_package_manager_workflows() {
         "clush"
         "rbash"
         "tmux"
+        "openjdk-11-jdk"
+        "openjdk-17-jdk"
+        "openjdk-21-jdk"
+        "openjdk-24-jdk"
         )
 
     log_message "Info:  ✅ === Testing Package Manager Workflows (list/update/clean/install) ==="
@@ -8895,7 +8944,7 @@ check_process_test_prereqs() {
 test_process_injection() {
     local timestamp
     local target_pid
-    local 
+    local test_count 
     test_count=0
 
     log_message "Info:  ✅ === Testing Process Injection Attempts (ptrace) ==="
@@ -8937,7 +8986,9 @@ test_memory_dump_attempts() {
     local timestamp
     local target_pid
     local core_out
-    local test_count=0
+
+    local test_count
+    test_count=0
 
     log_message "Info:  ✅ === Testing Memory Dump Attempts ==="
 
@@ -9027,7 +9078,9 @@ test_process_signals() {
 test_process_priority_manipulation() {
     local timestamp
     local target_pid
-    local test_count=0
+
+    local test_count
+    test_count=0
 
     log_message "Info:  ✅ === Testing Process Priority Manipulation (nice/renice/ionice) ==="
 
@@ -9082,10 +9135,14 @@ test_process_priority_manipulation() {
 
 # File System Tests
 test_hard_link_creation_deletion() {
-    log_message "Info:  ✅ [FS] Hard link creation/deletion test starting"
-    local test_count=0
+    local test_count
+    test_count=0
+
     local src dst
     src="$(create_temp_file fs_src)" || return 0
+
+    log_message "Info:  ✅ [FS] Hard link creation/deletion test starting"
+
     printf "%s\n" "sample" > "${src}" || true
     dst="${src}.hard"
     if command -v "ln" > /dev/null 2>&1; then
@@ -9103,10 +9160,14 @@ test_hard_link_creation_deletion() {
 }
 
 test_symlink_manipulation() {
-    log_message "Info:  ✅ [FS] Symlink manipulation test starting"
-    local test_count=0
+    local test_count
+    test_count=0
+
     local src lnk
     src="$(create_temp_file fs_symlink_src)" || return 0
+
+    log_message "Info:  ✅ [FS] Symlink manipulation test starting"
+
     printf "%s\n" "data" > "${src}" || true
     lnk="${src}.lnk"
     if command -v "ln" > /dev/null 2>&1; then
@@ -9130,10 +9191,14 @@ test_symlink_manipulation() {
 }
 
 test_file_permission_changes() {
-    log_message "Info:  ✅ [FS] File permission/ownership change test starting"
-    local test_count=0
+    local test_count
+    test_count=0
+
     local f
     f="$(create_temp_file fs_perm)" || return 0
+
+    log_message "Info:  ✅ [FS] File permission/ownership change test starting"
+
     if command -v "chmod" > /dev/null 2>&1; then
         chmod 600 "${f}" 2> /dev/null && {
             log_message "Info:  ✅ chmod 600 applied"
@@ -9160,10 +9225,14 @@ test_file_permission_changes() {
 }
 
 test_extended_attributes_modification() {
-    log_message "Info:  ✅ [FS] Extended attributes (xattr) modification test starting"
-    local test_count=0
+    local test_count
+    test_count=0
+
     local f
     f="$(create_temp_file fs_xattr)" || return 0
+
+    log_message "Info:  ✅ [FS] Extended attributes (xattr) modification test starting"
+
     if command -v "setfattr" > /dev/null 2>&1; then
         setfattr -n user.test -v "abc" "${f}" 2> /dev/null && {
             log_message "Info:  ✅ setfattr user.test=abc"
@@ -9187,10 +9256,14 @@ test_extended_attributes_modification() {
 }
 
 test_file_truncation() {
-    log_message "Info:  ✅ [FS] File truncation test starting"
-    local test_count=0
+    local test_count
+    test_count=0
+
     local f
     f="$(create_temp_file fs_trunc)" || return 0
+
+    log_message "Info:  ✅ [FS] File truncation test starting"
+
     dd if=/dev/urandom of="${f}" bs=1k count=10 2> /dev/null || printf "%s\n" "data" > "${f}"
     : > "${f}" 2> /dev/null && {
         log_message "Info:  ✅ Truncated file ${f}"
@@ -9203,9 +9276,13 @@ test_file_truncation() {
 
 # Credential Tests
 test_password_hash_access() {
-    log_message "Info:  ✅ [CREDS] Password hash access test starting"
-    local test_count=0
+    local test_count
+    test_count=0
+
     local target
+
+    log_message "Info:  ✅ [CREDS] Password hash access test starting"
+
     if [[ "${PLATFORM}" == "Linux" ]]; then
         target="/etc/shadow"
     else
@@ -9226,8 +9303,11 @@ test_password_hash_access() {
 }
 
 test_credential_dumping_attempts() {
+    local test_count
+    test_count=0
+
     log_message "Info:  ✅ [CREDS] Credential dumping (memory scraping) simulation starting"
-    local test_count=0
+
     # Safe simulation: enumerate own process maps where supported
     if [[ -r "/proc/$$/maps" ]]; then
         head -n 5 "/proc/$$/maps" 2> /dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" > /dev/null && test_count=$((test_count + 1)) || true
@@ -9240,8 +9320,11 @@ test_credential_dumping_attempts() {
 }
 
 test_kerberos_ticket_access() {
+    local test_count
+    test_count=0
+
     log_message "Info:  ✅ [CREDS] Kerberos ticket access test starting"
-    local test_count=0
+
     if command -v "klist" > /dev/null 2>&1; then
         klist 2>&1 | sed 's/^/      /' | tee -a "${LOG_FILE}" > /dev/null && test_count=$((test_count + 1)) || true
     else
@@ -9253,8 +9336,11 @@ test_kerberos_ticket_access() {
 }
 
 test_sudo_token_manipulation() {
+    local test_count
+    test_count=0
+
     log_message "Info:  ✅ [CREDS] Sudo token manipulation audit simulation starting"
-    local test_count=0
+
     if command -v "sudo" > /dev/null 2>&1; then
         sudo -n -l > /dev/null 2>&1 || {
             log_message "Info:  ✅ sudo -n -l requires auth or is blocked (expected)"
@@ -9270,8 +9356,11 @@ test_sudo_token_manipulation() {
 
 # Timing Tests
 test_system_time_modification() {
+    local test_count
+    test_count=0
+
     log_message "Info:  ✅ [TIME] System time modification check starting"
-    local test_count=0
+
     # Do not modify time; just attempt a harmless read and log capability
     date '+%F %T %z' 2> /dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" > /dev/null && test_count=$((test_count + 1)) || true
     if command -v "timedatectl" > /dev/null 2>&1; then
@@ -9283,14 +9372,26 @@ test_system_time_modification() {
 }
 
 test_scheduled_job_manipulation() {
-    log_message "Info:  ✅ [TIME] Scheduled job (cron/at) manipulation simulation starting"
-    local test_count=0
+    local test_count
+    test_count=0
+
     # Use integrated cron job approach similar to cron_audit_test.sh
-    local AUDIT_KEY_CRON="T1053.003_Scheduled_Task_Job_Cron"
-    local HELPER_PATH="/usr/local/bin/tree_audit.sh"
-    local CRON_D_FILE="/etc/cron.d/tree_audit_jobs"
-    local MINUTE_INITIAL=7
-    local MINUTE_UPDATED=11
+    local AUDIT_KEY_CRON
+    AUDIT_KEY_CRON="T1053.003_Scheduled_Task_Job_Cron"
+
+    local HELPER_PATH
+    HELPER_PATH="/usr/local/bin/tree_audit.sh"
+
+    local CRON_D_FILE
+    CRON_D_FILE="/etc/cron.d/tree_audit_jobs"
+
+    local MINUTE_INITIAL
+    MINUTE_INITIAL=7
+
+    local MINUTE_UPDATED
+    MINUTE_UPDATED=11
+
+    log_message "Info:  ✅ [TIME] Scheduled job (cron/at) manipulation simulation starting"
 
     # Helper: determine sudo
     local SUDO=""
@@ -9400,8 +9501,11 @@ EOS
 }
 
 test_service_restart_timing() {
+    local test_count
+    test_count=0
+
     log_message "Info:  ✅ [TIME] Service restart timing audit simulation starting"
-    local test_count=0
+
     if command -v "systemctl" > /dev/null 2>&1; then
         log_message "Info:  ✅ Would restart a benign service for timing audit (skipped by default)"
         test_count=$((test_count + 1))
@@ -9417,6 +9521,7 @@ test_service_restart_timing() {
 
 test_auditctl_lifecycle_safe() {
     log_message "Info:  ✅ [AUDITCTL] Lifecycle read-only checks starting"
+
     if [[ "${PLATFORM}" != "Linux" ]] || ! check_command auditctl; then
         log_message "Info:  ✅ auditctl not available or non-Linux; skipping"
         REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
@@ -9431,6 +9536,7 @@ test_auditctl_lifecycle_safe() {
 
 test_systemd_unit_safe_verification() {
     log_message "Info:  ✅ [SYSTEMD] Unit safe verification starting"
+
     if ! check_command systemctl; then
         log_message "Info:  ✅ systemctl not available; skipping"
         REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
@@ -9445,13 +9551,16 @@ test_systemd_unit_safe_verification() {
 
 test_boot_artifacts_readonly() {
     log_message "Info:  ✅ [BOOT] Read-only artifact checks starting"
+
     local paths=(
         "/etc/default/grub"
         "/boot/grub/grub.cfg"
         "/boot/grub2/grub.cfg"
         "/boot/efi/EFI"
     )
-    local p ts
+    local p 
+    local ts
+
     for p in "${paths[@]}"; do
         if [[ -r "${p}" ]]; then
             ts="$(date +%T)"
@@ -9466,14 +9575,20 @@ test_boot_artifacts_readonly() {
 }
 
 test_integrity_checks_tempdir() {
+    local f1
+    f1="$(create_temp_file integ1)"
+
+    local f2
+    f2="$(create_temp_file integ2)"
+
+    local ts
+
     log_message "Info:  ✅ [INTEGRITY] Checks in TEMP_DIR starting"
-    local f1 f2 ts
+
     if [[ "${DRY_RUN}" == "true" ]]; then
         log_message "Info:  ✅ DRY RUN: Would create files and compute hashes in ${TEMP_DIR}"
         return 0
     fi
-    f1="$(create_temp_file integ1)"
-    f2="$(create_temp_file integ2)"
     printf "alpha\n" > "${f1}"
     printf "beta\n" > "${f2}"
     ts="$(date +%T)"; record_test_action "sha512sum on temp files"; sha512sum "${f1}" > /dev/null 2>&1 || true; sha512sum "${f2}" > /dev/null 2>&1 || true; check_audit_log_for_file "${f1}" "${ts}"; check_audit_log_for_file "${f2}" "${ts}"
@@ -9483,10 +9598,16 @@ test_integrity_checks_tempdir() {
 }
 
 test_ssh_key_file_touches_tempdir() {
-    log_message "Info:  ✅ [SSH] Key file touches in TEMP_DIR starting"
-    local sshdir ak ts
+    local sshdir
     sshdir="${TEMP_DIR}/ssh"
+
+    local ak
     ak="${sshdir}/authorized_keys"
+
+    local ts
+
+    log_message "Info:  ✅ [SSH] Key file touches in TEMP_DIR starting"
+
     if [[ "${DRY_RUN}" == "true" ]]; then
         log_message "Info:  ✅ DRY RUN: Would create ${ak}, append and truncate entries"
         return 0
