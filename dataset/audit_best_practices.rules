@@ -4861,6 +4861,380 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 
 # openssl (Syscall Rules Only)
 
+## Monitor file operations on OpenSSL libraries
+-a always,exit -F arch=b32 -F path=/usr/lib/libssl.so -F perm=rwxa -S open,openat -F key=openssl_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libssl.so -F perm=rwxa -S open,openat -F key=openssl_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libssl.so.1.1 -F perm=rwxa -S open,openat -F key=openssl_lib11_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libssl.so.1.1 -F perm=rwxa -S open,openat -F key=openssl_lib11_access
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libssl.so.3 -F perm=rwxa -S open,openat -F key=openssl_lib3_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libssl.so.3 -F perm=rwxa -S open,openat -F key=openssl_lib3_access
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libcrypto.so -F perm=rwxa -S open,openat -F key=openssl_crypto_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libcrypto.so -F perm=rwxa -S open,openat -F key=openssl_crypto_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libcrypto.so.1.1 -F perm=rwxa -S open,openat -F key=openssl_crypto11_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libcrypto.so.1.1 -F perm=rwxa -S open,openat -F key=openssl_crypto11_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libcrypto.so.3 -F perm=rwxa -S open,openat -F key=openssl_crypto3_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libcrypto.so.3 -F perm=rwxa -S open,openat -F key=openssl_crypto3_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libssl.so -F perm=rwxa -S open,openat -F key=openssl_lib_access
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libssl.so -F perm=rwxa -S open,openat -F key=openssl_lib_access
+
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libcrypto.so -F perm=rwxa -S open,openat -F key=openssl_crypto_lib_access
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libcrypto.so -F perm=rwxa -S open,openat -F key=openssl_crypto_lib_access
+
+## Monitor OpenSSL header files
+-a always,exit -F arch=b32 -F dir=/usr/include/openssl/ -F perm=r -S open,openat -F key=openssl_headers
+-a always,exit -F arch=b64 -F dir=/usr/include/openssl/ -F perm=r -S open,openat -F key=openssl_headers
+
+-a always,exit -F arch=b32 -F dir=/usr/local/include/openssl/ -F perm=r -S open,openat -F key=openssl_headers
+-a always,exit -F arch=b64 -F dir=/usr/local/include/openssl/ -F perm=r -S open,openat -F key=openssl_headers
+
+## Monitor execve calls for OpenSSL binaries
+-a always,exit -F arch=b32 -F path=/usr/bin/openssl -S execve -F key=openssl_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/openssl -S execve -F key=openssl_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/openssl -S execve -F key=openssl_exec
+-a always,exit -F arch=b64 -F path=/usr/local/bin/openssl -S execve -F key=openssl_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/c_rehash -S execve -F key=openssl_crehash_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/c_rehash -S execve -F key=openssl_crehash_exec
+
+## Monitor socket creation for SSL/TLS
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=1 -F success=1 -F key=openssl_tcp_socket
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=1 -F success=1 -F key=openssl_tcp_socket
+
+-a always,exit -F arch=b32 -S socket -F a0=10 -F a1=1 -F success=1 -F key=openssl_tcp6_socket
+-a always,exit -F arch=b64 -S socket -F a0=10 -F a1=1 -F success=1 -F key=openssl_tcp6_socket
+
+-a always,exit -F arch=b32 -S socket -F a0=2 -F a1=2 -F success=1 -F key=openssl_udp_socket
+-a always,exit -F arch=b64 -S socket -F a0=2 -F a1=2 -F success=1 -F key=openssl_udp_socket
+
+## Monitor bind calls on SSL/TLS and DTLS ports
+-a always,exit -F arch=b32 -S bind -F exit=0 -F key=openssl_bind_success
+-a always,exit -F arch=b64 -S bind -F exit=0 -F key=openssl_bind_success
+
+## Monitor listen calls (for server applications)
+-a always,exit -F arch=b32 -S listen -F success=1 -F key=openssl_listen
+-a always,exit -F arch=b64 -S listen -F success=1 -F key=openssl_listen
+
+## Monitor accept/accept4 calls (incoming connections)
+-a always,exit -F arch=b32 -S accept,accept4 -F success=1 -F key=openssl_accept
+-a always,exit -F arch=b64 -S accept,accept4 -F success=1 -F key=openssl_accept
+
+## Monitor connect calls (outgoing connections)
+-a always,exit -F arch=b32 -S connect -F success=1 -F key=openssl_connect_success
+-a always,exit -F arch=b64 -S connect -F success=1 -F key=openssl_connect_success
+
+-a always,exit -F arch=b32 -S connect -F exit=-ECONNREFUSED -F key=openssl_connect_refused
+-a always,exit -F arch=b64 -S connect -F exit=-ECONNREFUSED -F key=openssl_connect_refused
+
+-a always,exit -F arch=b64 -S connect -F exit=-ETIMEDOUT -F key=openssl_connect_timeout
+
+## Monitor certificate and key file operations
+-a always,exit -F arch=b32 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=openssl_cert_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=openssl_cert_read
+
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=openssl_key_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=openssl_key_read
+
+-a always,exit -F arch=b32 -F dir=/etc/pki/tls/ -F perm=r -S open,openat -F key=openssl_pki_tls_access
+-a always,exit -F arch=b64 -F dir=/etc/pki/tls/ -F perm=r -S open,openat -F key=openssl_pki_tls_access
+
+-a always,exit -F arch=b32 -F dir=/etc/pki/ca-trust/ -F perm=r -S open,openat -F key=openssl_ca_trust_access
+-a always,exit -F arch=b64 -F dir=/etc/pki/ca-trust/ -F perm=r -S open,openat -F key=openssl_ca_trust_access
+
+## Monitor failed access to sensitive directories
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EACCES -F key=openssl_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EACCES -F key=openssl_key_denied
+
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EPERM -F key=openssl_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -S open,openat -F exit=-EPERM -F key=openssl_key_denied
+
+## Monitor OpenSSL configuration files
+-a always,exit -F arch=b32 -F path=/etc/ssl/openssl.cnf -F perm=rwa -S open,openat -F key=openssl_config_file
+-a always,exit -F arch=b64 -F path=/etc/ssl/openssl.cnf -F perm=rwa -S open,openat -F key=openssl_config_file
+
+-a always,exit -F arch=b32 -F path=/usr/lib/ssl/openssl.cnf -F perm=rwa -S open,openat -F key=openssl_config_file
+-a always,exit -F arch=b64 -F path=/usr/lib/ssl/openssl.cnf -F perm=rwa -S open,openat -F key=openssl_config_file
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/ssl/certs/ -F perm=r -S open,openat -F key=openssl_certs_dir
+-a always,exit -F arch=b64 -F dir=/usr/lib/ssl/certs/ -F perm=r -S open,openat -F key=openssl_certs_dir
+
+## Monitor memory mapping of crypto libraries
+-a always,exit -F arch=b32 -F path=/usr/lib/libssl.so -S mmap,mprotect -F key=openssl_lib_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libssl.so -S mmap,mprotect -F key=openssl_lib_mmap
+
+-a always,exit -F arch=b32 -F path=/usr/lib/libcrypto.so -S mmap,mprotect -F key=openssl_crypto_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libcrypto.so -S mmap,mprotect -F key=openssl_crypto_mmap
+
+## Monitor random number generation access
+-a always,exit -F arch=b32 -F path=/dev/random -F perm=r -S open,openat -F key=openssl_random
+-a always,exit -F arch=b64 -F path=/dev/random -F perm=r -S open,openat -F key=openssl_random
+
+-a always,exit -F arch=b32 -F path=/dev/urandom -F perm=r -S open,openat -F key=openssl_urandom
+-a always,exit -F arch=b64 -F path=/dev/urandom -F perm=r -S open,openat -F key=openssl_urandom
+
+-a always,exit -F arch=b32 -S getrandom -F key=openssl_getrandom
+-a always,exit -F arch=b64 -S getrandom -F key=openssl_getrandom
+
+## Monitor OpenSSL random seed files
+-a always,exit -F arch=b32 -F path=/.rnd -F perm=rw -S open,openat -F key=openssl_rnd_seed
+-a always,exit -F arch=b64 -F path=/.rnd -F perm=rw -S open,openat -F key=openssl_rnd_seed
+
+-a always,exit -F arch=b32 -F dir=/home/ -F path=.rnd -F perm=rw -S open,openat -F key=openssl_user_rnd_seed
+-a always,exit -F arch=b64 -F dir=/home/ -F path=.rnd -F perm=rw -S open,openat -F key=openssl_user_rnd_seed
+
+## Monitor shared memory operations (for session caching)
+-a always,exit -F arch=b32 -S shmget -F success=1 -F key=openssl_shmget
+-a always,exit -F arch=b64 -S shmget -F success=1 -F key=openssl_shmget
+
+-a always,exit -F arch=b32 -S shmat -F success=1 -F key=openssl_shmat
+-a always,exit -F arch=b64 -S shmat -F success=1 -F key=openssl_shmat
+
+-a always,exit -F arch=b64 -S shmctl -F key=openssl_shmctl
+
+## Example with exe filter: Monitor shared memory from OpenSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S shmget -F success=1 -F key=openssl_apache_shmget
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S shmget -F success=1 -F key=openssl_apache_shmget
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S shmat -F success=1 -F key=openssl_nginx_shmat
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S shmat -F success=1 -F key=openssl_nginx_shmat
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/postfix -S shmctl -F key=openssl_postfix_shmctl
+
+## Monitor semaphore operations (for thread synchronization)
+-a always,exit -F arch=b32 -S semget,semop,semctl -F key=openssl_semaphore
+-a always,exit -F arch=b64 -S semget,semop,semctl -F key=openssl_semaphore
+
+## Example with exe filter: Monitor semaphore operations from OpenSSL servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S semget,semop,semctl -F key=openssl_apache_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S semget,semop,semctl -F key=openssl_apache_semaphore
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/dovecot -S semget,semop,semctl -F key=openssl_dovecot_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/dovecot -S semget,semop,semctl -F key=openssl_dovecot_semaphore
+
+## Monitor file descriptor operations
+-a always,exit -F arch=b32 -S dup,dup2,dup3 -F success=1 -F key=openssl_fd_dup
+-a always,exit -F arch=b64 -S dup,dup2,dup3 -F success=1 -F key=openssl_fd_dup
+
+-a always,exit -F arch=b64 -S fcntl -F a1=1 -F key=openssl_fcntl_dupfd
+-a always,exit -F arch=b64 -S fcntl -F a1=2 -F key=openssl_fcntl_setfd
+
+## Example with exe filter: Monitor FD operations from OpenSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/curl -S dup,dup2,dup3 -F success=1 -F key=openssl_curl_fd_dup
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S dup,dup2,dup3 -F success=1 -F key=openssl_curl_fd_dup
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/wget -S fcntl -F a1=1 -F key=openssl_wget_fcntl_dupfd
+-a always,exit -F arch=b64 -F exe=/usr/sbin/sshd -S fcntl -F a1=2 -F key=openssl_sshd_fcntl_setfd
+
+## Monitor socket options
+-a always,exit -F arch=b32 -S setsockopt -F success=1 -F key=openssl_setsockopt
+-a always,exit -F arch=b64 -S setsockopt -F success=1 -F key=openssl_setsockopt
+
+-a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=openssl_getsockopt
+
+## Example with exe filter: Monitor socket options from OpenSSL clients
+-a always,exit -F arch=b32 -F exe=/usr/bin/curl -S setsockopt -F success=1 -F key=openssl_curl_setsockopt
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S setsockopt -F success=1 -F key=openssl_curl_setsockopt
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/wget -S getsockopt -F success=1 -F key=openssl_wget_getsockopt
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S setsockopt -F success=1 -F key=openssl_nginx_setsockopt
+
+## Monitor I/O operations on sockets
+-a always,exit -F arch=b32 -S sendto,sendmsg -F success=1 -F key=openssl_send
+-a always,exit -F arch=b64 -S sendto,sendmsg -F success=1 -F key=openssl_send
+
+-a always,exit -F arch=b32 -S recvfrom,recvmsg -F success=1 -F key=openssl_recv
+-a always,exit -F arch=b64 -S recvfrom,recvmsg -F success=1 -F key=openssl_recv
+
+-a always,exit -F arch=b64 -S read,write -F success=1 -F key=openssl_io
+
+## Example with exe filter: Monitor I/O from OpenSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S sendto,sendmsg -F success=1 -F key=openssl_apache_send
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S sendto,sendmsg -F success=1 -F key=openssl_apache_send
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S recvfrom,recvmsg -F success=1 -F key=openssl_nginx_recv
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S recvfrom,recvmsg -F success=1 -F key=openssl_nginx_recv
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/postfix -S read,write -F success=1 -F key=openssl_postfix_io
+
+## Monitor poll/select operations (for async I/O)
+-a always,exit -F arch=b32 -S poll,select -F success=1 -F key=openssl_poll
+-a always,exit -F arch=b64 -S poll,ppoll,select,pselect6 -F success=1 -F key=openssl_poll
+
+## Example with exe filter: Monitor async I/O from OpenSSL servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S poll,select -F success=1 -F key=openssl_apache_poll
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S poll,ppoll,select,pselect6 -F success=1 -F key=openssl_apache_poll
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/redis-server -S poll,select -F success=1 -F key=openssl_redis_poll
+-a always,exit -F arch=b64 -F exe=/usr/sbin/redis-server -S poll,ppoll,select,pselect6 -F success=1 -F key=openssl_redis_poll
+
+## Monitor epoll operations (for high-performance servers)
+-a always,exit -F arch=b32 -S epoll_create -F success=1 -F key=openssl_epoll_create
+-a always,exit -F arch=b64 -S epoll_create,epoll_create1 -F success=1 -F key=openssl_epoll_create
+
+-a always,exit -F arch=b64 -S epoll_ctl -F success=1 -F key=openssl_epoll_ctl
+-a always,exit -F arch=b64 -S epoll_wait,epoll_pwait -F success=1 -F key=openssl_epoll_wait
+
+## Example with exe filter: Monitor epoll from OpenSSL-enabled servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S epoll_create -F success=1 -F key=openssl_nginx_epoll_create
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S epoll_create,epoll_create1 -F success=1 -F key=openssl_nginx_epoll_create
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/haproxy -S epoll_ctl -F success=1 -F key=openssl_haproxy_epoll_ctl
+-a always,exit -F arch=b64 -F exe=/usr/bin/node -S epoll_wait,epoll_pwait -F success=1 -F key=openssl_node_epoll_wait
+
+## Monitor privilege changes
+-a always,exit -F arch=b32 -S setuid,setreuid -F success=1 -F key=openssl_setuid
+-a always,exit -F arch=b64 -S setuid,setreuid,setresuid -F success=1 -F key=openssl_setuid
+
+-a always,exit -F arch=b32 -S setgid,setregid -F success=1 -F key=openssl_setgid
+-a always,exit -F arch=b64 -S setgid,setregid,setresgid -F success=1 -F key=openssl_setgid
+
+## Example with exe filter: Monitor privilege drops from OpenSSL services
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S setuid,setreuid -F success=1 -F key=openssl_apache_setuid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S setuid,setreuid,setresuid -F success=1 -F key=openssl_apache_setuid
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S setgid,setregid -F success=1 -F key=openssl_nginx_setgid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S setgid,setregid,setresgid -F success=1 -F key=openssl_nginx_setgid
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/postfix -S setuid,setreuid,setresuid -F success=1 -F key=openssl_postfix_setuid
+
+## Monitor capability changes
+-a always,exit -F arch=b32 -S capset -F success=1 -F key=openssl_capabilities
+-a always,exit -F arch=b64 -S capset -F success=1 -F key=openssl_capabilities
+
+## Example with exe filter: Monitor capability changes from OpenSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S capset -F success=1 -F key=openssl_apache_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S capset -F success=1 -F key=openssl_apache_capabilities
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S capset -F success=1 -F key=openssl_nginx_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S capset -F success=1 -F key=openssl_nginx_capabilities
+
+## Monitor process creation and termination
+-a always,exit -F arch=b32 -S clone,fork,vfork -F success=1 -F key=openssl_process_create
+-a always,exit -F arch=b64 -S clone,fork,vfork -F success=1 -F key=openssl_process_create
+
+-a always,exit -F arch=b64 -S exit,exit_group -F key=openssl_process_exit
+
+## Example with exe filter: Monitor process operations from OpenSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S clone,fork,vfork -F success=1 -F key=openssl_apache_fork
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S clone,fork,vfork -F success=1 -F key=openssl_apache_fork
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/postfix -S clone,fork,vfork -F success=1 -F key=openssl_postfix_fork
+-a always,exit -F arch=b64 -F exe=/usr/sbin/postfix -S clone,fork,vfork -F success=1 -F key=openssl_postfix_fork
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/openssl -S exit,exit_group -F key=openssl_tool_exit
+
+## Monitor signal handling (for graceful shutdown)
+-a always,exit -F arch=b32 -S kill,tkill,tgkill -F a1=15 -F key=openssl_sigterm
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=15 -F key=openssl_sigterm
+
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=2 -F key=openssl_sigint
+
+## Example with exe filter: Monitor signals to/from OpenSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=openssl_systemctl_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=openssl_systemctl_sigterm
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/service -S kill,tkill,tgkill -F a1=15 -F key=openssl_service_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/sbin/service -S kill,tkill,tgkill -F a1=15 -F key=openssl_service_sigterm
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/killall -S kill,tkill,tgkill -F a1=2 -F key=openssl_killall_sigint
+
+## Monitor time operations (for certificate validity checking)
+-a always,exit -F arch=b32 -S clock_gettime -F a0=0 -F key=openssl_clock_realtime
+-a always,exit -F arch=b64 -S clock_gettime -F a0=0 -F key=openssl_clock_realtime
+
+-a always,exit -F arch=b64 -S gettimeofday -F key=openssl_gettimeofday
+
+## Example with exe filter: Monitor time operations from OpenSSL applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S clock_gettime -F a0=0 -F key=openssl_apache_time
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S clock_gettime -F a0=0 -F key=openssl_apache_time
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/curl -S clock_gettime -F a0=0 -F key=openssl_curl_time
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S clock_gettime -F a0=0 -F key=openssl_curl_time
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/openssl -S gettimeofday -F key=openssl_tool_time
+
+## Monitor memory operations
+-a always,exit -F arch=b32 -S mlock,mlockall -F success=1 -F key=openssl_mlock
+-a always,exit -F arch=b64 -S mlock,mlock2,mlockall -F success=1 -F key=openssl_mlock
+
+-a always,exit -F arch=b64 -S munlock,munlockall -F success=1 -F key=openssl_munlock
+
+## Monitor namespace operations (for containerized deployments)
+-a always,exit -F arch=b32 -S setns,unshare -F success=1 -F key=openssl_namespace
+-a always,exit -F arch=b64 -S setns,unshare -F success=1 -F key=openssl_namespace
+
+## Monitor chroot operations (for jailed environments)
+-a always,exit -F arch=b32 -S chroot -F key=openssl_chroot
+-a always,exit -F arch=b64 -S chroot -F key=openssl_chroot
+
+## Monitor library loading
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libssl -S open,openat -F key=openssl_lib_load
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libssl -S open,openat -F key=openssl_lib_load
+
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libssl -S open,openat -F key=openssl_lib_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libssl -S open,openat -F key=openssl_lib_load
+
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libcrypto -S open,openat -F key=openssl_crypto_load
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libcrypto -S open,openat -F key=openssl_crypto_load
+
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libcrypto -S open,openat -F key=openssl_crypto_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libcrypto -S open,openat -F key=openssl_crypto_load
+
+## Monitor engine loading (OpenSSL 1.x)
+-a always,exit -F arch=b32 -F dir=/usr/lib/engines/ -F perm=r -S open,openat -F key=openssl_engines
+-a always,exit -F arch=b64 -F dir=/usr/lib64/engines/ -F perm=r -S open,openat -F key=openssl_engines
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/engines-1.1/ -F perm=r -S open,openat -F key=openssl_engines11
+-a always,exit -F arch=b64 -F dir=/usr/lib64/engines-1.1/ -F perm=r -S open,openat -F key=openssl_engines11
+
+## Monitor provider loading (OpenSSL 3.x)
+-a always,exit -F arch=b32 -F dir=/usr/lib/ossl-modules/ -F perm=r -S open,openat -F key=openssl_providers
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ossl-modules/ -F perm=r -S open,openat -F key=openssl_providers
+
+## Monitor FIPS module operations
+-a always,exit -F arch=b32 -F path=/usr/lib/ossl-modules/fips.so -F perm=r -S open,openat -F key=openssl_fips_module
+-a always,exit -F arch=b64 -F path=/usr/lib64/ossl-modules/fips.so -F perm=r -S open,openat -F key=openssl_fips_module
+
+-a always,exit -F arch=b32 -F path=/etc/ssl/fipsmodule.cnf -F perm=r -S open,openat -F key=openssl_fips_config
+-a always,exit -F arch=b64 -F path=/etc/ssl/fipsmodule.cnf -F perm=r -S open,openat -F key=openssl_fips_config
+
+## Monitor application-specific paths
+-a always,exit -F arch=b32 -F dir=/var/lib/openssl/ -F perm=rwa -S open,openat -F key=openssl_var_lib
+-a always,exit -F arch=b64 -F dir=/var/lib/openssl/ -F perm=rwa -S open,openat -F key=openssl_var_lib
+
+-a always,exit -F arch=b32 -F dir=/opt/openssl/ -F perm=rwa -S open,openat -F key=openssl_opt
+-a always,exit -F arch=b64 -F dir=/opt/openssl/ -F perm=rwa -S open,openat -F key=openssl_opt
+
+## Monitor web server OpenSSL usage
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S open,openat -F path=libssl -F key=openssl_apache_load
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S open,openat -F path=libssl -F key=openssl_apache_load
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S open,openat -F path=libssl -F key=openssl_nginx_load
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S open,openat -F path=libssl -F key=openssl_nginx_load
+
+## Monitor mail server OpenSSL usage
+-a always,exit -F arch=b32 -F exe=/usr/sbin/postfix -S open,openat -F path=libssl -F key=openssl_postfix_load
+-a always,exit -F arch=b64 -F exe=/usr/sbin/postfix -S open,openat -F path=libssl -F key=openssl_postfix_load
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/dovecot -S open,openat -F path=libssl -F key=openssl_dovecot_load
+-a always,exit -F arch=b64 -F exe=/usr/sbin/dovecot -S open,openat -F path=libssl -F key=openssl_dovecot_load
+
+## Monitor database OpenSSL usage
+-a always,exit -F arch=b32 -F exe=/usr/sbin/mysqld -S open,openat -F path=libssl -F key=openssl_mysql_load
+-a always,exit -F arch=b64 -F exe=/usr/sbin/mysqld -S open,openat -F path=libssl -F key=openssl_mysql_load
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/postgres -S open,openat -F path=libssl -F key=openssl_postgres_load
+-a always,exit -F arch=b64 -F exe=/usr/bin/postgres -S open,openat -F path=libssl -F key=openssl_postgres_load
+
+## Monitor VPN OpenSSL usage
+-a always,exit -F arch=b32 -F exe=/usr/sbin/openvpn -S open,openat -F path=libssl -F key=openssl_openvpn_load
+-a always,exit -F arch=b64 -F exe=/usr/sbin/openvpn -S open,openat -F path=libssl -F key=openssl_openvpn_load
 
 # LibreSSL (Syscall Rules Only)
 
