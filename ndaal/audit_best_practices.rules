@@ -2372,7 +2372,7 @@
 
 ## Pre-OS Boot
 ### https://attack.mitre.org/techniques/T1542/003/
--a always,exit -F arch=b32 -F dir=/boot/grub/ -S open,openat,execve -F "auid>=500" -F key=T1542.003_Pre-OS_Boot_Bootkit
+-fa always,exit -F arch=b32 -F dir=/boot/grub/ -S open,openat,execve -F "auid>=500" -F key=T1542.003_Pre-OS_Boot_Bootkit
 -a always,exit -F arch=b64 -F dir=/boot/grub/ -S open,openat,execve -F "auid>=500" -F key=T1542.003_Pre-OS_Boot_Bootkit
 
 ### Fedora
@@ -5952,74 +5952,74 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/local/bin/certutil -F perm=x -F key=T1140_Deobfuscate
 -a always,exit -F arch=b64 -F path=/usr/local/bin/certutil -F perm=x -F key=T1140_Deobfuscate
 
-## mbedTLS (formerly PolarSSL) (Syscall Rules Only)
+# mbedTLS (formerly PolarSSL) (Syscall Rules Only)
 
 ## Monitor file operations on mbedTLS libraries
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libmbedtls.so -F perm=rwxa -F key=mbedtls_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libmbedtls.so -F perm=rwxa -F key=mbedtls_lib_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libmbedtls.so -F perm=rwxa -S open,openat -F key=mbedtls_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libmbedtls.so -F perm=rwxa -S open,openat -F key=mbedtls_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libmbedcrypto.so -F perm=rwxa -F key=mbedtls_crypto_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libmbedcrypto.so -F perm=rwxa -F key=mbedtls_crypto_lib_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libmbedcrypto.so -F perm=rwxa -S open,openat -F key=mbedtls_crypto_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libmbedcrypto.so -F perm=rwxa -S open,openat -F key=mbedtls_crypto_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libmbedx509.so -F perm=rwxa -F key=mbedtls_x509_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libmbedx509.so -F perm=rwxa -F key=mbedtls_x509_lib_access
+-a always,exit -F arch=b32 -F path=/usr/lib/libmbedx509.so -F perm=rwxa -S open,openat -F key=mbedtls_x509_lib_access
+-a always,exit -F arch=b64 -F path=/usr/lib64/libmbedx509.so -F perm=rwxa -S open,openat -F key=mbedtls_x509_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/local/lib/libmbedtls.so -F perm=rwxa -F key=mbedtls_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/local/lib64/libmbedtls.so -F perm=rwxa -F key=mbedtls_lib_access
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libmbedtls.so -F perm=rwxa -S open,openat -F key=mbedtls_lib_access
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libmbedtls.so -F perm=rwxa -S open,openat -F key=mbedtls_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/local/lib/libmbedcrypto.so -F perm=rwxa -F key=mbedtls_crypto_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/local/lib64/libmbedcrypto.so -F perm=rwxa -F key=mbedtls_crypto_lib_access
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libmbedcrypto.so -F perm=rwxa -S open,openat -F key=mbedtls_crypto_lib_access
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libmbedcrypto.so -F perm=rwxa -S open,openat -F key=mbedtls_crypto_lib_access
 
--a always,exit -F arch=b32 -S open,openat -F path=/usr/local/lib/libmbedx509.so -F perm=rwxa -F key=mbedtls_x509_lib_access
--a always,exit -F arch=b64 -S open,openat -F path=/usr/local/lib64/libmbedx509.so -F perm=rwxa -F key=mbedtls_x509_lib_access
+-a always,exit -F arch=b32 -F path=/usr/local/lib/libmbedx509.so -F perm=rwxa -S open,openat -F key=mbedtls_x509_lib_access
+-a always,exit -F arch=b64 -F path=/usr/local/lib64/libmbedx509.so -F perm=rwxa -S open,openat -F key=mbedtls_x509_lib_access
 
 ## Monitor legacy PolarSSL libraries (if present)
--a always,exit -F arch=b32 -S open,openat -F path=/usr/lib/libpolarssl.so -F perm=rwxa -F key=mbedtls_polarssl_legacy
--a always,exit -F arch=b64 -S open,openat -F path=/usr/lib64/libpolarssl.so -F perm=rwxa -F key=mbedtls_polarssl_legacy
+-a always,exit -F arch=b32 -F path=/usr/lib/libpolarssl.so -F perm=rwxa -S open,openat -F key=mbedtls_polarssl_legacy
+-a always,exit -F arch=b64 -F path=/usr/lib64/libpolarssl.so -F perm=rwxa -S open,openat -F key=mbedtls_polarssl_legacy
 
 ## Monitor mbedTLS header files
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/include/mbedtls/ -F perm=r -F key=mbedtls_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/include/mbedtls/ -F perm=r -F key=mbedtls_headers
+-a always,exit -F arch=b32 -F dir=/usr/include/mbedtls/ -F perm=r -S open,openat -F key=mbedtls_headers
+-a always,exit -F arch=b64 -F dir=/usr/include/mbedtls/ -F perm=r -S open,openat -F key=mbedtls_headers
 
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/include/psa/ -F perm=r -F key=mbedtls_psa_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/include/psa/ -F perm=r -F key=mbedtls_psa_headers
+-a always,exit -F arch=b32 -F dir=/usr/include/psa/ -F perm=r -S open,openat -F key=mbedtls_psa_headers
+-a always,exit -F arch=b64 -F dir=/usr/include/psa/ -F perm=r -S open,openat -F key=mbedtls_psa_headers
 
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/include/mbedtls/ -F perm=r -F key=mbedtls_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/include/mbedtls/ -F perm=r -F key=mbedtls_headers
+-a always,exit -F arch=b32 -F dir=/usr/local/include/mbedtls/ -F perm=r -S open,openat -F key=mbedtls_headers
+-a always,exit -F arch=b64 -F dir=/usr/local/include/mbedtls/ -F perm=r -S open,openat -F key=mbedtls_headers
 
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/include/psa/ -F perm=r -F key=mbedtls_psa_headers
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/include/psa/ -F perm=r -F key=mbedtls_psa_headers
+-a always,exit -F arch=b32 -F dir=/usr/local/include/psa/ -F perm=r -S open,openat -F key=mbedtls_psa_headers
+-a always,exit -F arch=b64 -F dir=/usr/local/include/psa/ -F perm=r -S open,openat -F key=mbedtls_psa_headers
 
 ## Monitor execve calls for mbedTLS utilities
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/mbedtls_ssl_client1 -F key=mbedtls_client1_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/mbedtls_ssl_client1 -F key=mbedtls_client1_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/mbedtls_ssl_client1 -S execve -F key=mbedtls_client1_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/mbedtls_ssl_client1 -S execve -F key=mbedtls_client1_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/mbedtls_ssl_client2 -F key=mbedtls_client2_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/mbedtls_ssl_client2 -F key=mbedtls_client2_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/mbedtls_ssl_client2 -S execve -F key=mbedtls_client2_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/mbedtls_ssl_client2 -S execve -F key=mbedtls_client2_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/mbedtls_ssl_server -F key=mbedtls_server_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/mbedtls_ssl_server -F key=mbedtls_server_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/mbedtls_ssl_server -S execve -F key=mbedtls_server_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/mbedtls_ssl_server -S execve -F key=mbedtls_server_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/mbedtls_ssl_server2 -F key=mbedtls_server2_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/mbedtls_ssl_server2 -F key=mbedtls_server2_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/mbedtls_ssl_server2 -S execve -F key=mbedtls_server2_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/mbedtls_ssl_server2 -S execve -F key=mbedtls_server2_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/mbedtls_benchmark -F key=mbedtls_benchmark_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/mbedtls_benchmark -F key=mbedtls_benchmark_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/mbedtls_benchmark -S execve -F key=mbedtls_benchmark_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/mbedtls_benchmark -S execve -F key=mbedtls_benchmark_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/mbedtls_selftest -F key=mbedtls_selftest_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/mbedtls_selftest -F key=mbedtls_selftest_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/mbedtls_selftest -S execve -F key=mbedtls_selftest_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/mbedtls_selftest -S execve -F key=mbedtls_selftest_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/mbedtls_cert_app -F key=mbedtls_cert_app_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/mbedtls_cert_app -F key=mbedtls_cert_app_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/mbedtls_cert_app -S execve -F key=mbedtls_cert_app_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/mbedtls_cert_app -S execve -F key=mbedtls_cert_app_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/mbedtls_cert_req -F key=mbedtls_cert_req_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/mbedtls_cert_req -F key=mbedtls_cert_req_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/mbedtls_cert_req -S execve -F key=mbedtls_cert_req_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/mbedtls_cert_req -S execve -F key=mbedtls_cert_req_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/mbedtls_cert_write -F key=mbedtls_cert_write_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/mbedtls_cert_write -F key=mbedtls_cert_write_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/mbedtls_cert_write -S execve -F key=mbedtls_cert_write_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/mbedtls_cert_write -S execve -F key=mbedtls_cert_write_exec
 
--a always,exit -F arch=b32 -S execve -F path=/usr/bin/gen_key -F key=mbedtls_gen_key_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/bin/gen_key -F key=mbedtls_gen_key_exec
+-a always,exit -F arch=b32 -F path=/usr/bin/gen_key -S execve -F key=mbedtls_gen_key_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/gen_key -S execve -F key=mbedtls_gen_key_exec
 
 ## Monitor socket creation for SSL/TLS
 -a always,exit -F arch=b32 -S socket -F a0=2 -F a1=1 -F success=1 -F key=mbedtls_tcp_socket
@@ -6053,75 +6053,83 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b64 -S connect -F exit=-ETIMEDOUT -F key=mbedtls_connect_timeout
 
 ## Monitor certificate and key file operations
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/mbedtls/certs/ -F perm=r -F key=mbedtls_cert_read
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/mbedtls/certs/ -F perm=r -F key=mbedtls_cert_read
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/mbedtls/keys/ -F perm=r -F key=mbedtls_key_read
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/mbedtls/keys/ -F perm=r -F key=mbedtls_key_read
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=mbedtls_ssl_cert_read
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/certs/ -F perm=r -F key=mbedtls_ssl_cert_read
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=mbedtls_ssl_key_read
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/ssl/private/ -F perm=r -F key=mbedtls_ssl_key_read
+-a always,exit -F arch=b32 -F dir=/etc/mbedtls/certs/ -F perm=r -S open,openat -F key=mbedtls_cert_read
+-a always,exit -F arch=b64 -F dir=/etc/mbedtls/certs/ -F perm=r -S open,openat -F key=mbedtls_cert_read
+
+-a always,exit -F arch=b32 -F dir=/etc/mbedtls/keys/ -F perm=r -S open,openat -F key=mbedtls_key_read
+-a always,exit -F arch=b64 -F dir=/etc/mbedtls/keys/ -F perm=r -S open,openat -F key=mbedtls_key_read
+
+-a always,exit -F arch=b32 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=mbedtls_ssl_cert_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/certs/ -F perm=r -S open,openat -F key=mbedtls_ssl_cert_read
+
+-a always,exit -F arch=b32 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=mbedtls_ssl_key_read
+-a always,exit -F arch=b64 -F dir=/etc/ssl/private/ -F perm=r -S open,openat -F key=mbedtls_ssl_key_read
 
 ## Monitor failed access to sensitive directories
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/mbedtls/keys/ -F exit=-EACCES -F key=mbedtls_key_denied
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/mbedtls/keys/ -F exit=-EACCES -F key=mbedtls_key_denied
+-a always,exit -F arch=b32 -F dir=/etc/mbedtls/keys/ -S open,openat -F exit=-EACCES -F key=mbedtls_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/mbedtls/keys/ -S open,openat -F exit=-EACCES -F key=mbedtls_key_denied
 
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/mbedtls/keys/ -F exit=-EPERM -F key=mbedtls_key_denied
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/mbedtls/keys/ -F exit=-EPERM -F key=mbedtls_key_denied
+-a always,exit -F arch=b32 -F dir=/etc/mbedtls/keys/ -S open,openat -F exit=-EPERM -F key=mbedtls_key_denied
+-a always,exit -F arch=b64 -F dir=/etc/mbedtls/keys/ -S open,openat -F exit=-EPERM -F key=mbedtls_key_denied
 
 ## Monitor mbedTLS configuration directories
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/mbedtls/ -F perm=rwa -F key=mbedtls_config
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/mbedtls/ -F perm=rwa -F key=mbedtls_config
+-a always,exit -F arch=b32 -F path=/etc/mbedtls/mbedtls.conf -F perm=rwa -S open,openat -F key=mbedtls_config_file
+-a always,exit -F arch=b64 -F path=/etc/mbedtls/mbedtls.conf -F perm=rwa -S open,openat -F key=mbedtls_config_file
 
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/local/etc/mbedtls/ -F perm=rwa -F key=mbedtls_config
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/local/etc/mbedtls/ -F perm=rwa -F key=mbedtls_config
+-a always,exit -F arch=b32 -F dir=/etc/mbedtls/ -F perm=rwa -S open,openat -F key=mbedtls_config
+-a always,exit -F arch=b64 -F dir=/etc/mbedtls/ -F perm=rwa -S open,openat -F key=mbedtls_config
 
--a always,exit -F arch=b32 -S open,openat -F path=/etc/mbedtls/mbedtls.conf -F perm=rwa -F key=mbedtls_config_file
--a always,exit -F arch=b64 -S open,openat -F path=/etc/mbedtls/mbedtls.conf -F perm=rwa -F key=mbedtls_config_file
+-a always,exit -F arch=b32 -F dir=/usr/local/etc/mbedtls/ -F perm=rwa -S open,openat -F key=mbedtls_config
+-a always,exit -F arch=b64 -F dir=/usr/local/etc/mbedtls/ -F perm=rwa -S open,openat -F key=mbedtls_config
 
 ## Monitor memory mapping of crypto libraries
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libmbedtls.so -F key=mbedtls_lib_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libmbedtls.so -F key=mbedtls_lib_mmap
+-a always,exit -F arch=b32 -F path=/usr/lib/libmbedtls.so -S mmap,mprotect -F key=mbedtls_lib_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libmbedtls.so -S mmap,mprotect -F key=mbedtls_lib_mmap
 
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libmbedcrypto.so -F key=mbedtls_crypto_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libmbedcrypto.so -F key=mbedtls_crypto_mmap
+-a always,exit -F arch=b32 -F path=/usr/lib/libmbedcrypto.so -S mmap,mprotect -F key=mbedtls_crypto_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libmbedcrypto.so -S mmap,mprotect -F key=mbedtls_crypto_mmap
 
--a always,exit -F arch=b32 -S mmap,mprotect -F path=/usr/lib/libmbedx509.so -F key=mbedtls_x509_mmap
--a always,exit -F arch=b64 -S mmap,mprotect -F path=/usr/lib64/libmbedx509.so -F key=mbedtls_x509_mmap
+-a always,exit -F arch=b32 -F path=/usr/lib/libmbedx509.so -S mmap,mprotect -F key=mbedtls_x509_mmap
+-a always,exit -F arch=b64 -F path=/usr/lib64/libmbedx509.so -S mmap,mprotect -F key=mbedtls_x509_mmap
 
 ## Monitor random number generation access
--a always,exit -F arch=b32 -F path=/dev/random -S open,openat -F perm=r -F key=ssl
--a always,exit -F arch=b64 -F path=/dev/random -S open,openat -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F path=/dev/random -F perm=r -S open,openat -F key=mbedtls_random
+-a always,exit -F arch=b64 -F path=/dev/random -F perm=r -S open,openat -F key=mbedtls_random
 
--a always,exit -F arch=b32 -F path=/dev/urandom -S open,openat -F perm=r -F key=ssl
--a always,exit -F arch=b64 -F path=/dev/urandom -S open,openat -F perm=r -F key=ssl
+-a always,exit -F arch=b32 -F path=/dev/urandom -F perm=r -S open,openat -F key=mbedtls_urandom
+-a always,exit -F arch=b64 -F path=/dev/urandom -F perm=r -S open,openat -F key=mbedtls_urandom
 
--a always,exit -F arch=b32 -S getrandom -F key=ssl
--a always,exit -F arch=b64 -S getrandom -F key=ssl
+-a always,exit -F arch=b32 -S getrandom -F key=mbedtls_getrandom
+-a always,exit -F arch=b64 -S getrandom -F key=mbedtls_getrandom
+
+## Monitor hardware RNG access (for embedded systems)
+-a always,exit -F arch=b32 -F path=/dev/hwrng -F perm=r -S open,openat -F key=mbedtls_hwrng
+-a always,exit -F arch=b64 -F path=/dev/hwrng -F perm=r -S open,openat -F key=mbedtls_hwrng
 
 ## Monitor shared memory operations (for session caching)
--a always,exit -F arch=b32 -S shmget -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmget -F success=1 -F key=ssl
+-a always,exit -F arch=b32 -S shmget -F success=1 -F key=mbedtls_shmget
+-a always,exit -F arch=b64 -S shmget -F success=1 -F key=mbedtls_shmget
 
--a always,exit -F arch=b32 -S shmat -F success=1 -F key=ssl
--a always,exit -F arch=b64 -S shmat -F success=1 -F key=ssl
+-a always,exit -F arch=b32 -S shmat -F success=1 -F key=mbedtls_shmat
+-a always,exit -F arch=b64 -S shmat -F success=1 -F key=mbedtls_shmat
 
--a always,exit -F arch=b32 -S shmctl -F key=ssl
--a always,exit -F arch=b64 -S shmctl -F key=ssl
+-a always,exit -F arch=b64 -S shmctl -F key=mbedtls_shmctl
 
 ## Monitor semaphore operations (for thread synchronization)
--a always,exit -F arch=b32 -S semget,semop,semctl -F key=ssl
--a always,exit -F arch=b64 -S semget,semop,semctl -F key=ssl
+-a always,exit -F arch=b32 -S semget,semop,semctl -F key=mbedtls_semaphore
+-a always,exit -F arch=b64 -S semget,semop,semctl -F key=mbedtls_semaphore
 
 ## Monitor file descriptor operations
 -a always,exit -F arch=b32 -S dup,dup2,dup3 -F success=1 -F key=mbedtls_fd_dup
 -a always,exit -F arch=b64 -S dup,dup2,dup3 -F success=1 -F key=mbedtls_fd_dup
+
 -a always,exit -F arch=b64 -S fcntl -F a1=1 -F key=mbedtls_fcntl_dupfd
 -a always,exit -F arch=b64 -S fcntl -F a1=2 -F key=mbedtls_fcntl_setfd
 
 ## Monitor socket options
 -a always,exit -F arch=b32 -S setsockopt -F success=1 -F key=mbedtls_setsockopt
 -a always,exit -F arch=b64 -S setsockopt -F success=1 -F key=mbedtls_setsockopt
+
 -a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=mbedtls_getsockopt
 
 ## Monitor I/O operations on sockets
@@ -6144,15 +6152,70 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b64 -S epoll_ctl -F success=1 -F key=mbedtls_epoll_ctl
 -a always,exit -F arch=b64 -S epoll_wait,epoll_pwait -F success=1 -F key=mbedtls_epoll_wait
 
+## Monitor privilege changes
+-a always,exit -F arch=b32 -S setuid,setreuid -F success=1 -F key=mbedtls_setuid
+-a always,exit -F arch=b64 -S setuid,setreuid,setresuid -F success=1 -F key=mbedtls_setuid
+
+-a always,exit -F arch=b32 -S setgid,setregid -F success=1 -F key=mbedtls_setgid
+-a always,exit -F arch=b64 -S setgid,setregid,setresgid -F success=1 -F key=mbedtls_setgid
+
+## Monitor capability changes
+-a always,exit -F arch=b32 -S capset -F success=1 -F key=mbedtls_capabilities
+-a always,exit -F arch=b64 -S capset -F success=1 -F key=mbedtls_capabilities
+
+## Example with exe filter: Monitor capability changes from specific applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S capset -F success=1 -F key=mbedtls_nginx_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S capset -F success=1 -F key=mbedtls_nginx_capabilities
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S capset -F success=1 -F key=mbedtls_apache_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S capset -F success=1 -F key=mbedtls_apache_capabilities
+
+## Monitor process creation and termination
+-a always,exit -F arch=b32 -S clone,fork,vfork -F success=1 -F key=mbedtls_process_create
+-a always,exit -F arch=b64 -S clone,fork,vfork -F success=1 -F key=mbedtls_process_create
+
+-a always,exit -F arch=b64 -S exit,exit_group -F key=mbedtls_process_exit
+## Example with exe filter: Monitor process operations from mbedTLS-enabled services
+-a always,exit -F arch=b32 -F exe=/usr/sbin/openvpn -S clone,fork,vfork -F success=1 -F key=mbedtls_openvpn_fork
+-a always,exit -F arch=b64 -F exe=/usr/sbin/openvpn -S clone,fork,vfork -F success=1 -F key=mbedtls_openvpn_fork
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/stunnel -S clone,fork,vfork -F success=1 -F key=mbedtls_stunnel_fork
+-a always,exit -F arch=b64 -F exe=/usr/bin/stunnel -S clone,fork,vfork -F success=1 -F key=mbedtls_stunnel_fork
+
+-a always,exit -F arch=b64 -F exe=/usr/local/bin/myapp -S exit,exit_group -F key=mbedtls_myapp_exit
+
+## Monitor signal handling (for graceful shutdown)
+-a always,exit -F arch=b32 -S kill,tkill,tgkill -F a1=15 -F key=mbedtls_sigterm
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=15 -F key=mbedtls_sigterm
+
+-a always,exit -F arch=b64 -S kill,tkill,tgkill -F a1=2 -F key=mbedtls_sigint
+
+## Example with exe filter: Monitor signals from specific management tools
+-a always,exit -F arch=b32 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=mbedtls_systemctl_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/bin/systemctl -S kill,tkill,tgkill -F a1=15 -F key=mbedtls_systemctl_sigterm
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/service -S kill,tkill,tgkill -F a1=15 -F key=mbedtls_service_sigterm
+-a always,exit -F arch=b64 -F exe=/usr/sbin/service -S kill,tkill,tgkill -F a1=15 -F key=mbedtls_service_sigterm
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/killall -S kill,tkill,tgkill -F a1=2 -F key=mbedtls_killall_sigint
+
 ## Monitor time operations (for certificate validity checking)
 -a always,exit -F arch=b32 -S clock_gettime -F a0=0 -F key=mbedtls_clock_realtime
 -a always,exit -F arch=b64 -S clock_gettime -F a0=0 -F key=mbedtls_clock_realtime
+
 -a always,exit -F arch=b64 -S gettimeofday -F key=mbedtls_gettimeofday
+## Example with exe filter: Monitor time operations from TLS-enabled applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S clock_gettime -F a0=0 -F key=mbedtls_nginx_time
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S clock_gettime -F a0=0 -F key=mbedtls_nginx_time
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/curl -S clock_gettime -F a0=0 -F key=mbedtls_curl_time
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S clock_gettime -F a0=0 -F key=mbedtls_curl_time
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/wget -S gettimeofday -F key=mbedtls_wget_time
 
 ## Monitor memory operations
 -a always,exit -F arch=b32 -S mlock,mlockall -F success=1 -F key=mbedtls_mlock
 -a always,exit -F arch=b64 -S mlock,mlock2,mlockall -F success=1 -F key=mbedtls_mlock
-
 -a always,exit -F arch=b64 -S munlock,munlockall -F success=1 -F key=mbedtls_munlock
 
 ## Monitor namespace operations (for containerized deployments)
@@ -6164,38 +6227,38 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b64 -S chroot -F key=mbedtls_chroot
 
 ## Monitor library loading
--a always,exit -F arch=b32 -S open,openat -F dir=/lib/ -F path=libmbedtls -F key=mbedtls_lib_load
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/lib/ -F path=libmbedtls -F key=mbedtls_lib_load
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libmbedtls -S open,openat -F key=mbedtls_lib_load
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libmbedtls -S open,openat -F key=mbedtls_lib_load
 
--a always,exit -F arch=b64 -S open,openat -F dir=/lib64/ -F path=libmbedtls -F key=mbedtls_lib_load
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/lib64/ -F path=libmbedtls -F key=mbedtls_lib_load
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libmbedtls -S open,openat -F key=mbedtls_lib_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libmbedtls -S open,openat -F key=mbedtls_lib_load
 
--a always,exit -F arch=b32 -S open,openat -F dir=/lib/ -F path=libmbedcrypto -F key=mbedtls_crypto_load
--a always,exit -F arch=b32 -S open,openat -F dir=/usr/lib/ -F path=libmbedcrypto -F key=mbedtls_crypto_load
+-a always,exit -F arch=b32 -F dir=/lib/ -F path=libmbedcrypto -S open,openat -F key=mbedtls_crypto_load
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F path=libmbedcrypto -S open,openat -F key=mbedtls_crypto_load
 
--a always,exit -F arch=b64 -S open,openat -F dir=/lib64/ -F path=libmbedcrypto -F key=mbedtls_crypto_load
--a always,exit -F arch=b64 -S open,openat -F dir=/usr/lib64/ -F path=libmbedcrypto -F key=mbedtls_crypto_load
+-a always,exit -F arch=b64 -F dir=/lib64/ -F path=libmbedcrypto -S open,openat -F key=mbedtls_crypto_load
+-a always,exit -F arch=b64 -F dir=/usr/lib64/ -F path=libmbedcrypto -S open,openat -F key=mbedtls_crypto_load
 
 ## Monitor embedded/IoT specific paths
--a always,exit -F arch=b32 -S open,openat -F dir=/opt/mbedtls/ -F perm=rwa -F key=mbedtls_opt
--a always,exit -F arch=b64 -S open,openat -F dir=/opt/mbedtls/ -F perm=rwa -F key=mbedtls_opt
+-a always,exit -F arch=b32 -F dir=/opt/mbedtls/ -F perm=rwa -S open,openat -F key=mbedtls_opt
+-a always,exit -F arch=b64 -F dir=/opt/mbedtls/ -F perm=rwa -S open,openat -F key=mbedtls_opt
 
--a always,exit -F arch=b32 -S open,openat -F dir=/var/lib/mbedtls/ -F perm=rwa -F key=mbedtls_var_lib
--a always,exit -F arch=b64 -S open,openat -F dir=/var/lib/mbedtls/ -F perm=rwa -F key=mbedtls_var_lib
+-a always,exit -F arch=b32 -F dir=/var/lib/mbedtls/ -F perm=rwa -S open,openat -F key=mbedtls_var_lib
+-a always,exit -F arch=b64 -F dir=/var/lib/mbedtls/ -F perm=rwa -S open,openat -F key=mbedtls_var_lib
 
 ## Monitor OpenVPN with mbedTLS
--a always,exit -F arch=b32 -S open,openat -F dir=/etc/openvpn/ -F path=mbedtls -F key=mbedtls_openvpn
--a always,exit -F arch=b64 -S open,openat -F dir=/etc/openvpn/ -F path=mbedtls -F key=mbedtls_openvpn
+-a always,exit -F arch=b32 -F dir=/etc/openvpn/ -F path=mbedtls -S open,openat -F key=mbedtls_openvpn
+-a always,exit -F arch=b64 -F dir=/etc/openvpn/ -F path=mbedtls -S open,openat -F key=mbedtls_openvpn
 
--a always,exit -F arch=b32 -S execve -F path=/usr/sbin/openvpn -F key=mbedtls_openvpn_exec
--a always,exit -F arch=b64 -S execve -F path=/usr/sbin/openvpn -F key=mbedtls_openvpn_exec
+-a always,exit -F arch=b32 -F path=/usr/sbin/openvpn -S execve -F key=mbedtls_openvpn_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/openvpn -S execve -F key=mbedtls_openvpn_exec
 
 ## Monitor PSA Crypto API operations (Platform Security Architecture)
--a always,exit -F arch=b32 -S open,openat -F dir=/var/lib/psa/ -F perm=rwa -F key=mbedtls_psa_storage
--a always,exit -F arch=b64 -S open,openat -F dir=/var/lib/psa/ -F perm=rwa -F key=mbedtls_psa_storage
+-a always,exit -F arch=b32 -F dir=/var/lib/psa/ -F perm=rwa -S open,openat -F key=mbedtls_psa_storage
+-a always,exit -F arch=b64 -F dir=/var/lib/psa/ -F perm=rwa -S open,openat -F key=mbedtls_psa_storage
 
--a always,exit -F arch=b32 -S open,openat -F path=/etc/psa/crypto.json -F perm=r -F key=mbedtls_psa_config
--a always,exit -F arch=b64 -S open,openat -F path=/etc/psa/crypto.json -F perm=r -F key=mbedtls_psa_config
+-a always,exit -F arch=b32 -F path=/etc/psa/crypto.json -F perm=r -S open,openat -F key=mbedtls_psa_config
+-a always,exit -F arch=b64 -F path=/etc/psa/crypto.json -F perm=r -S open,openat -F key=mbedtls_psa_config
 
 ## Monitor ARM TrustZone operations (for embedded security)
 -a always,exit -F arch=b32 -S ioctl -F a1=0x5401 -F key=mbedtls_trustzone
