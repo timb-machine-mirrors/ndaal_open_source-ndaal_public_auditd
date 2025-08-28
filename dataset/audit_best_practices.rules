@@ -11383,6 +11383,558 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F dir=/Library/Java/JavaVirtualMachines/ -F perm=wa -F key=java
 -a always,exit -F arch=b64 -F dir=/Library/Java/JavaVirtualMachines/ -F perm=wa -F key=java
 
+## Monitor Java binary execution
+-a always,exit -F arch=b32 -F path=/usr/bin/java -S execve -F key=java_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/java -S execve -F key=java_exec
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-11-openjdk-amd64/bin/java -S execve -F key=java11_exec
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-11-openjdk-amd64/bin/java -S execve -F key=java11_exec
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-17-openjdk-amd64/bin/java -S execve -F key=java17_exec
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-17-openjdk-amd64/bin/java -S execve -F key=java17_exec
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-21-openjdk-amd64/bin/java -S execve -F key=java21_exec
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-21-openjdk-amd64/bin/java -S execve -F key=java21_exec
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-23-openjdk-amd64/bin/java -S execve -F key=java23_exec
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-23-openjdk-amd64/bin/java -S execve -F key=java23_exec
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-24-openjdk-amd64/bin/java -S execve -F key=java24_exec
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-24-openjdk-amd64/bin/java -S execve -F key=java24_exec
+
+## Monitor javac compilation
+-a always,exit -F arch=b32 -F path=/usr/bin/javac -S execve -F key=javac_compile
+-a always,exit -F arch=b64 -F path=/usr/bin/javac -S execve -F key=javac_compile
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-11-openjdk-amd64/bin/javac -S execve -F key=javac11_compile
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-11-openjdk-amd64/bin/javac -S execve -F key=javac11_compile
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-17-openjdk-amd64/bin/javac -S execve -F key=javac17_compile
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-17-openjdk-amd64/bin/javac -S execve -F key=javac17_compile
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-21-openjdk-amd64/bin/javac -S execve -F key=javac21_compile
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-21-openjdk-amd64/bin/javac -S execve -F key=javac21_compile
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-23-openjdk-amd64/bin/javac -S execve -F key=javac23_compile
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-23-openjdk-amd64/bin/javac -S execve -F key=javac23_compile
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-24-openjdk-amd64/bin/javac -S execve -F key=javac24_compile
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-24-openjdk-amd64/bin/javac -S execve -F key=javac24_compile
+
+## Monitor other Java tools
+-a always,exit -F arch=b32 -F path=/usr/bin/jar -S execve -F key=jar_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jar -S execve -F key=jar_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jstack -S execve -F key=jstack_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jstack -S execve -F key=jstack_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jmap -S execve -F key=jmap_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jmap -S execve -F key=jmap_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jcmd -S execve -F key=jcmd_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jcmd -S execve -F key=jcmd_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jconsole -S execve -F key=jconsole_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jconsole -S execve -F key=jconsole_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jdb -S execve -F key=jdb_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jdb -S execve -F key=jdb_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jps -S execve -F key=jps_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jps -S execve -F key=jps_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jstat -S execve -F key=jstat_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jstat -S execve -F key=jstat_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jstatd -S execve -F key=jstatd_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jstatd -S execve -F key=jstatd_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/keytool -S execve -F key=keytool_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/keytool -S execve -F key=keytool_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jarsigner -S execve -F key=jarsigner_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jarsigner -S execve -F key=jarsigner_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jinfo -S execve -F key=jinfo_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jinfo -S execve -F key=jinfo_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jhat -S execve -F key=jhat_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jhat -S execve -F key=jhat_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jvisualvm -S execve -F key=jvisualvm_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jvisualvm -S execve -F key=jvisualvm_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jshell -S execve -F key=jshell_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jshell -S execve -F key=jshell_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jlink -S execve -F key=jlink_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jlink -S execve -F key=jlink_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jmod -S execve -F key=jmod_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jmod -S execve -F key=jmod_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jdeps -S execve -F key=jdeps_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jdeps -S execve -F key=jdeps_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/javap -S execve -F key=javap_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/javap -S execve -F key=javap_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/jrunscript -S execve -F key=jrunscript_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/jrunscript -S execve -F key=jrunscript_exec
+
+## Monitor JVM directories - execution
+-a always,exit -F arch=b32 -F dir=/usr/lib/jvm/ -S execve -F key=jvm_dir_exec
+-a always,exit -F arch=b64 -F dir=/usr/lib/jvm/ -S execve -F key=jvm_dir_exec
+
+## Monitor JVM directories - write/modify
+-a always,exit -F arch=b32 -F dir=/usr/lib/jvm/ -F perm=wa -S open,openat,creat -F key=jvm_dir_write
+-a always,exit -F arch=b64 -F dir=/usr/lib/jvm/ -F perm=wa -S open,openat,creat -F key=jvm_dir_write
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/jvm/ -S unlink,unlinkat,rename,renameat,rmdir -F key=jvm_dir_delete
+-a always,exit -F arch=b64 -F dir=/usr/lib/jvm/ -S unlink,unlinkat,rename,renameat,rmdir -F key=jvm_dir_delete
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/jvm/ -S chmod,fchmod,fchmodat -F key=jvm_dir_chmod
+-a always,exit -F arch=b64 -F dir=/usr/lib/jvm/ -S chmod,fchmod,fchmodat -F key=jvm_dir_chmod
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/jvm/ -S chown,fchown,fchownat,lchown -F key=jvm_dir_chown
+-a always,exit -F arch=b64 -F dir=/usr/lib/jvm/ -S chown,fchown,fchownat,lchown -F key=jvm_dir_chown
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/jvm/ -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F key=jvm_dir_xattr
+-a always,exit -F arch=b64 -F dir=/usr/lib/jvm/ -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F key=jvm_dir_xattr
+
+## Monitor Java security directories
+-a always,exit -F arch=b32 -F dir=/etc/java/ -F perm=wa -S open,openat,creat -F key=java_security_write
+-a always,exit -F arch=b64 -F dir=/etc/java/ -F perm=wa -S open,openat,creat -F key=java_security_write
+
+-a always,exit -F arch=b32 -F dir=/etc/java-11-openjdk/ -F perm=wa -S open,openat,creat -F key=java11_security_write
+-a always,exit -F arch=b64 -F dir=/etc/java-11-openjdk/ -F perm=wa -S open,openat,creat -F key=java11_security_write
+
+-a always,exit -F arch=b32 -F dir=/etc/java-17-openjdk/ -F perm=wa -S open,openat,creat -F key=java17_security_write
+-a always,exit -F arch=b64 -F dir=/etc/java-17-openjdk/ -F perm=wa -S open,openat,creat -F key=java17_security_write
+
+-a always,exit -F arch=b32 -F dir=/etc/java-21-openjdk/ -F perm=wa -S open,openat,creat -F key=java21_security_write
+-a always,exit -F arch=b64 -F dir=/etc/java-21-openjdk/ -F perm=wa -S open,openat,creat -F key=java21_security_write
+
+-a always,exit -F arch=b32 -F dir=/etc/java-23-openjdk/ -F perm=wa -S open,openat,creat -F key=java23_security_write
+-a always,exit -F arch=b64 -F dir=/etc/java-23-openjdk/ -F perm=wa -S open,openat,creat -F key=java23_security_write
+
+-a always,exit -F arch=b32 -F dir=/etc/java-24-openjdk/ -F perm=wa -S open,openat,creat -F key=java24_security_write
+-a always,exit -F arch=b64 -F dir=/etc/java-24-openjdk/ -F perm=wa -S open,openat,creat -F key=java24_security_write
+
+## Monitor Java security directory deletions
+-a always,exit -F arch=b32 -F dir=/etc/java/ -S unlink,unlinkat,rename,renameat -F key=java_security_delete
+-a always,exit -F arch=b64 -F dir=/etc/java/ -S unlink,unlinkat,rename,renameat -F key=java_security_delete
+
+-a always,exit -F arch=b32 -F dir=/etc/java-11-openjdk/ -S unlink,unlinkat,rename,renameat -F key=java11_security_delete
+-a always,exit -F arch=b64 -F dir=/etc/java-11-openjdk/ -S unlink,unlinkat,rename,renameat -F key=java11_security_delete
+
+-a always,exit -F arch=b32 -F dir=/etc/java-17-openjdk/ -S unlink,unlinkat,rename,renameat -F key=java17_security_delete
+-a always,exit -F arch=b64 -F dir=/etc/java-17-openjdk/ -S unlink,unlinkat,rename,renameat -F key=java17_security_delete
+
+-a always,exit -F arch=b32 -F dir=/etc/java-21-openjdk/ -S unlink,unlinkat,rename,renameat -F key=java21_security_delete
+-a always,exit -F arch=b64 -F dir=/etc/java-21-openjdk/ -S unlink,unlinkat,rename,renameat -F key=java21_security_delete
+
+-a always,exit -F arch=b32 -F dir=/etc/java-23-openjdk/ -S unlink,unlinkat,rename,renameat -F key=java23_security_delete
+-a always,exit -F arch=b64 -F dir=/etc/java-23-openjdk/ -S unlink,unlinkat,rename,renameat -F key=java23_security_delete
+
+-a always,exit -F arch=b32 -F dir=/etc/java-24-openjdk/ -S unlink,unlinkat,rename,renameat -F key=java24_security_delete
+-a always,exit -F arch=b64 -F dir=/etc/java-24-openjdk/ -S unlink,unlinkat,rename,renameat -F key=java24_security_delete
+
+## Monitor application directories
+-a always,exit -F arch=b32 -F dir=/opt/java/ -F perm=wa -S open,openat,creat -F key=java_app_write
+-a always,exit -F arch=b64 -F dir=/opt/java/ -F perm=wa -S open,openat,creat -F key=java_app_write
+
+-a always,exit -F arch=b32 -F dir=/opt/java/ -S execve -F key=java_app_exec
+-a always,exit -F arch=b64 -F dir=/opt/java/ -S execve -F key=java_app_exec
+
+-a always,exit -F arch=b32 -F dir=/opt/java/ -S unlink,unlinkat,rename,renameat -F key=java_app_delete
+-a always,exit -F arch=b64 -F dir=/opt/java/ -S unlink,unlinkat,rename,renameat -F key=java_app_delete
+
+## Monitor Tomcat directories
+-a always,exit -F arch=b32 -F dir=/var/lib/tomcat/ -F perm=wa -S open,openat,creat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/lib/tomcat/ -F perm=wa -S open,openat,creat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/var/lib/tomcat9/ -F perm=wa -S open,openat,creat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/lib/tomcat9/ -F perm=wa -S open,openat,creat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/var/lib/tomcat10/ -F perm=wa -S open,openat,creat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/lib/tomcat10/ -F perm=wa -S open,openat,creat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/usr/share/tomcat/ -F perm=wa -S open,openat,creat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/usr/share/tomcat/ -F perm=wa -S open,openat,creat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/usr/share/tomcat9/ -F perm=wa -S open,openat,creat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/usr/share/tomcat9/ -F perm=wa -S open,openat,creat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/usr/share/tomcat10/ -F perm=wa -S open,openat,creat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/usr/share/tomcat10/ -F perm=wa -S open,openat,creat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/var/lib/tomcat/ -S unlink,unlinkat,rename,renameat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/lib/tomcat/ -S unlink,unlinkat,rename,renameat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/var/lib/tomcat/ -S execve -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/lib/tomcat/ -S execve -F key=tomcat
+
+## Monitor webapps directories
+-a always,exit -F arch=b32 -F dir=/var/lib/tomcat/webapps/ -F perm=wa -S open,openat,creat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/lib/tomcat/webapps/ -F perm=wa -S open,openat,creat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/var/lib/tomcat/webapps/ -S unlink,unlinkat,rename,renameat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/lib/tomcat/webapps/ -S unlink,unlinkat,rename,renameat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/var/lib/tomcat/webapps/ -S execve -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/lib/tomcat/webapps/ -S execve -F key=tomcat
+
+## Monitor security policy files
+-a always,exit -F arch=b32 -F path=/etc/java/security/java.policy -F perm=wa -S open,openat -F key=java_policy_mod
+-a always,exit -F arch=b64 -F path=/etc/java/security/java.policy -F perm=wa -S open,openat -F key=java_policy_mod
+
+-a always,exit -F arch=b32 -F path=/etc/java/security/java.security -F perm=wa -S open,openat -F key=java_security_mod
+-a always,exit -F arch=b64 -F path=/etc/java/security/java.security -F perm=wa -S open,openat -F key=java_security_mod
+
+-a always,exit -F arch=b32 -F path=/etc/java/security/java.policy -S unlink,unlinkat -F key=java_policy_delete
+-a always,exit -F arch=b64 -F path=/etc/java/security/java.policy -S unlink,unlinkat -F key=java_policy_delete
+
+-a always,exit -F arch=b32 -F path=/etc/java/security/java.security -S unlink,unlinkat -F key=java_security_delete
+-a always,exit -F arch=b64 -F path=/etc/java/security/java.security -S unlink,unlinkat -F key=java_security_delete
+
+## Monitor keystore operations
+-a always,exit -F arch=b32 -F path=/etc/ssl/certs/java/cacerts -F perm=wa -S open,openat -F key=java_cacerts_mod
+-a always,exit -F arch=b64 -F path=/etc/ssl/certs/java/cacerts -F perm=wa -S open,openat -F key=java_cacerts_mod
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-11-openjdk-amd64/lib/security/cacerts -F perm=wa -S open,openat -F key=java11_cacerts_mod
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-11-openjdk-amd64/lib/security/cacerts -F perm=wa -S open,openat -F key=java11_cacerts_mod
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-17-openjdk-amd64/lib/security/cacerts -F perm=wa -S open,openat -F key=java17_cacerts_mod
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-17-openjdk-amd64/lib/security/cacerts -F perm=wa -S open,openat -F key=java17_cacerts_mod
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-21-openjdk-amd64/lib/security/cacerts -F perm=wa -S open,openat -F key=java21_cacerts_mod
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-21-openjdk-amd64/lib/security/cacerts -F perm=wa -S open,openat -F key=java21_cacerts_mod
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-23-openjdk-amd64/lib/security/cacerts -F perm=wa -S open,openat -F key=java21_cacerts_mod
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-23-openjdk-amd64/lib/security/cacerts -F perm=wa -S open,openat -F key=java21_cacerts_mod
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-24-openjdk-amd64/lib/security/cacerts -F perm=wa -S open,openat -F key=java21_cacerts_mod
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-24-openjdk-amd64/lib/security/cacerts -F perm=wa -S open,openat -F key=java21_cacerts_mod
+
+## Monitor blacklist/blockedcerts files
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-11-openjdk-amd64/lib/security/blacklist -F perm=wa -S open,openat -F key=java11_blacklist_mod
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-11-openjdk-amd64/lib/security/blacklist -F perm=wa -S open,openat -F key=java11_blacklist_mod
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-17-openjdk-amd64/lib/security/blacklist -F perm=wa -S open,openat -F key=java17_blacklist_mod
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-17-openjdk-amd64/lib/security/blacklist -F perm=wa -S open,openat -F key=java17_blacklist_mod
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-21-openjdk-amd64/lib/security/blocked.certs -F perm=wa -S open,openat -F key=java21_blockedcerts_mod
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-21-openjdk-amd64/lib/security/blocked.certs -F perm=wa -S open,openat -F key=java21_blockedcerts_mod
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-23-openjdk-amd64/lib/security/blocked.certs -F perm=wa -S open,openat -F key=java21_blockedcerts_mod
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-23-openjdk-amd64/lib/security/blocked.certs -F perm=wa -S open,openat -F key=java21_blockedcerts_mod
+
+-a always,exit -F arch=b32 -F path=/usr/lib/jvm/java-24-openjdk-amd64/lib/security/blocked.certs -F perm=wa -S open,openat -F key=java21_blockedcerts_mod
+-a always,exit -F arch=b64 -F path=/usr/lib/jvm/java-24-openjdk-amd64/lib/security/blocked.certs -F perm=wa -S open,openat -F key=java21_blockedcerts_mod
+
+## Monitor process creation/termination by Java
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S clone,fork,vfork -F success=1 -F key=java_process_create
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S clone,fork,vfork -F success=1 -F key=java_process_create
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S kill,tkill,tgkill -F key=java_process_kill
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S kill,tkill,tgkill -F key=java_process_kill
+
+## Monitor socket operations by Java
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S socket,connect,accept,accept4,bind,listen -F key=java_network
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S socket,connect,accept,accept4,bind,listen -F key=java_network
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S sendto,recvfrom,sendmsg,recvmsg -F key=java_network_data
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S sendto,recvfrom,sendmsg,recvmsg -F key=java_network_data
+
+## Monitor JAR file access
+-a always,exit -F arch=b32 -F dir=/usr/share/java/ -F perm=wa -S open,openat,creat -F key=jar_write
+-a always,exit -F arch=b64 -F dir=/usr/share/java/ -F perm=wa -S open,openat,creat -F key=jar_write
+
+-a always,exit -F arch=b32 -F dir=/usr/local/share/java/ -F perm=wa -S open,openat,creat -F key=local_jar_write
+-a always,exit -F arch=b64 -F dir=/usr/local/share/java/ -F perm=wa -S open,openat,creat -F key=local_jar_write
+
+-a always,exit -F arch=b32 -F dir=/usr/share/java/ -S unlink,unlinkat,rename,renameat -F key=jar_delete
+-a always,exit -F arch=b64 -F dir=/usr/share/java/ -S unlink,unlinkat,rename,renameat -F key=jar_delete
+
+-a always,exit -F arch=b32 -F dir=/usr/local/share/java/ -S unlink,unlinkat,rename,renameat -F key=local_jar_delete
+-a always,exit -F arch=b64 -F dir=/usr/local/share/java/ -S unlink,unlinkat,rename,renameat -F key=local_jar_delete
+
+## Monitor WAR file operations
+-a always,exit -F arch=b32 -F dir=/var/lib/tomcat/webapps/ -F perm=wa -S open,openat,creat -F key=war_write
+-a always,exit -F arch=b64 -F dir=/var/lib/tomcat/webapps/ -F perm=wa -S open,openat,creat -F key=war_write
+
+-a always,exit -F arch=b32 -F dir=/var/lib/tomcat/webapps/ -S unlink,unlinkat,rename,renameat -F key=war_delete
+-a always,exit -F arch=b64 -F dir=/var/lib/tomcat/webapps/ -S unlink,unlinkat,rename,renameat -F key=war_delete
+
+## Monitor EAR file operations
+-a always,exit -F arch=b32 -F dir=/opt/jboss/standalone/deployments/ -F perm=wa -S open,openat,creat -F key=ear_write
+-a always,exit -F arch=b64 -F dir=/opt/jboss/standalone/deployments/ -F perm=wa -S open,openat,creat -F key=ear_write
+
+-a always,exit -F arch=b32 -F dir=/opt/jboss/standalone/deployments/ -S unlink,unlinkat,rename,renameat -F key=ear_delete
+-a always,exit -F arch=b64 -F dir=/opt/jboss/standalone/deployments/ -S unlink,unlinkat,rename,renameat -F key=ear_delete
+
+## Monitor memory mapping by Java
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S mmap,mprotect,munmap -F key=java_memory_map
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S mmap,mprotect,munmap -F key=java_memory_map
+
+## Monitor file descriptor operations
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S dup,dup2,dup3 -F key=java_fd_dup
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S dup,dup2,dup3 -F key=java_fd_dup
+
+## Monitor shared memory operations
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S shmget,shmat,shmdt,shmctl -F key=java_shm
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S shmget,shmat,shmdt,shmctl -F key=java_shm
+
+## Monitor IPC operations
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S msgget,msgctl,msgsnd,msgrcv -F key=java_msg
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S msgget,msgctl,msgsnd,msgrcv -F key=java_msg
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S semget,semctl,semop,semtimedop -F key=java_sem
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S semget,semctl,semop,semtimedop -F key=java_sem
+
+## Monitor privilege escalation attempts
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S setuid,setgid,setreuid,setregid -F key=java_priv_escalation
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S setuid,setgid,setreuid,setregid -F key=java_priv_escalation
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S setresuid,setresgid,setfsuid,setfsgid -F key=java_priv_escalation
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S setresuid,setresgid,setfsuid,setfsgid -F key=java_priv_escalation
+
+## Monitor capability operations
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S capset -F key=java_capabilities
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S capset -F key=java_capabilities
+
+## Monitor Java application logs
+-a always,exit -F arch=b32 -F dir=/var/log/java/ -F perm=wa -S open,openat,creat -F key=java_log_write
+-a always,exit -F arch=b64 -F dir=/var/log/java/ -F perm=wa -S open,openat,creat -F key=java_log_write
+
+-a always,exit -F arch=b32 -F dir=/var/log/java/ -S unlink,unlinkat,rename,renameat -F key=java_log_delete
+-a always,exit -F arch=b64 -F dir=/var/log/java/ -S unlink,unlinkat,rename,renameat -F key=java_log_delete
+
+## Monitor Tomcat logs
+-a always,exit -F arch=b32 -F dir=/var/log/tomcat/ -F perm=wa -S open,openat,creat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/log/tomcat/ -F perm=wa -S open,openat,creat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/var/log/tomcat9/ -F perm=wa -S open,openat,creat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/log/tomcat9/ -F perm=wa -S open,openat,creat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/var/log/tomcat10/ -F perm=wa -S open,openat,creat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/log/tomcat10/ -F perm=wa -S open,openat,creat -F key=tomcattomcat
+
+-a always,exit -F arch=b32 -F dir=/var/log/tomcat/ -S unlink,unlinkat,rename,renameat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/log/tomcat/ -S unlink,unlinkat,rename,renameat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/var/log/tomcat9/ -S unlink,unlinkat,rename,renameat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/log/tomcat9/ -S unlink,unlinkat,rename,renameat -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/var/log/tomcat10/ -S unlink,unlinkat,rename,renameat -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/var/log/tomcat10/ -S unlink,unlinkat,rename,renameat -F key=tomcat
+
+## Monitor Java temp file operations
+-a always,exit -F arch=b32 -F dir=/tmp/ -F exe=/usr/bin/java -F perm=wac -S open,openat,creat -F key=java_tmp_create
+-a always,exit -F arch=b64 -F dir=/tmp/ -F exe=/usr/bin/java -F perm=wac -S open,openat,creat -F key=java_tmp_create
+
+-a always,exit -F arch=b32 -F dir=/tmp/ -F exe=/usr/bin/java -S unlink,unlinkat -F key=java_tmp_delete
+-a always,exit -F arch=b64 -F dir=/tmp/ -F exe=/usr/bin/java -S unlink,unlinkat -F key=java_tmp_delete
+
+-a always,exit -F arch=b32 -F dir=/var/tmp/ -F exe=/usr/bin/java -F perm=wac -S open,openat,creat -F key=java_vartmp_create
+-a always,exit -F arch=b64 -F dir=/var/tmp/ -F exe=/usr/bin/java -F perm=wac -S open,openat,creat -F key=java_vartmp_create
+
+-a always,exit -F arch=b32 -F dir=/var/tmp/ -F exe=/usr/bin/java -S unlink,unlinkat -F key=java_vartmp_delete
+-a always,exit -F arch=b64 -F dir=/var/tmp/ -F exe=/usr/bin/java -S unlink,unlinkat -F key=java_vartmp_delete
+
+## Monitor native library loading
+-a always,exit -F arch=b32 -F dir=/usr/lib/ -F exe=/usr/bin/java -F perm=rx -S open,openat -F key=java_lib_load
+-a always,exit -F arch=b64 -F dir=/usr/lib/ -F exe=/usr/bin/java -F perm=rx -S open,openat -F key=java_lib_load
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/jni/ -F exe=/usr/bin/java -F perm=rx -S open,openat -F key=java_jni_load
+-a always,exit -F arch=b64 -F dir=/usr/lib/jni/ -F exe=/usr/bin/java -F perm=rx -S open,openat -F key=java_jni_load
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/i386-linux-gnu/jni/ -F exe=/usr/bin/java -F perm=rx -S open,openat -F key=java_jni_i386_load
+-a always,exit -F arch=b64 -F dir=/usr/lib/x86_64-linux-gnu/jni/ -F exe=/usr/bin/java -F perm=rx -S open,openat -F key=java_jni_x64_load
+
+## Monitor ptrace operations (debugging)
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S ptrace -F key=java_debug
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S ptrace -F key=java_debug
+
+-a always,exit -F arch=b32 -S ptrace -F a0=0x10 -F key=java_attach
+-a always,exit -F arch=b64 -S ptrace -F a0=0x10 -F key=java_attach
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/java -S process_vm_readv,process_vm_writev -F key=java_vm_access
+-a always,exit -F arch=b64 -F exe=/usr/bin/java -S process_vm_readv,process_vm_writev -F key=java_vm_access
+
+## Monitor class file operations
+-a always,exit -F arch=b32 -F dir=/usr/share/classes/ -F perm=wa -S open,openat,creat -F key=class_file_write
+-a always,exit -F arch=b64 -F dir=/usr/share/classes/ -F perm=wa -S open,openat,creat -F key=class_file_write
+
+-a always,exit -F arch=b32 -F dir=/usr/share/classes/ -S unlink,unlinkat,rename,renameat -F key=class_file_delete
+-a always,exit -F arch=b64 -F dir=/usr/share/classes/ -S unlink,unlinkat,rename,renameat -F key=class_file_delete
+
+## Monitor Maven directories
+-a always,exit -F arch=b32 -F dir=/usr/share/maven/ -F perm=wa -S open,openat,creat -F key=maven_write
+-a always,exit -F arch=b64 -F dir=/usr/share/maven/ -F perm=wa -S open,openat,creat -F key=maven_write
+
+-a always,exit -F arch=b32 -F dir=/opt/maven/ -F perm=wa -S open,openat,creat -F key=maven_opt_write
+-a always,exit -F arch=b64 -F dir=/opt/maven/ -F perm=wa -S open,openat,creat -F key=maven_opt_write
+
+-a always,exit -F arch=b32 -F path=/usr/bin/mvn -S execve -F key=maven_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/mvn -S execve -F key=maven_exec
+
+-a always,exit -F arch=b32 -F path=/opt/maven/bin/mvn -S execve -F key=maven_opt_exec
+-a always,exit -F arch=b64 -F path=/opt/maven/bin/mvn -S execve -F key=maven_opt_exec
+
+## Monitor Gradle directories
+-a always,exit -F arch=b32 -F dir=/usr/share/gradle/ -F perm=wa -S open,openat,creat -F key=gradle_write
+-a always,exit -F arch=b64 -F dir=/usr/share/gradle/ -F perm=wa -S open,openat,creat -F key=gradle_write
+
+-a always,exit -F arch=b32 -F dir=/opt/gradle/ -F perm=wa -S open,openat,creat -F key=gradle_opt_write
+-a always,exit -F arch=b64 -F dir=/opt/gradle/ -F perm=wa -S open,openat,creat -F key=gradle_opt_write
+
+-a always,exit -F arch=b32 -F path=/usr/bin/gradle -S execve -F key=gradle_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/gradle -S execve -F key=gradle_exec
+
+-a always,exit -F arch=b32 -F path=/opt/gradle/bin/gradle -S execve -F key=gradle_opt_exec
+-a always,exit -F arch=b64 -F path=/opt/gradle/bin/gradle -S execve -F key=gradle_opt_exec
+
+# Monitor Ant directories
+-a always,exit -F arch=b32 -F dir=/usr/share/ant/ -F perm=wa -S open,openat,creat -F key=ant_write
+-a always,exit -F arch=b64 -F dir=/usr/share/ant/ -F perm=wa -S open,openat,creat -F key=ant_write
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ant -S execve -F key=ant_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/ant -S execve -F key=ant_exec
+
+## Monitor Spring Boot directories
+-a always,exit -F arch=b32 -F dir=/opt/springboot/ -F perm=wa -S open,openat,creat -F key=springboot_write
+-a always,exit -F arch=b64 -F dir=/opt/springboot/ -F perm=wa -S open,openat,creat -F key=springboot_write
+
+-a always,exit -F arch=b32 -F dir=/opt/springboot/ -S execve -F key=springboot_exec
+-a always,exit -F arch=b64 -F dir=/opt/springboot/ -S execve -F key=springboot_exec
+
+-a always,exit -F arch=b32 -F dir=/opt/springboot/ -S unlink,unlinkat,rename,renameat -F key=springboot_delete
+-a always,exit -F arch=b64 -F dir=/opt/springboot/ -S unlink,unlinkat,rename,renameat -F key=springboot_delete
+
+## Monitor microservices directories
+-a always,exit -F arch=b32 -F dir=/opt/microservices/ -F perm=wa -S open,openat,creat -F key=microservices_write
+-a always,exit -F arch=b64 -F dir=/opt/microservices/ -F perm=wa -S open,openat,creat -F key=microservices_write
+
+-a always,exit -F arch=b32 -F dir=/opt/microservices/ -S execve -F key=microservices_exec
+-a always,exit -F arch=b64 -F dir=/opt/microservices/ -S execve -F key=microservices_exec
+
+-a always,exit -F arch=b32 -F dir=/opt/microservices/ -S unlink,unlinkat,rename,renameat -F key=microservices_delete
+-a always,exit -F arch=b64 -F dir=/opt/microservices/ -S unlink,unlinkat,rename,renameat -F key=microservices_delete
+
+## Monitor JBoss/WildFly directories
+-a always,exit -F arch=b32 -F dir=/opt/jboss/ -F perm=wa -S open,openat,creat -F key=jboss_write
+-a always,exit -F arch=b64 -F dir=/opt/jboss/ -F perm=wa -S open,openat,creat -F key=jboss_write
+
+-a always,exit -F arch=b32 -F dir=/opt/wildfly/ -F perm=wa -S open,openat,creat -F key=wildfly_write
+-a always,exit -F arch=b64 -F dir=/opt/wildfly/ -F perm=wa -S open,openat,creat -F key=wildfly_write
+
+-a always,exit -F arch=b32 -F dir=/opt/jboss/ -S execve -F key=jboss_exec
+-a always,exit -F arch=b64 -F dir=/opt/jboss/ -S execve -F key=jboss_exec
+
+-a always,exit -F arch=b32 -F dir=/opt/wildfly/ -S execve -F key=wildfly_exec
+-a always,exit -F arch=b64 -F dir=/opt/wildfly/ -S execve -F key=wildfly_exec
+
+-a always,exit -F arch=b32 -F dir=/opt/jboss/ -S unlink,unlinkat,rename,renameat -F key=jboss_delete
+-a always,exit -F arch=b64 -F dir=/opt/jboss/ -S unlink,unlinkat,rename,renameat -F key=jboss_delete
+
+-a always,exit -F arch=b32 -F dir=/opt/wildfly/ -S unlink,unlinkat,rename,renameat -F key=wildfly_delete
+-a always,exit -F arch=b64 -F dir=/opt/wildfly/ -S unlink,unlinkat,rename,renameat -F key=wildfly_delete
+
+## Monitor Jetty directories
+-a always,exit -F arch=b32 -F dir=/opt/jetty/ -F perm=wa -S open,openat,creat -F key=jetty_write
+-a always,exit -F arch=b64 -F dir=/opt/jetty/ -F perm=wa -S open,openat,creat -F key=jetty_write
+
+-a always,exit -F arch=b32 -F dir=/usr/share/jetty/ -F perm=wa -S open,openat,creat -F key=jetty_share_write
+-a always,exit -F arch=b64 -F dir=/usr/share/jetty/ -F perm=wa -S open,openat,creat -F key=jetty_share_write
+
+-a always,exit -F arch=b32 -F dir=/opt/jetty/ -S execve -F key=jetty_exec
+-a always,exit -F arch=b64 -F dir=/opt/jetty/ -S execve -F key=jetty_exec
+
+-a always,exit -F arch=b32 -F dir=/opt/jetty/ -S unlink,unlinkat,rename,renameat -F key=jetty_delete
+-a always,exit -F arch=b64 -F dir=/opt/jetty/ -S unlink,unlinkat,rename,renameat -F key=jetty_delete
+
+## Monitor GlassFish/Payara directories
+-a always,exit -F arch=b32 -F dir=/opt/glassfish/ -F perm=wa -S open,openat,creat -F key=glassfish_write
+-a always,exit -F arch=b64 -F dir=/opt/glassfish/ -F perm=wa -S open,openat,creat -F key=glassfish_write
+
+-a always,exit -F arch=b32 -F dir=/opt/payara/ -F perm=wa -S open,openat,creat -F key=payara_write
+-a always,exit -F arch=b64 -F dir=/opt/payara/ -F perm=wa -S open,openat,creat -F key=payara_write
+
+-a always,exit -F arch=b32 -F dir=/opt/glassfish/ -S execve -F key=glassfish_exec
+-a always,exit -F arch=b64 -F dir=/opt/glassfish/ -S execve -F key=glassfish_exec
+
+-a always,exit -F arch=b32 -F dir=/opt/payara/ -S execve -F key=payara_exec
+-a always,exit -F arch=b64 -F dir=/opt/payara/ -S execve -F key=payara_exec
+
+# tomcat
+-a always,exit -F arch=b32 -F dir=/usr/local/tomcat/conf/ -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/usr/local/tomcat/conf/ -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/opt/tomcat/latest/conf/tomcat-users.xml -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/opt/tomcat/latest/conf/tomcat-users.xml -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/opt/tomcat/latest/conf/ -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/opt/tomcat/latest/conf/ -F perm=wa -F key=tomcat
+
+## tomcat 8
+-a always,exit -F arch=b32 -F path=/opt/tomcat8/conf/server.xml -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/opt/tomcat8/conf/server.xml -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/opt/tomcat8/conf/ -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/opt/tomcat8/conf/ -F perm=wa -F key=tomcat
+
+## tomcat 9
+-a always,exit -F arch=b32 -F path=/etc/tomcat9/web.xml -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/etc/tomcat9/web.xml -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/etc/tomcat9/ -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/etc/tomcat9/ -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/usr/share/tomcat9/etc/ -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/usr/share/tomcat9/etc/ -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/usr/lib/sysusers.d/tomcat9.conf -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/lib/sysusers.d/tomcat9.conf -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/usr/lib/tmpfiles.d/tomcat9.conf -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/lib/tmpfiles.d/tomcat9.conf -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/tomcat9/tomcat-start.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/libexec/tomcat9/tomcat-start.sh -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/var/lib/tomcat9/conf -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/var/lib/tomcat9/conf -F perm=wa -F key=tomcat
+
+## tomcat 10
+-a always,exit -F arch=b32 -F path=/etc/tomcat10/web.xml -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/etc/tomcat10/web.xml -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/etc/tomcat10/ -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/etc/tomcat10/ -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F dir=/usr/share/tomcat10/etc/ -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F dir=/usr/share/tomcat10/etc/ -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/usr/lib/sysusers.d/tomcat10.conf -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/lib/sysusers.d/tomcat10.conf -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/usr/lib/tmpfiles.d/tomcat10.conf -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/lib/tmpfiles.d/tomcat10.conf -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/tomcat10/tomcat-start.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/libexec/tomcat10/tomcat-start.sh -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -F perm=wa -F key=tomcat
+
+-a always,exit -F arch=b32 -F path=/var/lib/tomcat10/conf -F perm=wa -F key=tomcat
+-a always,exit -F arch=b64 -F path=/var/lib/tomcat10/conf -F perm=wa -F key=tomcat
+
 # openvpn
 -a always,exit -F arch=b32 -F dir=/etc/openvpn/ -F perm=wa -F key=openvpn
 -a always,exit -F arch=b64 -F dir=/etc/openvpn/ -F perm=wa -F key=openvpn
@@ -11514,72 +12066,6 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F dir=/usr/local/etc/nginx/ -F perm=wa -F key=nginx
 -a always,exit -F arch=b64 -F dir=/usr/local/etc/nginx/ -F perm=wa -F key=nginx
 
-# tomcat
--a always,exit -F arch=b32 -F dir=/usr/local/tomcat/conf/ -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F dir=/usr/local/tomcat/conf/ -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/opt/tomcat/latest/conf/tomcat-users.xml -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/opt/tomcat/latest/conf/tomcat-users.xml -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F dir=/opt/tomcat/latest/conf/ -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F dir=/opt/tomcat/latest/conf/ -F perm=wa -F key=tomcat
-
-## tomcat 8
--a always,exit -F arch=b32 -F path=/opt/tomcat8/conf/server.xml -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/opt/tomcat8/conf/server.xml -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F dir=/opt/tomcat8/conf/ -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F dir=/opt/tomcat8/conf/ -F perm=wa -F key=tomcat
-
-## tomcat 9
--a always,exit -F arch=b32 -F path=/etc/tomcat9/web.xml -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/etc/tomcat9/web.xml -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F dir=/etc/tomcat9/ -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F dir=/etc/tomcat9/ -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F dir=/usr/share/tomcat9/etc/ -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F dir=/usr/share/tomcat9/etc/ -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/usr/lib/sysusers.d/tomcat9.conf -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/usr/lib/sysusers.d/tomcat9.conf -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/usr/lib/tmpfiles.d/tomcat9.conf -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/usr/lib/tmpfiles.d/tomcat9.conf -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/usr/libexec/tomcat9/tomcat-start.sh -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/usr/libexec/tomcat9/tomcat-start.sh -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/usr/libexec/tomcat9/tomcat-update-policy.sh -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/var/lib/tomcat9/conf -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/var/lib/tomcat9/conf -F perm=wa -F key=tomcat
-
-## tomcat 10
--a always,exit -F arch=b32 -F path=/etc/tomcat10/web.xml -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/etc/tomcat10/web.xml -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F dir=/etc/tomcat10/ -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F dir=/etc/tomcat10/ -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F dir=/usr/share/tomcat10/etc/ -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F dir=/usr/share/tomcat10/etc/ -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/usr/lib/sysusers.d/tomcat10.conf -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/usr/lib/sysusers.d/tomcat10.conf -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/usr/lib/tmpfiles.d/tomcat10.conf -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/usr/lib/tmpfiles.d/tomcat10.conf -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/usr/libexec/tomcat10/tomcat-start.sh -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/usr/libexec/tomcat10/tomcat-start.sh -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/usr/libexec/tomcat10/tomcat-update-policy.sh -F perm=wa -F key=tomcat
-
--a always,exit -F arch=b32 -F path=/var/lib/tomcat10/conf -F perm=wa -F key=tomcat
--a always,exit -F arch=b64 -F path=/var/lib/tomcat10/conf -F perm=wa -F key=tomcat
 
 # zookeeper
 ## https://zookeeper.apache.org/
