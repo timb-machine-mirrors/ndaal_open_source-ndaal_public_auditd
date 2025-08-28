@@ -6115,22 +6115,53 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 
 -a always,exit -F arch=b64 -S shmctl -F key=mbedtls_shmctl
 
+## Example with exe filter: Monitor shared memory from specific applications
+-a always,exit -F arch=b32 -F exe=/usr/sbin/haproxy -S shmget -F success=1 -F key=mbedtls_haproxy_shmget
+-a always,exit -F arch=b64 -F exe=/usr/sbin/haproxy -S shmget -F success=1 -F key=mbedtls_haproxy_shmget
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/varnish -S shmat -F success=1 -F key=mbedtls_varnish_shmat
+-a always,exit -F arch=b64 -F exe=/usr/sbin/varnish -S shmat -F success=1 -F key=mbedtls_varnish_shmat
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/redis-server -S shmctl -F key=mbedtls_redis_shmctl
+
 ## Monitor semaphore operations (for thread synchronization)
 -a always,exit -F arch=b32 -S semget,semop,semctl -F key=mbedtls_semaphore
 -a always,exit -F arch=b64 -S semget,semop,semctl -F key=mbedtls_semaphore
+
+## Example with exe filter: Monitor semaphore operations from multi-threaded servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S semget,semop,semctl -F key=mbedtls_apache_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S semget,semop,semctl -F key=mbedtls_apache_semaphore
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S semget,semop,semctl -F key=mbedtls_nginx_semaphore
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S semget,semop,semctl -F key=mbedtls_nginx_semaphore
 
 ## Monitor file descriptor operations
 -a always,exit -F arch=b32 -S dup,dup2,dup3 -F success=1 -F key=mbedtls_fd_dup
 -a always,exit -F arch=b64 -S dup,dup2,dup3 -F success=1 -F key=mbedtls_fd_dup
 
 -a always,exit -F arch=b64 -S fcntl -F a1=1 -F key=mbedtls_fcntl_dupfd
+
 -a always,exit -F arch=b64 -S fcntl -F a1=2 -F key=mbedtls_fcntl_setfd
+
+## Example with exe filter: Monitor FD operations from specific services
+-a always,exit -F arch=b32 -F exe=/usr/bin/stunnel -S dup,dup2,dup3 -F success=1 -F key=mbedtls_stunnel_fd_dup
+-a always,exit -F arch=b64 -F exe=/usr/bin/stunnel -S dup,dup2,dup3 -F success=1 -F key=mbedtls_stunnel_fd_dup
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/sshd -S fcntl -F a1=1 -F key=mbedtls_sshd_fcntl_dupfd
+-a always,exit -F arch=b64 -F exe=/usr/bin/socat -S fcntl -F a1=2 -F key=mbedtls_socat_fcntl_setfd
 
 ## Monitor socket options
 -a always,exit -F arch=b32 -S setsockopt -F success=1 -F key=mbedtls_setsockopt
 -a always,exit -F arch=b64 -S setsockopt -F success=1 -F key=mbedtls_setsockopt
 
 -a always,exit -F arch=b64 -S getsockopt -F success=1 -F key=mbedtls_getsockopt
+
+## Example with exe filter: Monitor socket options from network services
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S setsockopt -F success=1 -F key=mbedtls_nginx_setsockopt
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S setsockopt -F success=1 -F key=mbedtls_nginx_setsockopt
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/curl -S getsockopt -F success=1 -F key=mbedtls_curl_getsockopt
+-a always,exit -F arch=b64 -F exe=/usr/bin/wget -S setsockopt -F success=1 -F key=mbedtls_wget_setsockopt
 
 ## Monitor I/O operations on sockets
 -a always,exit -F arch=b32 -S sendto,sendmsg -F success=1 -F key=mbedtls_send
@@ -6140,17 +6171,42 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b64 -S recvfrom,recvmsg -F success=1 -F key=mbedtls_recv
 
 -a always,exit -F arch=b64 -S read,write -F success=1 -F key=mbedtls_io
+## Example with exe filter: Monitor I/O from specific TLS applications
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/mosquitto -S sendto,sendmsg -F success=1 -F key=mbedtls_mosquitto_send
+-a always,exit -F arch=b64 -F exe=/usr/bin/mosquitto -S sendto,sendmsg -F success=1 -F key=mbedtls_mosquitto_send
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/openvpn -S recvfrom,recvmsg -F success=1 -F key=mbedtls_openvpn_recv
+-a always,exit -F arch=b64 -F exe=/usr/sbin/openvpn -S recvfrom,recvmsg -F success=1 -F key=mbedtls_openvpn_recv
+
+-a always,exit -F arch=b64 -F exe=/usr/local/bin/iot-gateway -S read,write -F success=1 -F key=mbedtls_iot_io
 
 ## Monitor poll/select operations (for async I/O)
 -a always,exit -F arch=b32 -S poll,select -F success=1 -F key=mbedtls_poll
 -a always,exit -F arch=b64 -S poll,ppoll,select,pselect6 -F success=1 -F key=mbedtls_poll
+
+## Example with exe filter: Monitor async I/O from event-driven servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/lighttpd -S poll,select -F success=1 -F key=mbedtls_lighttpd_poll
+-a always,exit -F arch=b64 -F exe=/usr/sbin/lighttpd -S poll,ppoll,select,pselect6 -F success=1 -F key=mbedtls_lighttpd_poll
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/node -S poll,select -F success=1 -F key=mbedtls_node_poll
+-a always,exit -F arch=b64 -F exe=/usr/bin/node -S poll,ppoll,select,pselect6 -F success=1 -F key=mbedtls_node_poll
 
 ## Monitor epoll operations (for high-performance servers)
 -a always,exit -F arch=b32 -S epoll_create -F success=1 -F key=mbedtls_epoll_create
 -a always,exit -F arch=b64 -S epoll_create,epoll_create1 -F success=1 -F key=mbedtls_epoll_create
 
 -a always,exit -F arch=b64 -S epoll_ctl -F success=1 -F key=mbedtls_epoll_ctl
+
 -a always,exit -F arch=b64 -S epoll_wait,epoll_pwait -F success=1 -F key=mbedtls_epoll_wait
+
+## Example with exe filter: Monitor epoll from high-performance servers
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S epoll_create -F success=1 -F key=mbedtls_nginx_epoll_create
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S epoll_create,epoll_create1 -F success=1 -F key=mbedtls_nginx_epoll_create
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/haproxy -S epoll_ctl -F success=1 -F key=mbedtls_haproxy_epoll_ctl
+
+-a always,exit -F arch=b64 -F exe=/usr/bin/envoy -S epoll_wait,epoll_pwait -F success=1 -F key=mbedtls_envoy_epoll_wait
 
 ## Monitor privilege changes
 -a always,exit -F arch=b32 -S setuid,setreuid -F success=1 -F key=mbedtls_setuid
@@ -6158,6 +6214,15 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 
 -a always,exit -F arch=b32 -S setgid,setregid -F success=1 -F key=mbedtls_setgid
 -a always,exit -F arch=b64 -S setgid,setregid,setresgid -F success=1 -F key=mbedtls_setgid
+
+## Example with exe filter: Monitor privilege drops from specific services
+-a always,exit -F arch=b32 -F exe=/usr/sbin/apache2 -S setuid,setreuid -F success=1 -F key=mbedtls_apache_setuid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/apache2 -S setuid,setreuid,setresuid -F success=1 -F key=mbedtls_apache_setuid
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/nginx -S setgid,setregid -F success=1 -F key=mbedtls_nginx_setgid
+-a always,exit -F arch=b64 -F exe=/usr/sbin/nginx -S setgid,setregid,setresgid -F success=1 -F key=mbedtls_nginx_setgid
+
+-a always,exit -F arch=b64 -F exe=/usr/sbin/openvpn -S setuid,setreuid,setresuid -F success=1 -F key=mbedtls_openvpn_setuid
 
 ## Monitor capability changes
 -a always,exit -F arch=b32 -S capset -F success=1 -F key=mbedtls_capabilities
@@ -6175,6 +6240,7 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b64 -S clone,fork,vfork -F success=1 -F key=mbedtls_process_create
 
 -a always,exit -F arch=b64 -S exit,exit_group -F key=mbedtls_process_exit
+
 ## Example with exe filter: Monitor process operations from mbedTLS-enabled services
 -a always,exit -F arch=b32 -F exe=/usr/sbin/openvpn -S clone,fork,vfork -F success=1 -F key=mbedtls_openvpn_fork
 -a always,exit -F arch=b64 -F exe=/usr/sbin/openvpn -S clone,fork,vfork -F success=1 -F key=mbedtls_openvpn_fork
@@ -6216,6 +6282,7 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 ## Monitor memory operations
 -a always,exit -F arch=b32 -S mlock,mlockall -F success=1 -F key=mbedtls_mlock
 -a always,exit -F arch=b64 -S mlock,mlock2,mlockall -F success=1 -F key=mbedtls_mlock
+
 -a always,exit -F arch=b64 -S munlock,munlockall -F success=1 -F key=mbedtls_munlock
 
 ## Monitor namespace operations (for containerized deployments)
