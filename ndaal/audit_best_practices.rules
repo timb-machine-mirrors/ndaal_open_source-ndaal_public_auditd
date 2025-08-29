@@ -2491,6 +2491,12 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/mount.nfs -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/usr/sbin/mount.nfs -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 
+-a always,exit -F arch=b32 -F path=/sbin/mount.nfs4 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/sbin/mount.nfs4 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/mount.nfs4 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+-a always,exit -F arch=b64 -F path=/usr/sbin/mount.nfs4 -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
+
 ### usernetctl
 -a always,exit -F arch=b32 -F path=/sbin/usernetctl -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
 -a always,exit -F arch=b64 -F path=/sbin/usernetctl -F "auid>=500" -F "auid!=-1" -F perm=x -F key=T1078_Valid_Accounts
@@ -16604,6 +16610,438 @@ Symantec
 
 -a always,exit -F arch=b32 -S setrlimit -S getrlimit -F key=gluster_resource_limits
 -a always,exit -F arch=b64 -S setrlimit -S getrlimit -S prlimit64 -F key=gluster_resource_limits
+
+# NFS (Network File System) — File sharing over network for Unix systems.
+
+## ============================================================
+## NFS Configuration Files
+## ============================================================
+
+## Main NFS exports configuration
+-a always,exit -F arch=b32 -F path=/etc/exports -S open -S openat -S creat -F perm=war -F key=nfs_exports
+-a always,exit -F arch=b64 -F path=/etc/exports -S open -S openat -S creat -F perm=war -F key=nfs_exports
+
+## NFS exports directory
+-a always,exit -F arch=b32 -F dir=/etc/exports.d/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_exports_dir
+-a always,exit -F arch=b64 -F dir=/etc/exports.d/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_exports_dir
+
+## NFS configuration file
+-a always,exit -F arch=b32 -F path=/etc/nfs.conf -S open -S openat -S creat -F perm=war -F key=nfs_config
+-a always,exit -F arch=b64 -F path=/etc/nfs.conf -S open -S openat -S creat -F perm=war -F key=nfs_config
+
+-a always,exit -F arch=b32 -F path=/etc/nfsmount.conf -S open -S openat -S creat -F perm=war -F key=nfs_mount_config
+-a always,exit -F arch=b64 -F path=/etc/nfsmount.conf -S open -S openat -S creat -F perm=war -F key=nfs_mount_config
+
+## Legacy NFS configuration
+-a always,exit -F arch=b32 -F path=/etc/sysconfig/nfs -S open -S openat -S creat -F perm=war -F key=nfs_sysconfig
+-a always,exit -F arch=b64 -F path=/etc/sysconfig/nfs -S open -S openat -S creat -F perm=war -F key=nfs_sysconfig
+
+-a always,exit -F arch=b32 -F path=/etc/default/nfs-kernel-server -S open -S openat -S creat -F perm=war -F key=nfs_defaults
+-a always,exit -F arch=b64 -F path=/etc/default/nfs-kernel-server -S open -S openat -S creat -F perm=war -F key=nfs_defaults
+
+-a always,exit -F arch=b32 -F path=/etc/default/nfs-common -S open -S openat -S creat -F perm=war -F key=nfs_defaults
+-a always,exit -F arch=b64 -F path=/etc/default/nfs-common -S open -S openat -S creat -F perm=war -F key=nfs_defaults
+
+## ============================================================
+## NFS Server Daemons
+## ============================================================
+
+## NFS kernel server daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpc.nfsd -S execve -F key=nfs_daemon
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpc.nfsd -S execve -F key=nfs_daemon
+
+## Mount daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpc.mountd -S execve -F key=nfs_mountd
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpc.mountd -S execve -F key=nfs_mountd
+
+## Status monitor daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpc.statd -S execve -F key=nfs_statd
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpc.statd -S execve -F key=nfs_statd
+
+-a always,exit -F arch=b32 -F path=/sbin/rpc.statd -S execve -F key=nfs_statd
+-a always,exit -F arch=b64 -F path=/sbin/rpc.statd -S execve -F key=nfs_statd
+
+## Lock daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpc.lockd -S execve -F key=nfs_lockd
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpc.lockd -S execve -F key=nfs_lockd
+
+## Quota daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpc.rquotad -S execve -F key=nfs_quotad
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpc.rquotad -S execve -F key=nfs_quotad
+
+## ============================================================
+## NFSv4 Specific Components
+## ============================================================
+
+## ID mapping daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpc.idmapd -S execve -F key=nfs_idmapd
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpc.idmapd -S execve -F key=nfs_idmapd
+
+## NFSv4 callback daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/nfscbd -S execve -F key=nfs_callback
+-a always,exit -F arch=b64 -F path=/usr/sbin/nfscbd -S execve -F key=nfs_callback
+
+## GSS daemon for Kerberos
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpc.gssd -S execve -F key=nfs_gssd
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpc.gssd -S execve -F key=nfs_gssd
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpc.svcgssd -S execve -F key=nfs_svcgssd
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpc.svcgssd -S execve -F key=nfs_svcgssd
+
+## ============================================================
+## RPC and Portmapper Services
+## ============================================================
+
+## Portmapper/rpcbind
+-a always,exit -F arch=b32 -F path=/sbin/rpcbind -S execve -F key=rpcbind
+-a always,exit -F arch=b64 -F path=/sbin/rpcbind -S execve -F key=rpcbind
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpcbind -S execve -F key=rpcbind
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpcbind -S execve -F key=rpcbind
+
+-a always,exit -F arch=b32 -F path=/sbin/portmap -S execve -F key=portmap
+-a always,exit -F arch=b64 -F path=/sbin/portmap -S execve -F key=portmap
+
+## RPC info commands
+-a always,exit -F arch=b32 -F path=/usr/sbin/rpcinfo -S execve -F key=rpc_info
+-a always,exit -F arch=b64 -F path=/usr/sbin/rpcinfo -S execve -F key=rpc_info
+
+-a always,exit -F arch=b32 -F path=/usr/bin/rpcinfo -S execve -F key=rpc_info
+-a always,exit -F arch=b64 -F path=/usr/bin/rpcinfo -S execve -F key=rpc_info
+
+## ============================================================
+## NFS Management Commands
+## ============================================================
+
+## Export management
+-a always,exit -F arch=b32 -F path=/usr/sbin/exportfs -S execve -F key=nfs_exportfs
+-a always,exit -F arch=b64 -F path=/usr/sbin/exportfs -S execve -F key=nfs_exportfs
+
+## Show mount information
+-a always,exit -F arch=b32 -F path=/usr/sbin/showmount -S execve -F key=nfs_showmount
+-a always,exit -F arch=b64 -F path=/usr/sbin/showmount -S execve -F key=nfs_showmount
+
+## NFS statistics
+-a always,exit -F arch=b32 -F path=/usr/sbin/nfsstat -S execve -F key=nfs_stats
+-a always,exit -F arch=b64 -F path=/usr/sbin/nfsstat -S execve -F key=nfs_stats
+
+-a always,exit -F arch=b32 -F path=/usr/bin/nfsstat -S execve -F key=nfs_stats
+-a always,exit -F arch=b64 -F path=/usr/bin/nfsstat -S execve -F key=nfs_stats
+
+## NFS I/O statistics
+-a always,exit -F arch=b32 -F path=/usr/sbin/nfsiostat -S execve -F key=nfs_iostats
+-a always,exit -F arch=b64 -F path=/usr/sbin/nfsiostat -S execve -F key=nfs_iostats
+
+-a always,exit -F arch=b32 -F path=/usr/bin/nfsiostat -S execve -F key=nfs_iostats
+-a always,exit -F arch=b64 -F path=/usr/bin/nfsiostat -S execve -F key=nfs_iostats
+
+## ============================================================
+## Mount Operations
+## ============================================================
+
+## NFS mount helper
+#-a always,exit -F arch=b32 -F path=/sbin/mount.nfs -S execve -F key=nfs_mount
+#-a always,exit -F arch=b64 -F path=/sbin/mount.nfs -S execve -F key=nfs_mount
+
+#-a always,exit -F arch=b32 -F path=/sbin/mount.nfs4 -S execve -F key=nfs_mount
+#-a always,exit -F arch=b64 -F path=/sbin/mount.nfs4 -S execve -F key=nfs_mount
+
+#-a always,exit -F arch=b32 -F path=/sbin/umount.nfs -S execve -F key=nfs_umount
+#-a always,exit -F arch=b64 -F path=/sbin/umount.nfs -S execve -F key=nfs_umount
+
+#-a always,exit -F arch=b32 -F path=/sbin/umount.nfs4 -S execve -F key=nfs_umount
+#-a always,exit -F arch=b64 -F path=/sbin/umount.nfs4 -S execve -F key=nfs_umount
+
+## ============================================================
+## Network Socket Monitoring
+## ============================================================
+
+## Monitor RPC portmapper (port 111)
+-a always,exit -F arch=b32 -S bind -F a0=111 -F key=rpc_portmap_bind
+-a always,exit -F arch=b64 -S bind -F a0=111 -F key=rpc_portmap_bind
+
+## Monitor NFS port (port 2049)
+-a always,exit -F arch=b32 -S bind -F a0=2049 -F key=nfs_bind
+-a always,exit -F arch=b64 -S bind -F a0=2049 -F key=nfs_bind
+
+## Monitor mount daemon port (varies, often 20048)
+-a always,exit -F arch=b32 -S bind -F a0=20048 -F key=nfs_mountd_bind
+-a always,exit -F arch=b64 -S bind -F a0=20048 -F key=nfs_mountd_bind
+
+## Monitor status daemon port (varies, often 32765-32768)
+-a always,exit -F arch=b32 -S bind -F a0=32765 -F key=nfs_statd_bind
+-a always,exit -F arch=b64 -S bind -F a0=32765 -F key=nfs_statd_bind
+
+-a always,exit -F arch=b32 -S bind -F a0=32766 -F key=nfs_statd_bind
+-a always,exit -F arch=b64 -S bind -F a0=32766 -F key=nfs_statd_bind
+
+-a always,exit -F arch=b32 -S bind -F a0=32767 -F key=nfs_statd_bind
+-a always,exit -F arch=b64 -S bind -F a0=32767 -F key=nfs_statd_bind
+
+-a always,exit -F arch=b32 -S bind -F a0=32768 -F key=nfs_statd_bind
+-a always,exit -F arch=b64 -S bind -F a0=32768 -F key=nfs_statd_bind
+
+## Monitor lock daemon port (varies, often 32803)
+-a always,exit -F arch=b32 -S bind -F a0=32803 -F key=nfs_lockd_bind
+-a always,exit -F arch=b64 -S bind -F a0=32803 -F key=nfs_lockd_bind
+
+## Monitor socket operations
+-a always,exit -F arch=b32 -S socket -S connect -S sendmsg -S recvmsg -S bind -S listen -S accept -F key=nfs_network
+-a always,exit -F arch=b64 -S socket -S connect -S sendmsg -S recvmsg -S bind -S listen -S accept -S accept4 -F key=nfs_network
+
+-a always,exit -F arch=b32 -S socketpair -S sendto -S recvfrom -S shutdown -S getsockname -S getpeername -F key=nfs_network
+-a always,exit -F arch=b64 -S socketpair -S sendto -S recvfrom -S shutdown -S getsockname -S getpeername -F key=nfs_network
+
+## ============================================================
+## NFS State and Lock Files
+## ============================================================
+
+## NFS state directory
+-a always,exit -F arch=b32 -F dir=/var/lib/nfs/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_state
+-a always,exit -F arch=b64 -F dir=/var/lib/nfs/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_state
+
+## Export state files
+-a always,exit -F arch=b32 -F path=/var/lib/nfs/etab -S open -S openat -S write -F perm=wa -F key=nfs_etab
+-a always,exit -F arch=b64 -F path=/var/lib/nfs/etab -S open -S openat -S write -F perm=wa -F key=nfs_etab
+
+-a always,exit -F arch=b32 -F path=/var/lib/nfs/xtab -S open -S openat -S write -F perm=wa -F key=nfs_xtab
+-a always,exit -F arch=b64 -F path=/var/lib/nfs/xtab -S open -S openat -S write -F perm=wa -F key=nfs_xtab
+
+## RPC state files
+-a always,exit -F arch=b32 -F path=/var/lib/nfs/rmtab -S open -S openat -S write -F perm=wa -F key=nfs_rmtab
+-a always,exit -F arch=b64 -F path=/var/lib/nfs/rmtab -S open -S openat -S write -F perm=wa -F key=nfs_rmtab
+
+## Status monitoring
+-a always,exit -F arch=b32 -F dir=/var/lib/nfs/statd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_statd_state
+-a always,exit -F arch=b64 -F dir=/var/lib/nfs/statd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_statd_state
+
+-a always,exit -F arch=b32 -F dir=/var/lib/nfs/sm/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_sm_state
+-a always,exit -F arch=b64 -F dir=/var/lib/nfs/sm/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_sm_state
+
+-a always,exit -F arch=b32 -F dir=/var/lib/nfs/sm.bak/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_sm_backup
+-a always,exit -F arch=b64 -F dir=/var/lib/nfs/sm.bak/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_sm_backup
+
+## ============================================================
+## NFSv4 State and Recovery
+## ============================================================
+
+## NFSv4 recovery directory
+-a always,exit -F arch=b32 -F dir=/var/lib/nfs/v4recovery/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfsv4_recovery
+-a always,exit -F arch=b64 -F dir=/var/lib/nfs/v4recovery/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfsv4_recovery
+
+## NFSv4 state
+-a always,exit -F arch=b32 -F dir=/var/lib/nfs/nfsdcltrack/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfsv4_cltrack
+-a always,exit -F arch=b64 -F dir=/var/lib/nfs/nfsdcltrack/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfsv4_cltrack
+
+## ============================================================
+## ID Mapping Configuration
+## ============================================================
+
+## ID mapping configuration
+-a always,exit -F arch=b32 -F path=/etc/idmapd.conf -S open -S openat -S creat -F perm=war -F key=nfs_idmap_conf
+-a always,exit -F arch=b64 -F path=/etc/idmapd.conf -S open -S openat -S creat -F perm=war -F key=nfs_idmap_conf
+
+## Request-key configuration
+-a always,exit -F arch=b32 -F path=/etc/request-key.conf -S open -S openat -S creat -F perm=war -F key=nfs_request_key
+-a always,exit -F arch=b64 -F path=/etc/request-key.conf -S open -S openat -S creat -F perm=war -F key=nfs_request_key
+
+-a always,exit -F arch=b32 -F dir=/etc/request-key.d/ -S open -S openat -S creat -F perm=war -F key=nfs_request_key_dir
+-a always,exit -F arch=b64 -F dir=/etc/request-key.d/ -S open -S openat -S creat -F perm=war -F key=nfs_request_key_dir
+
+## ============================================================
+## Kerberos/GSSAPI Configuration
+## ============================================================
+
+## Kerberos keytab for NFS
+-a always,exit -F arch=b32 -F path=/etc/krb5.keytab -S open -S openat -S creat -F perm=war -F key=nfs_krb5_keytab
+-a always,exit -F arch=b64 -F path=/etc/krb5.keytab -S open -S openat -S creat -F perm=war -F key=nfs_krb5_keytab
+
+## GSSAPI mech configuration
+-a always,exit -F arch=b32 -F path=/etc/gssapi_mech.conf -S open -S openat -S creat -F perm=war -F key=nfs_gssapi
+-a always,exit -F arch=b64 -F path=/etc/gssapi_mech.conf -S open -S openat -S creat -F perm=war -F key=nfs_gssapi
+
+## ============================================================
+## Service Management
+## ============================================================
+
+## SystemD service management - NFS server
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=nfs-server -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=nfs-server -F key=nfs_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=nfs-kernel-server -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=nfs-kernel-server -F key=nfs_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=nfsd -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=nfsd -F key=nfs_service_mgmt
+
+## SystemD service management - NFS client
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=nfs-client -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=nfs-client -F key=nfs_service_mgmt
+
+## SystemD service management - RPC services
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=rpcbind -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=rpcbind -F key=nfs_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=rpc-statd -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=rpc-statd -F key=nfs_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=rpc-mountd -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=rpc-mountd -F key=nfs_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=nfs-idmapd -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=nfs-idmapd -F key=nfs_service_mgmt
+
+## Legacy service management
+-a always,exit -F arch=b32 -F path=/sbin/service -S execve -F key=service_mgmt
+-a always,exit -F arch=b64 -F path=/sbin/service -S execve -F key=service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/nfs -S execve -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/nfs -S execve -F key=nfs_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/nfs-kernel-server -S execve -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/nfs-kernel-server -S execve -F key=nfs_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/rpcbind -S execve -F key=nfs_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/rpcbind -S execve -F key=nfs_service_mgmt
+
+## ============================================================
+## Logging and PID Files
+## ============================================================
+
+## PID files
+-a always,exit -F arch=b32 -F path=/var/run/rpc.statd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=nfs_runtime
+-a always,exit -F arch=b64 -F path=/var/run/rpc.statd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=nfs_runtime
+
+-a always,exit -F arch=b32 -F path=/var/run/rpc.mountd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=nfs_runtime
+-a always,exit -F arch=b64 -F path=/var/run/rpc.mountd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=nfs_runtime
+
+-a always,exit -F arch=b32 -F path=/var/run/rpcbind.pid -S open -S openat -S write -S truncate -F perm=wa -F key=nfs_runtime
+-a always,exit -F arch=b64 -F path=/var/run/rpcbind.pid -S open -S openat -S write -S truncate -F perm=wa -F key=nfs_runtime
+
+## Lock files
+-a always,exit -F arch=b32 -F path=/var/run/rpcbind.lock -S open -S openat -S write -S truncate -F perm=wa -F key=nfs_locks
+-a always,exit -F arch=b64 -F path=/var/run/rpcbind.lock -S open -S openat -S write -S truncate -F perm=wa -F key=nfs_locks
+
+## ============================================================
+## NFS Exported Directories (Examples - Customize as needed)
+## ============================================================
+
+## Common NFS export paths
+-a always,exit -F arch=b32 -F dir=/srv/nfs/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_exports_data
+-a always,exit -F arch=b64 -F dir=/srv/nfs/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_exports_data
+
+-a always,exit -F arch=b32 -F dir=/export/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_exports_data
+-a always,exit -F arch=b64 -F dir=/export/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_exports_data
+
+-a always,exit -F arch=b32 -F dir=/nfs/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_exports_data
+-a always,exit -F arch=b64 -F dir=/nfs/ -S open -S openat -S creat -S unlink -F perm=wa -F key=nfs_exports_data
+
+## ============================================================
+## Security Policy Files
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/etc/selinux/targeted/contexts/files/file_contexts.local -S open -S openat -S creat -F perm=war -F key=nfs_selinux
+-a always,exit -F arch=b64 -F path=/etc/selinux/targeted/contexts/files/file_contexts.local -S open -S openat -S creat -F perm=war -F key=nfs_selinux
+
+## ============================================================
+## File Operations on NFS Configuration
+## ============================================================
+
+## Monitor file attribute changes
+-a always,exit -F arch=b32 -F dir=/etc/exports.d/ -S chmod -S fchmod -S fchmodat -F key=nfs_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/exports.d/ -S chmod -S fchmod -S fchmodat -F key=nfs_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/exports.d/ -S chown -S fchown -S lchown -S fchownat -F key=nfs_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/exports.d/ -S chown -S fchown -S lchown -S fchownat -F key=nfs_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/exports.d/ -S chown32 -S fchown32 -S lchown32 -F key=nfs_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/exports.d/ -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F key=nfs_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/exports.d/ -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F key=nfs_file_attr
+
+## Monitor file operations
+-a always,exit -F arch=b32 -F dir=/var/lib/nfs/ -S open -S openat -S creat -S truncate -S ftruncate -F perm=wa -F key=nfs_file_ops
+-a always,exit -F arch=b64 -F dir=/var/lib/nfs/ -S open -S openat -S creat -S truncate -S ftruncate -F perm=wa -F key=nfs_file_ops
+
+-a always,exit -F arch=b32 -F dir=/var/lib/nfs/ -S write -S writev -S pwrite -S pwritev -F key=nfs_file_write
+-a always,exit -F arch=b64 -F dir=/var/lib/nfs/ -S write -S writev -S pwrite -S pwritev -S pwritev2 -F key=nfs_file_write
+
+## Monitor file deletions
+-a always,exit -F arch=b32 -F dir=/var/lib/nfs/ -S unlink -S unlinkat -S rename -S renameat -F key=nfs_file_delete
+-a always,exit -F arch=b64 -F dir=/var/lib/nfs/ -S unlink -S unlinkat -S rename -S renameat -S renameat2 -F key=nfs_file_delete
+
+## ============================================================
+## Privileged Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S execve -F euid=0 -F "auid>=500" -F "auid!=-1" -F key=nfs_privileged_exec
+-a always,exit -F arch=b64 -S execve -F euid=0 -F "auid>=500" -F "auid!=-1" -F key=nfs_privileged_exec
+
+-a always,exit -F arch=b32 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=nfs_privilege_change
+-a always,exit -F arch=b64 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=nfs_privilege_change
+
+-a always,exit -F arch=b32 -S setuid32 -S setgid32 -S setreuid32 -S setregid32 -S setresuid32 -S setresgid32 -F key=nfs_privilege_change
+-a always,exit -F arch=b64 -S setfsuid -S setfsgid -S capset -F key=nfs_privilege_change
+
+## ============================================================
+## Process and Module Operations
+## ============================================================
+
+## Process operations
+-a always,exit -F arch=b32 -S fork -S vfork -S clone -F key=nfs_process_creation
+-a always,exit -F arch=b64 -S fork -S vfork -S clone -S clone3 -F key=nfs_process_creation
+
+-a always,exit -F arch=b32 -S kill -S tkill -S tgkill -F key=nfs_process_kill
+-a always,exit -F arch=b64 -S kill -S tkill -S tgkill -F key=nfs_process_kill
+
+## Module operations
+-a always,exit -F arch=b32 -S init_module -S delete_module -S finit_module -F key=nfs_modules
+-a always,exit -F arch=b64 -S init_module -S delete_module -S finit_module -F key=nfs_modules
+
+-a always,exit -F arch=b32 -S create_module -S query_module -F key=nfs_modules
+-a always,exit -F arch=b64 -S kexec_load -S kexec_file_load -F key=nfs_modules
+
+## ============================================================
+## System Configuration
+## ============================================================
+
+## Time changes
+-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S stime -S clock_settime -F key=nfs_time_change
+-a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F key=nfs_time_change
+
+## Hostname changes
+-a always,exit -F arch=b32 -S sethostname -S setdomainname -F key=nfs_system_info
+-a always,exit -F arch=b64 -S sethostname -S setdomainname -F key=nfs_system_info
+
+## ============================================================
+## IPC Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S msgctl -S msgget -S msgrcv -S msgsnd -F key=nfs_ipc_msg
+-a always,exit -F arch=b64 -S msgctl -S msgget -S msgrcv -S msgsnd -F key=nfs_ipc_msg
+
+-a always,exit -F arch=b32 -S semctl -S semget -S semop -S semtimedop -F key=nfs_ipc_sem
+-a always,exit -F arch=b64 -S semctl -S semget -S semop -S semtimedop -F key=nfs_ipc_sem
+
+-a always,exit -F arch=b32 -S shmctl -S shmget -S shmat -S shmdt -F key=nfs_ipc_shm
+-a always,exit -F arch=b64 -S shmctl -S shmget -S shmat -S shmdt -F key=nfs_ipc_shm
+
+## ============================================================
+## Mount Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S mount -S umount -S umount2 -F key=nfs_mount_ops
+-a always,exit -F arch=b64 -S mount -S umount2 -F key=nfs_mount_ops
+
+## ============================================================
+## Memory Management
+## ============================================================
+
+-a always,exit -F arch=b32 -S mmap -S mmap2 -S munmap -S mprotect -S mremap -F key=nfs_memory
+-a always,exit -F arch=b64 -S mmap -S munmap -S mprotect -S mremap -F key=nfs_memory
+
+-a always,exit -F arch=b32 -S setrlimit -S getrlimit -F key=nfs_resource_limits
+-a always,exit -F arch=b64 -S setrlimit -S getrlimit -S prlimit64 -F key=nfs_resource_limits
 
 # unclear
 # -a always,exit -F socket=udp -F sport=443 -F key=quic_traffic
