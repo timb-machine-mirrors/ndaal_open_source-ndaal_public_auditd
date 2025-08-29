@@ -15798,7 +15798,421 @@ Symantec
 -a always,exit -F arch=b32 -S setrlimit -S getrlimit -F key=dns_resource_limits
 -a always,exit -F arch=b64 -S setrlimit -S getrlimit -S prlimit64 -F key=dns_resource_limits
 
+# CUPS — Printing system for managing printers
 
+## ============================================================
+## CUPS Configuration Files
+## ============================================================
+
+## Main CUPS configuration
+-a always,exit -F arch=b32 -F path=/etc/cups/cupsd.conf -S open -S openat -S creat -F perm=war -F key=cups_config
+-a always,exit -F arch=b64 -F path=/etc/cups/cupsd.conf -S open -S openat -S creat -F perm=war -F key=cups_config
+
+## CUPS files configuration
+-a always,exit -F arch=b32 -F path=/etc/cups/cups-files.conf -S open -S openat -S creat -F perm=war -F key=cups_config
+-a always,exit -F arch=b64 -F path=/etc/cups/cups-files.conf -S open -S openat -S creat -F perm=war -F key=cups_config
+
+## Printers configuration
+-a always,exit -F arch=b32 -F path=/etc/cups/printers.conf -S open -S openat -S creat -F perm=war -F key=cups_printers
+-a always,exit -F arch=b64 -F path=/etc/cups/printers.conf -S open -S openat -S creat -F perm=war -F key=cups_printers
+
+## Classes configuration
+-a always,exit -F arch=b32 -F path=/etc/cups/classes.conf -S open -S openat -S creat -F perm=war -F key=cups_classes
+-a always,exit -F arch=b64 -F path=/etc/cups/classes.conf -S open -S openat -S creat -F perm=war -F key=cups_classes
+
+## Client configuration
+-a always,exit -F arch=b32 -F path=/etc/cups/client.conf -S open -S openat -S creat -F perm=war -F key=cups_client
+-a always,exit -F arch=b64 -F path=/etc/cups/client.conf -S open -S openat -S creat -F perm=war -F key=cups_client
+
+## Subscriptions configuration
+-a always,exit -F arch=b32 -F path=/etc/cups/subscriptions.conf -S open -S openat -S creat -F perm=war -F key=cups_subscriptions
+-a always,exit -F arch=b64 -F path=/etc/cups/subscriptions.conf -S open -S openat -S creat -F perm=war -F key=cups_subscriptions
+
+## SNMP configuration
+-a always,exit -F arch=b32 -F path=/etc/cups/snmp.conf -S open -S openat -S creat -F perm=war -F key=cups_snmp
+-a always,exit -F arch=b64 -F path=/etc/cups/snmp.conf -S open -S openat -S creat -F perm=war -F key=cups_snmp
+
+## CUPS directories
+-a always,exit -F arch=b32 -F dir=/etc/cups/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=cups_config_dir
+-a always,exit -F arch=b64 -F dir=/etc/cups/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=cups_config_dir
+
+## ============================================================
+## PPD Files (PostScript Printer Description)
+## ============================================================
+
+## PPD directories
+-a always,exit -F arch=b32 -F dir=/etc/cups/ppd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_ppd
+-a always,exit -F arch=b64 -F dir=/etc/cups/ppd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_ppd
+
+-a always,exit -F arch=b32 -F dir=/usr/share/cups/model/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_ppd_model
+-a always,exit -F arch=b64 -F dir=/usr/share/cups/model/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_ppd_model
+
+-a always,exit -F arch=b32 -F dir=/usr/share/ppd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_ppd_shared
+-a always,exit -F arch=b64 -F dir=/usr/share/ppd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_ppd_shared
+
+## ============================================================
+## CUPS Server Binaries
+## ============================================================
+
+## Main CUPS daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/cupsd -S execve -F key=cups_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/cupsd -S execve -F key=cups_exec
+
+## CUPS helper programs
+-a always,exit -F arch=b32 -F path=/usr/sbin/cupsfilter -S execve -F key=cups_filter
+-a always,exit -F arch=b64 -F path=/usr/sbin/cupsfilter -S execve -F key=cups_filter
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/cups-deviced -S execve -F key=cups_devices
+-a always,exit -F arch=b64 -F path=/usr/sbin/cups-deviced -S execve -F key=cups_devices
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/cups-driverd -S execve -F key=cups_drivers
+-a always,exit -F arch=b64 -F path=/usr/sbin/cups-driverd -S execve -F key=cups_drivers
+
+## ============================================================
+## CUPS Administration Commands
+## ============================================================
+
+## lpadmin - printer administration
+-a always,exit -F arch=b32 -F path=/usr/sbin/lpadmin -S execve -F key=cups_admin
+-a always,exit -F arch=b64 -F path=/usr/sbin/lpadmin -S execve -F key=cups_admin
+
+## lpc - line printer control
+-a always,exit -F arch=b32 -F path=/usr/sbin/lpc -S execve -F key=cups_control
+-a always,exit -F arch=b64 -F path=/usr/sbin/lpc -S execve -F key=cups_control
+
+## cupsctl - CUPS control
+-a always,exit -F arch=b32 -F path=/usr/sbin/cupsctl -S execve -F key=cups_control
+-a always,exit -F arch=b64 -F path=/usr/sbin/cupsctl -S execve -F key=cups_control
+
+## cupsaccept/cupsreject - accept/reject print jobs
+-a always,exit -F arch=b32 -F path=/usr/sbin/cupsaccept -S execve -F key=cups_queue_mgmt
+-a always,exit -F arch=b64 -F path=/usr/sbin/cupsaccept -S execve -F key=cups_queue_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/cupsreject -S execve -F key=cups_queue_mgmt
+-a always,exit -F arch=b64 -F path=/usr/sbin/cupsreject -S execve -F key=cups_queue_mgmt
+
+## cupsenable/cupsdisable - enable/disable printers
+-a always,exit -F arch=b32 -F path=/usr/sbin/cupsenable -S execve -F key=cups_queue_mgmt
+-a always,exit -F arch=b64 -F path=/usr/sbin/cupsenable -S execve -F key=cups_queue_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/cupsdisable -S execve -F key=cups_queue_mgmt
+-a always,exit -F arch=b64 -F path=/usr/sbin/cupsdisable -S execve -F key=cups_queue_mgmt
+
+## ============================================================
+## CUPS User Commands
+## ============================================================
+
+## lp - print files
+-a always,exit -F arch=b32 -F path=/usr/bin/lp -S execve -F key=cups_print
+-a always,exit -F arch=b64 -F path=/usr/bin/lp -S execve -F key=cups_print
+
+## lpr - print files (BSD style)
+-a always,exit -F arch=b32 -F path=/usr/bin/lpr -S execve -F key=cups_print
+-a always,exit -F arch=b64 -F path=/usr/bin/lpr -S execve -F key=cups_print
+
+## lpstat - print status information
+-a always,exit -F arch=b32 -F path=/usr/bin/lpstat -S execve -F key=cups_status
+-a always,exit -F arch=b64 -F path=/usr/bin/lpstat -S execve -F key=cups_status
+
+## lpq - show print queue
+-a always,exit -F arch=b32 -F path=/usr/bin/lpq -S execve -F key=cups_status
+-a always,exit -F arch=b64 -F path=/usr/bin/lpq -S execve -F key=cups_status
+
+## lprm - cancel print jobs
+-a always,exit -F arch=b32 -F path=/usr/bin/lprm -S execve -F key=cups_cancel
+-a always,exit -F arch=b64 -F path=/usr/bin/lprm -S execve -F key=cups_cancel
+
+## cancel - cancel print jobs
+-a always,exit -F arch=b32 -F path=/usr/bin/cancel -S execve -F key=cups_cancel
+-a always,exit -F arch=b64 -F path=/usr/bin/cancel -S execve -F key=cups_cancel
+
+## lpoptions - display/set printer options
+-a always,exit -F arch=b32 -F path=/usr/bin/lpoptions -S execve -F key=cups_options
+-a always,exit -F arch=b64 -F path=/usr/bin/lpoptions -S execve -F key=cups_options
+
+## lpinfo - show available devices and drivers
+-a always,exit -F arch=b32 -F path=/usr/sbin/lpinfo -S execve -F key=cups_info
+-a always,exit -F arch=b64 -F path=/usr/sbin/lpinfo -S execve -F key=cups_info
+
+## ============================================================
+## Network Socket Monitoring
+## ============================================================
+
+## Monitor IPP port (port 631)
+-a always,exit -F arch=b32 -S bind -F a0=631 -F key=cups_ipp_bind
+-a always,exit -F arch=b64 -S bind -F a0=631 -F key=cups_ipp_bind
+
+## Monitor LPD port (port 515) if cups-lpd is enabled
+-a always,exit -F arch=b32 -S bind -F a0=515 -F key=cups_lpd_bind
+-a always,exit -F arch=b64 -S bind -F a0=515 -F key=cups_lpd_bind
+
+## Monitor socket operations
+-a always,exit -F arch=b32 -S socket -S connect -S sendmsg -S recvmsg -S bind -S listen -S accept -F key=cups_network
+-a always,exit -F arch=b64 -S socket -S connect -S sendmsg -S recvmsg -S bind -S listen -S accept -S accept4 -F key=cups_network
+
+-a always,exit -F arch=b32 -S socketpair -S sendto -S recvfrom -S shutdown -S getsockname -S getpeername -F key=cups_network
+-a always,exit -F arch=b64 -S socketpair -S sendto -S recvfrom -S shutdown -S getsockname -S getpeername -F key=cups_network
+
+## ============================================================
+## Print Spool and Queue Directories
+## ============================================================
+
+## Main spool directory
+-a always,exit -F arch=b32 -F dir=/var/spool/cups/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_spool
+-a always,exit -F arch=b64 -F dir=/var/spool/cups/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_spool
+
+## Temporary files
+-a always,exit -F arch=b32 -F dir=/var/spool/cups/tmp/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_temp
+-a always,exit -F arch=b64 -F dir=/var/spool/cups/tmp/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_temp
+
+## Cache directory
+-a always,exit -F arch=b32 -F dir=/var/cache/cups/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_cache
+-a always,exit -F arch=b64 -F dir=/var/cache/cups/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_cache
+
+## ============================================================
+## CUPS Backend Programs
+## ============================================================
+
+## Backend directory monitoring
+-a always,exit -F arch=b32 -F dir=/usr/lib/cups/backend/ -S execve -F key=cups_backend
+-a always,exit -F arch=b64 -F dir=/usr/lib/cups/backend/ -S execve -F key=cups_backend
+
+## Common backends
+-a always,exit -F arch=b32 -F path=/usr/lib/cups/backend/ipp -S execve -F key=cups_backend_ipp
+-a always,exit -F arch=b64 -F path=/usr/lib/cups/backend/ipp -S execve -F key=cups_backend_ipp
+
+-a always,exit -F arch=b32 -F path=/usr/lib/cups/backend/lpd -S execve -F key=cups_backend_lpd
+-a always,exit -F arch=b64 -F path=/usr/lib/cups/backend/lpd -S execve -F key=cups_backend_lpd
+
+-a always,exit -F arch=b32 -F path=/usr/lib/cups/backend/usb -S execve -F key=cups_backend_usb
+-a always,exit -F arch=b64 -F path=/usr/lib/cups/backend/usb -S execve -F key=cups_backend_usb
+
+-a always,exit -F arch=b32 -F path=/usr/lib/cups/backend/parallel -S execve -F key=cups_backend_parallel
+-a always,exit -F arch=b64 -F path=/usr/lib/cups/backend/parallel -S execve -F key=cups_backend_parallel
+
+-a always,exit -F arch=b32 -F path=/usr/lib/cups/backend/serial -S execve -F key=cups_backend_serial
+-a always,exit -F arch=b64 -F path=/usr/lib/cups/backend/serial -S execve -F key=cups_backend_serial
+
+-a always,exit -F arch=b32 -F path=/usr/lib/cups/backend/socket -S execve -F key=cups_backend_socket
+-a always,exit -F arch=b64 -F path=/usr/lib/cups/backend/socket -S execve -F key=cups_backend_socket
+
+-a always,exit -F arch=b32 -F path=/usr/lib/cups/backend/smb -S execve -F key=cups_backend_smb
+-a always,exit -F arch=b64 -F path=/usr/lib/cups/backend/smb -S execve -F key=cups_backend_smb
+
+## ============================================================
+## CUPS Filter Programs
+## ============================================================
+
+## Filter directory monitoring
+-a always,exit -F arch=b32 -F dir=/usr/lib/cups/filter/ -S execve -F key=cups_filter
+-a always,exit -F arch=b64 -F dir=/usr/lib/cups/filter/ -S execve -F key=cups_filter
+
+## ============================================================
+## CUPS Certificates and Authentication
+## ============================================================
+
+## SSL/TLS certificates
+-a always,exit -F arch=b32 -F dir=/etc/cups/ssl/ -S open -S openat -S creat -S unlink -F perm=war -F key=cups_ssl
+-a always,exit -F arch=b64 -F dir=/etc/cups/ssl/ -S open -S openat -S creat -S unlink -F perm=war -F key=cups_ssl
+
+## Kerberos keytab if used
+-a always,exit -F arch=b32 -F path=/etc/cups/krb5.keytab -S open -S openat -S creat -F perm=war -F key=cups_kerberos
+-a always,exit -F arch=b64 -F path=/etc/cups/krb5.keytab -S open -S openat -S creat -F perm=war -F key=cups_kerberos
+
+## Password files
+-a always,exit -F arch=b32 -F path=/etc/cups/passwd.md5 -S open -S openat -S creat -F perm=war -F key=cups_passwd
+-a always,exit -F arch=b64 -F path=/etc/cups/passwd.md5 -S open -S openat -S creat -F perm=war -F key=cups_passwd
+
+## ============================================================
+## Service Management
+## ============================================================
+
+## SystemD service management
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=cups -F key=cups_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=cups -F key=cups_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=cups.service -F key=cups_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=cups.service -F key=cups_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=cups.socket -F key=cups_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=cups.socket -F key=cups_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=cups.path -F key=cups_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=cups.path -F key=cups_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=cups-browsed -F key=cups_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=cups-browsed -F key=cups_service_mgmt
+
+## Legacy service management
+-a always,exit -F arch=b32 -F path=/sbin/service -S execve -F key=service_mgmt
+-a always,exit -F arch=b64 -F path=/sbin/service -S execve -F key=service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/cups -S execve -F key=cups_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/cups -S execve -F key=cups_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/cupsys -S execve -F key=cups_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/cupsys -S execve -F key=cups_service_mgmt
+
+## ============================================================
+## Logging and PID Files
+## ============================================================
+
+## PID files
+-a always,exit -F arch=b32 -F path=/var/run/cups/cupsd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=cups_runtime
+-a always,exit -F arch=b64 -F path=/var/run/cups/cupsd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=cups_runtime
+
+-a always,exit -F arch=b32 -F path=/var/run/cupsd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=cups_runtime
+-a always,exit -F arch=b64 -F path=/var/run/cupsd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=cups_runtime
+
+## Log files
+-a always,exit -F arch=b32 -F path=/var/log/cups/error_log -S open -S openat -S write -S truncate -F perm=wa -F key=cups_logs
+-a always,exit -F arch=b64 -F path=/var/log/cups/error_log -S open -S openat -S write -S truncate -F perm=wa -F key=cups_logs
+
+-a always,exit -F arch=b32 -F path=/var/log/cups/access_log -S open -S openat -S write -S truncate -F perm=wa -F key=cups_logs
+-a always,exit -F arch=b64 -F path=/var/log/cups/access_log -S open -S openat -S write -S truncate -F perm=wa -F key=cups_logs
+
+-a always,exit -F arch=b32 -F path=/var/log/cups/page_log -S open -S openat -S write -S truncate -F perm=wa -F key=cups_logs
+-a always,exit -F arch=b64 -F path=/var/log/cups/page_log -S open -S openat -S write -S truncate -F perm=wa -F key=cups_logs
+
+-a always,exit -F arch=b32 -F dir=/var/log/cups/ -S open -S openat -S write -S truncate -F perm=wa -F key=cups_logs
+-a always,exit -F arch=b64 -F dir=/var/log/cups/ -S open -S openat -S write -S truncate -F perm=wa -F key=cups_logs
+
+## ============================================================
+## CUPS Web Interface Files
+## ============================================================
+
+## Web interface templates and data
+-a always,exit -F arch=b32 -F dir=/usr/share/cups/templates/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_web_templates
+-a always,exit -F arch=b64 -F dir=/usr/share/cups/templates/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_web_templates
+
+-a always,exit -F arch=b32 -F dir=/usr/share/cups/www/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_web_content
+-a always,exit -F arch=b64 -F dir=/usr/share/cups/www/ -S open -S openat -S creat -S unlink -F perm=wa -F key=cups_web_content
+
+## ============================================================
+## User and Group Files
+## ============================================================
+
+## CUPS group membership
+-a always,exit -F arch=b32 -F path=/etc/group -S open -S openat -S write -F perm=wa -F key=cups_group
+-a always,exit -F arch=b64 -F path=/etc/group -S open -S openat -S write -F perm=wa -F key=cups_group
+
+-a always,exit -F arch=b32 -F path=/etc/passwd -S open -S openat -S write -F perm=wa -F key=cups_passwd_file
+-a always,exit -F arch=b64 -F path=/etc/passwd -S open -S openat -S write -F perm=wa -F key=cups_passwd_file
+
+## ============================================================
+## Security Policy Files
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/etc/apparmor.d/usr.sbin.cupsd -S open -S openat -S creat -F perm=war -F key=cups_apparmor
+-a always,exit -F arch=b64 -F path=/etc/apparmor.d/usr.sbin.cupsd -S open -S openat -S creat -F perm=war -F key=cups_apparmor
+
+-a always,exit -F arch=b32 -F path=/etc/selinux/targeted/contexts/files/file_contexts.local -S open -S openat -S creat -F perm=war -F key=cups_selinux
+-a always,exit -F arch=b64 -F path=/etc/selinux/targeted/contexts/files/file_contexts.local -S open -S openat -S creat -F perm=war -F key=cups_selinux
+
+## ============================================================
+## File Operations on CUPS Directories
+## ============================================================
+
+## Monitor file attribute changes
+-a always,exit -F arch=b32 -F dir=/etc/cups/ -S chmod -S fchmod -S fchmodat -F key=cups_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/cups/ -S chmod -S fchmod -S fchmodat -F key=cups_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/cups/ -S chown -S fchown -S lchown -S fchownat -F key=cups_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/cups/ -S chown -S fchown -S lchown -S fchownat -F key=cups_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/cups/ -S chown32 -S fchown32 -S lchown32 -F key=cups_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/cups/ -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F key=cups_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/cups/ -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F key=cups_file_attr
+
+## Monitor file operations
+-a always,exit -F arch=b32 -F dir=/etc/cups/ -S open -S openat -S creat -S truncate -S ftruncate -F perm=wa -F key=cups_file_ops
+-a always,exit -F arch=b64 -F dir=/etc/cups/ -S open -S openat -S creat -S truncate -S ftruncate -F perm=wa -F key=cups_file_ops
+
+-a always,exit -F arch=b32 -F dir=/etc/cups/ -S write -S writev -S pwrite -S pwritev -F key=cups_file_write
+-a always,exit -F arch=b64 -F dir=/etc/cups/ -S write -S writev -S pwrite -S pwritev -S pwritev2 -F key=cups_file_write
+
+## Monitor file deletions
+-a always,exit -F arch=b32 -F dir=/etc/cups/ -S unlink -S unlinkat -S rename -S renameat -F key=cups_file_delete
+-a always,exit -F arch=b64 -F dir=/etc/cups/ -S unlink -S unlinkat -S rename -S renameat -S renameat2 -F key=cups_file_delete
+
+## ============================================================
+## Privileged Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -F auid!=4294967295 -F key=cups_privileged_exec
+-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=4294967295 -F key=cups_privileged_exec
+
+-a always,exit -F arch=b32 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=cups_privilege_change
+-a always,exit -F arch=b64 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=cups_privilege_change
+
+-a always,exit -F arch=b32 -S setuid32 -S setgid32 -S setreuid32 -S setregid32 -S setresuid32 -S setresgid32 -F key=cups_privilege_change
+-a always,exit -F arch=b64 -S setfsuid -S setfsgid -S capset -F key=cups_privilege_change
+
+## ============================================================
+## Process and Module Operations
+## ============================================================
+
+## Process operations
+-a always,exit -F arch=b32 -S fork -S vfork -S clone -F key=cups_process_creation
+-a always,exit -F arch=b64 -S fork -S vfork -S clone -S clone3 -F key=cups_process_creation
+
+-a always,exit -F arch=b32 -S kill -S tkill -S tgkill -F key=cups_process_kill
+-a always,exit -F arch=b64 -S kill -S tkill -S tgkill -F key=cups_process_kill
+
+## Module operations
+-a always,exit -F arch=b32 -S init_module -S delete_module -S finit_module -F key=cups_modules
+-a always,exit -F arch=b64 -S init_module -S delete_module -S finit_module -F key=cups_modules
+
+-a always,exit -F arch=b32 -S create_module -S query_module -F key=cups_modules
+-a always,exit -F arch=b64 -S kexec_load -S kexec_file_load -F key=cups_modules
+
+## ============================================================
+## System Configuration
+## ============================================================
+
+## Time changes
+-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S stime -S clock_settime -F key=cups_time_change
+-a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F key=cups_time_change
+
+## Hostname changes
+-a always,exit -F arch=b32 -S sethostname -S setdomainname -F key=cups_system_info
+-a always,exit -F arch=b64 -S sethostname -S setdomainname -F key=cups_system_info
+
+## ============================================================
+## IPC Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S msgctl -S msgget -S msgrcv -S msgsnd -F key=cups_ipc_msg
+-a always,exit -F arch=b64 -S msgctl -S msgget -S msgrcv -S msgsnd -F key=cups_ipc_msg
+
+-a always,exit -F arch=b32 -S semctl -S semget -S semop -S semtimedop -F key=cups_ipc_sem
+-a always,exit -F arch=b64 -S semctl -S semget -S semop -S semtimedop -F key=cups_ipc_sem
+
+-a always,exit -F arch=b32 -S shmctl -S shmget -S shmat -S shmdt -F key=cups_ipc_shm
+-a always,exit -F arch=b64 -S shmctl -S shmget -S shmat -S shmdt -F key=cups_ipc_shm
+
+## ============================================================
+## Mount Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S mount -S umount -S umount2 -F key=cups_mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F key=cups_mount
+
+## ============================================================
+## Memory Management
+## ============================================================
+
+-a always,exit -F arch=b32 -S mmap -S mmap2 -S munmap -S mprotect -S mremap -F key=cups_memory
+-a always,exit -F arch=b64 -S mmap -S munmap -S mprotect -S mremap -F key=cups_memory
+
+-a always,exit -F arch=b32 -S setrlimit -S getrlimit -F key=cups_resource_limits
+-a always,exit -F arch=b64 -S setrlimit -S getrlimit -S prlimit64 -F key=cups_resource_limits
+
+# GlusterFS — Scalable network file system.
+
+
+# unclear
 # -a always,exit -F socket=udp -F sport=443 -F key=quic_traffic
 
 # ====================================================================================
