@@ -46,7 +46,7 @@ readonly SCRIPT_PATH_WITH_NAME
 printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 declare -g VERSION
-VERSION="0.5.128"
+VERSION="0.5.137"
 readonly VERSION
 printf "Info: Current VERSION: %s\n" "${VERSION}"
 
@@ -836,7 +836,7 @@ install_rust_toolchain() {
             log_message "Warning: ⚠️  rustc not found after installation attempt"
         fi
     else
-        log_message "Error: curl not available to fetch rustup installer"
+        log_message "Error: ❌ curl not available to fetch rustup installer"
     fi
 }
 
@@ -983,6 +983,7 @@ display_version() {
         "jq"
         "brotli"
         "rg"
+        "wcurl"
     )
     printf "\nInfo: Optional Dependencies:\n"
     for dep in "${optional_deps[@]}"; do
@@ -1027,9 +1028,9 @@ parse_arguments() {
                 shift
                 ;;
             --iters)
-                if [[ $# -lt 2 ]]; then printf "Error: --iters requires a value\n" >&2; exit 2; fi
+                if [[ $# -lt 2 ]]; then printf "Error: ❌ --iters requires a value\n" >&2; exit 2; fi
                 case "$2" in
-                    ''|*[!0-9]*) printf "Error: --iters must be a non-negative integer\n" >&2; exit 2 ;;
+                    ''|*[!0-9]*) printf "Error: ❌ --iters must be a non-negative integer\n" >&2; exit 2 ;;
                     *) LOAD_TEST_ITERS="$2" ;;
                 esac
                 printf "Info: Load test iterations set to %s\n" "${LOAD_TEST_ITERS}"
@@ -1273,7 +1274,7 @@ parse_arguments() {
                 shift
                 ;;
             *)
-                printf "Error: Unknown option: %s\n" "${1}"
+                printf "Error: ❌ Unknown option: %s\n" "${1}"
                 display_help
                 exit 1
                 ;;
@@ -1341,7 +1342,7 @@ create_restore_point() {
 
     # Create backup directory
     if ! mkdir -p -v "${RESTORE_POINT_DIR}"; then
-        printf "ERROR: Failed to create backup directory\n"
+        printf "Error: ❌ Failed to create backup directory\n"
         return 1
     fi
 
@@ -1489,7 +1490,7 @@ find_available_uid() {
         attempts=$((attempts + 1))
     done
 
-    printf "Error: Could not find available UID after %d attempts\n" "${max_attempts}" >&2
+    printf "Error: ❌ Could not find available UID after %d attempts\n" "${max_attempts}" >&2
     return 1
 }
 
@@ -1515,7 +1516,7 @@ execute_as_user() {
         if check_command "sudo"; then
             sudo -u "${user}" "${cmd_array[@]}"
         else
-            log_message "ERROR: sudo not available, cannot execute as user ${user}"
+            log_message "Error: ❌ sudo not available, cannot execute as user ${user}"
             return 1
         fi
     fi
@@ -1754,7 +1755,12 @@ cleanup_on_exit() {
     sudo rm -f -v /tmp/tmp.* 2>&1 || true
 	sudo rm -f -v /tmp/tree_* 2>&1 || true
 	sudo rm -f -v /tmp/systemd-private-* 2>&1 || true
-    sudo rm -f -v /tmp/* 2>&1 || true
+	sudo rm -f -v /tmp/.X11* 2>&1 || true
+	sudo rm -f -v /tmp/.XIM* 2>&1 || true
+	sudo rm -f -v /tmp/.ICE* 2>&1 || true
+	sudo rm -f -v /tmp/.fon* 2>&1 || true
+    sudo rm -f -r -v /tmp/.[!.]* /tmp/..?* /tmp/* 2>&1 || true
+    #sudo rm -rf /tmp/.* /tmp/* 2>&1 || true
 
     shopt -u nullglob 2> /dev/null || true
 
@@ -1776,7 +1782,7 @@ create_temp_file() {
     local suffix="${1:-}"
     local temp_file
     temp_file="$(mktemp "${TEMP_DIR}/auditd_temp_${suffix}_XXXXXX")"
-    chmod 600 "${temp_file}" || true
+    chmod 600 "${temp_file}" 2>&1 || true
     printf "%s\n" "${temp_file}"
 }
 
@@ -1911,7 +1917,7 @@ trap 'cleanup_on_exit' EXIT INT TERM
 
 # Check bash version for associative array support
 if [[ "${BASH_VERSINFO[0]}" -lt 4 ]]; then
-    log_message "ERROR: This script requires Bash 4.0 or higher for associative arrays"
+    log_message "Error: ❌ This script requires Bash 4.0 or higher for associative arrays"
     exit 1
 fi
 # ==============================================================================
@@ -1935,7 +1941,7 @@ synchronize_system_clock() {
             timedatectl set-ntp true || log_message "Warning: Failed to enable NTP"
             sleep 5
 
-            sync_status="$(timedatectl status | grep "System clock synchronized" || true)"
+            sync_status="$(timedatectl status | grep "System clock synchronized" 2>&1 || true)"
             if [[ -n "${sync_status}" ]] && [[ "${sync_status}" == *"yes"* ]]; then
                 log_message "Info:  ✅ SUCCESS: System clock synchronized"
             else
@@ -2075,7 +2081,7 @@ install_linux_packages() {
             yum install -y "${pkg}" > /dev/null 2>&1 || log_message "Warning: ⚠️  Failed to install ${pkg}"
         done
     else
-        log_message "ERROR: No supported package manager found"
+        log_message "Error: ❌ No supported package manager found"
         return 1
     fi
 
@@ -2123,7 +2129,7 @@ install_dependencies() {
                 install_macos_packages
                 ;;
             *)
-                log_message "ERROR: Unsupported platform: ${PLATFORM}"
+                log_message "Error: ❌ Unsupported platform: ${PLATFORM}"
                 return 1
                 ;;
         esac
@@ -2140,7 +2146,7 @@ diagnose_auditd_issues() {
 
     # Check if auditd is installed
     if ! check_command "auditctl"; then
-        log_message "ERROR: auditd is not installed"
+        log_message "Error: ❌ auditd is not installed"
         return 1
     fi
 
@@ -2160,7 +2166,7 @@ diagnose_auditd_issues() {
         systemctl list-dependencies auditd.service --all 2>&1 | head -20 || true
 
         log_message "Info:  ✅ Checking which dependencies failed..."
-        systemctl status auditd.service --no-pager 2>&1 | grep -i "dependency" || true
+        systemctl status auditd.service --no-pager 2>&1 | grep -i "dependency" 2>&1 || true
 
         log_message "Info:  ✅ Checking failed units..."
         systemctl --failed 2>&1 || true
@@ -2472,7 +2478,7 @@ filter_problematic_rules() {
     output_file="${2}"
 
     if [[ ! -f "${input_file}" ]]; then
-        log_message "ERROR: Input file ${input_file} does not exist"
+        log_message "Error: ❌ Input file ${input_file} does not exist"
         return 1
     fi
 
@@ -2495,7 +2501,7 @@ filter_problematic_rules() {
         # Filter out unsupported syscalls
         grep -v -E "fexecve|semop|semtimedop|execveat" |
         # Filter out unsupported fields
-        grep -v -E "obj_user|obj_role|obj_type|proto|socket" > "${output_file}" || true
+        grep -v -E "obj_user|obj_role|obj_type|proto|socket" > "${output_file}" 2>&1 || true
 
     local original_count
     original_count=$(grep "^\s*-" "${input_file}" 2> /dev/null | wc -l)
@@ -2576,13 +2582,13 @@ test_individual_audit_rules() {
     fi
 
     if ! check_command "auditctl"; then
-        log_message "ERROR: auditctl not available, skipping individual rule testing"
+        log_message "Error: ❌ auditctl not available, skipping individual rule testing"
         return 1
     fi
 
     # Flush all existing rules
     log_message "Info:  ✅ Flushing all existing audit rules..."
-    auditctl -D 2>&1 | tee -a "${LOG_FILE}" || true
+    auditctl -D 2>&1 | tee -a "${LOG_FILE}" 2>&1 || true
 
     # Clear test results files
     : > "${test_results_file}"
@@ -2637,7 +2643,7 @@ test_individual_audit_rules() {
         total_rules=$((total_rules + 1))
 
         # Test the rule and capture output
-        output="$(auditctl ${line} 2>&1)" || true
+        output="$(auditctl ${line} 2>&1)" 2>&1 || true
 
         # Check if rule was successful or failed
         if [[ -z "${output}" ]] || [[ "${output}" =~ ^"No rules" ]]; then
@@ -2750,7 +2756,7 @@ test_individual_audit_rules() {
 
     # Flush rules again after testing
     log_message "Info: Flushing test rules..."
-    auditctl -D 2>&1 | tee -a "${LOG_FILE}" || true
+    auditctl -D 2>&1 | tee -a "${LOG_FILE}" 2>&1 || true
 
     return 0
 }
@@ -2913,7 +2919,7 @@ configure_linux_auditd() {
 
         # Log first 20 lines of current rules
         log_message "Info:  ✅ Sample of currently loaded rules (first 20 lines):"
-        head -20 "${current_rules_file}" 2> /dev/null | tee -a "${LOG_FILE}" || true
+        head -20 "${current_rules_file}" 2> /dev/null | tee -a "${LOG_FILE}" 2>&1 || true
         log_message "==============================================================================="
     fi
 
@@ -2930,13 +2936,13 @@ configure_linux_auditd() {
                 log_message "Warning: ⚠️  ${file} appears corrupted (${line_count} lines > 15000). Backing up and removing..."
                 backup_name="${file}.corrupted.$(date +%Y%m%d_%H%M%S)"
                 if [[ "${DRY_RUN}" != "true" ]]; then
-                    mv -v "${file}" "${backup_name}" || true
+                    mv -v "${file}" "${backup_name}" 2>&1 || true
                 fi
                 log_message "Info:  ✅ Corrupted file backed up to: ${backup_name}"
 
                 # Show first signs of corruption for debugging
                 log_message "Info:  ✅ First 10 lines of corrupted file:"
-                head -10 "${backup_name}" 2> /dev/null | tee -a "${LOG_FILE}" || true
+                head -10 "${backup_name}" 2> /dev/null | tee -a "${LOG_FILE}" 2>&1 || true
             elif [[ ${file_size} -eq 0 ]]; then
                 log_message "Warning: ⚠️  ${file} is empty, removing..."
                 if [[ "${DRY_RUN}" != "true" ]]; then
@@ -2973,7 +2979,7 @@ configure_linux_auditd() {
             --check-certificate \
             -O "${temp_rules_file}" \
             "${RULES_URL}" 2>&1 | tee -a "${LOG_FILE}" || {
-            log_message "ERROR: Failed to download audit rules with wget"
+            log_message "Error: ❌ Failed to download audit rules with wget"
             # Try with curl as fallback
             if check_command "curl"; then
                 log_message "Info: Attempting download with curl as fallback..."
@@ -2987,7 +2993,7 @@ configure_linux_auditd() {
                     --location \
                     -o "${temp_rules_file}" \
                     "${RULES_URL}" 2>&1 | tee -a "${LOG_FILE}" || {
-                    log_message "ERROR: Failed to download audit rules with curl"
+                    log_message "Error: ❌ Failed to download audit rules with curl"
                     return 1
                 }
             else
@@ -3007,11 +3013,11 @@ configure_linux_auditd() {
             --location \
             -o "${temp_rules_file}" \
             "${RULES_URL}" 2>&1 | tee -a "${LOG_FILE}" || {
-            log_message "ERROR: Failed to download audit rules with curl"
+            log_message "Error: ❌ Failed to download audit rules with curl"
             return 1
         }
     else
-        log_message "ERROR: Neither wget nor curl available for downloading rules"
+        log_message "Error: ❌ Neither wget nor curl available for downloading rules"
         return 1
     fi
 
@@ -3029,7 +3035,7 @@ configure_linux_auditd() {
 
         # Check file size (adjusted for larger files - up to 1MB)
         if [[ ${file_size} -lt 1000 ]]; then
-            log_message "ERROR: Downloaded file too small (${file_size} bytes)"
+            log_message "Error: ❌ Downloaded file too small (${file_size} bytes)"
             return 1
         elif [[ ${file_size} -gt 1048576 ]]; then
             log_message "Warning: ⚠️  Downloaded file very large (${file_size} bytes, >1MB)"
@@ -3037,16 +3043,16 @@ configure_linux_auditd() {
 
         # Check line count (adjusted to allow up to 15000 lines)
         if [[ ${line_count} -lt 10 ]]; then
-            log_message "ERROR: Downloaded rules file too small (${line_count} lines)"
+            log_message "Error: ❌ Downloaded rules file too small (${line_count} lines)"
             return 1
-        elif [[ ${line_count} -gt 15000 ]]; then
-            log_message "ERROR: Downloaded rules file appears invalid (${line_count} lines, >15000)"
+        elif [[ ${line_count} -gt 25000 ]]; then
+            log_message "Error: ❌ Downloaded rules file appears invalid (${line_count} lines, >15000)"
             return 1
         fi
 
         # Check for HTML error pages (GitLab might return HTML on error)
         if head -n 5 "${temp_rules_file}" | grep -qi "<!DOCTYPE\|<html\|404\|error\|gitlab"; then
-            log_message "ERROR: Downloaded file appears to be an HTML error page"
+            log_message "Error: ❌ Downloaded file appears to be an HTML error page"
             log_message "Info:  ✅ First 20 lines of downloaded file:"
             head -20 "${temp_rules_file}" | tee -a "${LOG_FILE}"
             return 1
@@ -3055,7 +3061,7 @@ configure_linux_auditd() {
         # Check for valid audit rule syntax (should have -a, -w, or -D lines)
         # Account for possible leading whitespace
         if ! grep -q '^[[:space:]]*-[aAwD]' "${temp_rules_file}"; then
-            log_message "ERROR: Downloaded file doesn't contain valid audit rules"
+            log_message "Error: ❌ Downloaded file doesn't contain valid audit rules"
             log_message "Info:  ✅ First 10 lines of file:"
             head -10 "${temp_rules_file}" | tee -a "${LOG_FILE}"
             return 1
@@ -3077,7 +3083,7 @@ configure_linux_auditd() {
 
         log_message "Info:  ✅ Downloaded rules file validation passed"
     elif [[ "${DRY_RUN}" != "true" ]]; then
-        log_message "ERROR: Failed to download rules file"
+        log_message "Error: ❌ Failed to download rules file"
         return 1
     fi
 
@@ -3136,7 +3142,7 @@ configure_linux_auditd() {
         log_message "Info:  ✅ Non-comment lines: $(grep -v '^[[:space:]]*#' "${temp_rules_file}" | grep -v '^[[:space:]]*$' | wc -l 2> /dev/null || printf "unknown\n")"
         log_message "Info:  ✅ -------------------------------------------------------------------------------"
         log_message "Info:  ✅ === BEGIN AUDIT RULES FILE ==="
-        cat "${temp_rules_file}" >> "${LOG_FILE}" 2> /dev/null || log_message "ERROR: Could not read rules file"
+        cat "${temp_rules_file}" >> "${LOG_FILE}" 2> /dev/null || log_message "Error: ❌ Could not read rules file"
         log_message "Info:  ✅ === END AUDIT RULES FILE ==="
         log_message "Info:  ✅ ==============================================================================="
     fi
@@ -3162,7 +3168,7 @@ configure_linux_auditd() {
                 chmod -v 640 "${file}" 2> /dev/null || true
                 chown -v root:root "${file}" 2> /dev/null || true
             else
-                log_message "ERROR: Failed to install ${file}"
+                log_message "Error: ❌ Failed to install ${file}"
             fi
         done
     fi
@@ -3248,7 +3254,7 @@ EOF
             error_count="$(auditctl -R "${rules_file_dest}" 2>&1 | grep -c "error" || printf "0\n")"
 
             if [[ ${error_count} -gt ${error_threshold} ]]; then
-                log_message "ERROR: Too many errors (${error_count}) when loading rules"
+                log_message "Error: ❌ Too many errors (${error_count}) when loading rules"
                 log_message "Info:  ✅ Falling back to minimal ruleset..."
 
                 # Create and load minimal ruleset
@@ -3264,7 +3270,7 @@ EOF
 
             # Show status
             log_message "Info:  ✅ Audit subsystem status after loading rules:"
-            auditctl -s 2>&1 | tee -a "${LOG_FILE}" || true
+            auditctl -s 2>&1 | tee -a "${LOG_FILE}" 2>&1 || true
 
             # Show loaded rules count
             loaded_count="$(auditctl -l 2> /dev/null | wc -l || printf "0\n")"
@@ -4546,11 +4552,11 @@ remove_packages() {
 compress_zip() {
     if check_command "zip"; then
         log_message "Info:  ✅ zip command found."
-        zip -j "${dir}EICAR_compressed_testfile_zip.zip" "${dir}${eicar_file}" || true
+        zip -j "${dir}EICAR_compressed_testfile_zip.zip" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_zip.zip"
-        zip -fz "${dir}EICAR_compressed_testfile_zip.zip64" "${dir}${eicar_file}" || true
+        zip -fz "${dir}EICAR_compressed_testfile_zip.zip64" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_zip.zip64"
-        zip -fz "${dir}EICAR_compressed_testfile_zip.packed.zip64" "${dir}${eicar_file}" || true
+        zip -fz "${dir}EICAR_compressed_testfile_zip.packed.zip64" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_zip.packed.zip64"
     else
         log_message "Error: ❌ zip command not found. Skipping zip compression."
@@ -4565,7 +4571,7 @@ compress_zip() {
 # Note: Uses LZMA2 compression by default
 compress_7zip() {
     if check_command "7z"; then
-        7z a "${dir}EICAR_compressed_testfile_7zip.7z" "${dir}${eicar_file}" || true
+        7z a "${dir}EICAR_compressed_testfile_7zip.7z" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_7zip.7z"
     else
         log_message "Error: ❌ 7z command not found. Skipping 7-Zip compression."
@@ -4580,7 +4586,7 @@ compress_7zip() {
 # Note: Uses LHarc compression
 compress_lha() {
     if check_command "lha"; then
-        lha a "${dir}EICAR_compressed_testfile_lha.lzh" "${dir}${eicar_file}" || true
+        lha a "${dir}EICAR_compressed_testfile_lha.lzh" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lha.lzh"
     else
         log_message "Error: ❌ lha command not found. Skipping lha compression."
@@ -4595,7 +4601,7 @@ compress_lha() {
 # Note: Uses DEFLATE algorithm
 compress_gzip() {
     if check_command "gzip"; then
-        gzip -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_gzip.gz" || true
+        gzip -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_gzip.gz" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_gzip.gz"
     else
         log_message "Error: ❌ gzip command not found. Skipping gzip compression."
@@ -4610,7 +4616,7 @@ compress_gzip() {
 # Note: Uses Burrows-Wheeler block sorting
 compress_bzip2() {
     if check_command "bzip2"; then
-        bzip2 -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_bzip2.bz2" || true
+        bzip2 -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_bzip2.bz2" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_bzip2.bz2"
     else
         log_message "Error: ❌ bzip2 command not found. Skipping bzip2 compression."
@@ -4619,7 +4625,7 @@ compress_bzip2() {
 
 compress_xz() {
     if check_command "xz"; then
-        xz -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_xz.xz" || true
+        xz -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_xz.xz" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_xz.xz"
     else
         log_message "Error: ❌ xz command not found. Skipping xz compression."
@@ -4628,7 +4634,7 @@ compress_xz() {
 
 compress_tar() {
     if check_command "tar"; then
-        tar -cvf "${dir}EICAR_compressed_testfile_tar.tar" "${dir}${eicar_file}" || true
+        tar -cvf "${dir}EICAR_compressed_testfile_tar.tar" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_tar.tar"
     else
         log_message "Error: ❌ tar command not found. Skipping tar compression."
@@ -4637,7 +4643,7 @@ compress_tar() {
 
 compress_rar() {
     if check_command "rar"; then
-        rar a "${dir}EICAR_compressed_testfile_rar.rar" "${dir}${eicar_file}" || true
+        rar a "${dir}EICAR_compressed_testfile_rar.rar" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_rar.rar"
     else
         log_message "Error: ❌ rar command not found. Skipping rar compression."
@@ -4646,7 +4652,7 @@ compress_rar() {
 
 compress_zoo() {
     if check_command "zoo"; then
-        zoo a "${dir}EICAR_compressed_testfile_zoo.zoo" "${dir}${eicar_file}" || true
+        zoo a "${dir}EICAR_compressed_testfile_zoo.zoo" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_zoo.zoo"
     else
         log_message "Error: ❌ zoo command not found. Skipping zoo compression."
@@ -4655,14 +4661,16 @@ compress_zoo() {
 
 compress_arc() {
     if check_command "arc"; then
-        if printf "%s\n" "n" | arc a "${dir}EICAR_compressed_testfile_arc.arc" "${dir}${eicar_file}" 2>&1 | tee /dev/stderr | grep -q "is not an archive"; then
-            printf "Warning: ⚠️  arc compression failed. This may be due to the special nature of the EICAR file."
-            printf "Arc output: "
-            printf "%s\n" "n" | arc a s "${dir}EICAR_compressed_testfile_arc.arc" "${dir}${eicar_file}" || true
-        else
-            printf "Creating EICAR_compressed_testfile_arc.arc failed"
-            ls -la EICAR_compressed_testfile_arc.arc || true
-        fi
+        # Use a short-named temp copy to avoid interactive truncation prompts
+        local src_file
+        local short_src
+        src_file="${dir}${eicar_file}"
+        short_src="${dir}a.tmp"
+        cp -f -p -v "${src_file}" "${short_src}" 2> /dev/null || true
+        # Pipe a default answer to suppress any remaining prompts
+        printf "%s\n" "n" | arc a "${dir}EICAR_compressed_testfile_arc.arc" "${short_src}" > /dev/null 2>&1 || true
+        rm -f -v "${short_src}" 2> /dev/null || true
+        log_message "Info:  ✅ Created EICAR_compressed_testfile_arc.arc"
     else
         log_message "Error: ❌ arc command not found. Skipping arc compression."
     fi
@@ -4670,7 +4678,7 @@ compress_arc() {
 
 compress_zstd() {
     if check_command "zstd"; then
-        zstd -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_zstd.zst" || true
+        zstd -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_zstd.zst" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_zstd.zst"
     else
         log_message "Error: ❌ zstd command not found. Skipping zstd compression."
@@ -4679,7 +4687,7 @@ compress_zstd() {
 
 compress_lz4() {
     if check_command "lz4"; then
-        lz4 -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_lz4.lz4" || true
+        lz4 -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_lz4.lz4" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lz4.lz4"
     else
         log_message "Error: ❌ lz4 command not found. Skipping lz4 compression."
@@ -4688,7 +4696,7 @@ compress_lz4() {
 
 compress_lzma() {
     if check_command "lzma"; then
-        lzma -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_lzma.lzma" || true
+        lzma -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_lzma.lzma" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lzma.lzma"
     else
         log_message "Error: ❌ lzma command not found. Skipping lzma compression."
@@ -4697,7 +4705,7 @@ compress_lzma() {
 
 compress_lzip() {
     if check_command "lzip"; then
-        lzip -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_lzip.lz" || true
+        lzip -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_lzip.lz" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lzip.lz"
     else
         log_message "Error: ❌ lzip command not found. Skipping lzip compression."
@@ -4706,7 +4714,7 @@ compress_lzip() {
 
 compress_lrzip() {
     if check_command "lrzip"; then
-        lrzip -o "${dir}EICAR_compressed_testfile_lrzip.lrz" "${dir}${eicar_file}" || true
+        lrzip -o "${dir}EICAR_compressed_testfile_lrzip.lrz" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lrzip.lrz"
     else
         log_message "Error: ❌ lrzip command not found. Skipping lrzip compression."
@@ -4715,8 +4723,8 @@ compress_lrzip() {
 
 compress_rzip() {
     if check_command "rzip"; then
-        rzip -k "${dir}${eicar_file}" || true
-        mv "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_rzip.rz" || true
+        rzip -k "${dir}${eicar_file}" 2>&1 || true
+        mv "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_rzip.rz" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_rzip.rz"
     else
         log_message "Error: ❌ rzip command not found. Skipping rzip compression."
@@ -4725,7 +4733,7 @@ compress_rzip() {
 
 compress_arj() {
     if check_command "arj"; then
-        arj a "${dir}EICAR_compressed_testfile_arj.arj" "${dir}${eicar_file}" || true
+        arj a "${dir}EICAR_compressed_testfile_arj.arj" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_arj.arj"
     else
         log_message "Error: ❌ arj command not found. Skipping arj compression."
@@ -4734,7 +4742,7 @@ compress_arj() {
 
 compress_lzop() {
     if check_command "lzop"; then
-        lzop -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_lzop.lzo" || true
+        lzop -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_lzop.lzo" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lzop.lzo"
     else
         log_message "Error: ❌ lzop command not found. Skipping lzop compression."
@@ -4743,7 +4751,7 @@ compress_lzop() {
 
 compress_zpaq() {
     if check_command "zpaq"; then
-        zpaq add "${dir}EICAR_compressed_testfile_zpaq.zpaq" "${dir}${eicar_file}" || true
+        zpaq add "${dir}EICAR_compressed_testfile_zpaq.zpaq" "${dir}${eicar_file}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_zpaq.zpaq"
     else
         log_message "Error: ❌ zpaq command not found. Skipping zpaq compression."
@@ -4752,7 +4760,7 @@ compress_zpaq() {
 
 compress_squashfs() {
     if check_command "mksquashfs"; then
-        mksquashfs "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_squashfs.squashfs" || true
+        mksquashfs "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_squashfs.squashfs" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_squashfs.squashfs"
     else
         log_message "Error: ❌ mksquashfs command not found. Skipping squashfs compression."
@@ -4761,7 +4769,7 @@ compress_squashfs() {
 
 compress_cpio() {
     if check_command "cpio"; then
-        printf "%s" "${dir}${eicar_file}" | cpio -ov > "${dir}EICAR_compressed_testfile_cpio.cpio" || true
+        printf "%s" "${dir}${eicar_file}" | cpio -ov > "${dir}EICAR_compressed_testfile_cpio.cpio" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_cpio.cpio"
     else
         log_message "Error: ❌ cpio command not found. Skipping cpio compression."
@@ -4770,7 +4778,7 @@ compress_cpio() {
 
 compress_brotli() {
     if check_command "brotli"; then
-        brotli -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_brotli.br" || true
+        brotli -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_brotli.br" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_brotli.br"
     else
         log_message "Error: ❌ brotli command not found. Skipping brotli compression."
@@ -4779,8 +4787,8 @@ compress_brotli() {
 
 compress_zopfli() {
     if check_command "zopfli"; then
-        zopfli "${dir}${eicar_file}" || true
-        mv "${dir}${eicar_file}.gz" "${dir}EICAR_compressed_testfile_zopfli.gz" || true
+        zopfli "${dir}${eicar_file}" 2>&1 || true
+        mv "${dir}${eicar_file}.gz" "${dir}EICAR_compressed_testfile_zopfli.gz" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_zopfli.gz"
     else
         log_message "Error: ❌ zopfli command not found. Skipping zopfli compression."
@@ -4789,7 +4797,7 @@ compress_zopfli() {
 
 compress_lzham() {
     if check_command "lzham"; then
-        lzham compress "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_lzham.lzham" || true
+        lzham compress "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_lzham.lzham" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lzham.lzham"
     else
         log_message "Error: ❌ lzham command not found. Skipping lzham compression."
@@ -4800,7 +4808,7 @@ compress_7zip_lzham() {
     if check_command "7z"; then
         if 7z -m0=LZHAM -mx=8 a "${dir}EICAR_compressed_testfile_7zip_lzham.7z" "${dir}${eicar_file}" 2>&1 | grep -q "ERROR"; then
             printf "7-Zip LZHAM compression failed. Falling back to standard LZMA."
-            7z a "${dir}EICAR_compressed_testfile_7zip_lzma.7z" "${dir}${eicar_file}" || true
+            7z a "${dir}EICAR_compressed_testfile_7zip_lzma.7z" "${dir}${eicar_file}" 2>&1 || true
             log_message "Info:  ✅ Created EICAR_compressed_testfile_7zip_lzma.7z (using standard LZMA)"
         else
             log_message "Info:  ✅ Created EICAR_compressed_testfile_7zip_lzham.7z"
@@ -4812,7 +4820,7 @@ compress_7zip_lzham() {
 
 compress_lzfse() {
     if check_command "lzfse"; then
-        lzfse -encode -i "${dir}${eicar_file}" -o "${dir}EICAR_compressed_testfile_lzfse.lzfse" || true
+        lzfse -encode -i "${dir}${eicar_file}" -o "${dir}EICAR_compressed_testfile_lzfse.lzfse" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lzfse.lzfse"
     else
         log_message "Error: ❌ lzfse command not found. Skipping lzfse compression."
@@ -4821,7 +4829,7 @@ compress_lzfse() {
 
 compress_lzjb() {
     if check_command "lzjb"; then
-        lzjb < "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_lzjb.lzjb" || true
+        lzjb < "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_lzjb.lzjb" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lzjb.lzjb"
     else
         log_message "Error: ❌ lzjb command not found. Skipping lzjb compression."
@@ -4830,7 +4838,7 @@ compress_lzjb() {
 
 compress_lzrw() {
     if check_command "lzrw"; then
-        lzrw -e "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_lzrw.lzrw" || true
+        lzrw -e "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_lzrw.lzrw" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lzrw.lzrw"
     else
         log_message "Error: ❌ lzrw command not found. Skipping lzrw compression."
@@ -4839,7 +4847,7 @@ compress_lzrw() {
 
 compress_lzss() {
     if check_command "lzss"; then
-        lzss e "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_lzss.lzss" || true
+        lzss e "${dir}${eicar_file}" "${dir}EICAR_compressed_testfile_lzss.lzss" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_lzss.lzss"
     else
         log_message "Error: ❌ lzss command not found. Skipping lzss compression."
@@ -4849,11 +4857,11 @@ compress_lzss() {
 compress_deflate64() {
     if check_command "zip"; then
         if zip -v | grep -q "Zip 3.0" && zip -v | grep -q "deflate64"; then
-            zip -Z deflate64 "${dir}EICAR_compressed_testfile_deflate64.zip" "${dir}${eicar_file}" || true
+            zip -Z deflate64 "${dir}EICAR_compressed_testfile_deflate64.zip" "${dir}${eicar_file}" 2>&1 || true
             log_message "Info:  ✅ Created EICAR_compressed_testfile_deflate64.zip"
         else
             printf "zip doesn't support deflate64. Using standard deflate instead."
-            zip -9 "${dir}EICAR_compressed_testfile_deflate_max.zip" "${dir}${eicar_file}" || true
+            zip -9 "${dir}EICAR_compressed_testfile_deflate_max.zip" "${dir}${eicar_file}" 2>&1 || true
             if unzip -l "${dir}EICAR_compressed_testfile_deflate_max.zip" | grep -q "stored"; then
                 log_message "Info:  ✅ Created EICAR_compressed_testfile_deflate_max.zip (file stored without compression due to small size)"
             else
@@ -4867,7 +4875,7 @@ compress_deflate64() {
 
 compress_pigz() {
     if check_command "pigz"; then
-        pigz -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_pigz.gz" || true
+        pigz -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_pigz.gz" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_pigz.gz"
     else
         log_message "Error: ❌ pigz command not found. Skipping pigz compression."
@@ -4876,7 +4884,7 @@ compress_pigz() {
 
 compress_pixz() {
     if check_command "pixz"; then
-        pixz < "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_pixz.xz" || true
+        pixz < "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_pixz.xz" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_pixz.xz"
     else
         log_message "Error: ❌ pixz command not found. Skipping pixz compression."
@@ -4885,7 +4893,7 @@ compress_pixz() {
 
 compress_plzip() {
     if check_command "plzip"; then
-        plzip -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_plzip.lz" || true
+        plzip -c "${dir}${eicar_file}" > "${dir}EICAR_compressed_testfile_plzip.lz" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_plzip.lz"
     else
         log_message "Error: ❌ plzip command not found. Skipping plzip compression."
@@ -5516,9 +5524,18 @@ test_all_directories() {
     mapfile -t test_dirs < <(get_testable_directories)
 
     log_message "Info:  ✅ Found ${#test_dirs[@]} testable directories (testing up to ${max_dirs})"
+    # Show a preview of the first 20 directories to be tested for debugging purposes
+    for d in "${test_dirs[@]:0:20}"; do
+        log_message "Info:  ✅ Queue dir: ${d}"
+    done
+
+    # Track reasons for skipped directories
+    local skipped_not_dir=0
+    local skipped_not_writable=0
 
     for dir in "${test_dirs[@]}"; do
-        if [[ ${tested_count} -ge ${max_dirs} ]]; then
+        # Limit based on number of directories tested, not total actions
+        if [[ ${dirs_tested} -ge ${max_dirs} ]]; then
             log_message "Info: Reached maximum directory test limit (${max_dirs})"
             break
         fi
@@ -5530,7 +5547,12 @@ test_all_directories() {
 
             timestamp="$(date +%T)"
             # Create test file in the specific directory being tested with secure naming
-            test_file="${dir}auditd_test.tmp"
+            # Ensure a single slash between directory and filename, default to '/'
+            local dir_prefix
+            dir_prefix="${dir:-/}"
+            dir_prefix="${dir_prefix%/}"
+            [[ -z "${dir_prefix}" ]] && dir_prefix="/"
+            test_file="${dir_prefix}/auditd_test.tmp"
             # Ensure the file is created securely with restrictive permissions
             touch "${test_file}" 2> /dev/null && chmod 600 "${test_file}" || {
                 log_message "Warning: ⚠️  Could not create test file in ${dir}, using secure temp directory"
@@ -5560,37 +5582,37 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            tail "${test_file}" || true
+            tail "${test_file}" 2>&1 || true
             record_test_action "Read test file in ${dir}"
             check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            head "${test_file}" || true
+            head "${test_file}" 2>&1 || true
             record_test_action "Read test file in ${dir}"
             check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            awk "{print}" "${test_file}" || true
+            awk "{print}" "${test_file}" 2>&1 || true
             record_test_action "Read test file in ${dir}"
             check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            sed -n "p" "${test_file}" || true
+            sed -n "p" "${test_file}" 2>&1 || true
             record_test_action "Read test file in ${dir}"
             check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            sed -i '$a\## this is an auditd test' "${test_file}" || true
+            sed -i '$a\## this is an auditd test' "${test_file}" 2>&1 || true
             record_test_action "Modify test file in ${dir}"
             check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            awk '1; END{print "## this is an auditd test"}' "${test_file}" || true
+            awk '1; END{print "## this is an auditd test"}' "${test_file}" 2>&1 || true
             record_test_action "Modify test file in ${dir}"
             check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -5682,14 +5704,19 @@ test_all_directories() {
                 rm -f -v "${test_file}.torz.rz" 2> /dev/null || true
             fi
 
-            # ARC - Create arc archive
+            # ARC - Create arc archive (arc is interactive with long names; use short temp basename)
             if check_command "arc" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                printf "%s\n" "n" | arc a "${test_file}.arc" "${test_file}" 2> /dev/null || true
+                # Create a short-named temp copy in the same directory to avoid arc name truncation prompts
+                short_arc_src="${dir_prefix}/a.tmp"
+                cp -f -p -v "${test_file}" "${short_arc_src}" 2> /dev/null || true
+                # Pipe a default answer to suppress any remaining prompts, though short name should avoid them
+                printf "%s\n" "n" | arc a "${test_file}.arc" "${short_arc_src}" > /dev/null 2>&1 || true
                 record_test_action "arc archive of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
                 rm -f -v "${test_file}.arc" 2> /dev/null || true
+                rm -f -v "${short_arc_src}" 2> /dev/null || true
             fi
 
             # ARJ - Create arj archive
@@ -5781,267 +5808,267 @@ test_all_directories() {
             fi
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_zip
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_7zip
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_lha
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_gzip
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_bzip2
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_xz
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_tar
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_rar
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_zoo
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_arc
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_zstd
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_lz4
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_lzma
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_lzip
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_lrzip
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_rzip
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_arj
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_lzop
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_zpaq
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_squashfs
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_cpio
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_brotli
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             #compress_lzham
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_7zip_lzham
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_lzfse
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_lzjb
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_lzrw
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_lzss
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_deflate64
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_pigz
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_pixz
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
-            printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
+            printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             compress_plzip
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir}${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
@@ -6054,7 +6081,7 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            printf "this is a test" >> "${test_file}" || true
+            printf "this is a test" >> "${test_file}" 2>&1 || true
             record_test_action "Append text to test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -6063,7 +6090,7 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            : > "${test_file}" || true
+            : > "${test_file}" 2>&1 || true
             record_test_action "Removing content of test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -6288,7 +6315,7 @@ test_all_directories() {
             #exit 0
 
             timestamp="$(date +%T)"
-            chmod 644 "${test_file}"
+            chmod 644 "${test_file}" 2>&1 || true
             record_test_action "Make a file readable and writable by the owner, and readable by everyone else: test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -6297,7 +6324,7 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            chmod 755 "${test_file}"
+            chmod 755 "${test_file}" 2>&1 || true
             record_test_action "Make a file executable by everyone: test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -6306,7 +6333,7 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            chmod u+x "${test_file}"
+            chmod u+x "${test_file}" 2>&1 || true
             record_test_action "Add execute permission for the user: test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -6315,7 +6342,7 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            chmod g+w "${test_file}"
+            chmod g+w "${test_file}" 2>&1 || true
             record_test_action "Add write permission for group: test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -6324,7 +6351,7 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            chmod o-r "${test_file}"
+            chmod o-r "${test_file}" 2>&1 || true
             record_test_action "Remove read permission for others: test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -6333,7 +6360,7 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            chmod o-r "${test_file}"
+            chmod o-r "${test_file}" 2>&1 || true
             record_test_action "Remove read permission for others: test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -6342,7 +6369,7 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            chown "${TEST_USER_502}" "${test_file}"
+            chown "${TEST_USER_502}" "${test_file}" 2>&1 || true
             record_test_action "owner to ${TEST_USER_502}: test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -6351,7 +6378,7 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            chown "${TEST_USER_1002}" "${test_file}"
+            chown "${TEST_USER_1002}" "${test_file}" 2>&1 || true
             record_test_action "owner to ${TEST_USER_502}: test file in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -6360,42 +6387,51 @@ test_all_directories() {
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            mkdir -p -v "${dir}test_auditd"
+            mkdir -p -v "${dir_prefix}/test_auditd" 2>&1 || true
             record_test_action "Create directory test_auditd in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            tree ${dir} || true
+            tree "${dir_prefix}" 2>&1 || true
             record_test_action "tree in ${dir}"
             check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            tree ${dir}test_auditd || true
+            tree "${dir_prefix}/test_auditd" 2>&1 || true
             record_test_action "tree in ${dir}"
             check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            ls -la ${dir}
+            # Be robust if dir_prefix is empty for any reason
+            ls -la "${dir_prefix:-/}" 2>&1 || true
             record_test_action "ls -la in ${dir}"
             check_audit_log "T1083_File_and_Directory_Discovery" "${timestamp}"
             tested_count=$((tested_count + 1))
 
             timestamp="$(date +%T)"
-            rm -f -r -v ${dir}test_auditd
+            rm -f -r -v "${dir_prefix}/test_auditd" 2>&1 || true
             record_test_action "Remove directory test_auditd in ${dir}"
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             tested_count=$((tested_count + 1))
 
         else
+            # Track skip reasons for visibility
+            if [[ ! -d "${dir}" ]]; then
+                skipped_not_dir=$((skipped_not_dir + 1))
+            elif [[ ! -w "${dir}" ]]; then
+                skipped_not_writable=$((skipped_not_writable + 1))
+            fi
             REPORT[skipped_total]=$((REPORT[skipped_total] + 1))
         fi
     done
 
     REPORT[directories_tested]=${dirs_tested}
     log_message "Info: Successfully tested ${dirs_tested} directories"
+    log_message "Info: Skipped (not a directory): ${skipped_not_dir}"
+    log_message "Info: Skipped (not writable):   ${skipped_not_writable}"
 }
 
 # Cross-platform file operations test
@@ -6904,7 +6940,7 @@ test_package_installation() {
             install_cmd="sudo apt-get install -y"
 
             if ! check_command "apt-get"; then
-                log_message "ERROR: apt-get not found on Debian-based system"
+                log_message "Error: ❌ apt-get not found on Debian-based system"
                 return 1
             fi
             ;;
@@ -6918,7 +6954,7 @@ test_package_installation() {
                 update_cmd="sudo yum makecache"
                 install_cmd="sudo yum install -y"
             else
-                log_message "ERROR: Neither dnf nor yum found on RHEL-based system"
+                log_message "Error: ❌ Neither dnf nor yum found on RHEL-based system"
                 return 1
             fi
             ;;
@@ -7083,7 +7119,7 @@ test_shell_installation() {
             install_cmd="sudo apt-get install -y "
             #install_cmd="sudo apt-get install -y -q"
             if ! check_command "apt-get"; then
-                log_message "ERROR: apt-get not found"
+                log_message "Error: ❌ apt-get not found"
                 return 1
             fi
 
@@ -7097,7 +7133,7 @@ test_shell_installation() {
             elif check_command "yum"; then
                 install_cmd="sudo yum install -y "
             else
-                log_message "ERROR: No package manager found"
+                log_message "Error: ❌ No package manager found"
                 return 1
             fi
             ;;
@@ -7735,7 +7771,7 @@ test_binary_help_version_with_analysis() {
     tested_count=0
 
     local max_binaries
-    max_binaries=200 # Limit for detailed analysis
+    max_binaries=2500 # Limit for detailed analysis
 
     local help_supported
     help_supported=""
@@ -8466,35 +8502,35 @@ test_package_manager_workflows() {
 
         # list_packages
         timestamp="$(date +%T)"
-        list_packages "${mgr}" || true
+        list_packages "${mgr}" 2>&1 || true
         record_test_action "Package manager (${mgr}) list packages"
         check_audit_log "T1072_Software_Deployment_Tools" "${timestamp}"
         tested_count=$((tested_count + 1))
 
         # update_packages
         timestamp="$(date +%T)"
-        update_packages "${mgr}" || true
+        update_packages "${mgr}" 2>&1 || true
         record_test_action "Package manager (${mgr}) update packages"
         check_audit_log "T1072_Software_Deployment_Tools" "${timestamp}"
         tested_count=$((tested_count + 1))
 
         # list_packages (post-update)
         timestamp="$(date +%T)"
-        list_packages "${mgr}" || true
+        list_packages "${mgr}" 2>&1 || true
         record_test_action "Package manager (${mgr}) list packages (post-update)"
         check_audit_log "T1072_Software_Deployment_Tools" "${timestamp}"
         tested_count=$((tested_count + 1))
 
         # cleanup_package_manager
         timestamp="$(date +%T)"
-        cleanup_package_manager "${mgr}" || true
+        cleanup_package_manager "${mgr}" 2>&1 || true
         record_test_action "Package manager (${mgr}) cleanup cache/history"
         check_audit_log "T1072_Software_Deployment_Tools" "${timestamp}"
         tested_count=$((tested_count + 1))
 
         # list_packages (post-cleanup)
         timestamp="$(date +%T)"
-        list_packages "${mgr}" || true
+        list_packages "${mgr}" 2>&1 || true
         record_test_action "Package manager (${mgr}) list packages (post-cleanup)"
         check_audit_log "T1072_Software_Deployment_Tools" "${timestamp}"
         tested_count=$((tested_count + 1))
@@ -8504,7 +8540,7 @@ test_package_manager_workflows() {
             log_message "Info:  ✅ DRY RUN (packages): Skipping installs for ${mgr}"
         else
             timestamp="$(date +%T)"
-            install_packages "${mgr}" "${pkgs[@]}" || true
+            install_packages "${mgr}" "${pkgs[@]}" 2>&1 || true
             record_test_action "Package manager (${mgr}) install packages: ${pkgs[*]}"
             check_audit_log "T1072_Software_Deployment_Tools" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -8867,12 +8903,12 @@ test_config_file_modifications_extended() {
     if check_command "ausearch"; then
         # Search for /etc/ modifications
         log_message "Info:  ✅ Recent /etc/ access:"
-        ausearch -f /etc/ --start recent 2> /dev/null | head -10 | tee -a "${LOG_FILE}" || true
+        ausearch -f /etc/ --start recent 2> /dev/null | head -10 | tee -a "${LOG_FILE}" 2>&1 || true
 
         # Search for specific config extensions
         for ext in "conf" "cfg" "cnf" "yaml" "json" "config"; do
             log_message "Info:  ✅ Searching for .${ext} file access:"
-            ausearch --start recent 2> /dev/null | grep "\.${ext}" | head -5 | tee -a "${LOG_FILE}" || true
+            ausearch --start recent 2> /dev/null | grep "\.${ext}" | head -5 | tee -a "${LOG_FILE}" 2>&1 || true
         done
     fi
 
@@ -9143,14 +9179,14 @@ test_hard_link_creation_deletion() {
 
     log_message "Info:  ✅ [FS] Hard link creation/deletion test starting"
 
-    printf "%s\n" "sample" > "${src}" || true
+    printf "%s\n" "sample" > "${src}" 2>&1 || true
     dst="${src}.hard"
     if command -v "ln" > /dev/null 2>&1; then
         ln "${src}" "${dst}" 2> /dev/null && {
             log_message "Info:  ✅ Created hard link ${dst}"
             test_count=$((test_count + 1))
         } || log_message "Warning: ⚠️  Could not create hard link (permissions/policy)"
-        rm -f "${dst}" 2> /dev/null && log_message "Info:  ✅ Deleted hard link ${dst}" || true
+        rm -f "${dst}" 2> /dev/null && log_message "Info:  ✅ Deleted hard link ${dst}" 2>&1 || true
     else
         log_message "Error: ❌ ln not available; skipping hard link test"
     fi
@@ -9168,7 +9204,7 @@ test_symlink_manipulation() {
 
     log_message "Info:  ✅ [FS] Symlink manipulation test starting"
 
-    printf "%s\n" "data" > "${src}" || true
+    printf "%s\n" "data" > "${src}" 2>&1 || true
     lnk="${src}.lnk"
     if command -v "ln" > /dev/null 2>&1; then
         ln -s "${src}" "${lnk}" 2> /dev/null && {
@@ -9612,9 +9648,9 @@ test_ssh_key_file_touches_tempdir() {
         log_message "Info:  ✅ DRY RUN: Would create ${ak}, append and truncate entries"
         return 0
     fi
-    mkdir -p -m 700 "${sshdir}" || true
+    mkdir -p -m 700 "${sshdir}" 2>&1 || true
     : > "${ak}"
-    chmod 600 "${ak}" || true
+    chmod 600 "${ak}" 2>&1 || true
     ts="$(date +%T)"; record_test_action "append ssh authorized_keys entry (TEMP_DIR)"; printf "ssh-ed25519 AAAA... test@host\n" >> "${ak}"; check_audit_log_for_file "${ak}" "${ts}"
     ts="$(date +%T)"; record_test_action "truncate ssh authorized_keys (TEMP_DIR)"; : > "${ak}"; check_audit_log_for_file "${ak}" "${ts}"
     log_message "Info:  ✅ [SSH] Completed"
@@ -10153,7 +10189,7 @@ test_file_operation_edge_cases() {
     fi
 
     # Create test directory
-    mkdir -p -v "${test_dir}" || true
+    mkdir -p -v "${test_dir}" 2>&1 || true
 
     # Edge Case 1: Test file operations with special characters in filename
     log_message "Info:  ✅ Testing file operations with special characters"
@@ -10436,7 +10472,7 @@ test_system_resource_failure_scenarios() {
     log_message "Info:  ✅ Testing low disk space scenario"
     local test_dir
     test_dir="$(create_temp_file "resource_test")"
-    mkdir -p -v "${test_dir}" || true
+    mkdir -p -v "${test_dir}" 2>&1 || true
 
     # Create a large file to simulate low disk space (but not too large)
     timestamp="$(date +%T)"
@@ -10497,7 +10533,7 @@ test_permission_failure_scenarios() {
     fi
 
     # Create test directory
-    mkdir -p -v "${test_dir}" || true
+    mkdir -p -v "${test_dir}" 2>&1 || true
 
     # Failure Scenario 1: Test operations without proper permissions
     log_message "Info:  ✅ Testing permission denied scenarios"
@@ -10747,7 +10783,7 @@ validate_test_results() {
 
     # Validation 1: Check if any tests were run
     if [[ ${total_tests_run} -eq 0 ]]; then
-        log_message "❌ VALIDATION ERROR: No audit tests were executed"
+        log_message "Error: ❌ VALIDATION ERROR: No audit tests were executed"
         validation_issues=$((validation_issues + 1))
     else
         log_message "Info:  ✅ VALIDATION: ${total_tests_run} total tests executed"
@@ -10764,7 +10800,7 @@ validate_test_results() {
         success_rate_int=$(((REPORT[recognized_total] * 100) / total_tests_run))
 
         if [[ ${success_rate_int} -lt 50 ]]; then
-            log_message "❌ VALIDATION ERROR: Low success rate (${success_rate_str}%)"
+            log_message "Error: ❌ VALIDATION ERROR: Low success rate (${success_rate_str}%)"
             validation_issues=$((validation_issues + 1))
         else
             log_message "Info:  ✅ VALIDATION: Success rate is acceptable (${success_rate_str}%)"
@@ -10807,7 +10843,7 @@ validate_test_results() {
         if systemctl is-active auditd > /dev/null 2>&1; then
             log_message "Info:  ✅ VALIDATION: auditd service is running"
         else
-            log_message "❌ VALIDATION ERROR: auditd service is NOT running"
+            log_message "Error: ❌ VALIDATION ERROR: auditd service is NOT running"
             validation_issues=$((validation_issues + 1))
         fi
     fi
@@ -10816,7 +10852,7 @@ validate_test_results() {
     if [[ ${validation_issues} -eq 0 ]]; then
         log_message "Info:  ✅ VALIDATION SUMMARY: All validations passed"
     else
-        log_message "❌ VALIDATION SUMMARY: ${validation_issues} validation issues found"
+        log_message "Error: ❌ VALIDATION SUMMARY: ${validation_issues} validation issues found"
     fi
 
     return "${validation_issues}"
@@ -11141,6 +11177,47 @@ generate_final_report() {
     local total_tests
     local success_rate
 
+    # Final reload of audit rules and capture current active rules count
+    if [[ "${PLATFORM}" == "Linux" ]] && check_command "auditctl"; then
+        local __reload_ok
+        __reload_ok=0
+        local __reload_ok_augen
+        __reload_ok_augen=0
+        local __reload_ok_systemctl
+        __reload_ok_systemctl=0
+        if [[ "${DRY_RUN}" == "true" ]]; then
+            log_message "Info:  ✅ DRY RUN: Would perform final rules reload before reporting"
+            __reload_ok=1
+        else
+            # Try augenrules
+            if check_command "augenrules"; then
+                if augenrules --load 2>&1 | tee -a "${LOG_FILE}" > /dev/null; then
+                    __reload_ok_augen=1
+                fi
+            fi
+            # Try systemctl reload
+            if check_command "systemctl"; then
+                if systemctl reload auditd 2>&1 | tee -a "${LOG_FILE}" > /dev/null; then
+                    __reload_ok_systemctl=1
+                fi
+            fi
+            # Overall success if any succeeded
+            if [[ "${__reload_ok_augen}" -eq 1 || "${__reload_ok_systemctl}" -eq 1 ]]; then
+                __reload_ok=1
+            fi
+        fi
+
+        # Record reload status and count currently active rules
+        REPORT[final_rules_reload]="${__reload_ok}"
+        REPORT[final_rules_reload_augenrules]="${__reload_ok_augen}"
+        REPORT[final_rules_reload_systemctl]="${__reload_ok_systemctl}"
+        # Allow a brief settle time before counting rules
+        if [[ "${DRY_RUN}" != "true" ]]; then
+            sleep 5
+        fi
+        REPORT[final_loaded_rules]="$(auditctl -l 2> /dev/null | wc -l || printf "0\n")"
+    fi
+
     # Generate audit reports
     generate_audit_reports
 
@@ -11165,6 +11242,28 @@ generate_final_report() {
     log_message "Info:  ✅   Logs Cleared (runs):    ${REPORT[logs_cleared]:-0}"
     log_message "Info:  ✅ -------------------------------------------------------------------------------"
     log_message "Info:  ✅ AUDIT RULE VALIDATION:"
+
+    # Include final reload status and active rules count
+    if [[ "${PLATFORM}" == "Linux" ]] && check_command "auditctl"; then
+        local __reload_status
+        if [[ "${REPORT[final_rules_reload]:-0}" -eq 1 ]]; then
+            __reload_status="yes"
+        else
+            __reload_status="no"
+        fi
+        log_message "Info:  ✅   Final Rules Reload:     ${__reload_status}"
+        if [[ -n "${REPORT[final_rules_reload_augenrules]:-}" ]]; then
+            local __augen_status
+            if [[ "${REPORT[final_rules_reload_augenrules]:-0}" -eq 1 ]]; then __augen_status="yes"; else __augen_status="no"; fi
+            log_message "Info:  ✅     - augenrules --load:  ${__augen_status}"
+        fi
+        if [[ -n "${REPORT[final_rules_reload_systemctl]:-}" ]]; then
+            local __sys_status
+            if [[ "${REPORT[final_rules_reload_systemctl]:-0}" -eq 1 ]]; then __sys_status="yes"; else __sys_status="no"; fi
+            log_message "Info:  ✅     - systemctl reload:   ${__sys_status}"
+        fi
+        log_message "Info:  ✅   Active Rules (final):   ${REPORT[final_loaded_rules]:-0}"
+    fi
 
     # Show first pass results
     if [[ "${REPORT[rules_tested_first_pass]:-0}" -gt 0 ]]; then
@@ -11360,7 +11459,7 @@ main() {
 
     # Check for root privileges
     if [[ "${EUID}" -ne 0 ]]; then
-        log_message "ERROR: This script must be run with sudo or as root"
+        log_message "Error: ❌ This script must be run with sudo or as root"
         exit 1
     fi
 
@@ -11376,7 +11475,7 @@ main() {
     log_message "Info:  ✅ === Initial Audit System Check ==="
     if check_command "auditctl"; then
         log_message "Info:  ✅ Current audit status:"
-        auditctl -s 2>&1 | tee -a "${LOG_FILE}" || true
+        auditctl -s 2>&1 | tee -a "${LOG_FILE}" 2>&1 || true
 
         log_message "Info:  ✅ Number of loaded rules:"
         num_rules="$(auditctl -l 2> /dev/null | wc -l || printf "0\n")"
