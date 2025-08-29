@@ -154,6 +154,72 @@ Die Rolle enthält:
 - Umfassende Playbook-Tests (test.yml)
 - Idempotenz-Tests
 
+## Testskript: `test_auditd_rules.sh`
+
+Dieses Repository enthält ein umfassendes Validierungsskript `test_auditd_rules.sh`, um die Auditd-Installation, die Integrität der Regeln und das Systemverhalten zu prüfen. Es unterstützt eine sichere Erkundung mit `--dry-run`, bietet zahlreiche Filter-Flags zum Überspringen von Kategorien und gibt klare Statuszusammenfassungen aus. Die Ausführung sollte mit sudo auf Linux-Systemen erfolgen.
+
+- Speicherort: `test_auditd_rules.sh`
+- Sichere Vorschau: `--help`, `--version`, `--dry-run`
+- Typische Nutzung: `sudo ./test_auditd_rules.sh --dry-run`
+
+### Beispiel: Hilfe
+
+```bash
+sudo ./test_auditd_rules.sh --help
+```
+
+```text
+Info: Current SCRIPT_NAME: test_auditd_rules.sh
+Info:  ✅ Current SCRIPT_PATH: /home/vagrant
+Info:  ✅ Current SCRIPT_PATH_WITH_NAME: /home/vagrant/test_auditd_rules.sh
+Info:  ✅ Current VERSION: 0.5.139
+Info:  ✅ Current PLATFORM: Linux
+Info:  ✅ Current DIRDATE: 2025-08-29
+Info:  ✅ Current SKIP_CLEANUP: false
+Info:  ✅ Usage: test_auditd_rules.sh [OPTIONS]
+...
+```
+
+### Beispiel: Version
+
+```bash
+sudo ./test_auditd_rules.sh --version
+```
+
+```text
+Info: Current SCRIPT_NAME: test_auditd_rules.sh
+Info:  ✅ Current SCRIPT_PATH: /home/vagrant
+Info:  ✅ Current SCRIPT_PATH_WITH_NAME: /home/vagrant/test_auditd_rules.sh
+Info:  ✅ Current VERSION: 0.5.139
+Info:  ✅ Current PLATFORM: Linux
+Info:  ✅ Current DIRDATE: 2025-08-29
+Info:  ✅ Current SKIP_CLEANUP: false
+test_auditd_rules.sh Info:  ✅ version 0.5.139
+Info:  ✅ Copyright 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG
+Info:  ✅ Licensed under the Apache License, Version 2.0
+...
+```
+
+### Beispiel: Dry-Run
+
+```bash
+sudo ./test_auditd_rules.sh --dry-run
+```
+
+```text
+Info: Current SCRIPT_NAME: test_auditd_rules.sh
+Info:  ✅ Current SCRIPT_PATH: /home/vagrant
+Info:  ✅ Current SCRIPT_PATH_WITH_NAME: /home/vagrant/test_auditd_rules.sh
+Info:  ✅ Current VERSION: 0.5.139
+Info:  ✅ Current PLATFORM: Linux
+Info:  ✅ Current DIRDATE: 2025-08-29
+Info:  ✅ Current SKIP_CLEANUP: false
+Info: DRY RUN mode enabled - no changes will be made
+[2025-08-29T05:36:53+0000] SECURE AUDITD TEST SCRIPT v0.5.139 - STARTING
+[2025-08-29T05:36:53+0000] ===============================================================================
+...
+```
+
 ## Roadmap
 
 - Unterstützung für weitere Linux-Distributionen

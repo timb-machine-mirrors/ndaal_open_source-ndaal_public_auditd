@@ -154,6 +154,71 @@ The role includes:
 - Comprehensive playbook tests (test.yml)
 - Idempotence tests
 
+## Test Script: `test_auditd_rules.sh`
+
+The repository includes a comprehensive validation script `test_auditd_rules.sh` to verify auditd setup, rules integrity, and system behavior. It supports safe discovery with `--dry-run`, rich filtering flags to skip categories, and prints clear status summaries. It is intended to be run with sudo on Linux hosts.
+
+- Location: `test_auditd_rules.sh`
+- Safe preview: `--help`, `--version`, `--dry-run`
+- Typical usage: `sudo ./test_auditd_rules.sh --dry-run`
+
+### Example: Help
+
+```bash
+sudo ./test_auditd_rules.sh --help
+```
+
+```text
+Info: Current SCRIPT_NAME: test_auditd_rules.sh
+Info:  ✅ Current SCRIPT_PATH: /home/vagrant
+Info:  ✅ Current SCRIPT_PATH_WITH_NAME: /home/vagrant/test_auditd_rules.sh
+Info:  ✅ Current VERSION: 0.5.139
+Info:  ✅ Current PLATFORM: Linux
+Info:  ✅ Current DIRDATE: 2025-08-29
+Info:  ✅ Current SKIP_CLEANUP: false
+Info:  ✅ Usage: test_auditd_rules.sh [OPTIONS]
+...
+```
+
+### Example: Version
+
+```bash
+sudo ./test_auditd_rules.sh --version
+```
+
+```text
+Info: Current SCRIPT_NAME: test_auditd_rules.sh
+Info:  ✅ Current SCRIPT_PATH: /home/vagrant
+Info:  ✅ Current SCRIPT_PATH_WITH_NAME: /home/vagrant/test_auditd_rules.sh
+Info:  ✅ Current VERSION: 0.5.139
+Info:  ✅ Current PLATFORM: Linux
+Info:  ✅ Current DIRDATE: 2025-08-29
+Info:  ✅ Current SKIP_CLEANUP: false
+test_auditd_rules.sh Info:  ✅ version 0.5.139
+Info:  ✅ Copyright 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG
+Info:  ✅ Licensed under the Apache License, Version 2.0
+...
+```
+
+### Example: Dry Run
+
+```bash
+sudo ./test_auditd_rules.sh --dry-run
+```
+
+```text
+Info: Current SCRIPT_NAME: test_auditd_rules.sh
+Info:  ✅ Current SCRIPT_PATH: /home/vagrant
+Info:  ✅ Current SCRIPT_PATH_WITH_NAME: /home/vagrant/test_auditd_rules.sh
+Info:  ✅ Current VERSION: 0.5.139
+Info:  ✅ Current PLATFORM: Linux
+Info:  ✅ Current DIRDATE: 2025-08-29
+Info:  ✅ Current SKIP_CLEANUP: false
+Info: DRY RUN mode enabled - no changes will be made
+[2025-08-29T05:36:53+0000] SECURE AUDITD TEST SCRIPT v0.5.139 - STARTING
+...
+```
+
 ## Roadmap
 
 - Support for additional Linux distributions
