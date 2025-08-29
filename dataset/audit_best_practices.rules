@@ -11098,6 +11098,182 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/sbin/proftpd-gencert -F perm=x -F key=T1133_External_Remote_Services
 -a always,exit -F arch=b64 -F path=/usr/sbin/proftpd-gencert -F perm=x -F key=T1133_External_Remote_Services
 
+# Monitoring GNU Parallel Command Execution
+
+## Monitor direct execution of parallel command from common locations
+-a always,exit -F arch=b32 -F path=/bin/parallel -F perm=x -F key=parallel_execution
+-a always,exit -F arch=b64 -F path=/bin/parallel -F perm=x -F key=parallel_execution
+
+-a always,exit -F arch=b32 -F path=/sbin/parallel -F perm=x -F key=parallel_execution
+-a always,exit -F arch=b64 -F path=/xbin/parallel -F perm=x -F key=parallel_execution
+
+-a always,exit -F arch=b32 -F path=/usr/bin/parallel -F perm=x -F key=parallel_execution
+-a always,exit -F arch=b64 -F path=/usr/bin/parallel -F perm=x -F key=parallel_execution
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/parallel -F perm=x -F key=parallel_execution
+-a always,exit -F arch=b64 -F path=/usr/sbin/parallel -F perm=x -F key=parallel_execution
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/parallel -F perm=x -F key=parallel_execution
+-a always,exit -F arch=b64 -F path=/usr/local/bin/parallel -F perm=x -F key=parallel_execution
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/parallel -F perm=x -F key=parallel_execution
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/parallel -F perm=x -F key=parallel_execution
+
+## Monitor execution via execve system call for 'parallel' command
+-a always,exit -F arch=b32 -F exe=/bin/parallel -S execve -F key=parallel_exec_syscall
+-a always,exit -F arch=b64 -F exe=/bin/parallel -S execve -F key=parallel_exec_syscall
+
+-a always,exit -F arch=b32 -F exe=/sbin/parallel -S execve -F key=parallel_exec_syscall
+-a always,exit -F arch=b64 -F exe=/sbin/parallel -S execve -F key=parallel_exec_syscall
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/parallel -S execveat -F key=parallel_execat_syscall
+-a always,exit -F arch=b64 -F exe=/usr/bin/parallel -S execveat -F key=parallel_execat_syscall
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/parallel -S execveat -F key=parallel_execat_syscall
+-a always,exit -F arch=b64 -F exe=/usr/sbin/parallel -S execveat -F key=parallel_execat_syscall
+
+-a always,exit -F arch=b32 -F exe=/usr/local/bin/parallel -S execve -F key=parallel_exec_syscall
+-a always,exit -F arch=b64 -F exe=/usr/local/bin/parallel -S execve -F key=parallel_exec_syscall
+
+-a always,exit -F arch=b32 -F exe=/usr/local/sbin/parallel -S execve -F key=parallel_exec_syscall
+-a always,exit -F arch=b64 -F exe=/usr/local/sbin/parallel -S execve -F key=parallel_exec_syscall
+
+## Track which users are running parallel command
+-a always,exit -F arch=b32 -F path=/bin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+-a always,exit -F arch=b64 -F path=/bin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+
+-a always,exit -F arch=b32 -F path=/sbin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+-a always,exit -F arch=b64 -F path=/sbin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+-a always,exit -F arch=b64 -F path=/usr/local/bin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/parallel -F perm=x -F "auid>=500" -F  "auid!=-1"  -F key=parallel_user_exec
+
+## Track root/sudo execution of parallel
+-a always,exit -F arch=b32 -F path=/bin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+-a always,exit -F arch=b64 -F path=/bin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+
+-a always,exit -F arch=b32 -F path=/sbin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+-a always,exit -F arch=b64 -F path=/sbin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+-a always,exit -F arch=b64 -F path=/usr/local/bin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/parallel -F perm=x -F euid=0 -F key=parallel_root_exec
+
+## Monitor when parallel is run with elevated privileges
+-a always,exit -F arch=b32 -F path=/bin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+-a always,exit -F arch=b64 -F path=/bin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+
+-a always,exit -F arch=b32 -F path=/sbin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+-a always,exit -F arch=b64 -F path=/sbin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+-a always,exit -F arch=b64 -F path=/usr/local/bin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+-a always,exit -F arch=b64 -F path=/usr/local/bin/parallel -F perm=x -F euid=0 -F "auid>=500" -F  "auid!=-1"  -F key=parallel_sudo_exec
+
+## Monitor parallel configuration directory
+-a always,exit -F arch=b32 -F dir=/etc/parallel/ -F perm=wa -F key=parallel_config_change
+-a always,exit -F arch=b64 -F dir=/etc/parallel/ -F perm=wa -F key=parallel_config_change
+
+## Monitor parallel rc files
+-a always,exit -F arch=b32 -F path=/etc/parallel/config -F perm=wa -F key=parallel_system_config
+-a always,exit -F arch=b64 -F path=/etc/parallel/config -F perm=wa -F key=parallel_system_config
+
+## Detect parallel with SSH execution (distributed processing)
+-a always,exit -F arch=b32 -F exe=/bin/parallel -S execve -F a1&0x53="--ssh" -F key=parallel_ssh_exec
+-a always,exit -F arch=b64 -F exe=/bin/parallel -S execve -F a1&0x53="--ssh" -F key=parallel_ssh_exec
+
+-a always,exit -F arch=b32 -F exe=/sbin/parallel -S execve -F a1&0x53="--ssh" -F key=parallel_ssh_exec
+-a always,exit -F arch=b64 -F exe=/sbin/parallel -S execve -F a1&0x53="--ssh" -F key=parallel_ssh_exec
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/parallel -S execve -F a1&0x53="--ssh" -F key=parallel_ssh_exec
+-a always,exit -F arch=b64 -F exe=/usr/bin/parallel -S execve -F a1&0x53="--ssh" -F key=parallel_ssh_exec
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/parallel -S execve -F a1&0x53="--ssh" -F key=parallel_ssh_exec
+-a always,exit -F arch=b64 -F exe=/usr/sbin/parallel -S execve -F a1&0x53="--ssh" -F key=parallel_ssh_exec
+
+-a always,exit -F arch=b32 -F exe=/usr/local/bin/parallel -S execve -F a1&0x53="-S" -F key=parallel_remote_exec
+-a always,exit -F arch=b64 -F exe=/usr/local/bin/parallel -S execve -F a1&0x53="-S" -F key=parallel_remote_exec
+
+-a always,exit -F arch=b32 -F exe=/usr/local/sbin/parallel -S execve -F a1&0x53="-S" -F key=parallel_remote_exec
+-a always,exit -F arch=b64 -F exe=/usr/local/sbin/parallel -S execve -F a1&0x53="-S" -F key=parallel_remote_exec
+
+## If parallel is called through shell scripts
+-a always,exit -F arch=b32 -F exe=/bin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+-a always,exit -F arch=b64 -F exe=/bin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+
+-a always,exit -F arch=b32 -F exe=/sbin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+-a always,exit -F arch=b64 -F exe=/sbin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+-a always,exit -F arch=b64 -F exe=/usr/bin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+-a always,exit -F arch=b64 -F exe=/usr/sbin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+
+-a always,exit -F arch=b32 -F exe=/usr/local/bin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+-a always,exit -F arch=b64 -F exe=/usr/local/bin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+
+-a always,exit -F arch=b32 -F exe=/usr/local/sbin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+-a always,exit -F arch=b64 -F exe=/usr/local/sbin/bash -S execve -F a1&0x70="parallel" -F key=parallel_via_bash
+
+-a always,exit -F arch=b32 -F exe=/bin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+-a always,exit -F arch=b64 -F exe=/bin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+
+-a always,exit -F arch=b32 -F exe=/sbin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+-a always,exit -F arch=b64 -F exe=/sbin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+
+-a always,exit -F arch=b32 -F exe=/usr/bin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+-a always,exit -F arch=b64 -F exe=/usr/bin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+
+-a always,exit -F arch=b32 -F exe=/usr/sbin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+-a always,exit -F arch=b64 -F exe=/usr/sbin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+
+-a always,exit -F arch=b32 -F exe=/usr/local/bin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+-a always,exit -F arch=b64 -F exe=/usr/local/bin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+
+-a always,exit -F arch=b32 -F exe=/usr/local/sbin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+-a always,exit -F arch=b64 -F exe=/usr/local/sbin/sh -S execve -F a1&0x70="parallel" -F key=parallel_via_sh
+
+## Monitor when parallel spawns child processes (it typically spawns many)
+-a always,exit -F arch=b32 -F ppid_exe=/usr/bin/parallel -S clone -S fork -S vfork -F key=parallel_spawn_process
+-a always,exit -F arch=b64 -F ppid_exe=/usr/bin/parallel -S clone -S fork -S vfork -F key=parallel_spawn_process
+
+## Monitor parallel's pipe operations (it uses pipes for job distribution)
+-a always,exit -F arch=b32 -F exe=/usr/bin/parallel -S pipe -S pipe2 -F key=parallel_pipe_ops
+-a always,exit -F arch=b64 -F exe=/usr/bin/parallel -S pipe -S pipe2 -F key=parallel_pipe_ops
+
+## Parallel often creates temp files in /tmp
+-a always,exit -F arch=b32 -F dir=/tmp/ -F exe=/usr/bin/parallel -F perm=wac -F key=parallel_tmp_files
+-a always,exit -F arch=b64 -F dir=/tmp/ -F exe=/usr/bin/parallel -F perm=wac -F key=parallel_tmp_files
+
+-a always,exit -F arch=b32 -F dir=/var/tmp/ -F exe=/usr/bin/parallel -F perm=wac -F key=parallel_vartmp_files
+-a always,exit -F arch=b64 -F dir=/var/tmp/ -F exe=/usr/bin/parallel -F perm=wac -F key=parallel_vartmp_files
+
 ### atftpd
 #### https://sourceforge.net/projects/atftp/
 #### https://github.com/madmartin/atftp
@@ -14361,14 +14537,14 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 ## ========================================
 
 ## Monitor user and group files for ClamAV-related changes
--a always,exit -F arch=b32 -F path=/etc/passwd -S open,openat -F perm=wa -F "auid!=4294967295" -F key=clamav_config
--a always,exit -F arch=b64 -F path=/etc/passwd -S open,openat -F perm=wa -F "auid!=4294967295" -F key=clamav_config
+-a always,exit -F arch=b32 -F path=/etc/passwd -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/passwd -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
 
--a always,exit -F arch=b32 -F path=/etc/group -S open,openat -F perm=wa -F "auid!=4294967295" -F key=clamav_config
--a always,exit -F arch=b64 -F path=/etc/group -S open,openat -F perm=wa -F "auid!=4294967295" -F key=clamav_config
+-a always,exit -F arch=b32 -F path=/etc/group -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/group -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
 
--a always,exit -F arch=b32 -F path=/etc/shadow -S open,openat -F perm=wa -F "auid!=4294967295" -F key=clamav_config
--a always,exit -F arch=b64 -F path=/etc/shadow -S open,openat -F perm=wa -F "auid!=4294967295" -F key=clamav_config
+-a always,exit -F arch=b32 -F path=/etc/shadow -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
+-a always,exit -F arch=b64 -F path=/etc/shadow -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
 
 ## ========================================
 ## CLAMAV USER ACTIVITY MONITORING (UID: 502)
