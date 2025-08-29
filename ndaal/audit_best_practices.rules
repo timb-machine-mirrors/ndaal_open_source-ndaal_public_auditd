@@ -1503,17 +1503,47 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/insmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -F path=/usr/sbin/insmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/insmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/local/bin/insmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/insmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/insmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/bin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/bin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
 -a always,exit -F arch=b32 -F path=/sbin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -F path=/sbin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/usr/bin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/bin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
 -a always,exit -F arch=b32 -F path=/usr/sbin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -F path=/usr/sbin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/local/bin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/modprobe -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/bin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/bin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
 -a always,exit -F arch=b32 -F path=/sbin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -F path=/sbin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
+-a always,exit -F arch=b32 -F path=/usr/bin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/bin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
 -a always,exit -F arch=b32 -F path=/usr/sbin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -F path=/usr/sbin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/local/bin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/rmmod -F "auid!=-1" -F perm=x -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 
 -a always,exit -F arch=b32 -S finit_module -S init_module -S delete_module -F "auid!=-1" -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
 -a always,exit -F arch=b64 -S finit_module -S init_module -S delete_module -F "auid!=-1" -F key=T1547.006_Boot_or_Logon_Autostart_Execution_Kernel_Modules_and_Extensions
