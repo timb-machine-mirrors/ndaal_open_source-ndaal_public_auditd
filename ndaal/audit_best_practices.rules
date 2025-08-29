@@ -6840,8 +6840,8 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b64 -F path=/etc/pki/nssdb/pkcs11.txt -F perm=rwa -S open,openat -F key=nss_pkcs11_txt
 
 ## Monitor user NSS databases
--a always,exit -F arch=b32 -F dir=/home/ -F path=.pki/nssdb -F perm=rwa -S open,openat -F key=nss_user_db
--a always,exit -F arch=b64 -F dir=/home/ -F path=.pki/nssdb -F perm=rwa -S open,openat -F key=nss_user_db
+-a always,exit -F arch=b32 -F dir=/home/ -F perm=rwa -S open,openat -F key=nss_user_db
+-a always,exit -F arch=b64 -F dir=/home/ -F perm=rwa -S open,openat -F key=nss_user_db
 
 -a always,exit -F arch=b32 -F dir=/root/.pki/nssdb/ -F perm=rwa -S open,openat -F key=nss_root_db
 -a always,exit -F arch=b64 -F dir=/root/.pki/nssdb/ -F perm=rwa -S open,openat -F key=nss_root_db
