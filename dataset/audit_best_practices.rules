@@ -2390,7 +2390,7 @@
 
 ## Pre-OS Boot
 ### https://attack.mitre.org/techniques/T1542/003/
--fa always,exit -F arch=b32 -F dir=/boot/grub/ -S open,openat,execve -F "auid>=500" -F key=T1542.003_Pre-OS_Boot_Bootkit
+-a always,exit -F arch=b32 -F dir=/boot/grub/ -S open,openat,execve -F "auid>=500" -F key=T1542.003_Pre-OS_Boot_Bootkit
 -a always,exit -F arch=b64 -F dir=/boot/grub/ -S open,openat,execve -F "auid>=500" -F key=T1542.003_Pre-OS_Boot_Bootkit
 
 ### Fedora
@@ -14044,16 +14044,16 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 # GOSS 
 ## Monitor Go binary installations and modifications
 
--a always,exit -F arch=b32 -F dir=/usr/local/go/bin -F perm=wa -F key=goos_binary_modifications
--a always,exit -F arch=b64 -F dir=/usr/local/go/bin -F perm=wa -F key=goos_binary_modifications
+-a always,exit -F arch=b32 -F dir=/usr/local/go/bin/ -F perm=wa -F key=goos_binary_modifications
+-a always,exit -F arch=b64 -F dir=/usr/local/go/bin/ -F perm=wa -F key=goos_binary_modifications
 
 ## Monitor Go source files and packages
--a always,exit -F arch=b32 -F dir=/usr/local/go/src -F perm=wa -F key=goos_source_modifications
--a always,exit -F arch=b64 -F dir=/usr/local/go/src -F perm=wa -F key=goos_source_modifications
+-a always,exit -F arch=b32 -F dir=/usr/local/go/src/ -F perm=wa -F key=goos_source_modifications
+-a always,exit -F arch=b64 -F dir=/usr/local/go/src/ -F perm=wa -F key=goos_source_modifications
 
 ## Monitor Go workspace modifications (GOPATH)
--a always,exit -F arch=b32 -F dir=/go -F perm=wa -F key=goos_workspace_modifications
--a always,exit -F arch=b64 -F dir=/go -F perm=wa -F key=goos_workspace_modifications
+-a always,exit -F arch=b32 -F dir=/go/ -F perm=wa -F key=goos_workspace_modifications
+-a always,exit -F arch=b64 -F dir=/go/ -F perm=wa -F key=goos_workspace_modifications
 
 ## Monitor Go-specific system calls
 -a always,exit -F arch=b32 -S mmap -S mprotect -F exe=/usr/local/go/bin/go -F key=goos_syscalls
@@ -14970,21 +14970,21 @@ Symantec
 -a always,exit -F arch=b64 -S init_module,finit_module,delete_module -F key=nk_rootkit_lkm_activity
 
 # 1.2 Monitor the user-space tools used to load kernel modules.
-# -a always,exit -F arch=b32 -S execve -F path=/sbin/insmod -F perm=x -F key=nk_rootkit_lkm_activity
-# -a always,exit -F arch=b64 -S execve -F path=/sbin/insmod -F perm=x -F key=nk_rootkit_lkm_activity
+# -a always,exit -F arch=b32 -F path=/sbin/insmod -S execve -F perm=x -F key=nk_rootkit_lkm_activity
+# -a always,exit -F arch=b64 -F path=/sbin/insmod -S execve -F perm=x -F key=nk_rootkit_lkm_activity
 
-# -a always,exit -F arch=b32 -S execve -F path=/sbin/modprobe -F perm=x -F key=nk_rootkit_lkm_activity
-# -a always,exit -F arch=b64 -S execve -F path=/sbin/modprobe -F perm=x -F key=nk_rootkit_lkm_activity
+# -a always,exit -F arch=b32 -F path=/sbin/modprobe -S execve -F perm=x -F key=nk_rootkit_lkm_activity
+# -a always,exit -F arch=b64 -F path=/sbin/modprobe -S execve -F perm=x -F key=nk_rootkit_lkm_activity
 
 # 1.3 Monitor log files for evidence of unsigned modules causing kernel "taint".
-# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/kern.log -F perm=wa -F key=nk_rootkit_taint_log
-# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/kern.log -F perm=wa -F key=nk_rootkit_taint_log
+# -a always,exit -F arch=b32 -F dir=/var/log/ -S open,openat,truncate,ftruncate -F path=/var/log/kern.log -F perm=wa -F key=nk_rootkit_taint_log
+# -a always,exit -F arch=b64 -F dir=/var/log/ -S open,openat,truncate,ftruncate -F path=/var/log/kern.log -F perm=wa -F key=nk_rootkit_taint_log
 
-# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/dmesg -F perm=wa -F key=nk_rootkit_taint_log
-# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/dmesg -F perm=wa -F key=nk_rootkit_taint_log
+# -a always,exit -F arch=b32 -F dir=/var/log/ -S open,openat,truncate,ftruncate -F path=/var/log/dmesg -F perm=wa -F key=nk_rootkit_taint_log
+# -a always,exit -F arch=b64 -F dir=/var/log/ -S open,openat,truncate,ftruncate -F path=/var/log/dmesg -F perm=wa -F key=nk_rootkit_taint_log
 
-# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/syslog -F perm=wa -F key=nk_rootkit_taint_log
-# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F dir=/var/log/ -F path=/var/log/syslog -F perm=wa -F key=nk_rootkit_taint_log
+# -a always,exit -F arch=b32 -F dir=/var/log/ -S open,openat,truncate,ftruncate -F path=/var/log/syslog -F perm=wa -F key=nk_rootkit_taint_log
+# -a always,exit -F arch=b64 -F dir=/var/log/ -S open,openat,truncate,ftruncate -F path=/var/log/syslog -F perm=wa -F key=nk_rootkit_taint_log
 
 
 # ------------------------------------------------------------------------------
@@ -14996,37 +14996,35 @@ Symantec
 # 2.1 Monitor classic SysV init directories for any new or modified startup scripts.
 # -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/init.d/ -F perm=wa -F key=nk_rootkit_persistence
 # -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/init.d/ -F perm=wa -F key=nk_rootkit_persistence
-
 # -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc.d/ -F perm=wa -F key=nk_rootkit_persistence
 # -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b32 -F dir=/etc/rc0.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -F dir=/etc/rc0.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc0.d/ -F perm=wa -F key=nk_rootkit_persistence
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc0.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b32 -F dir=/etc/rc1.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -F dir=/etc/rc1.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc1.d/ -F perm=wa -F key=nk_rootkit_persistence
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc1.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b32 -F dir=/etc/rc2.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -F dir=/etc/rc2.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc2.d/ -F perm=wa -F key=nk_rootkit_persistence
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc2.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b32 -F dir=/etc/rc3.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -F dir=/etc/rc3.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc3.d/ -F perm=wa -F key=nk_rootkit_persistence
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc3.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b32 -F dir=/etc/rc4.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -F dir=/etc/rc4.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc4.d/ -F perm=wa -F key=nk_rootkit_persistence
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc4.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b32 -F dir=/etc/rc5.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -F dir=/etc/rc5.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc5.d/ -F perm=wa -F key=nk_rootkit_persistence
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc5.d/ -F perm=wa -F key=nk_rootkit_persistence
-
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc6.d/ -F perm=wa -F key=nk_rootkit_persistence
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc6.d/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b32 -F dir=/etc/rc6.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -F dir=/etc/rc6.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 
 # 2.2 Monitor systemd service directories for new or modified service units.
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/systemd/system/ -F perm=wa -F key=nk_rootkit_persistence
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/systemd/system/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b32 -F dir=/etc/systemd/system/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -F dir=/etc/systemd/system/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=nk_rootkit_persistence
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/usr/lib/systemd/system/ -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b32 -F dir=/usr/lib/systemd/system/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+-a always,exit -F arch=b64 -F dir=/usr/lib/systemd/system/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 
 # ------------------------------------------------------------------------------
 # Tactic: Backdoor Activity & Network Communication
@@ -15043,14 +15041,14 @@ Symantec
 # -a always,exit -F arch=b64 -S socket -F key=nk_rootkit_network_socket
 
 # 3.3 Monitor for the execution of common shells, which could be spawned by the backdoor.
-# -a always,exit -F arch=b32 -S execve -F path=/bin/sh -F perm=x -F key=nk_rootkit_shell_spawn
-# -a always,exit -F arch=b64 -S execve -F path=/bin/sh -F perm=x -F key=nk_rootkit_shell_spawn
+# -a always,exit -F arch=b32 -F path=/bin/sh -S execve -F perm=x -F key=nk_rootkit_shell_spawn
+# -a always,exit -F arch=b64 -S execve -F path=/bin/sh -S execve -F perm=x -F key=nk_rootkit_shell_spawn
 
-# -a always,exit -F arch=b32 -S execve -F path=/bin/bash -F perm=x -F key=nk_rootkit_shell_spawn
-# -a always,exit -F arch=b64 -S execve -F path=/bin/bash -F perm=x -F key=nk_rootkit_shell_spawn
+# -a always,exit -F arch=b32 -F path=/bin/bash -S execve -F perm=x -F key=nk_rootkit_shell_spawn
+# -a always,exit -F arch=b64 -F path=/bin/bash -S execve -F perm=x -F key=nk_rootkit_shell_spawn
 
-# -a always,exit -F arch=b32 -S execve -F path=/bin/dash -F perm=x -F key=nk_rootkit_shell_spawn
-# -a always,exit -F arch=b64 -S execve -F path=/bin/dash -F perm=x -F key=nk_rootkit_shell_spawn
+# -a always,exit -F arch=b32 -F path=/bin/dash -S execve -F perm=x -F key=nk_rootkit_shell_spawn
+# -a always,exit -F arch=b64 -F path=/bin/dash -S execve -F perm=x -F key=nk_rootkit_shell_spawn
 
 # ------------------------------------------------------------------------------
 # Tactic: Anti-Forensics & Evasion
@@ -15059,11 +15057,11 @@ Symantec
 
 # 4.1 The backdoor sets history files to /dev/null. Monitor for any process
 #     writing to or modifying common shell history files.
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F path=/root/.bash_history -F perm=wa -F key=nk_rootkit_antiforensics
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F path=/root/.bash_history -F perm=wa -F key=nk_rootkit_antiforensics
+-a always,exit -F arch=b32 -F path=/root/.bash_history -S open,openat,truncate,ftruncate -F perm=wa -F key=nk_rootkit_antiforensics
+-a always,exit -F arch=b64 -F path=/root/.bash_history -S open,openat,truncate,ftruncate -F perm=wa -F key=nk_rootkit_antiforensics
 
--a always,exit -F arch=b32 -S open,openat,truncate,ftruncate -F dir=/home/ -F path,regex=/\.bash_history$ -F perm=wa -F key=nk_rootkit_antiforensics
--a always,exit -F arch=b64 -S open,openat,truncate,ftruncate -F dir=/home/ -F path,regex=/\.bash_history$ -F perm=wa -F key=nk_rootkit_antiforensics
+-a always,exit -F arch=b32 -F dir=/home/ -F path,regex=/\.bash_history$ -S open,openat,truncate,ftruncate -F perm=wa -F key=nk_rootkit_antiforensics
+-a always,exit -F arch=b64 -F dir=/home/ -F path,regex=/\.bash_history$ -S open,openat,truncate,ftruncate -F perm=wa -F key=nk_rootkit_antiforensics
 
 
 # ------------------------------------------------------------------------------
