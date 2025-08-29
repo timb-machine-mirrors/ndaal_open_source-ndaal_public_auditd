@@ -1884,8 +1884,8 @@
 #### The purpose of this rule is to detect when an admin may be abusing power
 #### by looking in user's home dir.
 #### https://github.com/linux-audit/audit-userspace/blob/master/rules/32-power-abuse.rules
--a always,exit -F arch=b32 -F dir=/home/ -F "auid=0" -F "auid>=500" -F "auid!=-1" -C auid!=obj_uid -F key=T1169_Sudo
--a always,exit -F arch=b64 -F dir=/home/ -F "auid=0" -F "auid>=500" -F "auid!=-1" -C auid!=obj_uid -F key=T1169_Sudo
+-a always,exit -F arch=b32 -F dir=/home/ -F "auid=0" -F "auid>=500" -F "auid!=-1" -C "auid!=obj_uid" -F key=T1169_Sudo
+-a always,exit -F arch=b64 -F dir=/home/ -F "auid=0" -F "auid>=500" -F "auid!=-1" -C "auid!=obj_uid" -F key=T1169_Sudo
 
 ## Passwd
 ## -w /usr/bin/passwd -F perm=x -F key=passwd_modification
@@ -2827,32 +2827,32 @@
 -a always,exit -F arch=b64 -F path=/var/log/wtmp -F perm=wa -F key=T1108_Redundant_Access
 
 ## Discretionary Access Control (DAC) modifications
-### -a always,exit -F arch=b32 -S chmod -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S chown -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S fchmod -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S fchmodat -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S fchown -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S fchownat -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S fremovexattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S fsetxattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S lchown -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S lremovexattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S lsetxattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S removexattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b32 -S setxattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S chmod -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S chown -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S fchmod -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S fchmodat -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S fchown -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S fchownat -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S fremovexattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S fsetxattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S lchown -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S lremovexattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S lsetxattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S removexattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
-### -a always,exit -F arch=b64 -S setxattr -F "auid>=1000" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S chmod -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S chown -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S fchmod -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S fchmodat -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S fchown -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S fchownat -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S fremovexattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S fsetxattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S lchown -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S lremovexattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S lsetxattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S removexattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b32 -S setxattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S chmod -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S chown -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S fchmod -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S fchmodat -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S fchown -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S fchownat -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S fremovexattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S fsetxattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S lchown -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S lremovexattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S lsetxattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S removexattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
+### -a always,exit -F arch=b64 -S setxattr -F ""auid>=500"" -F "auid!=-1" -F key=perm_mod
 
 -a always,exit -F arch=b32 -S chmod -F "auid>=500" -F "auid!=-1" -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b64 -S chmod -F "auid>=500" -F "auid!=-1" -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
@@ -2917,8 +2917,8 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -S fsetxattr -F "auid=0" -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b64 -S fsetxattr -F "auid=0" -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
--a always,exit -F arch=b32 -C auid!=uid -S execve -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
--a always,exit -F arch=b64 -C auid!=uid -S execve -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b32 -C "auid!=uid" -S execve -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
+-a always,exit -F arch=b64 -C "auid!=uid" -S execve -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 
 -a always,exit -F arch=b32 -S setuid -S setgid -S setreuid -S setregid -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
 -a always,exit -F arch=b64 -S setuid -S setgid -S setreuid -S setregid -F key=T1548.001_Abuse_Elevation_Control_Mechanism_Setuid_and_Setgid
@@ -3935,7 +3935,7 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 ### The purpose of this rule is to detect when an admin may be abusing power by looking in user's home dir.
 ### https://github.com/Neo23x0/auditd/issues/143
 
--a always,exit -F dir=/home/ -F uid=0 -F "auid>=500" -F "auid!=-1" -C auid!=obj_uid -F key=power_abuse
+-a always,exit -F dir=/home/ -F uid=0 -F "auid>=500" -F "auid!=-1" -C "auid!=obj_uid" -F key=power_abuse
 
 # Socket Creations
 # will catch both IPv4 and IPv6
@@ -7540,7 +7540,7 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 #-a always,exit -F arch=b32 -F euid=0 -S execve -F key=rootcmd
 #-a always,exit -F arch=b64 -F euid=0 -S execve -F key=rootcmd
 #-a always,exit -F arch=b32 -F euid=0 -F "auid>=500" -F "auid!=-1" -S execve -F key=T1169_Sudo
-#-a always,exit -F arch=b64 -F euid=0 -F "auid>=500" -F auid!=Memory_Process_creation-1 -S execve -F key=T1169_Sudo
+#-a always,exit -F arch=b64 -F euid=0 -F "auid>=500" -F "auid!=Memory_Process_creation-1" -S execve -F key=T1169_Sudo
 
 -a always,exit -F arch=b32 -F euid=0 -S execve -F key=T1169_Sudo
 -a always,exit -F arch=b64 -F euid=0 -S execve -F key=T1169_Sudo
@@ -14273,10 +14273,6 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/bin/freshclam -F perm=x -F key=clamav_activity
 -a always,exit -F arch=b64 -F path=/usr/bin/freshclam -F perm=x -F key=clamav_activity
 
-## ========================================
-## EXECUTABLE MONITORING - clamav_activity
-## ========================================
-
 ## Monitor ClamAV daemon/service executables
 -a always,exit -F arch=b32 -F path=/usr/bin/clamd -S execve -F key=clamav_activity
 -a always,exit -F arch=b64 -F path=/usr/bin/clamd -S execve  -S execve -F key=clamav_activity
@@ -14318,10 +14314,6 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 
 -a always,exit -F arch=b32 -F path=/usr/bin/clamav-unofficial-sigs -S execve -F key=clamav_activity
 -a always,exit -F arch=b64 -F path=/usr/bin/clamav-unofficial-sigs -S execve -F key=clamav_activity
-
-## ========================================
-## CONFIGURATION FILES - clamav_config
-## ========================================
 
 ## Monitor ClamAV configuration directory
 -a always,exit -F arch=b32 -F dir=/etc/clamav/ -S open,openat -F perm=wa -F key=clamav_config
@@ -14410,10 +14402,6 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/etc/cron.d/clamav -S chmod,fchmod,fchmodat -F key=clamav_config
 -a always,exit -F arch=b64 -F path=/etc/cron.d/clamav -S chmod,fchmod,fchmodat -F key=clamav_config
 
-## ========================================
-## DATABASE/SIGNATURES - clamav_activity
-## ========================================
-
 ## Monitor ClamAV database/signature directories
 -a always,exit -F arch=b32 -F dir=/var/lib/clamav/ -S open,openat,creat -F perm=wa -F key=clamav_activity
 -a always,exit -F arch=b64 -F dir=/var/lib/clamav/ -S open,openat,creat -F perm=wa -F key=clamav_activity
@@ -14446,10 +14434,6 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/var/lib/clamav/bytecode.cld -S open,openat -F perm=wa -F key=clamav_activity
 -a always,exit -F arch=b64 -F path=/var/lib/clamav/bytecode.cld -S open,openat -F perm=wa -F key=clamav_activity
 
-## ========================================
-## LOG FILES - clamav_activity
-## ========================================
-
 ## Monitor ClamAV log files
 -a always,exit -F arch=b32 -F dir=/var/log/clamav/ -S open,openat,creat -F perm=wa -F key=clamav_activity
 -a always,exit -F arch=b64 -F dir=/var/log/clamav/ -S open,openat,creat -F perm=wa -F key=clamav_activity
@@ -14465,10 +14449,6 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 
 -a always,exit -F arch=b32 -F path=/var/log/clamav/clamd.log -S open,openat -F perm=wa -F key=clamav_activity
 -a always,exit -F arch=b64 -F path=/var/log/clamav/clamd.log -S open,openat -F perm=wa -F key=clamav_activity
-
-## ========================================
-## QUARANTINE - clamav_activity
-## ========================================
 
 ## Monitor ClamAV quarantine directory (all operations)
 -a always,exit -F arch=b32 -F dir=/var/lib/clamav/quarantine/ -S open,openat,creat -F perm=rwxa -F key=clamav_activity
@@ -14499,10 +14479,6 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F dir=/opt/clamav/quarantine/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
 -a always,exit -F arch=b64 -F dir=/opt/clamav/quarantine/ -S unlink,unlinkat,rename,renameat -F key=clamav_activity
 
-## ========================================
-## RUNTIME FILES - clamav_activity
-## ========================================
-
 ## Monitor ClamAV PID files
 -a always,exit -F arch=b32 -F dir=/var/run/clamav/ -S open,openat,creat -F perm=wa -F key=clamav_activity
 -a always,exit -F arch=b64 -F dir=/var/run/clamav/ -S open,openat,creat -F perm=wa -F key=clamav_activity
@@ -14531,24 +14507,6 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 
 -a always,exit -F arch=b32 -F path=/var/run/clamav/clamd.ctl -S unlink,unlinkat -F key=clamav_activity
 -a always,exit -F arch=b64 -F path=/var/run/clamav/clamd.ctl -S unlink,unlinkat -F key=clamav_activity
-
-## ========================================
-## USER/GROUP FILES - clamav_config
-## ========================================
-
-## Monitor user and group files for ClamAV-related changes
--a always,exit -F arch=b32 -F path=/etc/passwd -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
--a always,exit -F arch=b64 -F path=/etc/passwd -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
-
--a always,exit -F arch=b32 -F path=/etc/group -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
--a always,exit -F arch=b64 -F path=/etc/group -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
-
--a always,exit -F arch=b32 -F path=/etc/shadow -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
--a always,exit -F arch=b64 -F path=/etc/shadow -S open,openat -F perm=wa -F  "auid!=-1"  -F key=clamav_config
-
-## ========================================
-## CLAMAV USER ACTIVITY MONITORING (UID: 502)
-## ========================================
 
 ## Monitor file operations by ClamAV user (UID: 502)
 -a always,exit -F arch=b32 -S open,openat -F "auid=502" -F key=clamav_activity
@@ -14608,12 +14566,8 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -S mprotect -F "auid=502" -F key=clamav_activity
 -a always,exit -F arch=b64 -S mprotect,pkey_mprotect -F "auid=502" -F key=clamav_activity
 
-## ========================================
-## CLAMAV USER ACTIVITY MONITORING (UID: 104)
-## ========================================
-
 ## Monitor file operations by ClamAV user (UID: 104)
--a always,exit -F arch=b32 -S open,openat  -F key=clamav_activity
+-a always,exit -F arch=b32 -S open,openat -F "auid=104" -F key=clamav_activity
 -a always,exit -F arch=b64 -S open,openat -F "auid=104" -F key=clamav_activity
 
 -a always,exit -F arch=b32 -S unlink,unlinkat,rename,renameat -F "auid=104" -F key=clamav_activity
@@ -14673,10 +14627,6 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 ## Monitor memory protection changes by ClamAV user (UID: 104)
 -a always,exit -F arch=b32 -S mprotect -F "auid=104" -F key=clamav_activity
 -a always,exit -F arch=b64 -S mprotect,pkey_mprotect -F "auid=104" -F key=clamav_activity
-
-## ========================================
-## SECURITY MONITORING - clamav_activity
-## ========================================
 
 ## Monitor ptrace attempts (debugging/injection attempts)
 -a always,exit -F arch=b32 -S ptrace -F a0=0x10 -F key=clamav_activity
@@ -14980,37 +14930,37 @@ Symantec
 ## UID unused
 ### https://systemd.io/UIDS-GIDS/
 ### noisy
-# -a always,exit -F arch=b32 -F uid>=60578 -F uid<=61183 -S all -F key=uid_range_60578_61183_activity
-# -a always,exit -F arch=b64 -F uid>=60578 -F uid<=61183 -S all -F key=uid_range_60578_61183_activity
+# -a always,exit -F arch=b32 -F "uid>=60578" -F "uid<=61183" -S all -F key=uid_range_60578_61183_activity
+# -a always,exit -F arch=b64 -F "uid>=60578" -F "uid<=61183" -S all -F key=uid_range_60578_61183_activity
 
-# -a always,exit -F arch=b32 -F uid>=65520 -F uid<=65533 -S all -F key=uid_range_65520_65533_activity
-# -a always,exit -F arch=b64 -F uid>=65520 -F uid<=65533 -S all -F key=uid_range_65520_65533_activity
+# -a always,exit -F arch=b32 -F "uid>=65520" -F "uid<=65533" -S all -F key=uid_range_65520_65533_activity
+# -a always,exit -F arch=b64 -F "uid>=65520" -F "uid<=65533" -S all -F key=uid_range_65520_65533_activity
 
-# -a always,exit -F arch=b32 -F uid>=65536 -F uid<=524287 -S all -F key=uid_range_65536_524287_activity
-# -a always,exit -F arch=b64 -F uid>=65536 -F uid<=524287 -S all -F key=uid_range_65536_524287_activity
+# -a always,exit -F arch=b32 -F "uid>=65536" -F "uid<=524287" -S all -F key=uid_range_65536_524287_activity
+# -a always,exit -F arch=b64 -F "uid>=65536" -F "uid<=524287" -S all -F key=uid_range_65536_524287_activity
 
-# -a always,exit -F arch=b32 -F uid>=1879048192 -F uid<=2147483647 -S all -F key=uid_range_1879048192_2147483647_activity
-# -a always,exit -F arch=b64 -F uid>=1879048192 -F uid<=2147483647 -S all -F key=uid_range_1879048192_2147483647_activity
+# -a always,exit -F arch=b32 -F "uid>=1879048192" -F "uid<=2147483647" -S all -F key=uid_range_1879048192_2147483647_activity
+# -a always,exit -F arch=b64 -F "uid>=1879048192" -F "uid<=2147483647" -S all -F key=uid_range_1879048192_2147483647_activity
 
 ### Monitor when these UIDs are first used (account creation)
 -a always,exit -F arch=b32 -S setuid -F a0>=60578 -F a0<=61183 -F key=uid_range_60578_61183_activity
 -a always,exit -F arch=b64 -S setuid -F a0>=60578 -F a0<=61183 -F key=uid_range_60578_61183_activity
 
 ### Monitor execve from specific suspicious ranges only
--a always,exit -F arch=b32 -F uid>=65520 -F uid<=65533 -S execve -F key=uid_range_65520_65533_activity
--a always,exit -F arch=b64 -F uid>=65520 -F uid<=65533 -S execve -F key=uid_range_65520_65533_activity
+-a always,exit -F arch=b32 -F "uid>=65520" -F "uid<=65533" -S execve -F key=uid_range_65520_65533_activity
+-a always,exit -F arch=b64 -F "uid>=65520" -F "uid<=65533" -S execve -F key=uid_range_65520_65533_activity
 
 ### For very large ranges, monitor only critical operations
--a always,exit -F arch=b32 -F uid>=1879048192 -F uid<=2147483647 -S execve -S socket -F key=uid_range_1879048192_2147483647_activity
--a always,exit -F arch=b64 -F uid>=1879048192 -F uid<=2147483647 -S execve -S socket -F key=uid_range_1879048192_2147483647_activity
+-a always,exit -F arch=b32 -F "uid>=1879048192" -F "uid<=2147483647" -S execve -S socket -F key=uid_range_1879048192_2147483647_activity
+-a always,exit -F arch=b64 -F "uid>=1879048192" -F "uid<=2147483647" -S execve -S socket -F key=uid_range_1879048192_2147483647_activity
 
 ## UID Container UID ranges
 ### https://systemd.io/UIDS-GIDS/
-# -a always,exit -F arch=b32 -F uid>=524288 -F uid<=1879048191 -S all -F key=uid_range_524288_1879048191_activity
-# -a always,exit -F arch=b64 -F uid>=524288 -F uid<=1879048191 -S all -F key=uid_range_524288_1879048191_activity
+# -a always,exit -F arch=b32 -F "uid>=524288" -F "uuid<=1879048191" -S all -F key=uid_range_524288_1879048191_activity
+# -a always,exit -F arch=b64 -F "uid>=524288" -F "uuid<=1879048191" -S all -F key=uid_range_524288_1879048191_activity
 
--a always,exit -F arch=b32 -S mount -F uid>=524288 -F uid<=525288 -F key=container_mount_attempt
--a always,exit -F arch=b64 -S mount -F uid>=524288 -F uid<=525288 -F key=container_mount_attempt
+-a always,exit -F arch=b32 -S mount -F "uid>=524288" -F "uid<=525288" -F key=container_mount_attempt
+-a always,exit -F arch=b64 -S mount -F "uid>=524288" -F "uid<=525288" -F key=container_mount_attempt
 
 ## Istio
 ### https://istio.io/latest/docs/reference/config/analysis/ist0144/
@@ -15126,6 +15076,303 @@ Symantec
 
 -a always,exit -F arch=b32 -F euid=514 -S all -F key=msdefender_activity
 -a always,exit -F arch=b64 -F euid=514 -S all -F key=msdefender_activity
+
+# DHCP Server
+
+## ============================================================
+## DHCP Configuration Files and Directories
+## ============================================================
+
+## Monitor all file operations on DHCP configuration
+-a always,exit -F arch=b32 -F path=/etc/dhcp/dhcpd.conf -S open -S openat -S creat -F perm=war -F key=dhcp_config
+-a always,exit -F arch=b64 -F path=/etc/dhcp/dhcpd.conf -S open -S openat -S creat -F perm=war -F key=dhcp_config
+
+-a always,exit -F arch=b32 -F path=/etc/dhcp/dhcpd6.conf -S open -S openat -S creat -F perm=war -F key=dhcp_config
+-a always,exit -F arch=b64 -F path=/etc/dhcp/dhcpd6.conf -S open -S openat -S creat -F perm=war -F key=dhcp_config
+
+-a always,exit -F arch=b32 -F path=/etc/dhcpd.conf -S open -S openat -S creat -F perm=war -F key=dhcp_config
+-a always,exit -F arch=b64 -F path=/etc/dhcpd.conf -S open -S openat -S creat -F perm=war -F key=dhcp_config
+
+-a always,exit -F arch=b32 -F path=/etc/dhcp3/dhcpd.conf -S open -S openat -S creat -F perm=war -F key=dhcp_config
+-a always,exit -F arch=b64 -F path=/etc/dhcp3/dhcpd.conf -S open -S openat -S creat -F perm=war -F key=dhcp_config
+
+-a always,exit -F arch=b32 -F path=/etc/dnsmasq.conf -S open -S openat -S creat -F perm=war -F key=dnsmasq_config
+-a always,exit -F arch=b64 -F path=/etc/dnsmasq.conf -S open -S openat -S creat -F perm=war -F key=dnsmasq_config
+
+## Monitor directory operations
+-a always,exit -F arch=b32 -F dir=/etc/dhcp/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dhcp_config_dir
+-a always,exit -F arch=b64 -F dir=/etc/dhcp/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dhcp_config_dir
+
+-a always,exit -F arch=b32 -F dir=/etc/dnsmasq.d/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dnsmasq_config_dir
+-a always,exit -F arch=b64 -F dir=/etc/dnsmasq.d/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dnsmasq_config_dir
+
+## ============================================================
+## DHCP Lease Files and Databases
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/var/lib/dhcp/dhcpd.leases -S open -S openat -S write -S truncate -S ftruncate -F perm=wa -F key=dhcp_leases
+-a always,exit -F arch=b64 -F path=/var/lib/dhcp/dhcpd.leases -S open -S openat -S write -S truncate -S ftruncate -F perm=wa -F key=dhcp_leases
+
+-a always,exit -F arch=b32 -F path=/var/lib/dhcp/dhcpd6.leases -S open -S openat -S write -S truncate -S ftruncate -F perm=wa -F key=dhcp_leases
+-a always,exit -F arch=b64 -F path=/var/lib/dhcp/dhcpd6.leases -S open -S openat -S write -S truncate -S ftruncate -F perm=wa -F key=dhcp_leases
+
+-a always,exit -F arch=b32 -F path=/var/lib/dhcpd/dhcpd.leases -S open -S openat -S write -S truncate -S ftruncate -F perm=wa -F key=dhcp_leases
+-a always,exit -F arch=b64 -F path=/var/lib/dhcpd/dhcpd.leases -S open -S openat -S write -S truncate -S ftruncate -F perm=wa -F key=dhcp_leases
+
+-a always,exit -F arch=b32 -F path=/var/state/dhcp/dhcpd.leases -S open -S openat -S write -S truncate -S ftruncate -F perm=wa -F key=dhcp_leases
+-a always,exit -F arch=b64 -F path=/var/state/dhcp/dhcpd.leases -S open -S openat -S write -S truncate -S ftruncate -F perm=wa -F key=dhcp_leases
+
+-a always,exit -F arch=b32 -F path=/var/lib/misc/dnsmasq.leases -S open -S openat -S write -S truncate -S ftruncate -F perm=wa -F key=dnsmasq_leases
+-a always,exit -F arch=b64 -F path=/var/lib/misc/dnsmasq.leases -S open -S openat -S write -S truncate -S ftruncate -F perm=wa -F key=dnsmasq_leases
+
+## ============================================================
+## DHCP Server Binary Execution
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dhcpd -S execve -F key=dhcp_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/dhcpd -S execve -F key=dhcp_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dhcpd6 -S execve -F key=dhcp_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/dhcpd6 -S execve -F key=dhcp_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dnsmasq -S execve -F key=dnsmasq_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/dnsmasq -S execve -F key=dnsmasq_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/in.dhcpd -S execve -F key=dhcp_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/in.dhcpd -S execve -F key=dhcp_exec
+
+## ============================================================
+## Network Socket Monitoring
+## ============================================================
+
+## Monitor DHCP server port bindings (port 67 for IPv4, port 547 for IPv6)
+-a always,exit -F arch=b32 -S bind -F a0=67 -F key=dhcp_bind
+-a always,exit -F arch=b64 -S bind -F a0=67 -F key=dhcp_bind
+
+-a always,exit -F arch=b32 -S bind -F a0=547 -F key=dhcp_bind
+-a always,exit -F arch=b64 -S bind -F a0=547 -F key=dhcp_bind
+
+## Monitor socket operations
+-a always,exit -F arch=b32 -S socket -S connect -S sendmsg -S recvmsg -S bind -S listen -S accept -F key=dhcp_network
+-a always,exit -F arch=b64 -S socket -S connect -S sendmsg -S recvmsg -S bind -S listen -S accept -S accept4 -F key=dhcp_network
+
+-a always,exit -F arch=b32 -S socketpair -S sendto -S recvfrom -S shutdown -S getsockname -S getpeername -F key=dhcp_network
+-a always,exit -F arch=b64 -S socketpair -S sendto -S recvfrom -S shutdown -S getsockname -S getpeername -F key=dhcp_network
+
+## ============================================================
+## Service Management
+## ============================================================
+
+## SystemD service management - dhcpd
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=dhcpd -F key=dhcp_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=dhcpd -F key=dhcp_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=dhcpd6 -F key=dhcp_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=dhcpd6 -F key=dhcp_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=isc-dhcp-server -F key=dhcp_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=isc-dhcp-server -F key=dhcp_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=isc-dhcp-server6 -F key=dhcp_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=isc-dhcp-server6 -F key=dhcp_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=dnsmasq -F key=dhcp_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=dnsmasq -F key=dhcp_service_mgmt
+
+## Legacy service management
+-a always,exit -F arch=b32 -F path=/sbin/service -S execve -F key=service_mgmt
+-a always,exit -F arch=b64 -F path=/sbin/service -S execve -F key=service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/dhcpd -S execve -F key=dhcp_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/dhcpd -S execve -F key=dhcp_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/isc-dhcp-server -S execve -F key=dhcp_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/isc-dhcp-server -S execve -F key=dhcp_service_mgmt
+
+## ============================================================
+## DHCP-Related Commands and Utilities
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dhcp-lease-list -S execve -F key=dhcp_utilities
+-a always,exit -F arch=b64 -F path=/usr/sbin/dhcp-lease-list -S execve -F key=dhcp_utilities
+
+-a always,exit -F arch=b32 -F path=/usr/bin/dhcp-lease-list -S execve -F key=dhcp_utilities
+-a always,exit -F arch=b64 -F path=/usr/bin/dhcp-lease-list -S execve -F key=dhcp_utilities
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/omshell -S execve -F key=dhcp_omapi
+-a always,exit -F arch=b64 -F path=/usr/sbin/omshell -S execve -F key=dhcp_omapi
+
+## Configuration test utilities
+-a always,exit -F arch=b32 -F path=/usr/sbin/dhcpd -S execve -F a1=-t -F key=dhcp_config_test
+-a always,exit -F arch=b64 -F path=/usr/sbin/dhcpd -S execve -F a1=-t -F key=dhcp_config_test
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dhcpd -S execve -F a1=-T -F key=dhcp_config_test
+-a always,exit -F arch=b64 -F path=/usr/sbin/dhcpd -S execve -F a1=-T -F key=dhcp_config_test
+
+## ============================================================
+## File Operations
+## ============================================================
+
+## Monitor file attribute changes
+-a always,exit -F arch=b32 -F dir=/etc/dhcp/ -S chmod -S fchmod -S fchmodat -F key=dhcp_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/dhcp/ -S chmod -S fchmod -S fchmodat -F key=dhcp_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/dhcp/ -S chown -S fchown -S lchown -S fchownat -F key=dhcp_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/dhcp/ -S chown -S fchown -S lchown -S fchownat -F key=dhcp_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/dhcp/ -S chown32 -S fchown32 -S lchown32 -F key=dhcp_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/dhcp/ -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F key=dhcp_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/dhcp/ -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F key=dhcp_file_attr
+
+## Monitor file operations
+-a always,exit -F arch=b32 -F dir=/etc/dhcp/ -S open -S openat -S creat -S truncate -S ftruncate -F perm=wa -F key=dhcp_file_ops
+-a always,exit -F arch=b64 -F dir=/etc/dhcp/ -S open -S openat -S creat -S truncate -S ftruncate -F perm=wa -F key=dhcp_file_ops
+
+-a always,exit -F arch=b32 -F dir=/etc/dhcp/ -S write -S writev -S pwrite -S pwritev -F key=dhcp_file_write
+-a always,exit -F arch=b64 -F dir=/etc/dhcp/ -S write -S writev -S pwrite -S pwritev -S pwritev2 -F key=dhcp_file_write
+
+## Monitor file deletions
+-a always,exit -F arch=b32 -F dir=/etc/dhcp/ -S unlink -S unlinkat -S rename -S renameat -F key=dhcp_file_delete
+-a always,exit -F arch=b64 -F dir=/etc/dhcp/ -S unlink -S unlinkat -S rename -S renameat -S renameat2 -F key=dhcp_file_delete
+
+## ============================================================
+## DHCP Failover Configuration
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/etc/dhcp/dhcpd.conf.failover -S open -S openat -S creat -F perm=war -F key=dhcp_failover
+-a always,exit -F arch=b64 -F path=/etc/dhcp/dhcpd.conf.failover -S open -S openat -S creat -F perm=war -F key=dhcp_failover
+
+-a always,exit -F arch=b32 -F path=/etc/dhcp/failover.conf -S open -S openat -S creat -F perm=war -F key=dhcp_failover
+-a always,exit -F arch=b64 -F path=/etc/dhcp/failover.conf -S open -S openat -S creat -F perm=war -F key=dhcp_failover
+
+## ============================================================
+## DHCP Integration Files
+## ============================================================
+
+## DNS update keys
+-a always,exit -F arch=b32 -F path=/etc/dhcp/ddns-keys -S open -S openat -S creat -F perm=war -F key=dhcp_ddns
+-a always,exit -F arch=b64 -F path=/etc/dhcp/ddns-keys -S open -S openat -S creat -F perm=war -F key=dhcp_ddns
+
+-a always,exit -F arch=b32 -F path=/etc/bind/rndc.key -S open -S openat -S read -F perm=r -F key=dhcp_ddns
+-a always,exit -F arch=b64 -F path=/etc/bind/rndc.key -S open -S openat -S read -F perm=r -F key=dhcp_ddns
+
+-a always,exit -F arch=b32 -F path=/etc/dhcp/ddns.key -S open -S openat -S creat -F perm=war -F key=dhcp_ddns
+-a always,exit -F arch=b64 -F path=/etc/dhcp/ddns.key -S open -S openat -S creat -F perm=war -F key=dhcp_ddns
+
+## DHCP options
+-a always,exit -F arch=b32 -F dir=/etc/dhcp/dhcpd.d/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dhcp_options
+-a always,exit -F arch=b64 -F dir=/etc/dhcp/dhcpd.d/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dhcp_options
+
+-a always,exit -F arch=b32 -F path=/etc/dhcp/dhcp6.options -S open -S openat -S creat -F perm=war -F key=dhcp_options
+-a always,exit -F arch=b64 -F path=/etc/dhcp/dhcp6.options -S open -S openat -S creat -F perm=war -F key=dhcp_options
+
+## ============================================================
+## Logging and PID Files
+## ============================================================
+
+## PID files
+-a always,exit -F arch=b32 -F path=/var/run/dhcpd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=dhcp_runtime
+-a always,exit -F arch=b64 -F path=/var/run/dhcpd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=dhcp_runtime
+
+-a always,exit -F arch=b32 -F path=/var/run/dhcpd6.pid -S open -S openat -S write -S truncate -F perm=wa -F key=dhcp_runtime
+-a always,exit -F arch=b64 -F path=/var/run/dhcpd6.pid -S open -S openat -S write -S truncate -F perm=wa -F key=dhcp_runtime
+
+-a always,exit -F arch=b32 -F path=/run/dhcp-server/dhcpd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=dhcp_runtime
+-a always,exit -F arch=b64 -F path=/run/dhcp-server/dhcpd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=dhcp_runtime
+
+## Log files
+-a always,exit -F arch=b32 -F path=/var/log/dhcpd.log -S open -S openat -S write -S truncate -F perm=wa -F key=dhcp_logs
+-a always,exit -F arch=b64 -F path=/var/log/dhcpd.log -S open -S openat -S write -S truncate -F perm=wa -F key=dhcp_logs
+
+-a always,exit -F arch=b32 -F path=/var/log/dhcp.log -S open -S openat -S write -S truncate -F perm=wa -F key=dhcp_logs
+-a always,exit -F arch=b64 -F path=/var/log/dhcp.log -S open -S openat -S write -S truncate -F perm=wa -F key=dhcp_logs
+
+## ============================================================
+## Security Policy Files
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/etc/apparmor.d/usr.sbin.dhcpd -S open -S openat -S creat -F perm=war -F key=dhcp_apparmor
+-a always,exit -F arch=b64 -F path=/etc/apparmor.d/usr.sbin.dhcpd -S open -S openat -S creat -F perm=war -F key=dhcp_apparmor
+
+-a always,exit -F arch=b32 -F path=/etc/selinux/targeted/contexts/files/file_contexts.local -S open -S openat -S creat -F perm=war -F key=dhcp_selinux
+-a always,exit -F arch=b64 -F path=/etc/selinux/targeted/contexts/files/file_contexts.local -S open -S openat -S creat -F perm=war -F key=dhcp_selinux
+
+## ============================================================
+## Privileged Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S execve -F euid=0 -F "auid>=500" -F "auid!=-1" -F key=dhcp_privileged_exec
+-a always,exit -F arch=b64 -S execve -F euid=0 -F "auid>=500" -F "auid!=-1" -F key=dhcp_privileged_exec
+
+-a always,exit -F arch=b32 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=dhcp_privilege_change
+-a always,exit -F arch=b64 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=dhcp_privilege_change
+
+-a always,exit -F arch=b32 -S setuid32 -S setgid32 -S setreuid32 -S setregid32 -S setresuid32 -S setresgid32 -F key=dhcp_privilege_change
+-a always,exit -F arch=b64 -S setfsuid -S setfsgid -S capset -F key=dhcp_privilege_change
+
+## ============================================================
+## Process and Module Operations
+## ============================================================
+
+## Process operations
+-a always,exit -F arch=b32 -S fork -S vfork -S clone -F key=dhcp_process_creation
+-a always,exit -F arch=b64 -S fork -S vfork -S clone -S clone3 -F key=dhcp_process_creation
+
+-a always,exit -F arch=b32 -S kill -S tkill -S tgkill -F key=dhcp_process_kill
+-a always,exit -F arch=b64 -S kill -S tkill -S tgkill -F key=dhcp_process_kill
+
+## Module operations
+-a always,exit -F arch=b32 -S init_module -S delete_module -S finit_module -F key=dhcp_modules
+-a always,exit -F arch=b64 -S init_module -S delete_module -S finit_module -F key=dhcp_modules
+
+-a always,exit -F arch=b32 -S create_module -S query_module -F key=dhcp_modules
+-a always,exit -F arch=b64 -S kexec_load -S kexec_file_load -F key=dhcp_modules
+
+## ============================================================
+## System Configuration
+## ============================================================
+
+## Time changes
+-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S stime -S clock_settime -F key=dhcp_time_change
+-a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F key=dhcp_time_change
+
+## Hostname changes
+-a always,exit -F arch=b32 -S sethostname -S setdomainname -F key=dhcp_system_info
+-a always,exit -F arch=b64 -S sethostname -S setdomainname -F key=dhcp_system_info
+
+## ============================================================
+## IPC Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S msgctl -S msgget -S msgrcv -S msgsnd -F key=dhcp_ipc_msg
+-a always,exit -F arch=b64 -S msgctl -S msgget -S msgrcv -S msgsnd -F key=dhcp_ipc_msg
+
+-a always,exit -F arch=b32 -S semctl -S semget -S semop -S semtimedop -F key=dhcp_ipc_sem
+-a always,exit -F arch=b64 -S semctl -S semget -S semop -S semtimedop -F key=dhcp_ipc_sem
+
+-a always,exit -F arch=b32 -S shmctl -S shmget -S shmat -S shmdt -F key=dhcp_ipc_shm
+-a always,exit -F arch=b64 -S shmctl -S shmget -S shmat -S shmdt -F key=dhcp_ipc_shm
+
+## ============================================================
+## Mount Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S mount -S umount -S umount2 -F key=dhcp_mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F key=dhcp_mount
+
+## ============================================================
+## Memory Management
+## ============================================================
+
+-a always,exit -F arch=b32 -S mmap -S mmap2 -S munmap -S mprotect -S mremap -F key=dhcp_memory
+-a always,exit -F arch=b64 -S mmap -S munmap -S mprotect -S mremap -F key=dhcp_memory
+
+-a always,exit -F arch=b32 -S setrlimit -S getrlimit -F key=dhcp_resource_limits
+-a always,exit -F arch=b64 -S setrlimit -S getrlimit -S prlimit64 -F key=dhcp_resource_limits
+
+# DNS Server
+
 
 # -a always,exit -F socket=udp -F sport=443 -F key=quic_traffic
 
