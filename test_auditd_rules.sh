@@ -5,11 +5,152 @@
 # Author: Pierre Gronau <Pierre.Gronau@ndaal.eu>
 # Copyright 2025
 # License: All content is licensed under the terms of the <Apache 2.0>
-# Tested on: Debian 12.x; macOS Sequoia (Intel/ARM)
+# Tested on: Debian 12.x; Debian 13.x;macOS Sequoia (Intel/ARM)
 # ==============================================================================
 
 # ==============================================================================
-# STRICT MODE AND SECURITY SETTINGS
+# COMPREHENSIVE SCRIPT DESCRIPTION
+# ==============================================================================
+#
+# This script provides a comprehensive testing framework for Linux audit daemon 
+# (auditd) rules and system security monitoring capabilities. It performs 
+# extensive validation, testing, and analysis of audit configurations across
+# multiple Linux distributions and architectures.
+#
+# PRIMARY FUNCTIONS:
+# ==================
+# 
+# 1. AUDIT RULE VALIDATION & TESTING
+#    - Validates syntax and compatibility of audit rules files
+#    - Tests individual rules for proper loading and functionality
+#    - Performs cross-platform compatibility checks (32-bit/64-bit)
+#    - Analyzes rule coverage and effectiveness
+#    - Generates detailed reports on rule performance
+#
+# 2. SYSTEM SECURITY ASSESSMENT
+#    - Evaluates current audit configuration status
+#    - Tests file system monitoring capabilities
+#    - Validates process execution tracking
+#    - Checks network activity monitoring
+#    - Assesses privilege escalation detection
+#
+# 3. COMPREHENSIVE RULE ANALYSIS
+#    - Extracts and categorizes audit key types (-F key= values)
+#    - Counts architecture-specific rules (b32/b64)
+#    - Identifies rules without architecture specifications
+#    - Analyzes log usage patterns and key effectiveness
+#    - Calculates usage statistics and coverage percentages
+#
+# 4. MULTI-PLATFORM SUPPORT
+#    - Supports Debian/Ubuntu (apt-based systems)
+#    - Supports RHEL/CentOS/Fedora (dnf/yum-based systems)
+#    - Handles both systemd and legacy init systems
+#    - Adapts to different audit daemon configurations
+#    - Cross-platform binary and package testing
+#
+# 5. SECURITY TESTING CAPABILITIES
+#    - EICAR test file creation and detection
+#    - Malware simulation and response testing
+#    - File operation monitoring validation
+#    - User activity tracking verification
+#    - System call auditing effectiveness
+#
+# 6. PACKAGE & DEPENDENCY MANAGEMENT
+#    - Automated installation of required audit packages
+#    - Dependency resolution and compatibility checking
+#    - Package manager detection and adaptation
+#    - Security tool installation and configuration
+#
+# 7. PERFORMANCE & LOAD TESTING
+#    - High-volume file operation testing
+#    - Audit log generation and analysis
+#    - System performance impact assessment
+#    - Rule efficiency evaluation
+#    - Resource utilization monitoring
+#
+# 8. DETAILED REPORTING & ANALYTICS
+#    - Comprehensive test result summaries
+#    - Rule effectiveness statistics
+#    - Key usage analysis with percentages
+#    - Architecture-specific rule distribution
+#    - Before/after comparison metrics
+#    - Success rate calculations and trending
+#
+# ADVANCED FEATURES:
+# ==================
+#
+# • INTELLIGENT RULE PARSING: Uses robust awk-based parsing to extract
+#   audit rule components, avoiding shell injection vulnerabilities
+#
+# • KEY USAGE ANALYTICS: Searches actual audit logs to determine which
+#   defined keys are generating events, providing usage percentages
+#
+# • ARCHITECTURE AWARENESS: Automatically detects and handles 32-bit
+#   and 64-bit rule variations for comprehensive coverage
+#
+# • SECURITY HARDENING: Implements strict error handling, secure temp
+#   file creation, privilege dropping, and input sanitization
+#
+# • CROSS-DISTRIBUTION COMPATIBILITY: Adapts behavior based on detected
+#   Linux distribution and available package managers
+#
+# • REAL-TIME MONITORING: Provides live feedback during testing with
+#   detailed progress indicators and status updates
+#
+# • COMPREHENSIVE CLEANUP: Ensures proper cleanup of test artifacts,
+#   temporary files, and system modifications
+#
+# SECURITY CONSIDERATIONS:
+# ========================
+#
+# • All temporary files created with restrictive permissions (600)
+# • Input sanitization prevents directory traversal attacks
+# • Privilege dropping when possible for non-privileged operations
+# • Secure handling of sensitive audit configuration data
+# • Protection against shell injection in rule parsing
+# • Safe cleanup procedures to prevent information leakage
+#
+# OUTPUT & REPORTING:
+# ===================
+#
+# The script generates multiple types of output:
+# - Real-time console logging with color-coded status indicators
+# - Detailed CSV reports for programmatic analysis
+# - Comprehensive final reports with statistics and recommendations
+# - Audit log analysis with key usage patterns
+# - Performance metrics and system impact assessments
+#
+# USAGE SCENARIOS:
+# ================
+#
+# • Security Compliance Auditing: Validate audit configurations meet
+#   regulatory requirements (PCI DSS, HIPAA, SOX, etc.)
+#
+# • Penetration Testing: Verify audit detection capabilities during
+#   security assessments and red team exercises
+#
+# • System Hardening: Ensure proper audit rule deployment and
+#   effectiveness in production environments
+#
+# • Incident Response: Test audit log generation for forensic
+#   investigation capabilities and evidence collection
+#
+# • DevSecOps Integration: Automated testing of audit configurations
+#   in CI/CD pipelines and infrastructure as code deployments
+#
+# TECHNICAL REQUIREMENTS:
+# =======================
+#
+# • Linux system with audit daemon support (auditd)
+# • Bash 4.0+ with standard POSIX utilities
+# • Root privileges for audit rule manipulation
+# • Network connectivity for package installation (optional)
+# • Sufficient disk space for test files and logs
+#
+# The script is designed to be both a standalone security testing tool
+# and a component in larger security automation frameworks, providing
+# detailed insights into audit system effectiveness and compliance.
+#
 # ==============================================================================
 
 # Enable strict mode for security and robustness
@@ -46,7 +187,7 @@ readonly SCRIPT_PATH_WITH_NAME
 printf "Info:  ✅ Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 declare -g VERSION
-VERSION="0.5.143"
+VERSION="0.5.147"
 readonly VERSION
 printf "Info:  ✅ Current VERSION: %s\n" "${VERSION}"
 
@@ -405,7 +546,7 @@ set_resource_limits() {
 	# Detect platform for better error handling
 	local platform
 	platform="$(uname -s 2>/dev/null || printf "unknown")"
-	printf "Info: Detected platform: %s\n" "${platform}"
+	printf "Info:  ✅ Detected platform: %s\n" "${platform}"
 
 	# File size limit in kilobytes. 1000000 KB = 1 GB
 
@@ -419,7 +560,7 @@ set_resource_limits() {
 
 	# Virtual memory limit - 2GB in KB (skip on macOS where it always fails)
 	if [[ "${platform}" == "Darwin" ]]; then
-		printf "%s\n" "Info: ⚠️  Virtual memory limit not available on macOS (platform limitation)"
+		printf "%s\n" "Info:  ✅ Virtual memory limit not available on macOS (platform limitation)"
 	else
 		# Only try on non-macOS systems
 		if ulimit -v "${virtual_mem_limit}" >/dev/null 2>&1; then
@@ -434,7 +575,7 @@ set_resource_limits() {
 	if ulimit -m "${physical_mem_limit}" >/dev/null 2>&1; then
 		printf "Info:  ✅ Physical memory limit set to %s KB (1GB)\n" "${physical_mem_limit}"
 	else
-		printf "%s\n" "Info: ⚠️  Physical memory limit not supported on this system (this is normal)"
+		printf "%s\n" "Info:  ✅ Physical memory limit not supported on this system (this is normal)"
 	fi
 
 	# Maximum number of processes - be smart about current limits
@@ -472,7 +613,7 @@ set_resource_limits() {
 		local lower_files_limit
 		lower_files_limit=256
 		if ulimit -n "${lower_files_limit}" >/dev/null 2>&1; then
-			printf "Info: ⚠️  Max open files set to %s (reduced from %s due to system limits)\n" "${lower_files_limit}" "${max_open_files}"
+			printf "Info:  ✅ Max open files set to %s (reduced from %s due to system limits)\n" "${lower_files_limit}" "${max_open_files}"
 		else
 			printf "%s\n" "Warning: ⚠️  Could not set open files limit"
 			limit_errors=$((limit_errors + 1))
@@ -560,33 +701,33 @@ set_resource_limits() {
 
 	# Show detailed limits only if VERBOSE_MODE is set
 	if [[ "${VERBOSE_MODE:-0}" == "1" ]]; then
-		printf "\n%s\n" "Info: Detailed limits (ulimit -a):"
+		printf "\n%s\n" "Info:  ✅ Detailed limits (ulimit -a):"
 		ulimit -a 2>/dev/null || printf "%s\n" "  ulimit -a not available"
 	fi
 
 	# Provide platform-specific guidance
 	if [[ "${platform}" == "Darwin" ]]; then
-		printf "\n%s\n" "Info: macOS Platform Notes:"
-		printf "%s\n" "  - Virtual memory limits cannot be modified (system restriction)"
-		printf "%s\n" "  - Some limits may require 'sudo' or system configuration changes"
-		printf "%s\n" "  - Physical memory limits are not supported"
-		printf "%s\n" "  - Process limits are only reduced if currently excessive (>1000)"
+		printf "\n%s\n" "Info:  ✅ macOS Platform Notes:"
+		printf "%s\n" "     - Virtual memory limits cannot be modified (system restriction)"
+		printf "%s\n" "     - Some limits may require 'sudo' or system configuration changes"
+		printf "%s\n" "     - Physical memory limits are not supported"
+		printf "%s\n" "     - Process limits are only reduced if currently excessive (>1000)"
 	fi
 
 	# Warn based on critical errors (ignore expected platform limitations)
 	if [[ "${critical_errors}" -gt 2 ]]; then
-		printf "\n%s\n" "Warning: Multiple critical resource limits failed to set. Script may be vulnerable to resource exhaustion."
-		printf "%s\n" "Warning: Consider running with elevated privileges or adjusting system limits."
+		printf "\n%s\n" "Warning: ⚠️  Multiple critical resource limits failed to set. Script may be vulnerable to resource exhaustion."
+		printf "%s\n" "Warning: ⚠️  Consider running with elevated privileges or adjusting system limits."
 		return 1
 	elif [[ "${critical_errors}" -gt 0 ]]; then
-		printf "\n%s\n" "Info: Some resource limits failed to set, but continuing with available protections."
+		printf "\n%s\n" "Info:  ✅ Some resource limits failed to set, but continuing with available protections."
 	fi
 
 	if [[ "${limit_errors}" -gt 0 ]]; then
-		printf "Info: Total limit warnings: %s (includes expected platform limitations)\n" "${limit_errors}"
+		printf "Info:  ✅ Total limit warnings: %s (includes expected platform limitations)\n" "${limit_errors}"
 	fi
 
-	printf "%s\n\n" "Info: Resource limits configuration completed."
+	printf "%s\n\n" "Info:  ✅ Resource limits configuration completed."
 
 	# Success case
 	return 0
@@ -1511,11 +1652,12 @@ find_available_uid() {
 # Function to execute commands with optional user context
 execute_as_user() {
     local user
-    local -a cmd_array
-
     user="${1}"
-    shift
+
+    local -a cmd_array
     cmd_array=("$@")
+
+    shift
 
     if [[ "${DRY_RUN}" == "true" ]]; then
         log_message "Info:  ✅ DRY RUN: Would execute as ${user}: ${cmd_array[*]}"
@@ -1554,7 +1696,7 @@ create_directory() {
 
     # If directory already exists, we're done
     if [[ -d "${dir}" ]]; then
-        printf "Info: Directory %s already exists. No creation needed.\n" "${dir}"
+        printf "Info:  ✅ Directory %s already exists. No creation needed.\n" "${dir}"
         return 0
     fi
 
@@ -1575,7 +1717,7 @@ create_directory() {
 
         # If this directory exists but isn't writable, try to fix it
         if [[ -d "${target_path}" && ! -w "${target_path}" ]]; then
-            printf "Info: Fixing permissions for existing directory: %s\n" "${target_path}"
+            printf "Info:  ✅ Fixing permissions for existing directory: %s\n" "${target_path}"
 
             # Get current permissions for logging
             local current_perms
@@ -1584,15 +1726,15 @@ create_directory() {
             else
                 current_perms="$(stat -f "%Sp %Mp" "${target_path}" 2> /dev/null || printf "unknown")"
             fi
-            printf "Info: Current permissions for %s: %s\n" "${target_path}" "${current_perms}"
+            printf "Info:  ✅ Current permissions for %s: %s\n" "${target_path}" "${current_perms}"
 
             # Try to fix permissions
             if chmod -v "${target_perms}" "${target_path}" 2> /dev/null; then
-                printf "Info: Successfully adjusted permissions for %s to %s\n" "${target_path}" "${target_perms}"
+                printf "Info:  ✅ Successfully adjusted permissions for %s to %s\n" "${target_path}" "${target_perms}"
 
                 # Verify the fix worked
                 if [[ -w "${target_path}" ]]; then
-                    printf "Info: Write permission confirmed for %s\n" "${target_path}"
+                    printf "Info:  ✅ Write permission confirmed for %s\n" "${target_path}"
                     return 0
                 else
                     printf "Warning: ⚠️  Permission fix didn't grant write access to %s\n" "${target_path}"
@@ -1799,18 +1941,25 @@ cleanup_on_exit() {
 
 # Function to create secure temporary files with restrictive permissions
 create_temp_file() {
-    local suffix="${1:-}"
+    local suffix
+    suffix="${1:-}"
+
     local temp_file
     temp_file="$(mktemp "${TEMP_DIR}/auditd_temp_${suffix}_XXXXXX")"
+
     chmod 600 "${temp_file}" 2>&1 || true
     printf "%s\n" "${temp_file}"
 }
 
 # Function to run commands with dropped privileges when possible
 run_with_dropped_privileges() {
-    local user="${1:-nobody}"
+    local user
+    user="${1:-nobody}"
+
     shift
-    local cmd=("$@")
+
+    local cmd
+    cmd=("$@")
 
     # Only attempt to drop privileges if we're running as root
     if [[ "${EUID}" -eq 0 ]] && check_command "sudo"; then
@@ -1826,7 +1975,9 @@ run_with_dropped_privileges() {
 
 # Function to sanitize directory paths and prevent directory traversal
 sanitize_directory_path() {
-    local input_path="${1:-}"
+    local input_path
+    input_path="${1:-}"
+
     local sanitized_path
 
     # Check if input is empty
@@ -1859,15 +2010,18 @@ sanitize_directory_path() {
 # Enhanced error handler with context
 error_handler() {
     local line_number
-    local error_code
-    local last_command
-    local error_timestamp
-    local error_message
-
     line_number="${1}"
+
+    local error_code
     error_code="${2}"
+
+    local last_command
     last_command="${3}"
+
+    local error_timestamp
     error_timestamp="$(date -u +"%Y-%m-%dT%H:%M:%S%z")"
+
+    local error_message
 
     case "${error_code}" in
         1) error_message="General error" ;;
@@ -1888,12 +2042,13 @@ error_handler() {
 # Linux-specific user cleanup
 cleanup_linux_users() {
     local -a users_to_remove
+    users_to_remove=("${TEST_USER_502}" "${TEST_USER_1002}")
+
     local -a groups_to_remove
+    groups_to_remove=("${TEST_GROUP_502}" "${TEST_GROUP_1002}")
+
     local user
     local group
-
-    users_to_remove=("${TEST_USER_502}" "${TEST_USER_1002}")
-    groups_to_remove=("${TEST_GROUP_502}" "${TEST_GROUP_1002}")
 
     for user in "${users_to_remove[@]}"; do
         if id -u "${user}" > /dev/null 2>&1; then
@@ -1917,9 +2072,9 @@ cleanup_linux_users() {
 # macOS-specific user cleanup
 cleanup_macos_users() {
     local -a users_to_remove
-    local user
-
     users_to_remove=("${TEST_USER_502}" "${TEST_USER_1002}")
+
+    local user
 
     for user in "${users_to_remove[@]}"; do
         if dscl . -list /Users | grep -q "^${user}$"; then
@@ -2071,6 +2226,7 @@ install_linux_packages() {
             "zoo"
             "autoremove"
             "autoclean"
+            "isc-dhcp-server"
         )
 
         log_message "Info:  ✅ Updating package list..."
@@ -2095,6 +2251,7 @@ install_linux_packages() {
             "golang"
             "ruby"
             "xz"
+            "dhcp-server"
         )
 
         log_message "Info:  ✅ Installing packages with dnf..."
@@ -2254,13 +2411,15 @@ diagnose_auditd_issues() {
 # Compare loaded rules with rules file
 compare_audit_rules() {
     local rules_file
-    local loaded_rules_file
-    local clean_rules_file
-    local diff_count
-
     rules_file="${1}"
+
+    local loaded_rules_file
     loaded_rules_file="$(create_temp_file "loaded_rules")"
+
+    local clean_rules_file
     clean_rules_file="$(create_temp_file "clean_rules")"
+
+    local diff_count
 
     log_message "=== Comparing loaded audit rules with rules file ==="
 
@@ -2316,15 +2475,25 @@ compare_audit_rules() {
 clean_audit_rules() {
     local input_file
     input_file="${1}"
+
     local output_file
     output_file="${2}"
+
     local filtered_input
     filtered_input="$(create_temp_file "filtered_rules")"
-    local valid_rules=0
-    local invalid_rules=0
-    local total_rules=0
+
+    local valid_rules
+    valid_rules=0
+
+    local invalid_rules
+    invalid_rules=0
+
+    local total_rules
+    total_rules=0
+
     local arch
     arch="$(uname -m)"
+
     local date_stamp
     date_stamp="$(date)"
 
@@ -2400,7 +2569,9 @@ clean_audit_rules() {
         line="${converted_line}"
 
         # Check for file watch rules and validate paths
-        local filepath=""
+        local filepath
+        filepath=""
+
         case "${line}" in
             *"-w "*)
                 filepath=$(printf "%s" "${line}" | sed 's/.*-w[[:space:]]*//;s/[[:space:]].*//')
@@ -2445,7 +2616,6 @@ clean_audit_rules() {
 # Create minimal fallback ruleset
 create_minimal_audit_rules() {
     local rules_file
-
     rules_file="${1}"
 
     log_message "Info: Creating minimal fallback audit ruleset..."
@@ -2557,6 +2727,7 @@ test_individual_audit_rules() {
     rules_file="${1}"
 
     local line
+
     local rule_number
     rule_number=0
 
@@ -2570,6 +2741,7 @@ test_individual_audit_rules() {
     failed_rules=0
 
     local output
+
     local error_type
 
     local test_results_file
@@ -2749,11 +2921,13 @@ test_individual_audit_rules() {
     log_message "Info:  ✅ === INDIVIDUAL RULE TEST SUMMARY ==="
     log_message "Info:  ✅ ==============================================================================="
     log_message "Info:  ✅ Total Rules Tested:        ${total_rules}"
+
     local success_pct
     success_pct=0
 
     local fail_pct
     fail_pct=0
+
     if [[ "${total_rules}" -gt 0 ]]; then
         success_pct=$((successful_rules * 100 / total_rules))
         fail_pct=$((failed_rules * 100 / total_rules))
@@ -2801,8 +2975,11 @@ test_individual_audit_rules() {
 
 # Create more robust minimal fallback ruleset for 64-bit systems
 create_minimal_audit_rules() {
-    local rules_file="${1}"
-    local arch="$(uname -m)"
+    local rules_file
+    rules_file="${1}"
+
+    local arch
+    arch="$(uname -m)"
 
     log_message "Info: Creating minimal fallback audit ruleset for ${arch}..."
 
@@ -2959,6 +3136,58 @@ configure_linux_auditd() {
         log_message "Info:  ✅ Sample of currently loaded rules (first 20 lines):"
         head -20 "${current_rules_file}" 2> /dev/null | tee -a "${LOG_FILE}" 2>&1 || true
         log_message "==============================================================================="
+        # Compute baseline counts for rules starting with -a containing -F dir=/-F path= by arch (b32/b64)
+        # a: -a ... -F dir= ... -F arch=b32
+        # b: -a ... -F dir= ... -F arch=b64
+        # e: -a ... -F path= ... -F arch=b32
+        # f: -a ... -F path= ... -F arch=b64
+        if [[ -f "${current_rules_file}" ]]; then
+            local __a __b __e __f
+            __a=$(awk '/^[[:space:]]*-a/ && /-F dir=/ && /-F arch=b32/ && !/^[[:space:]]*#/ {count++} END {print count+0}' "${current_rules_file}" 2>/dev/null)
+            __b=$(awk '/^[[:space:]]*-a/ && /-F dir=/ && /-F arch=b64/ && !/^[[:space:]]*#/ {count++} END {print count+0}' "${current_rules_file}" 2>/dev/null)
+            __e=$(awk '/^[[:space:]]*-a/ && /-F path=/ && /-F arch=b32/ && !/^[[:space:]]*#/ {count++} END {print count+0}' "${current_rules_file}" 2>/dev/null)
+            __f=$(awk '/^[[:space:]]*-a/ && /-F path=/ && /-F arch=b64/ && !/^[[:space:]]*#/ {count++} END {print count+0}' "${current_rules_file}" 2>/dev/null)
+            REPORT[initial_dir_b32]="${__a:-0}"
+            REPORT[initial_dir_b64]="${__b:-0}"
+            REPORT[initial_path_b32]="${__e:-0}"
+            REPORT[initial_path_b64]="${__f:-0}"
+            log_message "Info:  ✅ Baseline counts captured (before flushing): dir b32=${REPORT[initial_dir_b32]:-0}, dir b64=${REPORT[initial_dir_b64]:-0}, path b32=${REPORT[initial_path_b32]:-0}, path b64=${REPORT[initial_path_b64]:-0}"
+            
+            # Extract and analyze -F key= information from rules starting with -a
+            local __keys_file __no_arch_file
+            __keys_file="$(create_temp_file "audit_keys")"
+            __no_arch_file="$(create_temp_file "no_arch_rules")"
+            
+            # Extract all -F key= values from rules starting with -a
+            awk '/^[[:space:]]*-a/ && !/^[[:space:]]*#/ && /-F[[:space:]]+key=/ {
+                match($0, /-F[[:space:]]+key=([^[:space:]]+)/, arr)
+                if (arr[1]) print arr[1]
+            }' "${current_rules_file}" 2> /dev/null | sort -u > "${__keys_file}" || true
+            
+            # Find rules starting with -a but without arch=b32 or arch=b64
+            awk '/^[[:space:]]*-a/ && !/^[[:space:]]*#/ && !/arch=b32/ && !/arch=b64/ {print}' "${current_rules_file}" 2> /dev/null > "${__no_arch_file}" || true
+            
+            # Count unique keys and no-arch rules
+            local __unique_keys_count __no_arch_count
+            __unique_keys_count=$(wc -l < "${__keys_file}" 2> /dev/null | tr -d ' ')
+            __no_arch_count=$(wc -l < "${__no_arch_file}" 2> /dev/null | tr -d ' ')
+            
+            REPORT[initial_unique_keys]="${__unique_keys_count:-0}"
+            REPORT[initial_no_arch_rules]="${__no_arch_count:-0}"
+            
+            # Store the actual keys and no-arch rules for later display
+            if [[ -f "${__keys_file}" ]]; then
+                REPORT[initial_keys_list]="$(cat "${__keys_file}" 2> /dev/null | tr '\n' ',' | sed 's/,$//')"
+            fi
+            if [[ -f "${__no_arch_file}" ]]; then
+                REPORT[initial_no_arch_list]="$(head -10 "${__no_arch_file}" 2> /dev/null | tr '\n' '|' | sed 's/|$//')"
+            fi
+            
+            log_message "Info:  ✅ Key analysis (before flushing): unique keys=${REPORT[initial_unique_keys]:-0}, no-arch rules=${REPORT[initial_no_arch_rules]:-0}"
+            
+            # Clean up temp files
+            rm -f "${__keys_file}" "${__no_arch_file}" 2> /dev/null || true
+        fi
     fi
 
     # Check and clean existing audit.rules files
@@ -4701,9 +4930,11 @@ compress_arc() {
     if check_command "arc"; then
         # Use a short-named temp copy to avoid interactive truncation prompts
         local src_file
-        local short_src
         src_file="${dir}${eicar_file}"
+
+        local short_src
         short_src="${dir}a.tmp"
+
         cp -f -p -v "${src_file}" "${short_src}" 2>&1 || true
         # Pipe a default answer to suppress any remaining prompts
         printf "%s\n" "n" | arc a "${dir}EICAR_compressed_testfile_arc.arc" "${short_src}" 2>&1 || true
@@ -5174,9 +5405,9 @@ get_testable_directories() {
     local -a directories
     local dir
     local max_depth
-    local count
-
     max_depth=25 # Limit depth to avoid too many directories
+
+    local count
     count=0
 
     log_message "Info: Finding testable directories from / (max depth: ${max_depth})..."
@@ -5190,7 +5421,7 @@ get_testable_directories() {
         if [[ -w "${dir}" ]]; then
             directories+=("${dir}")
             count=$((count + 1))
-            if [[ ${count} -ge 200 ]]; then
+            if [[ ${count} -ge 500 ]]; then
                 break
             fi
         fi
@@ -5431,7 +5662,10 @@ count_test_read_file_with_binaries() {
 # Perform load test in SCRIPT_PATH: repeated cp/mv/rm with T1005 counting
 perform_load_test_in_script_path() {
     local timestamp
+
     local test_file
+    test_file="${base_dir}auditd_load_test.tmp"
+
     local start_ts
     local end_ts
 
@@ -5444,7 +5678,6 @@ perform_load_test_in_script_path() {
     local base_dir
     base_dir="${SCRIPT_PATH%/}/"
 
-    test_file="${base_dir}auditd_load_test.tmp"
     touch "${test_file}" 2> /dev/null || {
         log_message "Warning: ⚠️  Could not create load test file in ${SCRIPT_PATH}, using temp"
         test_file="$(create_temp_file "load_test")"
@@ -5564,24 +5797,27 @@ test_all_directories() {
     log_message "Info:  ✅ Found ${#test_dirs[@]} testable directories (testing up to ${max_dirs})"
     # Show a preview of the first 20 directories to be tested for debugging purposes
     for d in "${test_dirs[@]:0:20}"; do
-        log_message "Info:  ✅ Queue dir: ${d}"
+        log_message "cQueue dir: ${d}"
     done
 
     # Track reasons for skipped directories
-    local skipped_not_dir=0
-    local skipped_not_writable=0
+    local skipped_not_dir
+    skipped_not_dir=0
+
+    local skipped_not_writable
+    skipped_not_writable=0
 
     for dir in "${test_dirs[@]}"; do
         # Limit based on number of directories tested, not total actions
         if [[ ${dirs_tested} -ge ${max_dirs} ]]; then
-            log_message "Info: Reached maximum directory test limit (${max_dirs})"
+            log_message "Info:  ✅ Reached maximum directory test limit (${max_dirs})"
             break
         fi
 
         if [[ -d "${dir}" ]] && [[ -w "${dir}" ]]; then
-            log_message "Info: Testing in directory: ${dir}"
+            log_message "Info:  ✅ Testing in directory: ${dir}"
 
-            printf "Info: Current dir: %s\n" "${dir}"
+            printf "Info:  ✅ Current dir: %s\n" "${dir}"
 
             timestamp="$(date +%T)"
             # Create test file in the specific directory being tested with secure naming
@@ -6460,13 +6696,14 @@ test_all_directories() {
 # Cross-platform file operations test
 test_file_operations() {
     local test_user
+    test_user="${1}"
+
     local test_dir
     local test_file
     local timestamp
     local user_home
     local user_group
 
-    test_user="${1}"
 
     log_message "=== Testing file operations for user: ${test_user} ==="
 
@@ -6901,12 +7138,14 @@ init_package_lists() {
 # Get the correct package name for the distribution
 get_package_name() {
     local generic_name
-    local distro
-    local mapped_name
-    local key
-
     generic_name="${1}"
+
+    local distro
     distro="${2}"
+
+    local mapped_name
+
+    local key
     key="${generic_name}:${distro}"
 
     # Safe check for key existence
@@ -6933,12 +7172,14 @@ test_package_installation() {
     local timestamp
     local package
     local actual_package
-    local install_count
-    local skip_count
-    local fail_count
 
+    local install_count
     install_count=0
+
+    local skip_count
     skip_count=0
+
+    local fail_count
     fail_count=0
 
     log_message "=== Testing Package Installation ==="
@@ -7430,6 +7671,7 @@ reload_and_retest_audit_rules() {
 
     local rules_file_dest
     rules_file_dest="/etc/audit/audit.rules"
+
     local audit_rules_dir
     audit_rules_dir="/etc/audit/rules.d"
 
@@ -7513,7 +7755,9 @@ reload_and_retest_audit_rules() {
     log_message "Info:  ✅   Rules Tested:     ${REPORT[rules_tested_first_pass]:-0}"
     log_message "Info:  ✅   Rules Successful: ${REPORT[rules_successful_first_pass]:-0}"
     log_message "Info:  ✅   Rules Failed:     ${REPORT[rules_failed_first_pass]:-0}"
+
     local first_pass_rate
+
     if [[ "${REPORT[rules_tested_first_pass]:-0}" -gt 0 ]]; then
         first_pass_rate_str=$(awk -v s="${REPORT[rules_successful_first_pass]:-0}" -v t="${REPORT[rules_tested_first_pass]:-0}" 'BEGIN{ if(t>0){ printf "%.2f", (s*100)/t } else { printf "0.00" } }')
         first_pass_rate_str=${first_pass_rate_str/./,}
@@ -7579,6 +7823,7 @@ test_binary_help_version_flags() {
     local -a binaries_to_test
     local binary
     local timestamp
+
     local tested_count
     tested_count=0
 
@@ -7826,6 +8071,7 @@ test_binary_help_version_with_analysis() {
         "/sbin"
         "/usr/local/bin"
         "/usr/local/sbin"
+        "/snap/bin"
     )
 
     # Create results CSV header
@@ -8119,7 +8365,7 @@ test_all_binaries_including_rust() {
             if [[ -f "${binary}" ]] && [[ -x "${binary}" ]]; then
                 binaries_to_test+=("${binary}")
             fi
-        done < <(find "${dir}" -maxdepth 1 -type f -executable 2>&1 || true)
+        done < <(find "${dir}" -maxdepth 5 -type f -executable 2>&1 || true)
     done
 
     log_message "Info:  ✅ Found ${#binaries_to_test[@]} binaries to test"
@@ -11059,9 +11305,97 @@ EOF
 
     # Clean up
     rm -f -v "${temp_rules_file}" 2>&1 || true
-
-    log_message "Info:  ✅ Completed ${test_count} unused UID range tests"
     REPORT[edge_case_tests]=$((REPORT[edge_case_tests] + test_count))
+}
+
+# Extract directories from audit rules and create them
+create_audit_rule_directories() {
+    local rules_file
+    local extracted_dirs_file
+    local dir_count
+    local created_count
+    local failed_count
+    
+    log_message "Info:  ✅ === CREATING AUDIT RULE DIRECTORIES ==="
+    
+    # Look for the audit rules file in common locations
+    if [[ -f "${SCRIPT_PATH}/ndaal/audit_best_practices.rules" ]]; then
+        rules_file="${SCRIPT_PATH}/ndaal/audit_best_practices.rules"
+    elif [[ -f "${SCRIPT_PATH}/dataset/audit_best_practices.rules" ]]; then
+        rules_file="${SCRIPT_PATH}/dataset/audit_best_practices.rules"
+    elif [[ -f "${SCRIPT_PATH}/example/audit_best_practices.rules" ]]; then
+        rules_file="${SCRIPT_PATH}/example/audit_best_practices.rules"
+    elif [[ -f "/etc/audit/rules.d/audit_best_practices.rules" ]]; then
+        rules_file="/etc/audit/rules.d/audit_best_practices.rules"
+    else
+        log_message "Warning: ⚠️  No audit rules file found, skipping directory creation"
+        return 0
+    fi
+    
+    log_message "Info:  ✅ Using audit rules file: ${rules_file}"
+    
+    # Create temporary file to store extracted directories
+    extracted_dirs_file="$(create_temp_file "extracted_dirs")"
+    
+    # Extract directories from rules starting with -a and containing -F dir=
+    awk '/^[[:space:]]*-a/ && /-F dir=/ && !/^[[:space:]]*#/ {
+        match($0, /-F dir=([^[:space:]]+)/, arr)
+        if (arr[1]) {
+            # Remove any trailing slashes and print unique directories
+            gsub(/\/$/, "", arr[1])
+            print arr[1]
+        }
+    }' "${rules_file}" 2>/dev/null | sort -u > "${extracted_dirs_file}" || true
+    
+    dir_count=$(wc -l < "${extracted_dirs_file}" 2>/dev/null | tr -d ' ')
+    log_message "Info:  ✅ Found ${dir_count} unique directories in audit rules"
+    
+    if [[ "${dir_count}" -eq 0 ]]; then
+        log_message "Info:  ✅ No directories to create from audit rules"
+        rm -f "${extracted_dirs_file}" 2>/dev/null || true
+        return 0
+    fi
+    
+    # Show the directories that will be created (first 10 for brevity)
+    log_message "Info:  ✅ Directories to create (showing first 10):"
+    head -10 "${extracted_dirs_file}" 2>/dev/null | while IFS= read -r dir; do
+        log_message "Info:  ✅   - ${dir}"
+    done
+    
+    created_count=0
+    failed_count=0
+    
+    # Create each directory using the existing create_directory function
+    while IFS= read -r dir; do
+        [[ -n "${dir}" ]] || continue
+        
+        log_message "Info:  ✅ Creating directory: ${dir}"
+        
+        if create_directory "${dir}"; then
+            created_count=$((created_count + 1))
+            log_message "Info:  ✅ Successfully created/verified: ${dir}"
+        else
+            failed_count=$((failed_count + 1))
+            log_message "Warning: ⚠️  Failed to create directory: ${dir}"
+        fi
+    done < "${extracted_dirs_file}"
+    
+    # Clean up temporary file
+    rm -f "${extracted_dirs_file}" 2>/dev/null || true
+    
+    # Report results
+    log_message "Info:  ✅ === DIRECTORY CREATION SUMMARY ==="
+    log_message "Info:  ✅ Total directories found: ${dir_count}"
+    log_message "Info:  ✅ Successfully created/verified: ${created_count}"
+    log_message "Info:  ✅ Failed to create: ${failed_count}"
+    
+    if [[ "${failed_count}" -gt 0 ]]; then
+        log_message "Warning: ⚠️  Some directories could not be created - audit rules may not work properly"
+        return 1
+    else
+        log_message "Info:  ✅ All audit rule directories successfully created/verified"
+        return 0
+    fi
 }
 
 # Generate detailed test validation report
@@ -11239,6 +11573,110 @@ generate_final_report() {
             sleep 5
         fi
         REPORT[final_loaded_rules]="$(auditctl -l 2> /dev/null | wc -l || printf "0\n")"
+
+        # Compute current counts from active rules (after final reload)
+        # c: -a ... -F dir= ... -F arch=b32
+        # d: -a ... -F dir= ... -F arch=b64
+        # g: -a ... -F path= ... -F arch=b32
+        # h: -a ... -F path= ... -F arch=b64
+        local __c __d __g __h
+        # Use auditctl -l snapshot for counting
+        if auditctl -l > /dev/null 2>&1; then
+            __c=$(auditctl -l 2> /dev/null | awk '/^[[:space:]]*-a/ && /-F dir=/ && /-F arch=b32/ && !/^[[:space:]]*#/ {count++} END {print count+0}')
+            __d=$(auditctl -l 2> /dev/null | awk '/^[[:space:]]*-a/ && /-F dir=/ && /-F arch=b64/ && !/^[[:space:]]*#/ {count++} END {print count+0}')
+            __g=$(auditctl -l 2> /dev/null | awk '/^[[:space:]]*-a/ && /-F path=/ && /-F arch=b32/ && !/^[[:space:]]*#/ {count++} END {print count+0}')
+            __h=$(auditctl -l 2> /dev/null | awk '/^[[:space:]]*-a/ && /-F path=/ && /-F arch=b64/ && !/^[[:space:]]*#/ {count++} END {print count+0}')
+        else
+            __c=0; __d=0; __g=0; __h=0
+        fi
+        REPORT[current_dir_b32]="${__c:-0}"
+        REPORT[current_dir_b64]="${__d:-0}"
+        REPORT[current_path_b32]="${__g:-0}"
+        REPORT[current_path_b64]="${__h:-0}"
+
+        # Compute deltas: (a - c), (b - d), (e - g), (f - h)
+        REPORT[delta_dir_b32]=$(( ${REPORT[initial_dir_b32]:-0} - ${REPORT[current_dir_b32]:-0} ))
+        REPORT[delta_dir_b64]=$(( ${REPORT[initial_dir_b64]:-0} - ${REPORT[current_dir_b64]:-0} ))
+        REPORT[delta_path_b32]=$(( ${REPORT[initial_path_b32]:-0} - ${REPORT[current_path_b32]:-0} ))
+        REPORT[delta_path_b64]=$(( ${REPORT[initial_path_b64]:-0} - ${REPORT[current_path_b64]:-0} ))
+
+        # Extract and analyze current -F key= information from active rules
+        local __current_keys_file __current_no_arch_file
+        __current_keys_file="$(create_temp_file "current_audit_keys")"
+        __current_no_arch_file="$(create_temp_file "current_no_arch_rules")"
+        
+        # Extract all -F key= values from current active rules starting with -a
+        auditctl -l 2> /dev/null | awk '/^[[:space:]]*-a/ && !/^[[:space:]]*#/ && /-F[[:space:]]+key=/ {
+            match($0, /-F[[:space:]]+key=([^[:space:]]+)/, arr)
+            if (arr[1]) print arr[1]
+        }' | sort -u > "${__current_keys_file}" 2> /dev/null || true
+        
+        # Find current active rules starting with -a but without arch=b32 or arch=b64
+        auditctl -l 2> /dev/null | awk '/^[[:space:]]*-a/ && !/^[[:space:]]*#/ && !/arch=b32/ && !/arch=b64/ {print}' > "${__current_no_arch_file}" 2> /dev/null || true
+        
+        # Count current unique keys and no-arch rules
+        local __current_unique_keys_count __current_no_arch_count
+        __current_unique_keys_count=$(wc -l < "${__current_keys_file}" 2> /dev/null | tr -d ' ')
+        __current_no_arch_count=$(wc -l < "${__current_no_arch_file}" 2> /dev/null | tr -d ' ')
+        
+        REPORT[current_unique_keys]="${__current_unique_keys_count:-0}"
+        REPORT[current_no_arch_rules]="${__current_no_arch_count:-0}"
+        
+        # Store the current keys and no-arch rules for display
+        if [[ -f "${__current_keys_file}" ]]; then
+            REPORT[current_keys_list]="$(tr '\n' ',' < "${__current_keys_file}" 2> /dev/null | sed 's/,$//')"
+        fi
+        if [[ -f "${__current_no_arch_file}" ]]; then
+            REPORT[current_no_arch_list]="$(head -10 "${__current_no_arch_file}" 2> /dev/null | tr '\n' '|' | sed 's/|$//')"
+        fi
+        
+        # Analyze key usage in audit logs
+        local __keys_with_events=0 __total_key_events=0
+        if [[ -f "${__current_keys_file}" ]] && [[ -s "${__current_keys_file}" ]] && check_command "ausearch"; then
+            local __key_usage_file
+            __key_usage_file="$(create_temp_file "key_usage")"
+            
+            while IFS= read -r key; do
+                [[ -n "${key}" ]] || continue
+                local __key_event_count
+                # Search for events with this key in the last 24 hours
+                __key_event_count=$(ausearch -k "${key}" --start today 2> /dev/null | grep -c "type=" 2> /dev/null || echo "0")
+                if [[ "${__key_event_count}" -gt 0 ]]; then
+                    __keys_with_events=$((__keys_with_events + 1))
+                    __total_key_events=$((__total_key_events + __key_event_count))
+                    printf '%s:%s\n' "${key}" "${__key_event_count}" >> "${__key_usage_file}"
+                fi
+            done < "${__current_keys_file}"
+            
+            # Calculate percentage of keys with events
+            local __total_keys __key_usage_percentage
+            __total_keys=$(wc -l < "${__current_keys_file}" 2> /dev/null | tr -d ' ')
+            if [[ "${__total_keys}" -gt 0 ]]; then
+                __key_usage_percentage=$(awk -v used="${__keys_with_events}" -v total="${__total_keys}" 'BEGIN{ printf "%.1f", (used*100)/total }')
+            else
+                __key_usage_percentage="0.0"
+            fi
+            
+            REPORT[keys_with_events]="${__keys_with_events}"
+            REPORT[total_key_events]="${__total_key_events}"
+            REPORT[key_usage_percentage]="${__key_usage_percentage}"
+            REPORT[total_defined_keys]="${__total_keys}"
+            
+            # Store top active keys (up to 10)
+            if [[ -f "${__key_usage_file}" ]]; then
+                REPORT[active_keys_list]="$(sort -t: -k2 -nr "${__key_usage_file}" 2> /dev/null | head -10 | cut -d: -f1 | tr '\n' ',' | sed 's/,$//')"
+            fi
+            
+            rm -f "${__key_usage_file}" 2> /dev/null || true
+        else
+            REPORT[keys_with_events]="0"
+            REPORT[total_key_events]="0"
+            REPORT[key_usage_percentage]="0.0"
+            REPORT[total_defined_keys]="${REPORT[current_unique_keys]:-0}"
+        fi
+        
+        # Clean up temp files
+        rm -f "${__current_keys_file}" "${__current_no_arch_file}" 2> /dev/null || true
     fi
 
     # Generate audit reports
@@ -11286,6 +11724,36 @@ generate_final_report() {
             log_message "Info:  ✅     - systemctl reload:   ${__sys_status}"
         fi
         log_message "Info:  ✅   Active Rules (final):   ${REPORT[final_loaded_rules]:-0}"
+        # Print dir/path arch counts and deltas
+        if [[ -n "${REPORT[initial_dir_b32]:-}" || -n "${REPORT[current_dir_b32]:-}" ]]; then
+            log_message "Info:  ✅   Dir rules b32:          before(a)=${REPORT[initial_dir_b32]:-0}  now(c)=${REPORT[current_dir_b32]:-0}  (a-c)=${REPORT[delta_dir_b32]:-0}"
+            log_message "Info:  ✅   Dir rules b64:          before(b)=${REPORT[initial_dir_b64]:-0}  now(d)=${REPORT[current_dir_b64]:-0}  (b-d)=${REPORT[delta_dir_b64]:-0}"
+            log_message "Info:  ✅   Path rules b32:         before(e)=${REPORT[initial_path_b32]:-0} now(g)=${REPORT[current_path_b32]:-0} (e-g)=${REPORT[delta_path_b32]:-0}"
+            log_message "Info:  ✅   Path rules b64:         before(f)=${REPORT[initial_path_b64]:-0} now(h)=${REPORT[current_path_b64]:-0} (f-h)=${REPORT[delta_path_b64]:-0}"
+            log_message "Info:  ✅   No-Arch rules:          before=${REPORT[initial_no_arch_rules]:-0}  now=${REPORT[current_no_arch_rules]:-0}  delta=$((${REPORT[initial_no_arch_rules]:-0} - ${REPORT[current_no_arch_rules]:-0}))"
+            log_message "Info:  ✅   Unique Key types:       before=${REPORT[initial_unique_keys]:-0}  now=${REPORT[current_unique_keys]:-0}  delta=$((${REPORT[initial_unique_keys]:-0} - ${REPORT[current_unique_keys]:-0}))"
+            log_message "Info:  ✅ -------------------------------------------------------------------------------"
+            log_message "Info:  ✅ KEY ANALYSIS:"
+            log_message "Info:  ✅   Unique Keys (initial):  ${REPORT[initial_unique_keys]:-0}"
+            log_message "Info:  ✅   Unique Keys (current):  ${REPORT[current_unique_keys]:-0}"
+            log_message "Info:  ✅   No-Arch Rules (initial): ${REPORT[initial_no_arch_rules]:-0}"
+            log_message "Info:  ✅   No-Arch Rules (current): ${REPORT[current_no_arch_rules]:-0}"
+            log_message "Info:  ✅ -------------------------------------------------------------------------------"
+            log_message "Info:  ✅ KEY USAGE IN LOGS (today):"
+            log_message "Info:  ✅   Total Defined Keys:     ${REPORT[total_defined_keys]:-0}"
+            log_message "Info:  ✅   Keys with Events:       ${REPORT[keys_with_events]:-0}"
+            log_message "Info:  ✅   Usage Percentage:       ${REPORT[key_usage_percentage]:-0.0}%"
+            log_message "Info:  ✅   Total Key Events:       ${REPORT[total_key_events]:-0}"
+            if [[ -n "${REPORT[active_keys_list]:-}" ]]; then
+                log_message "Info:  ✅   Most Active Keys:       ${REPORT[active_keys_list]}"
+            fi
+            if [[ -n "${REPORT[current_keys_list]:-}" ]]; then
+                log_message "Info:  ✅   Current Key Types:      ${REPORT[current_keys_list]}"
+            fi
+            if [[ -n "${REPORT[current_no_arch_list]:-}" ]]; then
+                log_message "Info:  ✅   No-Arch Rules (sample): ${REPORT[current_no_arch_list]}"
+            fi
+        fi
     fi
 
     # Show first pass results
@@ -11565,6 +12033,7 @@ main() {
             clear_logs_before_tests
         fi
     fi
+
 
     # Run audit tests
     run_audit_tests
