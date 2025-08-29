@@ -38,17 +38,17 @@ printf "Info: Current SCRIPT_NAME: %s\n" "${SCRIPT_NAME}"
 declare -g SCRIPT_PATH
 SCRIPT_PATH="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")" > /dev/null 2>&1 && pwd -P)"
 readonly SCRIPT_PATH
-printf "Info: Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
+printf "Info:  ✅ Current SCRIPT_PATH: %s\n" "${SCRIPT_PATH}"
 
 declare -g SCRIPT_PATH_WITH_NAME
 SCRIPT_PATH_WITH_NAME="${SCRIPT_PATH}/${SCRIPT_NAME}"
 readonly SCRIPT_PATH_WITH_NAME
-printf "Info: Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
+printf "Info:  ✅ Current SCRIPT_PATH_WITH_NAME: %s\n" "${SCRIPT_PATH_WITH_NAME}"
 
 declare -g VERSION
-VERSION="0.5.137"
+VERSION="0.5.143"
 readonly VERSION
-printf "Info: Current VERSION: %s\n" "${VERSION}"
+printf "Info:  ✅ Current VERSION: %s\n" "${VERSION}"
 
 # Configurable load test iterations (override with env LOAD_TEST_ITERS)
 declare -g LOAD_TEST_ITERS
@@ -62,7 +62,7 @@ RUN_LOAD_TEST="${RUN_LOAD_TEST:-true}"
 declare -g PLATFORM
 PLATFORM="$(uname -s)"
 readonly PLATFORM
-printf "Info: Current PLATFORM: %s\n" "${PLATFORM}"
+printf "Info:  ✅ Current PLATFORM: %s\n" "${PLATFORM}"
 
 # Date and time
 declare -g TIMESTAMP
@@ -72,11 +72,16 @@ readonly TIMESTAMP
 declare -g DIRDATE
 DIRDATE="$(date +"%Y-%m-%d")"
 readonly DIRDATE
-printf "Info: Current DIRDATE: %s\n" "${DIRDATE}"
+printf "Info:  ✅ Current DIRDATE: %s\n" "${DIRDATE}"
 
 # Runtime options (can be modified via command line)
 declare -g DRY_RUN
 DRY_RUN="${DRY_RUN:-false}"
+
+# Skip cleanup trap for certain modes (help/version) or when requested
+declare -g SKIP_CLEANUP
+SKIP_CLEANUP="${SKIP_CLEANUP:-false}"
+printf "Info:  ✅ Current SKIP_CLEANUP: %s\n" "${SKIP_CLEANUP}"
 
 declare -g BACKUP_CONFIGS
 BACKUP_CONFIGS="${BACKUP_CONFIGS:-true}"
@@ -631,7 +636,7 @@ EOS
         log_message "Info:  ✅ DRY RUN: Would write ${helper_path} and chmod +x"
     else
         printf "%s" "${content}" | ${SUDO} tee "${helper_path}" > /dev/null || true
-        ${SUDO} chmod 0755 "${helper_path}" 2> /dev/null || true
+        ${SUDO} chmod 0755 "${helper_path}" 2>&1 || true
     fi
 }
 
@@ -674,7 +679,7 @@ cron_trigger_helper() {
 
     log_message "Info:  ✅ Triggering helper ${helper_path}"
     if [[ "${DRY_RUN}" != "true" ]]; then
-        "${helper_path}" 2> /dev/null || true
+        "${helper_path}" 2>&1 || true
     fi
 }
 
@@ -708,7 +713,7 @@ cron_cleanup() {
     if [[ "${DRY_RUN}" == "true" ]]; then
         log_message "Info:  ✅ DRY RUN: Would remove ${cron_d_file}"
     else
-        ${SUDO} rm -f -v "${cron_d_file}" 2> /dev/null || true
+        ${SUDO} rm -f -v "${cron_d_file}" 2>&1 || true
     fi
 }
 
@@ -717,80 +722,85 @@ cron_cleanup() {
 # ==============================================================================
 
 display_help() {
-    printf "Usage: %s [OPTIONS]\n\n" "${SCRIPT_NAME}"
-    printf "Secure Auditd Test Script v%s\n\n" "${VERSION}"
-    printf "OPTIONS:\n"
-    printf "  --help, -h                    Show this help message\n"
-    printf "  --version, -V                 Show version information and exit\n"
-    printf "  --verbose, -v                 Enable verbose mode (detailed debug output)\n"
-    printf "  --dry-run                     Run in simulation mode without making changes\n"
-    printf "  --load-test                   Enable load test (override env RUN_LOAD_TEST)\n"
-    printf "  --no-load-test                Disable load test\n"
-    printf "  --iters N                     Set load test iterations (overrides LOAD_TEST_ITERS)\n"
-    printf "  --skip-backup                 Skip configuration backup (not recommended)\n"
-    printf "  --backup-dir DIR              Specify custom backup directory\n"
-    printf "  --interactive                 Enable interactive mode with confirmations\n"
-    printf "  --no-clear-logs               Do not rotate/vacuum journals or truncate audit log (default is to clear)\n"
-    printf "  --keep-missing-paths          Keep audit rules for non-existent paths\n"
-    printf "  --skip-rule-testing           Skip individual audit rule validation\n"
-    printf "  --skip-packages               Skip package installation tests\n"
-    printf "  --skip-shells                 Skip shell installation tests\n"
-    printf "  --skip-services               Skip service restart tests\n"
-    printf "  --include-package-tests       Run package manager workflow tests (list/update/clean/install)\n"
-    printf "  --dry-run-package-tests       Skip the install step in package workflow tests (safe audit validation)\n"
-    printf "  --skip-auditctl-tests         Skip auditctl lifecycle read-only tests\n"
-    printf "  --skip-systemd-safe-tests     Skip systemd unit safe verification tests\n"
-    printf "  --skip-boot-read-tests        Skip boot artifacts read-only checks\n"
-    printf "  --skip-integrity-tests        Skip integrity checks in TEMP_DIR\n"
-    printf "  --skip-ssh-tests              Skip SSH key file touch tests in TEMP_DIR\n"
-    printf "  --skip-journal-read-tests     Skip journald read-only checks\n"
-    printf "  --skip-sudoers-tests          Skip sudoers validation read-only checks\n"
-    printf "  --skip-pam-read-tests         Skip PAM config read-only checks\n"
-    printf "  --skip-firewall-read-tests    Skip firewall rules read-only checks\n"
-    printf "  --skip-sysctl-read-tests      Skip sysctl read-only checks\n"
-    printf "  --skip-cron-read-tests        Skip cron/anacron read-only checks\n"
-    printf "  --skip-kernel-cmdline-tests   Skip kernel cmdline read-only checks\n"
-    printf "  --skip-logrotate-tests        Skip logrotate config dry-run checks\n"
-    printf "  --skip-ssh-config-tests       Skip SSH config read-only checks\n"
-    printf "  --skip-net-mount-read-tests   Skip network/mounts read-only checks\n"
-    printf "\nSafety: Using -h/--help only prints this message and exits. No tests, cleanup, or system changes are executed.\n"
-    printf "\nProcess Test Controls:\n"
-    printf "  --skip-process-tests          Skip all process behavior tests\n"
-    printf "  --only-process-tests          Only run process behavior tests (skip others)\n"
-    printf "  --skip-injection              Skip process injection tests (gdb/ptrace)\n"
-    printf "  --skip-memdump                Skip memory dump tests (gcore,/proc/<pid>/mem)\n"
-    printf "  --skip-signals                Skip signal tests (SIGSTOP/SIGCONT)\n"
-    printf "  --skip-priority               Skip priority tests (nice/renice/ionice)\n"
-    printf "\nNote: Process tests prompt for confirmation at runtime before execution.\n"
-    printf "\nFile System Test Controls:\n"
-    printf "  --skip-fs-tests               Skip all file system tests\n"
-    printf "  --skip-fs-hardlink            Skip hard link create/delete test\n"
-    printf "  --skip-fs-symlink             Skip symlink manipulation test\n"
-    printf "  --skip-fs-perms               Skip permission/ownership change test\n"
-    printf "  --skip-fs-xattr               Skip extended attributes test\n"
-    printf "  --skip-fs-trunc               Skip file truncation test\n"
-    printf "\nCredential Test Controls:\n"
-    printf "  --skip-creds-tests            Skip all credential tests\n"
-    printf "  --skip-creds-shadow           Skip password hash access test\n"
-    printf "  --skip-creds-dump             Skip credential dumping simulation\n"
-    printf "  --skip-creds-kerb             Skip Kerberos ticket access test\n"
-    printf "  --skip-creds-sudo             Skip sudo token manipulation test\n"
-    printf "\nTiming Test Controls:\n"
-    printf "  --skip-time-tests             Skip all timing-related tests\n"
-    printf "  --skip-time-clock             Skip system time modification check\n"
-    printf "  --skip-time-schedule          Skip scheduled job manipulation simulation\n"
-    printf "  --skip-time-service           Skip service restart timing simulation\n"
-    printf "\nExamples:\n"
-    printf "  %s --help                    # Print help only; perform no actions or cleanup\n" "${SCRIPT_NAME}"
-    printf "  %s --dry-run                  # Test without making changes\n" "${SCRIPT_NAME}"
-    printf "  %s --no-load-test             # Disable load test section\n" "${SCRIPT_NAME}"
-    printf "  %s --load-test --iters 500    # Enable load test with 500 iterations\n" "${SCRIPT_NAME}"
-    printf "  %s --interactive              # Run with confirmations\n" "${SCRIPT_NAME}"
-    printf "  %s --skip-packages            # Skip package installations\n" "${SCRIPT_NAME}"
-    printf "  %s --only-process-tests       # Run only process behavior tests\n" "${SCRIPT_NAME}"
-    printf "  %s --skip-process-tests       # Skip all process behavior tests\n" "${SCRIPT_NAME}"
-    printf "  %s --skip-injection --skip-memdump    # Skip specific process sub-tests\n" "${SCRIPT_NAME}"
-    printf "  %s --include-package-tests --dry-run-package-tests  # Run package workflows but skip installs\n" "${SCRIPT_NAME}"
+    printf "Info:  ✅ Usage: %s [OPTIONS]\n\n" "${SCRIPT_NAME}"
+    printf "Info:  ✅ Secure Auditd Test Script v%s\n\n" "${VERSION}"
+    printf "Info:  ✅ OPTIONS:\n"
+    printf "      --help, -h                        Show this help message\n"
+    printf "      --version, -V                     Show version information and exit\n"
+    printf "      --verbose, -v                     Enable verbose mode (detailed debug output)\n"
+    printf "      --dry-run                         Run in simulation mode without making changes\n"
+    printf "      --load-test                       Enable load test (override env RUN_LOAD_TEST)\n"
+    printf "      --no-load-test                    Disable load test\n"
+    printf "      --iters N                         Set load test iterations (overrides LOAD_TEST_ITERS)\n"
+    printf "      --skip-backup                     Skip configuration backup (not recommended)\n"
+    printf "      --backup-dir DIR                  Specify custom backup directory\n"
+    printf "      --interactive                     Enable interactive mode with confirmations\n"
+    printf "      --no-clear-logs                   Do not rotate/vacuum journals or truncate audit log (default is to clear)\n"
+    printf "      --keep-missing-paths              Keep audit rules for non-existent paths\n"
+    printf "      --skip-rule-testing               Skip individual audit rule validation\n"
+    printf "      --skip-packages                   Skip package installation tests\n"
+    printf "      --skip-shells                     Skip shell installation tests\n"
+    printf "      --skip-services                   Skip service restart tests\n"
+    printf "      --include-package-tests           Run package manager workflow tests (list/update/clean/install)\n"
+    printf "      --dry-run-package-tests           Skip the install step in package workflow tests (safe audit validation)\n"
+    printf "      --skip-auditctl-tests             Skip auditctl lifecycle read-only tests\n"
+    printf "      --skip-systemd-safe-tests         Skip systemd unit safe verification tests\n"
+    printf "      --skip-boot-read-tests            Skip boot artifacts read-only checks\n"
+    printf "      --skip-integrity-tests            Skip integrity checks in TEMP_DIR\n"
+    printf "      --skip-ssh-tests                  Skip SSH key file touch tests in TEMP_DIR\n"
+    printf "      --skip-journal-read-tests         Skip journald read-only checks\n"
+    printf "      --skip-sudoers-tests              Skip sudoers validation read-only checks\n"
+    printf "      --skip-pam-read-tests             Skip PAM config read-only checks\n"
+    printf "      --skip-firewall-read-tests        Skip firewall rules read-only checks\n"
+    printf "      --skip-sysctl-read-tests          Skip sysctl read-only checks\n"
+    printf "      --skip-cron-read-tests            Skip cron/anacron read-only checks\n"
+    printf "      --skip-kernel-cmdline-tests       Skip kernel cmdline read-only checks\n"
+    printf "      --skip-logrotate-tests            Skip logrotate config dry-run checks\n"
+    printf "      --skip-ssh-config-tests           Skip SSH config read-only checks\n"
+    printf "      --skip-net-mount-read-tests       Skip network/mounts read-only checks\n"
+    printf "\nInfo:  ✅ Safety: Using -h/--help only prints this message and exits. No tests, cleanup, or system changes are executed.\n"
+    printf "\nInfo:  ✅ Process Test Controls:\n"
+    printf "        --skip-process-tests            Skip all process behavior tests\n"
+    printf "        --only-process-tests            Only run process behavior tests (skip others)\n"
+    printf "        --skip-injection                Skip process injection tests (gdb/ptrace)\n"
+    printf "        --skip-memdump                  Skip memory dump tests (gcore,/proc/<pid>/mem)\n"
+    printf "        --skip-signals                  Skip signal tests (SIGSTOP/SIGCONT)\n"
+    printf "        --skip-priority                 Skip priority tests (nice/renice/ionice)\n"
+    printf "\nInfo:  ✅ Note: Process tests prompt for confirmation at runtime before execution.\n"
+    printf "\nInfo:  ✅ File System Test Controls:\n"
+    printf "        --skip-fs-tests                 Skip all file system tests\n"
+    printf "        --skip-fs-hardlink              Skip hard link create/delete test\n"
+    printf "        --skip-fs-symlink               Skip symlink manipulation test\n"
+    printf "        --skip-fs-perms                 Skip permission/ownership change test\n"
+    printf "        --skip-fs-xattr                 Skip extended attributes test\n"
+    printf "        --skip-fs-trunc                 Skip file truncation test\n"
+    printf "\nInfo:  ✅ Credential Test Controls:\n"
+    printf "        --skip-creds-tests              Skip all credential tests\n"
+    printf "        --skip-creds-shadow             Skip password hash access test\n"
+    printf "        --skip-creds-dump               Skip credential dumping simulation\n"
+    printf "        --skip-creds-kerb               Skip Kerberos ticket access test\n"
+    printf "        --skip-creds-sudo               Skip sudo token manipulation test\n"
+    printf "\nInfo:  ✅ Timing Test Controls:\n"
+    printf "        --skip-time-tests               Skip all timing-related tests\n"
+    printf "        --skip-time-clock               Skip system time modification check\n"
+    printf "        --skip-time-schedule            Skip scheduled job manipulation simulation\n"
+    printf "        --skip-time-service             Skip service restart timing simulation\n"
+    printf "\nInfo:  ✅ Examples:\n"
+    printf "          %s --help                                           Print help only; perform no actions or cleanup\n" "${SCRIPT_NAME}"
+    printf "          %s --dry-run                                        Test without making changes\n" "${SCRIPT_NAME}"
+    printf "          %s --no-load-test                                   Disable load test section\n" "${SCRIPT_NAME}"
+    printf "          %s --load-test --iters 500                          Enable load test with 500 iterations\n" "${SCRIPT_NAME}"
+    printf "          %s --interactive                                    Run with confirmations\n" "${SCRIPT_NAME}"
+    printf "          %s --skip-packages                                  Skip package installations\n" "${SCRIPT_NAME}"
+    printf "          %s --only-process-tests                             Run only process behavior tests\n" "${SCRIPT_NAME}"
+    printf "          %s --skip-process-tests                             Skip all process behavior tests\n" "${SCRIPT_NAME}"
+    printf "          %s --skip-injection --skip-memdump                  Skip specific process sub-tests\n" "${SCRIPT_NAME}"
+    printf "          %s --include-package-tests --dry-run-package-tests  Run package workflows but skip installs\n" "${SCRIPT_NAME}"
+    printf "          %s --skip-rule-testing                              Skip individual audit rule testing\n" "${SCRIPT_NAME}"
+    printf "          %s --skip-backup                                    Skip configuration backup\n" "${SCRIPT_NAME}"
+    printf "          %s --backup-dir /path/to/dir                        Use custom backup directory\n" "${SCRIPT_NAME}"
+    printf "          %s --keep-missing-paths                             Keep audit rules for non-existent paths\n" "${SCRIPT_NAME}"
+    printf "          %s --skip-clear-logs                                Skip log clearing before tests\n" "${SCRIPT_NAME}"
     printf "\n"
 }
 
@@ -896,8 +906,8 @@ clear_logs_before_tests() {
         if [[ "${DRY_RUN}" == "true" ]]; then
             log_message "Info:  ✅ DRY RUN: Would run 'journalctl --rotate' and '--vacuum-time=1s'"
         else
-            journalctl --rotate > /dev/null 2>&1 || true
-            journalctl --vacuum-time=1s > /dev/null 2>&1 || true
+            journalctl --rotate 2>&1 || true
+            journalctl --vacuum-time=1s 2>&1 || true
         fi
         did_any=1
     else
@@ -909,7 +919,7 @@ clear_logs_before_tests() {
         if [[ "${DRY_RUN}" == "true" ]]; then
             log_message "Info:  ✅ DRY RUN: Would truncate /var/log/audit/audit.log"
         else
-            : > /var/log/audit/audit.log 2> /dev/null || true
+            : > /var/log/audit/audit.log 2>&1 || true
         fi
         did_any=1
     fi
@@ -920,7 +930,7 @@ clear_logs_before_tests() {
         if [[ "${DRY_RUN}" == "true" ]]; then
             log_message "Info:  ✅ DRY RUN: Would empty rotated audit logs /var/log/audit/audit.log.* if present"
         else
-            find /var/log/audit -type f -name 'audit.log.*' -exec sh -c ': > "$1"' _ {} \; 2> /dev/null || true
+            find /var/log/audit -type f -name 'audit.log.*' -exec sh -c ': > "$1"' _ {} \; 2>&1 || true
         fi
     fi
 
@@ -933,14 +943,14 @@ clear_logs_before_tests() {
 
 # Function to display version
 display_version() {
-    printf "%s Info: version %s\n" "${SCRIPT_NAME}" "${VERSION}"
-    printf "Info: Copyright 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG\n"
-    printf "Info: Licensed under the Apache License, Version 2.0\n"
-    printf "\nInfo: Platform: %s\n" "$(uname -s)"
-    printf "Info: Bash version: %s\n" "${BASH_VERSION}"
+    printf "%s Info:  ✅ version %s\n" "${SCRIPT_NAME}" "${VERSION}"
+    printf "Info:  ✅ Copyright 2025 ndaal Gesellschaft für Sicherheit in der Informationstechnik mbH & Co KG\n"
+    printf "Info:  ✅ Licensed under the Apache License, Version 2.0\n"
+    printf "\nInfo:  ✅ Platform: %s\n" "$(uname -s)"
+    printf "Info:  ✅ Bash version: %s\n" "${BASH_VERSION}"
 
     # Show dependency status
-    printf "\nInfo: Dependency Status:\n"
+    printf "\nInfo:  ✅ Dependency Status:\n"
     local deps
     deps=(
         "git"
@@ -985,7 +995,7 @@ display_version() {
         "rg"
         "wcurl"
     )
-    printf "\nInfo: Optional Dependencies:\n"
+    printf "\nInfo:  ✅ Optional Dependencies:\n"
     for dep in "${optional_deps[@]}"; do
         if command -v "${dep}" > /dev/null 2>&1; then
             printf "  ✓ %s: Available\n" "${dep}"
@@ -999,11 +1009,14 @@ parse_arguments() {
     while [[ $# -gt 0 ]]; do
         case "${1}" in
             -h | --help)
+                SKIP_CLEANUP="true"
                 display_help
                 exit 0
                 ;;
             -V | --version)
+                SKIP_CLEANUP="true"
                 display_version
+                printf "%s v%s\n" "${SCRIPT_NAME}" "${VERSION}"
                 exit 0
                 ;;
             -v | --verbose)
@@ -1013,17 +1026,18 @@ parse_arguments() {
                 shift
                 ;;
             --dry-run)
+                SKIP_CLEANUP="true"
                 DRY_RUN=true
                 printf "Info: DRY RUN mode enabled - no changes will be made\n"
                 shift
                 ;;
             --load-test)
-                RUN_LOAD_TEST=true
+                RUN_LOAD_TEST="true"
                 printf "Info: Load test enabled\n"
                 shift
                 ;;
             --no-load-test)
-                RUN_LOAD_TEST=false
+                RUN_LOAD_TEST="false"
                 printf "Info: Load test disabled\n"
                 shift
                 ;;
@@ -1037,7 +1051,7 @@ parse_arguments() {
                 shift 2
                 ;;
             --skip-backup)
-                BACKUP_CONFIGS=false
+                BACKUP_CONFIGS="false"
                 printf "Warning: ⚠️  Configuration backup disabled\n"
                 shift
                 ;;
@@ -1052,224 +1066,224 @@ parse_arguments() {
                 shift
                 ;;
             --no-clear-logs)
-                CLEAR_LOGS=false
+                CLEAR_LOGS="false"
                 printf "Info: Will NOT clear logs before tests (override default)\n"
                 shift
                 ;;
             --keep-missing-paths)
-                KEEP_MISSING_PATHS=true
+                KEEP_MISSING_PATHS="true"
                 printf "Info: Will keep audit rules for non-existent paths\n"
                 shift
                 ;;
             --skip-rule-testing)
-                export SKIP_RULE_TESTING=true
+                export SKIP_RULE_TESTING="true"
                 printf "Info: Individual audit rule testing will be skipped\n"
                 shift
                 ;;
             --skip-packages)
-                export RUN_PACKAGE_TESTS=false
+                export RUN_PACKAGE_TESTS="false"
                 printf "Info: Package installation tests will be skipped\n"
                 shift
                 ;;
             --skip-shells)
-                export RUN_SHELL_TESTS=false
+                export RUN_SHELL_TESTS="false"
                 printf "Info: Shell installation tests will be skipped\n"
                 shift
                 ;;
             --skip-services)
-                export RUN_SERVICE_TESTS=false
+                export RUN_SERVICE_TESTS="false"
                 printf "Info: Service restart tests will be skipped\n"
                 shift
                 ;;
             --skip-process-tests)
-                RUN_PROCESS_TESTS=false
+                RUN_PROCESS_TESTS="false"
                 printf "Info: Skipping all process behavior tests\n"
                 shift
                 ;;
             --only-process-tests)
-                RUN_ONLY_PROCESS_TESTS=true
+                RUN_ONLY_PROCESS_TESTS="true"
                 printf "Info: Running only process behavior tests (non-process sections will be skipped)\n"
                 shift
                 ;;
             --include-package-tests)
-                INCLUDE_PACKAGE_TESTS=true
+                INCLUDE_PACKAGE_TESTS="true"
                 printf "Info: Will run package manager workflow tests\n"
                 shift
                 ;;
             --dry-run-package-tests)
-                DRY_RUN_PACKAGE_TESTS=true
+                DRY_RUN_PACKAGE_TESTS="true"
                 printf "Info: Package workflow tests will skip installs (dry-run)\n"
                 shift
                 ;;
             --skip-injection)
-                RUN_PROCESS_INJECTION=false
+                RUN_PROCESS_INJECTION="false"
                 printf "Info: Skipping process injection tests\n"
                 shift
                 ;;
             --skip-memdump)
-                RUN_PROCESS_MEMDUMP=false
+                RUN_PROCESS_MEMDUMP="false"
                 printf "Info: Skipping memory dump tests\n"
                 shift
                 ;;
             --skip-signals)
-                RUN_PROCESS_SIGNALS=false
+                RUN_PROCESS_SIGNALS="false"
                 printf "Info: Skipping process signal tests\n"
                 shift
                 ;;
             --skip-priority)
-                RUN_PROCESS_PRIORITY=false
+                RUN_PROCESS_PRIORITY="false"
                 printf "Info: Skipping process priority tests\n"
                 shift
                 ;;
             # ===== FS/Creds/Timing flags =====
             --skip-fs-tests)
-                RUN_FS_TESTS=false
+                RUN_FS_TESTS="false"
                 printf "Info: Skipping file system tests\n"
                 shift
                 ;;
             --skip-fs-hardlink)
-                RUN_FS_HARDLINK=false
+                RUN_FS_HARDLINK="false"
                 printf "Info: Skipping FS hardlink tests\n"
                 shift
                 ;;
             --skip-fs-symlink)
-                RUN_FS_SYMLINK=false
+                RUN_FS_SYMLINK="false"
                 printf "Info: Skipping FS symlink tests\n"
                 shift
                 ;;
             --skip-fs-perms)
-                RUN_FS_PERMS=false
+                RUN_FS_PERMS="false"
                 printf "Info: Skipping FS permission/ownership tests\n"
                 shift
                 ;;
             --skip-fs-xattr)
-                RUN_FS_XATTR=false
+                RUN_FS_XATTR="false"
                 printf "Info: Skipping FS extended attributes tests\n"
                 shift
                 ;;
             --skip-fs-trunc)
-                RUN_FS_TRUNC=false
+                RUN_FS_TRUNC="false"
                 printf "Info: Skipping FS truncation tests\n"
                 shift
                 ;;
             --skip-creds-tests)
-                RUN_CREDS_TESTS=false
+                RUN_CREDS_TESTS="false"
                 printf "Info: Skipping credential tests\n"
                 shift
                 ;;
             --skip-creds-shadow)
-                RUN_CREDS_SHADOW=false
+                RUN_CREDS_SHADOW="false"
                 printf "Info: Skipping credential password-hash access tests\n"
                 shift
                 ;;
             --skip-creds-dump)
-                RUN_CREDS_DUMP=false
+                RUN_CREDS_DUMP="false"
                 printf "Info: Skipping credential dumping simulation\n"
                 shift
                 ;;
             --skip-creds-kerb)
-                RUN_CREDS_KERB=false
+                RUN_CREDS_KERB="false"
                 printf "Info: Skipping Kerberos ticket access tests\n"
                 shift
                 ;;
             --skip-creds-sudo)
-                RUN_CREDS_SUDO=false
+                RUN_CREDS_SUDO="false"
                 printf "Info: Skipping sudo token manipulation tests\n"
                 shift
                 ;;
             --skip-time-tests)
-                RUN_TIME_TESTS=false
+                RUN_TIME_TESTS="false"
                 printf "Info: Skipping timing tests\n"
                 shift
                 ;;
             --skip-time-clock)
-                RUN_TIME_CLOCK=false
+                RUN_TIME_CLOCK="false"
                 printf "Info: Skipping system time modification check\n"
                 shift
                 ;;
             --skip-time-schedule)
-                RUN_TIME_SCHEDULE=false
+                RUN_TIME_SCHEDULE="false"
                 printf "Info: Skipping scheduled job manipulation simulation\n"
                 shift
                 ;;
             --skip-time-service)
-                RUN_TIME_SERVICE=false
+                RUN_TIME_SERVICE="false"
                 printf "Info: Skipping service restart timing simulation\n"
                 shift
                 ;;
             # ===== Non-destructive suites (skip flags) =====
             --skip-auditctl-tests)
-                RUN_AUDITCTL_TESTS=false
+                RUN_AUDITCTL_TESTS="false"
                 printf "Info: Skipping auditctl lifecycle read-only tests\n"
                 shift
                 ;;
             --skip-systemd-safe-tests)
-                RUN_SYSTEMD_SAFE_TESTS=false
+                RUN_SYSTEMD_SAFE_TESTS="false"
                 printf "Info: Skipping systemd unit safe verification tests\n"
                 shift
                 ;;
             --skip-boot-read-tests)
-                RUN_BOOT_READ_TESTS=false
+                RUN_BOOT_READ_TESTS="false"
                 printf "Info: Skipping boot artifacts read-only checks\n"
                 shift
                 ;;
             --skip-integrity-tests)
-                RUN_INTEGRITY_TESTS=false
+                RUN_INTEGRITY_TESTS="false"
                 printf "Info: Skipping integrity checks in TEMP_DIR\n"
                 shift
                 ;;
             --skip-ssh-tests)
-                RUN_SSH_TESTS=false
+                RUN_SSH_TESTS="false"
                 printf "Info: Skipping SSH key file touch tests in TEMP_DIR\n"
                 shift
                 ;;
             --skip-journal-read-tests)
-                RUN_JOURNAL_READ_TESTS=false
+                RUN_JOURNAL_READ_TESTS="false"
                 printf "Info: Skipping journald read-only checks\n"
                 shift
                 ;;
             --skip-sudoers-tests)
-                RUN_SUDOERS_TESTS=false
+                RUN_SUDOERS_TESTS="false"
                 printf "Info: Skipping sudoers validation read-only checks\n"
                 shift
                 ;;
             --skip-pam-read-tests)
-                RUN_PAM_READ_TESTS=false
+                RUN_PAM_READ_TESTS="false"
                 printf "Info: Skipping PAM config read-only checks\n"
                 shift
                 ;;
             --skip-firewall-read-tests)
-                RUN_FIREWALL_READ_TESTS=false
+                RUN_FIREWALL_READ_TESTS="false"
                 printf "Info: Skipping firewall rules read-only checks\n"
                 shift
                 ;;
             --skip-sysctl-read-tests)
-                RUN_SYSCTL_READ_TESTS=false
+                RUN_SYSCTL_READ_TESTS="false"
                 printf "Info: Skipping sysctl read-only checks\n"
                 shift
                 ;;
             --skip-cron-read-tests)
-                RUN_CRON_READ_TESTS=false
+                RUN_CRON_READ_TESTS="false"
                 printf "Info: Skipping cron/anacron read-only checks\n"
                 shift
                 ;;
             --skip-kernel-cmdline-tests)
-                RUN_KERNEL_CMDLINE_TESTS=false
+                RUN_KERNEL_CMDLINE_TESTS="false"
                 printf "Info: Skipping kernel cmdline read-only checks\n"
                 shift
                 ;;
             --skip-logrotate-tests)
-                RUN_LOGROTATE_TESTS=false
+                RUN_LOGROTATE_TESTS="false"
                 printf "Info: Skipping logrotate config dry-run checks\n"
                 shift
                 ;;
             --skip-ssh-config-tests)
-                RUN_SSH_CONFIG_READ_TESTS=false
+                RUN_SSH_CONFIG_READ_TESTS="false"
                 printf "Info: Skipping SSH config read-only checks\n"
                 shift
                 ;;
             --skip-net-mount-read-tests)
-                RUN_NET_MOUNT_READ_TESTS=false
+                RUN_NET_MOUNT_READ_TESTS="false"
                 printf "Info: Skipping network/mounts read-only checks\n"
                 shift
                 ;;
@@ -1364,13 +1378,13 @@ create_restore_point() {
     # Backup rules.d directory
     if [[ -d "/etc/audit/rules.d" ]]; then
         printf "Info:  ✅ Backing up /etc/audit/rules.d/\n"
-        cp -r -p -v "/etc/audit/rules.d" "${RESTORE_POINT_DIR}/" 2> /dev/null || true
+        cp -r -p -v "/etc/audit/rules.d" "${RESTORE_POINT_DIR}/" 2>&1 || true
     fi
 
     # Save current audit rules
     if command -v "auditctl" > /dev/null 2>&1; then
         printf "Info:  ✅ Saving current loaded audit rules\n"
-        auditctl -l > "${RESTORE_POINT_DIR}/current_rules.txt" 2> /dev/null || true
+        auditctl -l > "${RESTORE_POINT_DIR}/current_rules.txt" 2>&1 || true
     fi
 
     # Create restore script
@@ -1735,6 +1749,12 @@ detect_platform_commands() {
 
 # Cleanup function
 cleanup_on_exit() {
+    # Skip cleanup for --dry-run or when help/version was requested
+    if [[ "${DRY_RUN}" == "true" ]] || [[ "${SKIP_CLEANUP:-false}" == "true" ]]; then
+        printf "[%s] %s\n" "$(date -u +"%Y-%m-%dT%H:%M:%S%z")" "Info:  ✅ Skipping cleanup_on_exit (dry-run/help/version)"
+        return 0
+    fi
+
     printf "\n%s\n" "--- Cleanup is running ---"
 
     # The TEMP_DIR trap will handle cleanup of all temporary files
@@ -1762,7 +1782,7 @@ cleanup_on_exit() {
     sudo rm -f -r -v /tmp/.[!.]* /tmp/..?* /tmp/* 2>&1 || true
     #sudo rm -rf /tmp/.* /tmp/* 2>&1 || true
 
-    shopt -u nullglob 2> /dev/null || true
+    shopt -u nullglob 2>&1 || true
 
     # Check if arrays are defined before using them
     if [[ -v "TEST_USER_502" ]] && [[ -v "TEST_USER_1002" ]]; then
@@ -1879,7 +1899,7 @@ cleanup_linux_users() {
         if id -u "${user}" > /dev/null 2>&1; then
             printf "Info:  ✅ Removing test user %s...\n" "${user}"
             if [[ "${DRY_RUN}" != "true" ]]; then
-                userdel -r "${user}" 2> /dev/null || true
+                userdel -r "${user}" 2>&1 || true
             fi
         fi
     done
@@ -1888,7 +1908,7 @@ cleanup_linux_users() {
         if getent group "${group}" > /dev/null 2>&1; then
             printf "Info:  ✅ Removing test group %s...\n" "${group}"
             if [[ "${DRY_RUN}" != "true" ]]; then
-                groupdel "${group}" 2> /dev/null || true
+                groupdel "${group}" 2>&1 || true
             fi
         fi
     done
@@ -1905,7 +1925,7 @@ cleanup_macos_users() {
         if dscl . -list /Users | grep -q "^${user}$"; then
             printf "Info:  ✅ Removing test user %s...\n" "${user}"
             if [[ "${DRY_RUN}" != "true" ]]; then
-                dscl . -delete "/Users/${user}" 2> /dev/null || true
+                dscl . -delete "/Users/${user}" 2>&1 || true
             fi
         fi
     done
@@ -2018,8 +2038,24 @@ install_linux_packages() {
         "upx"
         "rust"
         "vim"
+        "neovim"
         "nano"
         "emacs"
+        "exiftool"
+        "expand"
+        "genisoimage"
+        "hexdump"
+        "lwp-download"
+        "lwp-request"
+        "split"
+        "strings"
+        "cfg2html"
+        "net-tools"
+        "podman"
+        "podman-machine"
+        "netavark aardvark-dns"
+        "podman-docker"
+        "virtualbox"
     )
 
     if check_command "apt-get"; then
@@ -2033,6 +2069,8 @@ install_linux_packages() {
             "ruby-full"
             "xz-utils"
             "zoo"
+            "autoremove"
+            "autoclean"
         )
 
         log_message "Info:  ✅ Updating package list..."
@@ -2109,7 +2147,7 @@ install_macos_packages() {
         # Install tree if not available
         if ! check_command "tree"; then
             log_message "Info:  ✅ Installing tree via Homebrew..."
-            brew install tree > /dev/null 2>&1 || true
+            brew install tree 2>&1 || true
         fi
     else
         log_message "Info:  ✅ Homebrew not available, using system defaults"
@@ -2156,7 +2194,7 @@ diagnose_auditd_issues() {
         if [[ "${DRY_RUN}" != "true" ]]; then
             mkdir -p -v "/var/log/audit"
             chmod -v 750 "/var/log/audit"
-            chgrp adm "/var/log/audit" 2> /dev/null || true
+            chgrp adm "/var/log/audit" 2>&1 || true
         fi
     fi
 
@@ -2177,7 +2215,7 @@ diagnose_auditd_issues() {
             if ! systemctl is-active "${service}" > /dev/null 2>&1; then
                 log_message "Warning: ⚠️  ${service} is not active, trying to start..."
                 if [[ "${DRY_RUN}" != "true" ]]; then
-                    systemctl start "${service}" 2> /dev/null || true
+                    systemctl start "${service}" 2>&1 || true
                 fi
             fi
         done
@@ -2190,8 +2228,8 @@ diagnose_auditd_issues() {
             systemctl daemon-reload
 
             # Reset failed state
-            systemctl reset-failed auditd.service 2> /dev/null || true
-            systemctl reset-failed 2> /dev/null || true
+            systemctl reset-failed auditd.service 2>&1 || true
+            systemctl reset-failed 2>&1 || true
         fi
 
         # Check if audit is disabled in kernel
@@ -2236,7 +2274,7 @@ compare_audit_rules() {
 
         # Clean the rules file - remove ALL comment lines and empty lines
         log_message "Info:  ✅ Cleaning rules file for comparison..."
-        grep -v '^[[:space:]]*#' "${rules_file}" | grep -v '^[[:space:]]*$' > "${clean_rules_file}" 2> /dev/null || true
+        grep -v '^[[:space:]]*#' "${rules_file}" | grep -v '^[[:space:]]*$' > "${clean_rules_file}" 2>&1 || true
 
         loaded_count="$(wc -l < "${loaded_rules_file}" 2> /dev/null || printf "0\n")"
         clean_count="$(wc -l < "${clean_rules_file}" 2> /dev/null || printf "0\n")"
@@ -2374,7 +2412,7 @@ clean_audit_rules() {
                 filepath=$(printf "%s" "${line}" | sed 's/.*dir=//;s/[[:space:]].*//')
                 # Try to create the directory if it doesn't exist
                 if [[ -n "${filepath}" ]] && [[ ! -d "${filepath}" ]]; then
-                    mkdir -p "${filepath}" 2> /dev/null || true
+                    mkdir -p "${filepath}" 2>&1 || true
                 fi
                 ;;
         esac
@@ -2697,7 +2735,7 @@ test_individual_audit_rules() {
         fi
 
         # Clear the rule after testing to avoid "Rule exists" errors
-        auditctl -D 2> /dev/null || true
+        auditctl -D 2>&1 || true
 
         # Progress indicator every 100 rules
         if [[ $((rule_number % 100)) -eq 0 ]]; then
@@ -2954,17 +2992,17 @@ configure_linux_auditd() {
 
     # Clean up any temporary download files from previous runs
     if [[ "${DRY_RUN}" != "true" ]]; then
-        rm -f -v "${temp_rules_file}" 2> /dev/null || true
-        rm -f -v "${original_rules_file}" 2> /dev/null || true
-        rm -f -v "${cleaned_rules_file}" 2> /dev/null || true
-        rm -f -v "${current_rules_file}" 2> /dev/null || true
+        rm -f -v "${temp_rules_file}" 2>&1 || true
+        rm -f -v "${original_rules_file}" 2>&1 || true
+        rm -f -v "${cleaned_rules_file}" 2>&1 || true
+        rm -f -v "${current_rules_file}" 2>&1 || true
     fi
 
     # Download audit rules
     log_message "Info:  ✅ Downloading audit rules..."
     log_message "Info:  ✅ Source URL: ${RULES_URL}"
     if [[ "${DRY_RUN}" != "true" ]]; then
-        rm -f -v "${temp_rules_file}" 2> /dev/null || true
+        rm -f -v "${temp_rules_file}" 2>&1 || true
     fi
 
     if [[ "${DRY_RUN}" == "true" ]]; then
@@ -3152,7 +3190,7 @@ configure_linux_auditd() {
         log_message "Info:  ✅ DRY RUN: Would install audit rules to ${rules_file_dest}"
     else
         log_message "Info:  ✅ Installing audit rules..."
-        rm -f -v "${rules_file_dest}" "${audit_rules_dir}/audit.rules" 2> /dev/null || true
+        rm -f -v "${rules_file_dest}" "${audit_rules_dir}/audit.rules" 2>&1 || true
         cp -f -p -v "${temp_rules_file}" "${rules_file_dest}"
         cp -f -p -v "${temp_rules_file}" "${audit_rules_dir}/audit.rules"
 
@@ -3165,8 +3203,8 @@ configure_linux_auditd() {
                 log_message "Info:  ✅ Installed ${file}: ${installed_size} bytes, ${installed_lines} lines"
 
                 # Set proper permissions
-                chmod -v 640 "${file}" 2> /dev/null || true
-                chown -v root:root "${file}" 2> /dev/null || true
+                chmod -v 640 "${file}" 2>&1 || true
+                chown -v root:root "${file}" 2>&1 || true
             else
                 log_message "Error: ❌ Failed to install ${file}"
             fi
@@ -3247,7 +3285,7 @@ EOF
         # Load audit rules manually if auditctl is available
         if check_command "auditctl"; then
             log_message "Info:  ✅ Loading audit rules with auditctl..."
-            auditctl -D 2> /dev/null || true
+            auditctl -D 2>&1 || true
 
             # Test loading rules and count errors
             log_message "Info:  ✅ Testing audit rules for errors..."
@@ -3262,7 +3300,7 @@ EOF
                 cp -f -p -v "${rules_file_dest}" "${audit_rules_dir}/audit.rules"
 
                 # Clear and reload with minimal rules
-                auditctl -D 2> /dev/null || true
+                auditctl -D 2>&1 || true
                 auditctl -R "${rules_file_dest}" 2>&1 | tee -a "${LOG_FILE}" || log_message "Warning: ⚠️  Some rules failed to load"
             else
                 log_message "Info:  ✅ Audit rules loaded with ${error_count} errors (acceptable)"
@@ -3285,7 +3323,7 @@ EOF
 
             # Try to start auditd
             log_message "Info:  ✅ Starting auditd service..."
-            systemctl stop auditd 2> /dev/null || true
+            systemctl stop auditd 2>&1 || true
             sleep 2
 
             if systemctl start auditd 2> /dev/null; then
@@ -3310,7 +3348,7 @@ EOF
 
     # Clean up temporary files
     if [[ "${DRY_RUN}" != "true" ]]; then
-        rm -f -v "${current_rules_file}" "${diff_output_file}" 2> /dev/null || true
+        rm -f -v "${current_rules_file}" "${diff_output_file}" 2>&1 || true
     fi
 
     log_message "Info:  ✅ SUCCESS: Linux auditd configuration completed"
@@ -4666,10 +4704,10 @@ compress_arc() {
         local short_src
         src_file="${dir}${eicar_file}"
         short_src="${dir}a.tmp"
-        cp -f -p -v "${src_file}" "${short_src}" 2> /dev/null || true
+        cp -f -p -v "${src_file}" "${short_src}" 2>&1 || true
         # Pipe a default answer to suppress any remaining prompts
-        printf "%s\n" "n" | arc a "${dir}EICAR_compressed_testfile_arc.arc" "${short_src}" > /dev/null 2>&1 || true
-        rm -f -v "${short_src}" 2> /dev/null || true
+        printf "%s\n" "n" | arc a "${dir}EICAR_compressed_testfile_arc.arc" "${short_src}" 2>&1 || true
+        rm -f -v "${short_src}" 2>&1 || true
         log_message "Info:  ✅ Created EICAR_compressed_testfile_arc.arc"
     else
         log_message "Error: ❌ arc command not found. Skipping arc compression."
@@ -5156,7 +5194,7 @@ get_testable_directories() {
                 break
             fi
         fi
-    done < <(find / -maxdepth "${max_depth}" -type d 2> /dev/null || true)
+    done < <(find / -maxdepth "${max_depth}" -type d 2>&1 || true)
 
     printf "%s\n" "${directories[@]}"
 }
@@ -5171,12 +5209,12 @@ show_directory_structure() {
         tree -d -L 3 "/${HOMEDIR}" 2> /dev/null | head -50 || true
 
         log_message "Info: Showing root directory structure (level 1)..."
-        tree -d -L 1 / 2> /dev/null || true
+        tree -d -L 1 / 2>&1 || true
     else
         log_message "Info: Using find to show directory structure..."
         find /tmp -maxdepth 3 -type d 2> /dev/null | head -50 || true
         find "/${HOMEDIR}" -maxdepth 3 -type d 2> /dev/null | head -50 || true
-        find / -maxdepth 1 -type d 2> /dev/null || true
+        find / -maxdepth 1 -type d 2>&1 || true
     fi
 }
 
@@ -5411,7 +5449,7 @@ perform_load_test_in_script_path() {
         log_message "Warning: ⚠️  Could not create load test file in ${SCRIPT_PATH}, using temp"
         test_file="$(create_temp_file "load_test")"
     }
-    chmod 600 "${test_file}" 2> /dev/null || true
+    chmod 600 "${test_file}" 2>&1 || true
 
     log_message "Info:  ✅ Starting LOAD TEST in ${SCRIPT_PATH} (${LOAD_TEST_ITERS} iterations)"
     start_ts="$(date +%s)"
@@ -5437,17 +5475,17 @@ perform_load_test_in_script_path() {
     fi
     for ((i=1; i<=LOAD_TEST_ITERS; i++)); do
         if (( use_builtin_ts )); then printf -v timestamp '%(%T)T' -1; else timestamp="$(date +%T)"; fi
-        cp -f -p -v "${test_file}" "${test_file}.backup" 2> /dev/null || true
+        cp -f -p -v "${test_file}" "${test_file}.backup" 2>&1 || true
         count_test_copy_file_with_T1005_Data_From_Local_System
         copies=$((copies + 1))
 
         if (( use_builtin_ts )); then printf -v timestamp '%(%T)T' -1; else timestamp="$(date +%T)"; fi
-        mv -f -v  "${test_file}.backup"  "${test_file}.backup.move" 2> /dev/null || true
+        mv -f -v  "${test_file}.backup"  "${test_file}.backup.move" 2>&1 || true
         count_test_copy_file_with_T1005_Data_From_Local_System
         moves=$((moves + 1))
 
         if (( use_builtin_ts )); then printf -v timestamp '%(%T)T' -1; else timestamp="$(date +%T)"; fi
-        rm -f -v "${test_file}.backup.move" 2> /dev/null || true
+        rm -f -v "${test_file}.backup.move" 2>&1 || true
         count_test_removing_file_with_T1005_Data_From_Local_System
         deletes=$((deletes + 1))
 
@@ -5626,128 +5664,113 @@ test_all_directories() {
             # TAR - Create tar archive
             if check_command "tar" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                tar -cf "${test_file}.tar" "${test_file}" 2> /dev/null || true
+                tar -cf "${test_file}.tar" "${test_file}" 2>&1 || true
                 record_test_action "tar archive of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.tar" 2> /dev/null || true
+                rm -f -v "${test_file}.tar" 2>&1 || true
             fi
 
             # GZIP - Compress with gzip
             if check_command "gzip" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                cp -f -p -v "${test_file}" "${test_file}.togzip" 2> /dev/null || true
-                printf "%s\n" "n" | gzip "${test_file}.togzip" 2> /dev/null || true
+                cp -f -p -v "${test_file}" "${test_file}.togzip" 2>&1 || true
+                printf "%s\n" "n" | gzip "${test_file}.togzip" 2>&1 || true
                 record_test_action "gzip compression of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.togzip.gz" 2> /dev/null || true
+                rm -f -v "${test_file}.togzip.gz" 2>&1 || true
             fi
 
             # BZIP2 - Compress with bzip2
             if check_command "bzip2" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                cp -f -p -v "${test_file}" "${test_file}.tobz2" 2> /dev/null || true
-                printf "%s\n" "n" | bzip2 "${test_file}.tobz2" 2> /dev/null || true
+                cp -f -p -v "${test_file}" "${test_file}.tobz2" 2>&1 || true
+                printf "%s\n" "n" | bzip2 "${test_file}.tobz2" 2>&1 || true
                 record_test_action "bzip2 compression of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.tobz2.bz2" 2> /dev/null || true
+                rm -f -v "${test_file}.tobz2.bz2" 2>&1 || true
             fi
 
             # ZIP - Create zip archive
             if check_command "zip" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                printf "%s\n" "n" | zip -q "${test_file}.zip" "${test_file}" 2> /dev/null || true
+                printf "%s\n" "n" | zip -q "${test_file}.zip" "${test_file}" 2>&1 || true
                 record_test_action "zip archive of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.zip" 2> /dev/null || true
+                rm -f -v "${test_file}.zip" 2>&1 || true
             fi
 
             # XZ - Compress with xz (command for xz-utils package)
             if check_command "xz" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                cp -f -p -v "${test_file}" "${test_file}.toxz" 2> /dev/null || true
-                printf "%s\n" "n" | xz "${test_file}.toxz" 2> /dev/null || true
+                cp -f -p -v "${test_file}" "${test_file}.toxz" 2>&1 || true
+                printf "%s\n" "n" | xz "${test_file}.toxz" 2>&1 || true
                 record_test_action "xz compression of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.toxz.xz" 2> /dev/null || true
+                rm -f -v "${test_file}.toxz.xz" 2>&1 || true
             fi
 
             # 7Z - Create 7zip archive (p7zip package provides 7z command)
             if check_command "7z" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                printf "%s\n" "n" | 7z a -bd "${test_file}.7z" "${test_file}" > /dev/null 2>&1 || true
+                printf "%s\n" "n" | 7z a -bd "${test_file}.7z" "${test_file}" 2>&1 || true
                 record_test_action "7z archive of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.7z" 2> /dev/null || true
+                rm -f -v "${test_file}.7z" 2>&1 || true
             elif check_command p7zip > /dev/null 2>&1; then
                 # Alternative command name
-                printf "%s\n" "n" | p7zip "${test_file}" > /dev/null 2>&1 || true
+                printf "%s\n" "n" | p7zip "${test_file}" 2>&1 || true
                 record_test_action "p7zip compression of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.7z" 2> /dev/null || true
+                rm -f -v "${test_file}.7z" 2>&1 || true
             fi
 
             # RZIP - Compress with rzip
             if check_command "rzip" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                cp -f -p -v "${test_file}" "${test_file}.torz" 2> /dev/null || true
-                rzip -k "${test_file}.torz" 2> /dev/null || true
+                cp -f -p -v "${test_file}" "${test_file}.torz" 2>&1 || true
+                rzip -k "${test_file}.torz" 2>&1 || true
                 record_test_action "rzip compression of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.torz.rz" 2> /dev/null || true
-            fi
-
-            # ARC - Create arc archive (arc is interactive with long names; use short temp basename)
-            if check_command "arc" > /dev/null 2>&1; then
-                timestamp="$(date +%T)"
-                # Create a short-named temp copy in the same directory to avoid arc name truncation prompts
-                short_arc_src="${dir_prefix}/a.tmp"
-                cp -f -p -v "${test_file}" "${short_arc_src}" 2> /dev/null || true
-                # Pipe a default answer to suppress any remaining prompts, though short name should avoid them
-                printf "%s\n" "n" | arc a "${test_file}.arc" "${short_arc_src}" > /dev/null 2>&1 || true
-                record_test_action "arc archive of ${test_file} in ${dir}"
-                check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
-                tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.arc" 2> /dev/null || true
-                rm -f -v "${short_arc_src}" 2> /dev/null || true
+                rm -f -v "${test_file}.torz.rz" 2>&1 || true
             fi
 
             # ARJ - Create arj archive
             if check_command "arj" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                printf "%s\n" "n" | arj a -y "${test_file}.arj" "${test_file}" > /dev/null 2>&1 || true
+                printf "%s\n" "n" | arj a -y "${test_file}.arj" "${test_file}" 2>&1 || true
                 record_test_action "arj archive of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.arj" 2> /dev/null || true
+                rm -f -v "${test_file}.arj" 2>&1 || true
             fi
 
             # DACT - Compress with dact
             if check_command "dact" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                cp -f -p -v "${test_file}" "${test_file}.todact" 2> /dev/null || true
-                printf "%s\n" "n" | dact "${test_file}.todact" 2> /dev/null || true
+                cp -f -p -v "${test_file}" "${test_file}.todact" 2>&1 || true
+                printf "%s\n" "n" | dact "${test_file}.todact" 2>&1 || true
                 record_test_action "dact compression of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.todact.dct" 2> /dev/null || true
+                rm -f -v "${test_file}.todact.dct" 2>&1 || true
             fi
 
             # ATOOL - Universal archive tool (if available, use it to create various formats)
             if check_command "atool" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                atool -a "${test_file}.atool.tar.gz" "${test_file}" > /dev/null 2>&1 || true
+                atool -a "${test_file}.atool.tar.gz" "${test_file}" 2>&1 || true
                 record_test_action "atool archive creation of ${test_file} in ${dir}"
                 check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                 tested_count=$((tested_count + 1))
-                rm -f -v "${test_file}.atool.tar.gz" 2> /dev/null || true
+                rm -f -v "${test_file}.atool.tar.gz" 2>&1 || true
             fi
 
             # Test extraction tools (these are primarily for extraction but we test their presence)
@@ -5757,19 +5780,19 @@ test_all_directories() {
                 # First create a test archive to extract
                 if check_command "zip" > /dev/null 2>&1; then
                     timestamp="$(date +%T)"
-                    zip -q "${test_file}.test.zip" "${test_file}" 2> /dev/null || true
-                    unar -q -o "${dir}" "${test_file}.test.zip" > /dev/null 2>&1 || true
+                    zip -q "${test_file}.test.zip" "${test_file}" 2>&1 || true
+                    unar -q -o "${dir}" "${test_file}.test.zip" 2>&1 || true
                     record_test_action "unar extraction test in ${dir}"
                     check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                     tested_count=$((tested_count + 1))
-                    rm -f -v "${test_file}.test.zip" 2> /dev/null || true
+                    rm -f -v "${test_file}.test.zip" 2>&1 || true
                 fi
             fi
 
             # CABEXTRACT - Cabinet file extractor (test presence only)
             if check_command "cabextract" > /dev/null 2>&1; then
                 timestamp="$(date +%T)"
-                cabextract --version > /dev/null 2>&1 || true
+                cabextract --version 2>&1 || true
                 record_test_action "cabextract tool check in ${dir}"
                 check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
                 tested_count=$((tested_count + 1))
@@ -5779,31 +5802,31 @@ test_all_directories() {
             if check_command "tar" > /dev/null 2>&1; then
                 if check_command gzip > /dev/null 2>&1; then
                     timestamp="$(date +%T)"
-                    tar -czf "${test_file}.tar.gz" "${test_file}" 2> /dev/null || true
+                    tar -czf "${test_file}.tar.gz" "${test_file}" 2>&1 || true
                     record_test_action "tar.gz archive of ${test_file} in ${dir}"
                     check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                     tested_count=$((tested_count + 1))
-                    rm -f -v "${test_file}.tar.gz" 2> /dev/null || true
+                    rm -f -v "${test_file}.tar.gz" 2>&1 || true
                 fi
 
                 # tar.bz2
                 if check_command "bzip2" > /dev/null 2>&1; then
                     timestamp="$(date +%T)"
-                    tar -cjf "${test_file}.tar.bz2" "${test_file}" 2> /dev/null || true
+                    tar -cjf "${test_file}.tar.bz2" "${test_file}" 2>&1 || true
                     record_test_action "tar.bz2 archive of ${test_file} in ${dir}"
                     check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                     tested_count=$((tested_count + 1))
-                    rm -f -v "${test_file}.tar.bz2" 2> /dev/null || true
+                    rm -f -v "${test_file}.tar.bz2" 2>&1 || true
                 fi
 
                 # tar.xz
                 if check_command "xz" > /dev/null 2>&1; then
                     timestamp="$(date +%T)"
-                    tar -cJf "${test_file}.tar.xz" "${test_file}" 2> /dev/null || true
+                    tar -cJf "${test_file}.tar.xz" "${test_file}" 2>&1 || true
                     record_test_action "tar.xz archive of ${test_file} in ${dir}"
                     check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
                     tested_count=$((tested_count + 1))
-                    rm -f -v "${test_file}.tar.xz" 2> /dev/null || true
+                    rm -f -v "${test_file}.tar.xz" 2>&1 || true
                 fi
             fi
 
@@ -5813,7 +5836,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5821,7 +5844,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5829,7 +5852,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5837,7 +5860,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5845,7 +5868,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5853,7 +5876,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5861,7 +5884,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5869,7 +5892,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5877,15 +5900,15 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
-            compress_arc
+            #compress_arc
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5893,7 +5916,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5901,7 +5924,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5909,7 +5932,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5917,7 +5940,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5925,7 +5948,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5933,7 +5956,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5941,7 +5964,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5949,7 +5972,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5957,7 +5980,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5965,7 +5988,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5973,7 +5996,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5981,7 +6004,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5989,7 +6012,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -5997,7 +6020,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -6005,7 +6028,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -6013,7 +6036,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -6021,7 +6044,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -6029,14 +6052,14 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -6044,7 +6067,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -6052,7 +6075,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -6060,7 +6083,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir_prefix}/${eicar_file}"
@@ -6068,7 +6091,7 @@ test_all_directories() {
             record_test_action "Compress ${eicar_file} in ${dir}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
-            rm -f -v "${dir_prefix}/${eicar_file}" 2> /dev/null || true
+            rm -f -v "${dir_prefix}/${eicar_file}" 2>&1 || true
 
             timestamp="$(date +%T)"
             printf "%s\n" "${input_string}" > "${dir}${eicar_file}"
@@ -6474,7 +6497,7 @@ test_file_operations() {
             if [[ "${PLATFORM}" == "Linux" ]]; then
                 # Get the actual group name for the user
                 user_group="$(id -gn "${test_user}" 2> /dev/null || printf "%s\n" "${test_user}")"
-                chown -v "${test_user}:${user_group}" "${user_home}" 2> /dev/null || true
+                chown -v "${test_user}:${user_group}" "${user_home}" 2>&1 || true
             fi
         fi
 
@@ -6527,8 +6550,8 @@ test_file_operations() {
     # Remove file and directory
     timestamp="$(date +%T)"
     record_test_action "[${test_user}] Remove test file and directory"
-    execute_as_user "${test_user}" rm -f -v "${test_file}" 2> /dev/null || true
-    execute_as_user "${test_user}" rm -f -r -v "${test_dir}" 2> /dev/null || true
+    execute_as_user "${test_user}" rm -f -v "${test_file}" 2>&1 || true
+    execute_as_user "${test_user}" rm -f -r -v "${test_dir}" 2>&1 || true
     check_audit_log "T1070.004_Indicator_Removal_File_Deletion" "${timestamp}"
 }
 
@@ -6712,7 +6735,7 @@ EOF
         # Test loading the communication protocol rules
         timestamp="$(date +%T)"
         record_test_action "[root] Load communication protocol audit rules from: ${temp_rules_file}"
-        auditctl -R "${temp_rules_file}" 2> /dev/null || true
+        auditctl -R "${temp_rules_file}" 2>&1 || true
         check_audit_log "T1043_Commonly_Used_Port" "${timestamp}"
         test_count=$((test_count + 1))
 
@@ -6722,14 +6745,14 @@ EOF
         # This is a simple test that might trigger some of our rules
         # We use a simple C program approach or Python if available
         if check_command "python3"; then
-            python3 -c "import socket; s = socket.socket(socket.AF_INET, socket.SOCK_RAW, socket.IPPROTO_ICMP); s.close()" 2> /dev/null || true
+            python3 -c "import socket; s = socket.socket(socket.AF_INET, socket.SOCK_RAW, socket.IPPROTO_ICMP); s.close()" 2>&1 || true
             check_audit_log "T1043_Commonly_Used_Port" "${timestamp}"
             test_count=$((test_count + 1))
         fi
     fi
 
     # Clean up
-    rm -f -v "${temp_rules_file}" 2> /dev/null || true
+    rm -f -v "${temp_rules_file}" 2>&1 || true
 
     log_message "Info: Completed ${test_count} communication protocol tests"
     REPORT[edge_case_tests]=$((REPORT[edge_case_tests] + test_count))
@@ -7125,7 +7148,7 @@ test_shell_installation() {
 
             # Update package cache
             log_message "Info:  ✅ Updating package cache..."
-            sudo apt-get update > /dev/null 2>&1 || true
+            sudo apt-get update 2>&1 || true
             ;;
         alma)
             if check_command "dnf"; then
@@ -7182,7 +7205,7 @@ test_shell_installation() {
             timestamp="$(date +%T)"
             record_test_action "Info:  ✅ Test shell execution: ${shell}"
             if command -v "${shell}" > /dev/null 2>&1; then
-                printf 'printf "Testing %s shell\\n"' "${shell}" | "${shell}" > /dev/null 2>&1 || true
+                printf 'printf "Testing %s shell\\n"' "${shell}" | "${shell}" 2>&1 || true
                 check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             fi
         else
@@ -7374,19 +7397,19 @@ test_service_restart_operations() {
     # Also test systemctl daemon-reload
     timestamp="$(date +%T)"
     record_test_action "Reload systemd daemon"
-    systemctl daemon-reload 2> /dev/null || true
+    systemctl daemon-reload 2>&1 || true
     check_audit_log "systemd_reload" "${timestamp}"
 
     # Test service status queries
     timestamp="$(date +%T)"
     record_test_action "Query service status"
-    systemctl status --no-pager rsyslog > /dev/null 2>&1 || true
+    systemctl status --no-pager rsyslog 2>&1 || true
     check_audit_log "chkconfig_execution" "${timestamp}"
 
     # Test listing services
     timestamp="$(date +%T)"
     record_test_action "List all services"
-    systemctl list-units --type=service --no-pager > /dev/null 2>&1 || true
+    systemctl list-units --type=service --no-pager 2>&1 || true
     check_audit_log "chkconfig_execution" "${timestamp}"
 
     log_message "Info:  ✅ Service restart tests complete"
@@ -7524,15 +7547,15 @@ reload_and_retest_audit_rules() {
                 cp -f -p -v "${successful_rules_second_pass}" "${audit_rules_dir}/audit.rules"
 
                 # Set proper permissions
-                chmod -v 640 "${rules_file_dest}" 2> /dev/null || true
-                chown -v root:root "${rules_file_dest}" 2> /dev/null || true
-                chmod -v 640 "${audit_rules_dir}/audit.rules" 2> /dev/null || true
-                chown -v root:root "${audit_rules_dir}/audit.rules" 2> /dev/null || true
+                chmod -v 640 "${rules_file_dest}" 2>&1 || true
+                chown -v root:root "${rules_file_dest}" 2>&1 || true
+                chmod -v 640 "${audit_rules_dir}/audit.rules" 2>&1 || true
+                chown -v root:root "${audit_rules_dir}/audit.rules" 2>&1 || true
 
                 # Reload rules in kernel
                 if check_command "auditctl"; then
                     log_message "Info: Loading improved rules into kernel..."
-                    auditctl -D 2> /dev/null || true
+                    auditctl -D 2>&1 || true
                     auditctl -R "${rules_file_dest}" 2>&1 | tee -a "${LOG_FILE}" || log_message "Warning: ⚠️  Some rules failed to load"
 
                     local loaded_count
@@ -7832,7 +7855,7 @@ test_binary_help_version_with_analysis() {
         fi
 
         # Find the binary
-        binary="$(which "${binary_name}" 2> /dev/null || true)"
+        binary="$(which "${binary_name}" 2>&1 || true)"
 
         if [[ -z "${binary}" ]] || [[ ! -x "${binary}" ]]; then
             continue
@@ -8096,7 +8119,7 @@ test_all_binaries_including_rust() {
             if [[ -f "${binary}" ]] && [[ -x "${binary}" ]]; then
                 binaries_to_test+=("${binary}")
             fi
-        done < <(find "${dir}" -maxdepth 1 -type f -executable 2> /dev/null || true)
+        done < <(find "${dir}" -maxdepth 1 -type f -executable 2>&1 || true)
     done
 
     log_message "Info:  ✅ Found ${#binaries_to_test[@]} binaries to test"
@@ -8369,10 +8392,10 @@ test_binary_categories() {
     log_message "Info:  ✅ --- Testing Compression Tools ---"
     local -a compression_tools=("tar" "gzip" "bzip2" "xz" "zip" "7z" "rar" "unrar" "p7zip")
     for tool in "${compression_tools[@]}"; do
-        binary="$(which "${tool}" 2> /dev/null || true)"
+        binary="$(which "${tool}" 2>&1 || true)"
         if [[ -n "${binary}" ]] && [[ -x "${binary}" ]]; then
             timestamp="$(date +%T)"
-            timeout 2 "${binary}" --version > /dev/null 2>&1 || true
+            timeout 2 "${binary}" --version 2>&1 || true
             record_test_action "Test version flag for compression tool: ${tool}"
             check_audit_log "T1560_Archive_Collected_Data" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -8383,10 +8406,10 @@ test_binary_categories() {
     log_message "Info:  ✅ --- Testing Network Tools ---"
     local -a network_tools=("ping" "netstat" "ss" "nmap" "tcpdump" "traceroute" "dig" "nslookup" "curl" "wget")
     for tool in "${network_tools[@]}"; do
-        binary="$(which "${tool}" 2> /dev/null || true)"
+        binary="$(which "${tool}" 2>&1 || true)"
         if [[ -n "${binary}" ]] && [[ -x "${binary}" ]]; then
             timestamp="$(date +%T)"
-            timeout 2 "${binary}" --version > /dev/null 2>&1 || timeout 2 "${binary}" -V > /dev/null 2>&1 || true
+            timeout 2 "${binary}" --version > /dev/null 2>&1 || timeout 2 "${binary}" -V 2>&1 || true
             record_test_action "Test version flag for network tool: ${tool}"
             check_audit_log "T1043_Commonly_Used_Port" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -8408,10 +8431,10 @@ test_binary_categories() {
         "inxi"
     )
     for tool in "${sysinfo_tools[@]}"; do
-        binary="$(which "${tool}" 2> /dev/null || true)"
+        binary="$(which "${tool}" 2>&1 || true)"
         if [[ -n "${binary}" ]] && [[ -x "${binary}" ]]; then
             timestamp="$(date +%T)"
-            timeout 2 "${binary}" --version > /dev/null 2>&1 || timeout 2 "${binary}" -V > /dev/null 2>&1 || true
+            timeout 2 "${binary}" --version > /dev/null 2>&1 || timeout 2 "${binary}" -V 2>&1 || true
             record_test_action "Test version flag for system info tool: ${tool}"
             check_audit_log "T1082_System_Information_Discovery" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -8445,10 +8468,10 @@ test_binary_categories() {
         "pulumi"
     )
     for tool in "${package_managers[@]}"; do
-        binary="$(which "${tool}" 2> /dev/null || true)"
+        binary="$(which "${tool}" 2>&1 || true)"
         if [[ -n "${binary}" ]] && [[ -x "${binary}" ]]; then
             timestamp="$(date +%T)"
-            timeout 2 "${binary}" --version > /dev/null 2>&1 || true
+            timeout 2 "${binary}" --version 2>&1 || true
             record_test_action "Test version flag for package manager: ${tool}"
             check_audit_log "T1072_Software_Deployment_Tools" "${timestamp}"
             tested_count=$((tested_count + 1))
@@ -8785,7 +8808,7 @@ test_config_file_modifications_extended() {
                 if [[ -f "${config_file}" ]] && [[ -r "${config_file}" ]]; then
                     config_files+=("${config_file}")
                 fi
-            done < <(find "${search_path}" -maxdepth 2 -name "*.${ext}" -type f 2> /dev/null || true)
+            done < <(find "${search_path}" -maxdepth 2 -name "*.${ext}" -type f 2>&1 || true)
         done
     done
 
@@ -8865,13 +8888,13 @@ test_config_file_modifications_extended() {
 
         # Test READ
         log_message "Info:  ✅ Testing READ: ${config_file}"
-        head -1 "${config_file}" > /dev/null 2>&1 || true
+        head -1 "${config_file}" 2>&1 || true
         check_audit_log_for_file "${config_file}" "${timestamp}"
 
-        cat "${config_file}" > /dev/null 2>&1 || true
+        cat "${config_file}" 2>&1 || true
         check_audit_log_for_file "${config_file}" "${timestamp}"
 
-        tail "${config_file}" > /dev/null 2>&1 || true
+        tail "${config_file}" 2>&1 || true
         check_audit_log_for_file "${config_file}" "${timestamp}"
 
         # Test WRITE (only if writable and safe)
@@ -8999,7 +9022,7 @@ test_process_injection() {
 
     if check_command "gdb"; then
         # Use batch mode to avoid interactive prompts
-        gdb -q -batch -ex "attach ${target_pid}" -ex "detach" -ex "quit" 2> /dev/null || true
+        gdb -q -batch -ex "attach ${target_pid}" -ex "detach" -ex "quit" 2>&1 || true
         check_audit_log "T1055_Process_Injection" "${timestamp}"
         test_count=$((test_count + 1))
     else
@@ -9007,8 +9030,8 @@ test_process_injection() {
     fi
 
     # Ensure the target process is cleaned up
-    kill -TERM "${target_pid}" 2> /dev/null || true
-    wait "${target_pid}" 2> /dev/null || true
+    kill -TERM "${target_pid}" 2>&1 || true
+    wait "${target_pid}" 2>&1 || true
 
     # Update report counters
     REPORT[process_injection_tests]=$((${REPORT[process_injection_tests]:-0} + test_count))
@@ -9041,16 +9064,16 @@ test_memory_dump_attempts() {
         timestamp="$(date +%T)"
         record_test_action "[root] Attempt memory dump with gcore for PID ${target_pid}"
         core_out="$(create_temp_file "gcore")"
-        gcore -o "${core_out}" "${target_pid}" > /dev/null 2>&1 || true
+        gcore -o "${core_out}" "${target_pid}" 2>&1 || true
         check_audit_log "T1003_Credential_Dumping" "${timestamp}"
         test_count=$((test_count + 1))
-        rm -f -v "${core_out}"* 2> /dev/null || true
+        rm -f -v "${core_out}"* 2>&1 || true
     else
         # Fallback: attempt to touch /proc/<pid>/mem (Linux only)
         if [[ "${PLATFORM}" == "Linux" ]]; then
             timestamp="$(date +%T)"
             record_test_action "[root] Attempt read from /proc/${target_pid}/mem"
-            dd if="/proc/${target_pid}/mem" of=/dev/null bs=1 count=0 status=none 2> /dev/null || true
+            dd if="/proc/${target_pid}/mem" of=/dev/null bs=1 count=0 status=none 2>&1 || true
             check_audit_log "T1003_Credential_Dumping" "${timestamp}"
             test_count=$((test_count + 1))
         else
@@ -9059,8 +9082,8 @@ test_memory_dump_attempts() {
     fi
 
     # Cleanup
-    kill -TERM "${target_pid}" 2> /dev/null || true
-    wait "${target_pid}" 2> /dev/null || true
+    kill -TERM "${target_pid}" 2>&1 || true
+    wait "${target_pid}" 2>&1 || true
 
     # Update report counters
     REPORT[process_memdump_tests]=$((${REPORT[process_memdump_tests]:-0} + test_count))
@@ -9089,19 +9112,19 @@ test_process_signals() {
 
     timestamp="$(date +%T)"
     record_test_action "[root] Send SIGSTOP to PID ${target_pid}"
-    kill -STOP "${target_pid}" 2> /dev/null || true
+    kill -STOP "${target_pid}" 2>&1 || true
     check_audit_log "T1057_Process_Signals" "${timestamp}"
     test_count=$((test_count + 1))
 
     timestamp="$(date +%T)"
     record_test_action "[root] Send SIGCONT to PID ${target_pid}"
-    kill -CONT "${target_pid}" 2> /dev/null || true
+    kill -CONT "${target_pid}" 2>&1 || true
     check_audit_log "T1057_Process_Signals" "${timestamp}"
     test_count=$((test_count + 1))
 
     # Cleanup
-    kill -TERM "${target_pid}" 2> /dev/null || true
-    wait "${target_pid}" 2> /dev/null || true
+    kill -TERM "${target_pid}" 2>&1 || true
+    wait "${target_pid}" 2>&1 || true
 
     # Update report counters
     REPORT[process_signal_tests]=$((${REPORT[process_signal_tests]:-0} + test_count))
@@ -9131,7 +9154,7 @@ test_process_priority_manipulation() {
     if check_command "nice"; then
         timestamp="$(date +%T)"
         record_test_action "[root] Execute with adjusted priority via nice"
-        nice -n 5 true > /dev/null 2>&1 || true
+        nice -n 5 true 2>&1 || true
         check_audit_log "T1057_Process_Priority" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -9139,7 +9162,7 @@ test_process_priority_manipulation() {
     if check_command "renice"; then
         timestamp="$(date +%T)"
         record_test_action "[root] Adjust priority via renice for PID ${target_pid}"
-        renice +10 -p "${target_pid}" > /dev/null 2>&1 || true
+        renice +10 -p "${target_pid}" 2>&1 || true
         check_audit_log "T1057_Process_Priority" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -9147,7 +9170,7 @@ test_process_priority_manipulation() {
     if check_command "ionice"; then
         timestamp="$(date +%T)"
         record_test_action "[root] Adjust IO priority via ionice for PID ${target_pid}"
-        ionice -c2 -n7 -p "${target_pid}" > /dev/null 2>&1 || true
+        ionice -c2 -n7 -p "${target_pid}" 2>&1 || true
         check_audit_log "T1057_Process_Priority" "${timestamp}"
         test_count=$((test_count + 1))
     else
@@ -9155,8 +9178,8 @@ test_process_priority_manipulation() {
     fi
 
     # Cleanup
-    kill -TERM "${target_pid}" 2> /dev/null || true
-    wait "${target_pid}" 2> /dev/null || true
+    kill -TERM "${target_pid}" 2>&1 || true
+    wait "${target_pid}" 2>&1 || true
 
     # Update report counters
     REPORT[process_priority_tests]=$((${REPORT[process_priority_tests]:-0} + test_count))
@@ -9212,12 +9235,12 @@ test_symlink_manipulation() {
             test_count=$((test_count + 1))
         } || log_message "Warning: ⚠️  Could not create symlink"
         # Update symlink to point to self (benign manipulation)
-        rm -f "${lnk}" 2> /dev/null || true
+        rm -f "${lnk}" 2>&1 || true
         ln -s "${src}" "${lnk}" 2> /dev/null && {
             log_message "Info:  ✅ Re-created symlink ${lnk}"
             test_count=$((test_count + 1))
         } || true
-        rm -f "${lnk}" 2> /dev/null || true
+        rm -f "${lnk}" 2>&1 || true
     else
         log_message "Error: ❌ ln not available; skipping symlink test"
     fi
@@ -9275,14 +9298,14 @@ test_extended_attributes_modification() {
             test_count=$((test_count + 1))
         } || log_message "Warning: ⚠️  setfattr failed or not permitted"
         getfattr -d "${f}" 2> /dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" > /dev/null || true
-        setfattr -x user.test "${f}" 2> /dev/null || true
+        setfattr -x user.test "${f}" 2>&1 || true
     elif command -v "xattr" > /dev/null 2>&1; then
         xattr -w user.test abc "${f}" 2> /dev/null && {
             log_message "Info:  ✅ xattr user.test=abc"
             test_count=$((test_count + 1))
         } || log_message "Warning: ⚠️  xattr set failed"
         xattr -l "${f}" 2> /dev/null | sed 's/^/      /' | tee -a "${LOG_FILE}" > /dev/null || true
-        xattr -d user.test "${f}" 2> /dev/null || true
+        xattr -d user.test "${f}" 2>&1 || true
     else
         log_message "Error: ❌ No xattr tool (setfattr/xattr); skipping"
     fi
@@ -9459,7 +9482,7 @@ EOS
             log_message "Info:  ✅ DRY RUN: Would write ${HELPER_PATH} and chmod +x"
         else
             printf "%s" "${helper_content}" | ${SUDO} tee "${HELPER_PATH}" > /dev/null || true
-            ${SUDO} chmod 0755 "${HELPER_PATH}" 2> /dev/null || true
+            ${SUDO} chmod 0755 "${HELPER_PATH}" 2>&1 || true
         fi
     else
         log_message "Warning: ⚠️  No permission to install helper; will only simulate"
@@ -9485,7 +9508,7 @@ EOS
     # Trigger helper once to simulate cron execution
     log_message "Info:  ✅ Triggering helper ${HELPER_PATH}"
     if [[ "${DRY_RUN}" != "true" ]]; then
-        "${HELPER_PATH}" 2> /dev/null || true
+        "${HELPER_PATH}" 2>&1 || true
     fi
     test_count=$((test_count + 1))
 
@@ -9519,7 +9542,7 @@ EOS
     # Trigger helper again
     log_message "Info:  ✅ Triggering helper ${HELPER_PATH}"
     if [[ "${DRY_RUN}" != "true" ]]; then
-        "${HELPER_PATH}" 2> /dev/null || true
+        "${HELPER_PATH}" 2>&1 || true
     fi
     test_count=$((test_count + 1))
 
@@ -9528,7 +9551,7 @@ EOS
     if [[ "${DRY_RUN}" == "true" ]]; then
         log_message "Info:  ✅ DRY RUN: Would remove ${CRON_D_FILE}"
     else
-        ${SUDO} rm -f -v "${CRON_D_FILE}" 2> /dev/null || true
+        ${SUDO} rm -f -v "${CRON_D_FILE}" 2>&1 || true
     fi
 
     log_message "Info:  ✅ [TIME] Scheduled job manipulation simulation finished"
@@ -9565,8 +9588,8 @@ test_auditctl_lifecycle_safe() {
     fi
 
     record_test_action "auditctl status and list"
-    auditctl -s > /dev/null 2>&1 || true
-    auditctl -l > /dev/null 2>&1 || true
+    auditctl -s 2>&1 || true
+    auditctl -l 2>&1 || true
     log_message "Info:  ✅ [AUDITCTL] Completed"
 }
 
@@ -9580,8 +9603,8 @@ test_systemd_unit_safe_verification() {
     fi
 
     record_test_action "systemd list-unit-files and cat ssh.service (if present)"
-    systemctl list-unit-files --no-legend --no-pager > /dev/null 2>&1 || true
-    systemctl cat ssh.service > /dev/null 2>&1 || true
+    systemctl list-unit-files --no-legend --no-pager 2>&1 || true
+    systemctl cat ssh.service 2>&1 || true
     log_message "Info:  ✅ [SYSTEMD] Completed"
 }
 
@@ -9601,7 +9624,7 @@ test_boot_artifacts_readonly() {
         if [[ -r "${p}" ]]; then
             ts="$(date +%T)"
             record_test_action "read ${p}"
-            head -n 1 "${p}" > /dev/null 2>&1 || true
+            head -n 1 "${p}" 2>&1 || true
             check_audit_log_for_file "${p}" "${ts}"
         else
             log_message "Info:  ✅ ${p} not present/readable; skipping"
@@ -9627,9 +9650,9 @@ test_integrity_checks_tempdir() {
     fi
     printf "alpha\n" > "${f1}"
     printf "beta\n" > "${f2}"
-    ts="$(date +%T)"; record_test_action "sha512sum on temp files"; sha512sum "${f1}" > /dev/null 2>&1 || true; sha512sum "${f2}" > /dev/null 2>&1 || true; check_audit_log_for_file "${f1}" "${ts}"; check_audit_log_for_file "${f2}" "${ts}"
+    ts="$(date +%T)"; record_test_action "sha512sum on temp files"; sha512sum "${f1}" 2>&1 || true; sha512sum "${f2}" 2>&1 || true; check_audit_log_for_file "${f1}" "${ts}"; check_audit_log_for_file "${f2}" "${ts}"
     printf "gamma\n" >> "${f1}"
-    ts="$(date +%T)"; record_test_action "re-hash modified file"; sha512sum "${f1}" > /dev/null 2>&1 || true; check_audit_log_for_file "${f1}" "${ts}"
+    ts="$(date +%T)"; record_test_action "re-hash modified file"; sha512sum "${f1}" 2>&1 || true; check_audit_log_for_file "${f1}" "${ts}"
     log_message "Info:  ✅ [INTEGRITY] Completed (hashes computed)"
 }
 
@@ -9750,8 +9773,8 @@ run_audit_tests() {
             log_message "Info:  ✅ [JOURNAL] Read-only queries starting"
             if check_command "journalctl"; then
                 record_test_action "journalctl --list-boots and -n 10"
-                journalctl --list-boots > /dev/null 2>&1 || true
-                journalctl -n 10 --no-pager > /dev/null 2>&1 || true
+                journalctl --list-boots 2>&1 || true
+                journalctl -n 10 --no-pager 2>&1 || true
             else
                 log_message "Info:  ✅ journalctl not available; skipping"
                 REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
@@ -9764,13 +9787,13 @@ run_audit_tests() {
             local ts p
             if check_command visudo; then
                 record_test_action "visudo -cf /etc/sudoers"
-                visudo -cf /etc/sudoers > /dev/null 2>&1 || true
+                visudo -cf /etc/sudoers 2>&1 || true
                 if [[ -r "/etc/sudoers" ]]; then
-                    ts="$(date +%T)"; head -n 1 /etc/sudoers > /dev/null 2>&1 || true; check_audit_log_for_file "/etc/sudoers" "${ts}"
+                    ts="$(date +%T)"; head -n 1 /etc/sudoers 2>&1 || true; check_audit_log_for_file "/etc/sudoers" "${ts}"
                 fi
                 for p in /etc/sudoers.d/*; do
                     [[ -r "${p}" ]] || continue
-                    ts="$(date +%T)"; record_test_action "visudo -cf ${p}"; visudo -cf "${p}" > /dev/null 2>&1 || true; head -n 1 "${p}" > /dev/null 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
+                    ts="$(date +%T)"; record_test_action "visudo -cf ${p}"; visudo -cf "${p}" 2>&1 || true; head -n 1 "${p}" 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
                 done
             else
                 log_message "Info:  ✅ visudo not available; skipping"
@@ -9785,7 +9808,7 @@ run_audit_tests() {
             if [[ -d "/etc/pam.d" ]]; then
                 for p in /etc/pam.d/common-auth /etc/pam.d/sshd /etc/pam.d/system-auth; do
                     [[ -r "${p}" ]] || continue
-                    ts="$(date +%T)"; record_test_action "read ${p}"; head -n 1 "${p}" > /dev/null 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
+                    ts="$(date +%T)"; record_test_action "read ${p}"; head -n 1 "${p}" 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
                 done
             else
                 log_message "Info:  ✅ /etc/pam.d not present; skipping"
@@ -9798,11 +9821,11 @@ run_audit_tests() {
             log_message "Info:  ✅ [FIREWALL] Read-only checks starting"
             if check_command "nft"; then
                 record_test_action "nft list ruleset"
-                nft list ruleset > /dev/null 2>&1 || true
+                nft list ruleset 2>&1 || true
             elif check_command "iptables"; then
                 record_test_action "iptables -S; ip6tables -S"
-                iptables -S > /dev/null 2>&1 || true
-                if check_command ip6tables; then ip6tables -S > /dev/null 2>&1 || true; fi
+                iptables -S 2>&1 || true
+                if check_command ip6tables; then ip6tables -S 2>&1 || true; fi
             else
                 log_message "Info:  ✅ No firewall tooling found; skipping"
                 REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
@@ -9815,10 +9838,10 @@ run_audit_tests() {
             local keys=(kernel.randomize_va_space fs.protected_hardlinks fs.protected_symlinks kernel.kptr_restrict)
             local k
             for k in "${keys[@]}"; do
-                sysctl -n "$k" > /dev/null 2>&1 || true
+                sysctl -n "$k" 2>&1 || true
             done
             if [[ -r "/etc/sysctl.conf" ]]; then
-                local ts; ts="$(date +%T)"; record_test_action "read /etc/sysctl.conf"; head -n 1 /etc/sysctl.conf > /dev/null 2>&1 || true; check_audit_log_for_file "/etc/sysctl.conf" "${ts}"
+                local ts; ts="$(date +%T)"; record_test_action "read /etc/sysctl.conf"; head -n 1 /etc/sysctl.conf 2>&1 || true; check_audit_log_for_file "/etc/sysctl.conf" "${ts}"
             fi
             log_message "Info:  ✅ [SYSCTL] Completed"
         }
@@ -9828,7 +9851,7 @@ run_audit_tests() {
             local p ts
             for p in /etc/crontab /etc/anacrontab /etc/cron.d/*; do
                 [[ -r "${p}" ]] || continue
-                ts="$(date +%T)"; record_test_action "read ${p}"; head -n 1 "${p}" > /dev/null 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
+                ts="$(date +%T)"; record_test_action "read ${p}"; head -n 1 "${p}" 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
             done
             log_message "Info:  ✅ [CRON] Completed"
         }
@@ -9836,7 +9859,7 @@ run_audit_tests() {
         test_kernel_cmdline_read_only() {
             log_message "Info:  ✅ [KERNEL] Cmdline read-only starting"
             if [[ -r "/proc/cmdline" ]]; then
-                local ts; ts="$(date +%T)"; record_test_action "read /proc/cmdline"; cat /proc/cmdline > /dev/null 2>&1 || true; check_audit_log_for_file "/proc/cmdline" "${ts}"
+                local ts; ts="$(date +%T)"; record_test_action "read /proc/cmdline"; cat /proc/cmdline 2>&1 || true; check_audit_log_for_file "/proc/cmdline" "${ts}"
             else
                 log_message "Info:  ✅ /proc/cmdline not readable; skipping"
                 REPORT[skipped_total]=$((${REPORT[skipped_total]:-0} + 1))
@@ -9848,9 +9871,9 @@ run_audit_tests() {
             log_message "Info:  ✅ [LOGROTATE] Dry-run starting"
             if check_command "logrotate"; then
                 record_test_action "logrotate -d /etc/logrotate.conf"
-                logrotate -d /etc/logrotate.conf > /dev/null 2>&1 || true
+                logrotate -d /etc/logrotate.conf 2>&1 || true
                 if [[ -r "/etc/logrotate.conf" ]]; then
-                    local ts; ts="$(date +%T)"; head -n 1 /etc/logrotate.conf > /dev/null 2>&1 || true; check_audit_log_for_file "/etc/logrotate.conf" "${ts}"
+                    local ts; ts="$(date +%T)"; head -n 1 /etc/logrotate.conf 2>&1 || true; check_audit_log_for_file "/etc/logrotate.conf" "${ts}"
                 fi
             else
                 log_message "Info:  ✅ logrotate not available; skipping"
@@ -9864,11 +9887,11 @@ run_audit_tests() {
             local p ts
             for p in /etc/ssh/sshd_config "${HOME}/.ssh/config"; do
                 [[ -r "${p}" ]] || continue
-                ts="$(date +%T)"; record_test_action "read ${p}"; head -n 1 "${p}" > /dev/null 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
+                ts="$(date +%T)"; record_test_action "read ${p}"; head -n 1 "${p}" 2>&1 || true; check_audit_log_for_file "${p}" "${ts}"
             done
             if check_command "sshd"; then
                 record_test_action "sshd -T (effective config)"
-                sshd -T > /dev/null 2>&1 || true
+                sshd -T 2>&1 || true
             fi
             log_message "Info:  ✅ [SSH-CONFIG] Completed"
         }
@@ -9877,16 +9900,16 @@ run_audit_tests() {
             log_message "Info:  ✅ [NET/MOUNTS] Read-only starting"
             if check_command ip; then
                 record_test_action "ip -d link; ip route"
-                ip -d link > /dev/null 2>&1 || true
-                ip route > /dev/null 2>&1 || true
+                ip -d link 2>&1 || true
+                ip route 2>&1 || true
             fi
             if check_command "ss"; then
                 record_test_action "ss -tuna"
-                ss -tuna > /dev/null 2>&1 || true
+                ss -tuna 2>&1 || true
             fi
             record_test_action "mount and findmnt"
-            mount > /dev/null 2>&1 || true
-            if check_command findmnt; then findmnt -A > /dev/null 2>&1 || true; fi
+            mount 2>&1 || true
+            if check_command findmnt; then findmnt -A 2>&1 || true; fi
             log_message "Info:  ✅ [NET/MOUNTS] Completed"
         }
 
@@ -10199,7 +10222,7 @@ test_file_operation_edge_cases() {
     if touch "${special_file}" 2> /dev/null; then
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
-        rm -f -v "${special_file}" 2> /dev/null || true
+        rm -f -v "${special_file}" 2>&1 || true
     fi
 
     # Edge Case 2: Test very long filename
@@ -10210,7 +10233,7 @@ test_file_operation_edge_cases() {
     if touch "${long_filename}" 2> /dev/null; then
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
-        rm -f -v "${long_filename}" 2> /dev/null || true
+        rm -f -v "${long_filename}" 2>&1 || true
     fi
 
     # Edge Case 3: Test file operations with different permissions
@@ -10218,20 +10241,20 @@ test_file_operation_edge_cases() {
     timestamp="$(date +%T)"
     record_test_action "[${test_user}] Create file with specific permissions: ${test_file}"
     if touch "${test_file}" 2> /dev/null; then
-        chmod 755 "${test_file}" 2> /dev/null || true
+        chmod 755 "${test_file}" 2>&1 || true
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
 
         # Test writing to read-only file
-        chmod 444 "${test_file}" 2> /dev/null || true
+        chmod 444 "${test_file}" 2>&1 || true
         timestamp="$(date +%T)"
         record_test_action "[${test_user}] Attempt write to read-only file: ${test_file}"
-        printf 'test content\n' >> "${test_file}" 2> /dev/null || true
+        printf 'test content\n' >> "${test_file}" 2>&1 || true
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
 
         # Restore write permissions
-        chmod 644 "${test_file}" 2> /dev/null || true
+        chmod 644 "${test_file}" 2>&1 || true
     fi
 
     # Edge Case 4: Test operations on non-existent directory
@@ -10242,7 +10265,7 @@ test_file_operation_edge_cases() {
     if touch "${nonexistent_dir}/file.txt" 2> /dev/null; then
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
-        rm -f -v "${nonexistent_dir}/file.txt" 2> /dev/null || true
+        rm -f -v "${nonexistent_dir}/file.txt" 2>&1 || true
     fi
 
     # Edge Case 5: Test file operations with symbolic links
@@ -10258,15 +10281,15 @@ test_file_operation_edge_cases() {
         # Test operations through symlink
         timestamp="$(date +%T)"
         record_test_action "[${test_user}] Write through symbolic link: ${symlink_file}"
-        printf 'symlink content\n' > "${symlink_file}" 2> /dev/null || true
+        printf 'symlink content\n' > "${symlink_file}" 2>&1 || true
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
 
-        rm -f -v "${symlink_file}" "${target_file}" 2> /dev/null || true
+        rm -f -v "${symlink_file}" "${target_file}" 2>&1 || true
     fi
 
     # Clean up
-    rm -f -r -v "${test_dir}" 2> /dev/null || true
+    rm -f -r -v "${test_dir}" 2>&1 || true
 
     log_message "Info:  ✅ Completed ${test_count} file operation edge case tests"
     REPORT[edge_case_tests]=$((REPORT[edge_case_tests] + test_count))
@@ -10291,7 +10314,7 @@ test_network_operation_edge_cases() {
     if check_command "nc" || check_command "netcat"; then
         local nc_cmd
         nc_cmd="$(which nc 2> /dev/null || which netcat 2> /dev/null || printf 'nc')"
-        timeout 5 ${nc_cmd} -z 192.0.2.1 9999 2> /dev/null || true
+        timeout 5 ${nc_cmd} -z 192.0.2.1 9999 2>&1 || true
         check_audit_log "T1043_Commonly_Used_Port" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10301,7 +10324,7 @@ test_network_operation_edge_cases() {
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt DNS resolution of non-existent domain: nonexistent.invalid.domain"
     if check_command "nslookup"; then
-        timeout 5 nslookup nonexistent.invalid.domain 2> /dev/null || true
+        timeout 5 nslookup nonexistent.invalid.domain 2>&1 || true
         check_audit_log "T1071.004_DNS" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10311,7 +10334,7 @@ test_network_operation_edge_cases() {
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt connection to blackhole IP: 192.0.2.1"
     if check_command "ping"; then
-        timeout 5 ping -c 1 192.0.2.1 2> /dev/null || true
+        timeout 5 ping -c 1 192.0.2.1 2>&1 || true
         check_audit_log "T1043_Commonly_Used_Port" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10323,7 +10346,7 @@ test_network_operation_edge_cases() {
     if check_command "nc" || check_command "netcat"; then
         local nc_cmd
         nc_cmd="$(which nc 2> /dev/null || which netcat 2> /dev/null || printf 'nc')"
-        timeout 3 ${nc_cmd} -z localhost 1 2> /dev/null || true
+        timeout 3 ${nc_cmd} -z localhost 1 2>&1 || true
         check_audit_log "T1043_Commonly_Used_Port" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10372,7 +10395,7 @@ EOF
     if [[ "${PLATFORM}" == "Linux" ]] && [[ "${has_auditctl_edge1}" == "true" ]]; then
         timestamp="$(date +%T)"
         record_test_action "[root] Load malformed audit rules from: ${temp_rules_file}"
-        auditctl -R "${temp_rules_file}" 2> /dev/null || true
+        auditctl -R "${temp_rules_file}" 2>&1 || true
         check_audit_log "T1562.006_Indicator_Blocking_File_Deletion" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10396,7 +10419,7 @@ EOF
     if [[ "${PLATFORM}" == "Linux" ]] && [[ "${has_auditctl_edge2}" == "true" ]]; then
         timestamp="$(date +%T)"
         record_test_action "[root] Load audit rules with non-existent paths from: ${temp_rules_file}"
-        auditctl -R "${temp_rules_file}" 2> /dev/null || true
+        auditctl -R "${temp_rules_file}" 2>&1 || true
         check_audit_log "T1562.006_Indicator_Blocking_File_Deletion" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10420,7 +10443,7 @@ EOF
     if [[ "${PLATFORM}" == "Linux" ]] && [[ "${has_auditctl_edge3}" == "true" ]]; then
         timestamp="$(date +%T)"
         record_test_action "[root] Load duplicate audit rules from: ${temp_rules_file}"
-        auditctl -R "${temp_rules_file}" 2> /dev/null || true
+        auditctl -R "${temp_rules_file}" 2>&1 || true
         check_audit_log "T1562.006_Indicator_Blocking_File_Deletion" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10444,13 +10467,13 @@ EOF
     if [[ "${PLATFORM}" == "Linux" ]] && [[ "${has_auditctl_edge4}" == "true" ]]; then
         timestamp="$(date +%T)"
         record_test_action "[root] Load audit rules with invalid permissions from: ${temp_rules_file}"
-        auditctl -R "${temp_rules_file}" 2> /dev/null || true
+        auditctl -R "${temp_rules_file}" 2>&1 || true
         check_audit_log "T1562.006_Indicator_Blocking_File_Deletion" "${timestamp}"
         test_count=$((test_count + 1))
     fi
 
     # Clean up
-    rm -f -v "${temp_rules_file}" 2> /dev/null || true
+    rm -f -v "${temp_rules_file}" 2>&1 || true
 
     log_message "Info:  ✅ Completed ${test_count} audit rule validation edge case tests"
     REPORT[edge_case_tests]=$((REPORT[edge_case_tests] + test_count))
@@ -10477,26 +10500,26 @@ test_system_resource_failure_scenarios() {
     # Create a large file to simulate low disk space (but not too large)
     timestamp="$(date +%T)"
     record_test_action "[root] Create large file to simulate low disk space: ${test_dir}/large_file.txt"
-    dd if=/dev/zero of="${test_dir}/large_file.txt" bs=1M count=10 2> /dev/null || true
+    dd if=/dev/zero of="${test_dir}/large_file.txt" bs=1M count=10 2>&1 || true
     check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
     test_count=$((test_count + 1))
 
     # Try to write more when space is limited
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt write operation with limited space"
-    dd if=/dev/zero of="${test_dir}/more_data.txt" bs=1M count=100 2> /dev/null || true
+    dd if=/dev/zero of="${test_dir}/more_data.txt" bs=1M count=100 2>&1 || true
     check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
     test_count=$((test_count + 1))
 
     # Clean up
-    rm -f -r -v "${test_dir}" 2> /dev/null || true
+    rm -f -r -v "${test_dir}" 2>&1 || true
 
     # Failure Scenario 2: Test memory exhaustion simulation
     log_message "Info:  ✅ Testing memory exhaustion scenario"
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt memory intensive operation"
     # Use a subshell to limit impact
-    (python3 -c 'import sys; a = []' 2> /dev/null || true) &
+    (python3 -c 'import sys; a = []' 2>&1 || true) &
     check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
     test_count=$((test_count + 1))
 
@@ -10508,7 +10531,7 @@ test_system_resource_failure_scenarios() {
     (
         yes > /dev/null 2>&1 &
         sleep 2
-        killall yes 2> /dev/null || true
+        killall yes 2>&1 || true
     ) &
     check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
     test_count=$((test_count + 1))
@@ -10539,42 +10562,42 @@ test_permission_failure_scenarios() {
     log_message "Info:  ✅ Testing permission denied scenarios"
 
     # Create a file and make it read-only
-    touch "${test_dir}/readonly_file.txt" 2> /dev/null || true
-    chmod 444 "${test_dir}/readonly_file.txt" 2> /dev/null || true
+    touch "${test_dir}/readonly_file.txt" 2>&1 || true
+    chmod 444 "${test_dir}/readonly_file.txt" 2>&1 || true
 
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt write to read-only file"
-    printf 'test\n' >> "${test_dir}/readonly_file.txt" 2> /dev/null || true
+    printf 'test\n' >> "${test_dir}/readonly_file.txt" 2>&1 || true
     check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
     test_count=$((test_count + 1))
 
     # Restore permissions for cleanup
-    chmod 644 "${test_dir}/readonly_file.txt" 2> /dev/null || true
+    chmod 644 "${test_dir}/readonly_file.txt" 2>&1 || true
 
     # Failure Scenario 2: Test operations on directory without write permissions
     log_message "Info: Testing directory permission scenarios"
-    chmod 555 "${test_dir}" 2> /dev/null || true
+    chmod 555 "${test_dir}" 2>&1 || true
 
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt create file in read-only directory"
-    touch "${test_dir}/cant_create.txt" 2> /dev/null || true
+    touch "${test_dir}/cant_create.txt" 2>&1 || true
     check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
     test_count=$((test_count + 1))
 
     # Restore permissions
-    chmod 755 "${test_dir}" 2> /dev/null || true
+    chmod 755 "${test_dir}" 2>&1 || true
 
     # Failure Scenario 3: Test operations with invalid user context
     log_message "Info:  ✅ Testing invalid user context scenarios"
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt operation with non-existent user context"
     # Try to run command as non-existent user
-    sudo -u nonexistent_user_12345 ls /tmp 2> /dev/null || true
+    sudo -u nonexistent_user_12345 ls /tmp 2>&1 || true
     check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
     test_count=$((test_count + 1))
 
     # Clean up
-    rm -f -r -v "${test_dir}" 2> /dev/null || true
+    rm -f -r -v "${test_dir}" 2>&1 || true
 
     log_message "Info:  ✅ Completed ${test_count} permission failure scenario tests"
     REPORT[failure_scenario_tests]=$((REPORT[failure_scenario_tests] + test_count))
@@ -10602,7 +10625,7 @@ test_service_failure_scenarios() {
     log_message "Info:  ✅ Testing service start failure scenarios"
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt start non-existent service"
-    systemctl start nonexistent_service_12345.service 2> /dev/null || true
+    systemctl start nonexistent_service_12345.service 2>&1 || true
     check_audit_log "T1543.002_Systemd_Service" "${timestamp}"
     test_count=$((test_count + 1))
 
@@ -10610,7 +10633,7 @@ test_service_failure_scenarios() {
     log_message "Info:  ✅ Testing service stop failure scenarios"
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt stop non-existent service"
-    systemctl stop nonexistent_service_12345.service 2> /dev/null || true
+    systemctl stop nonexistent_service_12345.service 2>&1 || true
     check_audit_log "T1489_Service_Stop" "${timestamp}"
     test_count=$((test_count + 1))
 
@@ -10618,7 +10641,7 @@ test_service_failure_scenarios() {
     log_message "Info:  ✅ Testing service restart failure scenarios"
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt restart non-existent service"
-    systemctl restart nonexistent_service_12345.service 2> /dev/null || true
+    systemctl restart nonexistent_service_12345.service 2>&1 || true
     check_audit_log "T1543.002_Systemd_Service" "${timestamp}"
     test_count=$((test_count + 1))
 
@@ -10626,7 +10649,7 @@ test_service_failure_scenarios() {
     log_message "Info:  ✅ Testing service status failure scenarios"
     timestamp="$(date +%T)"
     record_test_action "[root] Attempt status check of non-existent service"
-    systemctl status nonexistent_service_12345.service 2> /dev/null || true
+    systemctl status nonexistent_service_12345.service 2>&1 || true
     check_audit_log "T1057_Process_Discovery" "${timestamp}"
     test_count=$((test_count + 1))
 
@@ -10649,20 +10672,20 @@ test_linux_specific_edge_cases() {
     # Edge Case 1: Test SELinux-related operations if SELinux is enabled
     if check_command "getenforce"; then
         local selinux_state
-        selinux_state="$(getenforce 2> /dev/null || true)"
+        selinux_state="$(getenforce 2>&1 || true)"
 
         if [[ "${selinux_state}" != "Disabled" ]]; then
             log_message "Info:  ✅ Testing SELinux-related operations"
             timestamp="$(date +%T)"
             record_test_action "[root] Check SELinux status"
-            getenforce > /dev/null 2>&1 || true
+            getenforce 2>&1 || true
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             test_count=$((test_count + 1))
 
             timestamp="$(date +%T)"
             record_test_action "[root] Attempt SELinux context change"
             # Try to change context (will likely fail without proper setup)
-            chcon --reference=/etc/passwd /tmp 2> /dev/null || true
+            chcon --reference=/etc/passwd /tmp 2>&1 || true
             check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
             test_count=$((test_count + 1))
         fi
@@ -10673,7 +10696,7 @@ test_linux_specific_edge_cases() {
         log_message "Info:  ✅ Testing AppArmor-related operations"
         timestamp="$(date +%T)"
         record_test_action "[root] Check AppArmor status"
-        apparmor_status > /dev/null 2>&1 || true
+        apparmor_status 2>&1 || true
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10683,13 +10706,13 @@ test_linux_specific_edge_cases() {
         log_message "Info:  ✅ Testing systemd-specific operations"
         timestamp="$(date +%T)"
         record_test_action "[root] List systemd units"
-        systemctl list-units --no-pager > /dev/null 2>&1 || true
+        systemctl list-units --no-pager 2>&1 || true
         check_audit_log "T1057_Process_Discovery" "${timestamp}"
         test_count=$((test_count + 1))
 
         timestamp="$(date +%T)"
         record_test_action "[root] Check systemd service status"
-        systemctl status systemd-journald.service --no-pager > /dev/null 2>&1 || true
+        systemctl status systemd-journald.service --no-pager 2>&1 || true
         check_audit_log "T1057_Process_Discovery" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10699,14 +10722,14 @@ test_linux_specific_edge_cases() {
         log_message "Info:  ✅ Testing dpkg-specific operations"
         timestamp="$(date +%T)"
         record_test_action "[root] List installed packages with dpkg"
-        dpkg -l | head -10 > /dev/null 2>&1 || true
+        dpkg -l | head -10 2>&1 || true
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
     elif check_command "rpm"; then
         log_message "Info:  ✅ Testing rpm-specific operations"
         timestamp="$(date +%T)"
         record_test_action "[root] List installed packages with rpm"
-        rpm -qa | head -10 > /dev/null 2>&1 || true
+        rpm -qa | head -10 2>&1 || true
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10732,7 +10755,7 @@ test_macos_specific_edge_cases() {
         log_message "Info:  ✅ Testing Gatekeeper-related operations"
         timestamp="$(date +%T)"
         record_test_action "[root] Check Gatekeeper status"
-        spctl --status > /dev/null 2>&1 || true
+        spctl --status 2>&1 || true
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10742,7 +10765,7 @@ test_macos_specific_edge_cases() {
         log_message "Info:  ✅ Testing SIP-related operations"
         timestamp="$(date +%T)"
         record_test_action "[root] Check SIP status"
-        csrutil status > /dev/null 2>&1 || true
+        csrutil status 2>&1 || true
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10752,7 +10775,7 @@ test_macos_specific_edge_cases() {
         log_message "Info:  ✅ Testing launchctl operations"
         timestamp="$(date +%T)"
         record_test_action "[root] List launchd services"
-        launchctl list | head -10 > /dev/null 2>&1 || true
+        launchctl list | head -10 2>&1 || true
         check_audit_log "T1057_Process_Discovery" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10762,7 +10785,7 @@ test_macos_specific_edge_cases() {
         log_message "Info:  ✅ Testing system_profiler operations"
         timestamp="$(date +%T)"
         record_test_action "[root] Run system profiler"
-        system_profiler SPHardwareDataType | head -5 > /dev/null 2>&1 || true
+        system_profiler SPHardwareDataType | head -5 2>&1 || true
         check_audit_log "T1059_CommandLine_Interface" "${timestamp}"
         test_count=$((test_count + 1))
     fi
@@ -10913,7 +10936,7 @@ EOF
         # Test loading the unused UID range rules
         timestamp="$(date +%T)"
         record_test_action "[root] Load unused UID range audit rules from: ${temp_rules_file}"
-        auditctl -R "${temp_rules_file}" 2> /dev/null || true
+        auditctl -R "${temp_rules_file}" 2>&1 || true
         check_audit_log "T1078_Valid_Accounts" "${timestamp}"
         test_count=$((test_count + 1))
 
@@ -10970,7 +10993,7 @@ EOF
                 if [[ ${new_uid} -le ${max_uid} ]]; then
                     timestamp="$(date +%T)"
                     record_test_action "[root] Change UID of ${test_user} from ${test_uid} to ${new_uid}"
-                    usermod -u "${new_uid}" "${test_user}" 2> /dev/null || true
+                    usermod -u "${new_uid}" "${test_user}" 2>&1 || true
                     check_audit_log "T1078_Valid_Accounts" "${timestamp}"
                     test_count=$((test_count + 1))
                     check_audit_log "uid_range_60578_61183_activity" "${timestamp}"
@@ -10992,7 +11015,7 @@ EOF
                 # Test executing a command as the user
                 timestamp="$(date +%T)"
                 record_test_action "[root] Execute command as user ${test_user} (UID ${test_uid})"
-                sudo -u "${test_user}" /bin/true 2> /dev/null || true
+                sudo -u "${test_user}" /bin/true 2>&1 || true
                 check_audit_log "T1078_Valid_Accounts" "${timestamp}"
                 test_count=$((test_count + 1))
                 check_audit_log "uid_range_60578_61183_activity" "${timestamp}"
@@ -11013,7 +11036,7 @@ EOF
                 # Remove the user
                 timestamp="$(date +%T)"
                 record_test_action "[root] Remove user ${test_user}"
-                userdel "${test_user}" 2> /dev/null || true
+                userdel "${test_user}" 2>&1 || true
                 check_audit_log "T1078_Valid_Accounts" "${timestamp}"
                 test_count=$((test_count + 1))
                 check_audit_log "uid_range_60578_61183_activity" "${timestamp}"
@@ -11035,7 +11058,7 @@ EOF
     fi
 
     # Clean up
-    rm -f -v "${temp_rules_file}" 2> /dev/null || true
+    rm -f -v "${temp_rules_file}" 2>&1 || true
 
     log_message "Info:  ✅ Completed ${test_count} unused UID range tests"
     REPORT[edge_case_tests]=$((REPORT[edge_case_tests] + test_count))
