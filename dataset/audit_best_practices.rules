@@ -4705,6 +4705,9 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F dir=/root/.ansible/ -S openat,open -F perm=wa -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F dir=/root/.ansible/ -S openat,open -F perm=wa -F key=T1072_Software_Deployment_Tools
 
+-a always,exit -F arch=b32 -F dir=/home/vagrant/.ansible/ -S openat,open -F perm=wa -F key=T1072_Software_Deployment_Tools
+-a always,exit -F arch=b64 -F dir=/home/vagrant/.ansible/ -S openat,open -F perm=wa -F key=T1072_Software_Deployment_Tools
+
 ### macOS
 -a always,exit -F arch=b32 -F path=/usr/local/bin/ansible -F perm=x -F key=T1072_Software_Deployment_Tools
 -a always,exit -F arch=b64 -F path=/usr/local/bin/ansible -F perm=x -F key=T1072_Software_Deployment_Tools
@@ -12687,11 +12690,11 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk
 -a always,exit -F arch=b64 -F dir=/var/check_mk/core/config/ -F perm=wa -F key=checkmk
 
--a always,exit -F arch=b32 -S open,openat,creat -F dir=/omd/sites/ -F perm=w -F key=checkmk
--a always,exit -F arch=b64 -S open,openat,creat -F dir=/omd/sites/ -F perm=w -F key=checkmk
+-a always,exit -F arch=b32 -F dir=/omd/sites/ -S open,openat,creat -F perm=w -F key=checkmk
+-a always,exit -F arch=b64 -F dir=/omd/sites/ -S open,openat,creat -F perm=w -F key=checkmk
 
--a always,exit -F arch=b32 -S open,openat -F dir=/omd/sites/ -F perm=rw -F key=checkmk-logs
--a always,exit -F arch=b64 -S open,openat -F dir=/omd/sites/ -F perm=rw -F key=checkmk-logs
+-a always,exit -F arch=b32 -F dir=/omd/sites/ -S open,openat -F perm=rw -F key=checkmk-logs
+-a always,exit -F arch=b64 -F dir=/omd/sites/ -S open,openat -F perm=rw -F key=checkmk-logs
 
 # SAP
 ## Monitor SAP configuration files:
@@ -14994,10 +14997,10 @@ Symantec
 # ------------------------------------------------------------------------------
 
 # 2.1 Monitor classic SysV init directories for any new or modified startup scripts.
-# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/init.d/ -F perm=wa -F key=nk_rootkit_persistence
-# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/init.d/ -F perm=wa -F key=nk_rootkit_persistence
-# -a always,exit -F arch=b32 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc.d/ -F perm=wa -F key=nk_rootkit_persistence
-# -a always,exit -F arch=b64 -S open,openat,truncate,ftruncate,creat,mkdir -F dir=/etc/rc.d/ -F perm=wa -F key=nk_rootkit_persistence
+# -a always,exit -F arch=b32 -F dir=/etc/init.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+# -a always,exit -F arch=b64 -F dir=/etc/init.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+# -a always,exit -F arch=b32 -F dir=/etc/init.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
+# -a always,exit -F arch=b64 -F dir=/etc/init.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 -a always,exit -F arch=b32 -F dir=/etc/rc0.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 -a always,exit -F arch=b64 -F dir=/etc/rc0.d/ -S open,openat,truncate,ftruncate,creat,mkdir -F perm=wa -F key=nk_rootkit_persistence
 
@@ -15964,8 +15967,8 @@ for conveniant to look for busybox
 -a always,exit -F arch=b64 -F dir=/usr/local/libexec/ -F perm=wa -F key=binaries
 
 # catch File Integrity Monitoring
--a always,exit -F dir=/root -F arch=b32 -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -F key=files_ops_root
--a always,exit -F dir=/root -F arch=b64 -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -F key=files_ops_root
+-a always,exit -F arch=b32 -F dir=/root/ -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -F key=files_ops_root
+-a always,exit -F arch=b64 -F dir=/root/ -S writev -S open -S openat -S write -S lseek -S unlink -S unlinkat -S fchown -S fchownat -S fchmod -S fchmodat -F success=1 -F key=files_ops_root
 
 ### Successful IPv4 Connections (Noisy)
 
