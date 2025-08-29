@@ -15373,6 +15373,431 @@ Symantec
 
 # DNS Server
 
+## ============================================================
+## DNS Configuration Files - BIND/Named
+## ============================================================
+
+## Main BIND configuration
+-a always,exit -F arch=b32 -F path=/etc/named.conf -S open -S openat -S creat -F perm=war -F key=dns_config
+-a always,exit -F arch=b64 -F path=/etc/named.conf -S open -S openat -S creat -F perm=war -F key=dns_config
+
+-a always,exit -F arch=b32 -F path=/etc/bind/named.conf -S open -S openat -S creat -F perm=war -F key=dns_config
+-a always,exit -F arch=b64 -F path=/etc/bind/named.conf -S open -S openat -S creat -F perm=war -F key=dns_config
+
+## BIND local configuration
+-a always,exit -F arch=b32 -F path=/etc/bind/named.conf.local -S open -S openat -S creat -F perm=war -F key=dns_config
+-a always,exit -F arch=b64 -F path=/etc/bind/named.conf.local -S open -S openat -S creat -F perm=war -F key=dns_config
+
+-a always,exit -F arch=b32 -F path=/etc/bind/named.conf.options -S open -S openat -S creat -F perm=war -F key=dns_config
+-a always,exit -F arch=b64 -F path=/etc/bind/named.conf.options -S open -S openat -S creat -F perm=war -F key=dns_config
+
+-a always,exit -F arch=b32 -F path=/etc/bind/named.conf.default-zones -S open -S openat -S creat -F perm=war -F key=dns_config
+-a always,exit -F arch=b64 -F path=/etc/bind/named.conf.default-zones -S open -S openat -S creat -F perm=war -F key=dns_config
+
+## BIND directories
+-a always,exit -F arch=b32 -F dir=/etc/bind/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dns_config_dir
+-a always,exit -F arch=b64 -F dir=/etc/bind/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dns_config_dir
+
+-a always,exit -F arch=b32 -F dir=/etc/named/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dns_config_dir
+-a always,exit -F arch=b64 -F dir=/etc/named/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dns_config_dir
+
+## ============================================================
+## DNS Configuration Files - Unbound
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/etc/unbound/unbound.conf -S open -S openat -S creat -F perm=war -F key=unbound_config
+-a always,exit -F arch=b64 -F path=/etc/unbound/unbound.conf -S open -S openat -S creat -F perm=war -F key=unbound_config
+
+-a always,exit -F arch=b32 -F dir=/etc/unbound/unbound.conf.d/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=unbound_config_dir
+-a always,exit -F arch=b64 -F dir=/etc/unbound/unbound.conf.d/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=unbound_config_dir
+
+## ============================================================
+## DNS Configuration Files - PowerDNS
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/etc/powerdns/pdns.conf -S open -S openat -S creat -F perm=war -F key=pdns_config
+-a always,exit -F arch=b64 -F path=/etc/powerdns/pdns.conf -S open -S openat -S creat -F perm=war -F key=pdns_config
+
+-a always,exit -F arch=b32 -F path=/etc/powerdns/recursor.conf -S open -S openat -S creat -F perm=war -F key=pdns_config
+-a always,exit -F arch=b64 -F path=/etc/powerdns/recursor.conf -S open -S openat -S creat -F perm=war -F key=pdns_config
+
+-a always,exit -F arch=b32 -F dir=/etc/powerdns/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=pdns_config_dir
+-a always,exit -F arch=b64 -F dir=/etc/powerdns/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=pdns_config_dir
+
+## ============================================================
+## DNS Configuration Files - dnsmasq
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/etc/dnsmasq.conf -S open -S openat -S creat -F perm=war -F key=dnsmasq_config
+-a always,exit -F arch=b64 -F path=/etc/dnsmasq.conf -S open -S openat -S creat -F perm=war -F key=dnsmasq_config
+
+-a always,exit -F arch=b32 -F dir=/etc/dnsmasq.d/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dnsmasq_config_dir
+-a always,exit -F arch=b64 -F dir=/etc/dnsmasq.d/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=dnsmasq_config_dir
+
+## ============================================================
+## DNS Zone Files
+## ============================================================
+
+## BIND zone files
+-a always,exit -F arch=b32 -F dir=/var/named/ -S open -S openat -S creat -S unlink -F perm=wa -F key=dns_zones
+-a always,exit -F arch=b64 -F dir=/var/named/ -S open -S openat -S creat -S unlink -F perm=wa -F key=dns_zones
+
+-a always,exit -F arch=b32 -F dir=/var/cache/bind/ -S open -S openat -S creat -S unlink -F perm=wa -F key=dns_zones
+-a always,exit -F arch=b64 -F dir=/var/cache/bind/ -S open -S openat -S creat -S unlink -F perm=wa -F key=dns_zones
+
+-a always,exit -F arch=b32 -F dir=/etc/bind/zones/ -S open -S openat -S creat -S unlink -F perm=wa -F key=dns_zones
+-a always,exit -F arch=b64 -F dir=/etc/bind/zones/ -S open -S openat -S creat -S unlink -F perm=wa -F key=dns_zones
+
+-a always,exit -F arch=b32 -F dir=/var/lib/bind/ -S open -S openat -S creat -S unlink -F perm=wa -F key=dns_zones
+-a always,exit -F arch=b64 -F dir=/var/lib/bind/ -S open -S openat -S creat -S unlink -F perm=wa -F key=dns_zones
+
+## PowerDNS zone files
+-a always,exit -F arch=b32 -F dir=/etc/powerdns/zones/ -S open -S openat -S creat -S unlink -F perm=wa -F key=pdns_zones
+-a always,exit -F arch=b64 -F dir=/etc/powerdns/zones/ -S open -S openat -S creat -S unlink -F perm=wa -F key=pdns_zones
+
+## ============================================================
+## DNS Server Binaries
+## ============================================================
+
+## BIND/Named binaries
+-a always,exit -F arch=b32 -F path=/usr/sbin/named -S execve -F key=dns_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/named -S execve -F key=dns_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/named-checkconf -S execve -F key=dns_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/named-checkconf -S execve -F key=dns_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/named-checkzone -S execve -F key=dns_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/named-checkzone -S execve -F key=dns_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/named-compilezone -S execve -F key=dns_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/named-compilezone -S execve -F key=dns_exec
+
+## Unbound binaries
+-a always,exit -F arch=b32 -F path=/usr/sbin/unbound -S execve -F key=unbound_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/unbound -S execve -F key=unbound_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/unbound-control -S execve -F key=unbound_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/unbound-control -S execve -F key=unbound_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/unbound-checkconf -S execve -F key=unbound_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/unbound-checkconf -S execve -F key=unbound_exec
+
+## PowerDNS binaries
+-a always,exit -F arch=b32 -F path=/usr/sbin/pdns_server -S execve -F key=pdns_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/pdns_server -S execve -F key=pdns_exec
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/pdns_recursor -S execve -F key=pdns_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/pdns_recursor -S execve -F key=pdns_exec
+
+-a always,exit -F arch=b32 -F path=/usr/bin/pdnsutil -S execve -F key=pdns_exec
+-a always,exit -F arch=b64 -F path=/usr/bin/pdnsutil -S execve -F key=pdns_exec
+
+## dnsmasq binary
+-a always,exit -F arch=b32 -F path=/usr/sbin/dnsmasq -S execve -F key=dnsmasq_exec
+-a always,exit -F arch=b64 -F path=/usr/sbin/dnsmasq -S execve -F key=dnsmasq_exec
+
+## ============================================================
+## Network Socket Monitoring
+## ============================================================
+
+## Monitor DNS port bindings (port 53 TCP/UDP)
+-a always,exit -F arch=b32 -S bind -F a0=53 -F key=dns_bind
+-a always,exit -F arch=b64 -S bind -F a0=53 -F key=dns_bind
+
+## Monitor RNDC control port (port 953)
+-a always,exit -F arch=b32 -S bind -F a0=953 -F key=dns_rndc_bind
+-a always,exit -F arch=b64 -S bind -F a0=953 -F key=dns_rndc_bind
+
+## Monitor DNS over TLS port (port 853)
+-a always,exit -F arch=b32 -S bind -F a0=853 -F key=dns_dot_bind
+-a always,exit -F arch=b64 -S bind -F a0=853 -F key=dns_dot_bind
+
+## Monitor socket operations
+-a always,exit -F arch=b32 -S socket -S connect -S sendmsg -S recvmsg -S bind -S listen -S accept -F key=dns_network
+-a always,exit -F arch=b64 -S socket -S connect -S sendmsg -S recvmsg -S bind -S listen -S accept -S accept4 -F key=dns_network
+
+-a always,exit -F arch=b32 -S socketpair -S sendto -S recvfrom -S shutdown -S getsockname -S getpeername -F key=dns_network
+-a always,exit -F arch=b64 -S socketpair -S sendto -S recvfrom -S shutdown -S getsockname -S getpeername -F key=dns_network
+
+## ============================================================
+## DNS Control and Management Tools
+## ============================================================
+
+## RNDC (BIND Remote Name Daemon Control)
+-a always,exit -F arch=b32 -F path=/usr/sbin/rndc -S execve -F key=dns_rndc
+-a always,exit -F arch=b64 -F path=/usr/sbin/rndc -S execve -F key=dns_rndc
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/rndc-confgen -S execve -F key=dns_rndc
+-a always,exit -F arch=b64 -F path=/usr/sbin/rndc-confgen -S execve -F key=dns_rndc
+
+## nsupdate (Dynamic DNS updates)
+-a always,exit -F arch=b32 -F path=/usr/bin/nsupdate -S execve -F key=dns_nsupdate
+-a always,exit -F arch=b64 -F path=/usr/bin/nsupdate -S execve -F key=dns_nsupdate
+
+## dig, nslookup, host utilities
+-a always,exit -F arch=b32 -F path=/usr/bin/dig -S execve -F key=dns_query_tools
+-a always,exit -F arch=b64 -F path=/usr/bin/dig -S execve -F key=dns_query_tools
+
+-a always,exit -F arch=b32 -F path=/usr/bin/nslookup -S execve -F key=dns_query_tools
+-a always,exit -F arch=b64 -F path=/usr/bin/nslookup -S execve -F key=dns_query_tools
+
+-a always,exit -F arch=b32 -F path=/usr/bin/host -S execve -F key=dns_query_tools
+-a always,exit -F arch=b64 -F path=/usr/bin/host -S execve -F key=dns_query_tools
+
+## ============================================================
+## DNSSEC Key Files and Materials
+## ============================================================
+
+## BIND DNSSEC keys
+-a always,exit -F arch=b32 -F dir=/etc/bind/keys/ -S open -S openat -S creat -S unlink -F perm=war -F key=dnssec_keys
+-a always,exit -F arch=b64 -F dir=/etc/bind/keys/ -S open -S openat -S creat -S unlink -F perm=war -F key=dnssec_keys
+
+-a always,exit -F arch=b32 -F dir=/var/named/keys/ -S open -S openat -S creat -S unlink -F perm=war -F key=dnssec_keys
+-a always,exit -F arch=b64 -F dir=/var/named/keys/ -S open -S openat -S creat -S unlink -F perm=war -F key=dnssec_keys
+
+## DNSSEC utilities
+-a always,exit -F arch=b32 -F path=/usr/sbin/dnssec-keygen -S execve -F key=dnssec_tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/dnssec-keygen -S execve -F key=dnssec_tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dnssec-signzone -S execve -F key=dnssec_tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/dnssec-signzone -S execve -F key=dnssec_tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dnssec-dsfromkey -S execve -F key=dnssec_tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/dnssec-dsfromkey -S execve -F key=dnssec_tools
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/dnssec-verify -S execve -F key=dnssec_tools
+-a always,exit -F arch=b64 -F path=/usr/sbin/dnssec-verify -S execve -F key=dnssec_tools
+
+## ============================================================
+## RNDC Keys and Control Files
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/etc/rndc.key -S open -S openat -S creat -F perm=war -F key=dns_rndc_key
+-a always,exit -F arch=b64 -F path=/etc/rndc.key -S open -S openat -S creat -F perm=war -F key=dns_rndc_key
+
+-a always,exit -F arch=b32 -F path=/etc/bind/rndc.key -S open -S openat -S creat -F perm=war -F key=dns_rndc_key
+-a always,exit -F arch=b64 -F path=/etc/bind/rndc.key -S open -S openat -S creat -F perm=war -F key=dns_rndc_key
+
+-a always,exit -F arch=b32 -F path=/etc/rndc.conf -S open -S openat -S creat -F perm=war -F key=dns_rndc_conf
+-a always,exit -F arch=b64 -F path=/etc/rndc.conf -S open -S openat -S creat -F perm=war -F key=dns_rndc_conf
+
+## ============================================================
+## Service Management
+## ============================================================
+
+## SystemD service management - BIND
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=named -F key=dns_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=named -F key=dns_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=bind9 -F key=dns_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=bind9 -F key=dns_service_mgmt
+
+## SystemD service management - Unbound
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=unbound -F key=dns_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=unbound -F key=dns_service_mgmt
+
+## SystemD service management - PowerDNS
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=pdns -F key=dns_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=pdns -F key=dns_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=pdns-recursor -F key=dns_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=pdns-recursor -F key=dns_service_mgmt
+
+## SystemD service management - dnsmasq
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=dnsmasq -F key=dns_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=dnsmasq -F key=dns_service_mgmt
+
+## Legacy service management
+-a always,exit -F arch=b32 -F path=/sbin/service -S execve -F key=service_mgmt
+-a always,exit -F arch=b64 -F path=/sbin/service -S execve -F key=service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/named -S execve -F key=dns_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/named -S execve -F key=dns_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/bind9 -S execve -F key=dns_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/bind9 -S execve -F key=dns_service_mgmt
+
+## ============================================================
+## DNS Cache and Journal Files
+## ============================================================
+
+## BIND cache and journal files
+-a always,exit -F arch=b32 -F dir=/var/cache/bind/ -S open -S openat -S write -S truncate -F perm=wa -F key=dns_cache
+-a always,exit -F arch=b64 -F dir=/var/cache/bind/ -S open -S openat -S write -S truncate -F perm=wa -F key=dns_cache
+
+-a always,exit -F arch=b32 -F dir=/var/named/dynamic/ -S open -S openat -S write -S truncate -F perm=wa -F key=dns_dynamic
+-a always,exit -F arch=b64 -F dir=/var/named/dynamic/ -S open -S openat -S write -S truncate -F perm=wa -F key=dns_dynamic
+
+## Unbound cache
+-a always,exit -F arch=b32 -F dir=/var/lib/unbound/ -S open -S openat -S write -S truncate -F perm=wa -F key=unbound_cache
+-a always,exit -F arch=b64 -F dir=/var/lib/unbound/ -S open -S openat -S write -S truncate -F perm=wa -F key=unbound_cache
+
+## ============================================================
+## DNS Statistics and Dump Files
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/var/named/data/named_stats.txt -S open -S openat -S write -F perm=wa -F key=dns_stats
+-a always,exit -F arch=b64 -F path=/var/named/data/named_stats.txt -S open -S openat -S write -F perm=wa -F key=dns_stats
+
+-a always,exit -F arch=b32 -F path=/var/named/data/named_dump.db -S open -S openat -S write -F perm=wa -F key=dns_dump
+-a always,exit -F arch=b64 -F path=/var/named/data/named_dump.db -S open -S openat -S write -F perm=wa -F key=dns_dump
+
+-a always,exit -F arch=b32 -F path=/var/named/data/cache_dump.db -S open -S openat -S write -F perm=wa -F key=dns_cache_dump
+-a always,exit -F arch=b64 -F path=/var/named/data/cache_dump.db -S open -S openat -S write -F perm=wa -F key=dns_cache_dump
+
+## ============================================================
+## Logging and PID Files
+## ============================================================
+
+## PID files
+-a always,exit -F arch=b32 -F path=/var/run/named/named.pid -S open -S openat -S write -S truncate -F perm=wa -F key=dns_runtime
+-a always,exit -F arch=b64 -F path=/var/run/named/named.pid -S open -S openat -S write -S truncate -F perm=wa -F key=dns_runtime
+
+-a always,exit -F arch=b32 -F path=/var/run/named.pid -S open -S openat -S write -S truncate -F perm=wa -F key=dns_runtime
+-a always,exit -F arch=b64 -F path=/var/run/named.pid -S open -S openat -S write -S truncate -F perm=wa -F key=dns_runtime
+
+-a always,exit -F arch=b32 -F path=/var/run/unbound/unbound.pid -S open -S openat -S write -S truncate -F perm=wa -F key=unbound_runtime
+-a always,exit -F arch=b64 -F path=/var/run/unbound/unbound.pid -S open -S openat -S write -S truncate -F perm=wa -F key=unbound_runtime
+
+-a always,exit -F arch=b32 -F path=/var/run/pdns.pid -S open -S openat -S write -S truncate -F perm=wa -F key=pdns_runtime
+-a always,exit -F arch=b64 -F path=/var/run/pdns.pid -S open -S openat -S write -S truncate -F perm=wa -F key=pdns_runtime
+
+## Log files
+-a always,exit -F arch=b32 -F path=/var/log/named.log -S open -S openat -S write -S truncate -F perm=wa -F key=dns_logs
+-a always,exit -F arch=b64 -F path=/var/log/named.log -S open -S openat -S write -S truncate -F perm=wa -F key=dns_logs
+
+-a always,exit -F arch=b32 -F dir=/var/log/named/ -S open -S openat -S write -S truncate -F perm=wa -F key=dns_logs
+-a always,exit -F arch=b64 -F dir=/var/log/named/ -S open -S openat -S write -S truncate -F perm=wa -F key=dns_logs
+
+-a always,exit -F arch=b32 -F path=/var/log/unbound.log -S open -S openat -S write -S truncate -F perm=wa -F key=unbound_logs
+-a always,exit -F arch=b64 -F path=/var/log/unbound.log -S open -S openat -S write -S truncate -F perm=wa -F key=unbound_logs
+
+## ============================================================
+## Root Hints and Trust Anchors
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/var/named/named.ca -S open -S openat -S creat -F perm=war -F key=dns_root_hints
+-a always,exit -F arch=b64 -F path=/var/named/named.ca -S open -S openat -S creat -F perm=war -F key=dns_root_hints
+
+-a always,exit -F arch=b32 -F path=/etc/unbound/root.hints -S open -S openat -S creat -F perm=war -F key=dns_root_hints
+-a always,exit -F arch=b64 -F path=/etc/unbound/root.hints -S open -S openat -S creat -F perm=war -F key=dns_root_hints
+
+-a always,exit -F arch=b32 -F path=/var/lib/unbound/root.key -S open -S openat -S creat -F perm=war -F key=dns_trust_anchor
+-a always,exit -F arch=b64 -F path=/var/lib/unbound/root.key -S open -S openat -S creat -F perm=war -F key=dns_trust_anchor
+
+## ============================================================
+## Security Policy Files
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/etc/apparmor.d/usr.sbin.named -S open -S openat -S creat -F perm=war -F key=dns_apparmor
+-a always,exit -F arch=b64 -F path=/etc/apparmor.d/usr.sbin.named -S open -S openat -S creat -F perm=war -F key=dns_apparmor
+
+-a always,exit -F arch=b32 -F path=/etc/apparmor.d/usr.sbin.unbound -S open -S openat -S creat -F perm=war -F key=dns_apparmor
+-a always,exit -F arch=b64 -F path=/etc/apparmor.d/usr.sbin.unbound -S open -S openat -S creat -F perm=war -F key=dns_apparmor
+
+-a always,exit -F arch=b32 -F path=/etc/selinux/targeted/contexts/files/file_contexts.local -S open -S openat -S creat -F perm=war -F key=dns_selinux
+-a always,exit -F arch=b64 -F path=/etc/selinux/targeted/contexts/files/file_contexts.local -S open -S openat -S creat -F perm=war -F key=dns_selinux
+
+## ============================================================
+## File Operations on DNS Directories
+## ============================================================
+
+## Monitor file attribute changes
+-a always,exit -F arch=b32 -F dir=/etc/bind/ -S chmod -S fchmod -S fchmodat -F key=dns_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/bind/ -S chmod -S fchmod -S fchmodat -F key=dns_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/bind/ -S chown -S fchown -S lchown -S fchownat -F key=dns_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/bind/ -S chown -S fchown -S lchown -S fchownat -F key=dns_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/bind/ -S chown32 -S fchown32 -S lchown32 -F key=dns_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/bind/ -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F key=dns_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/bind/ -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F key=dns_file_attr
+
+## Monitor file operations
+-a always,exit -F arch=b32 -F dir=/etc/bind/ -S open -S openat -S creat -S truncate -S ftruncate -F perm=wa -F key=dns_file_ops
+-a always,exit -F arch=b64 -F dir=/etc/bind/ -S open -S openat -S creat -S truncate -S ftruncate -F perm=wa -F key=dns_file_ops
+
+-a always,exit -F arch=b32 -F dir=/etc/bind/ -S write -S writev -S pwrite -S pwritev -F key=dns_file_write
+-a always,exit -F arch=b64 -F dir=/etc/bind/ -S write -S writev -S pwrite -S pwritev -S pwritev2 -F key=dns_file_write
+
+## Monitor file deletions
+-a always,exit -F arch=b32 -F dir=/etc/bind/ -S unlink -S unlinkat -S rename -S renameat -F key=dns_file_delete
+-a always,exit -F arch=b64 -F dir=/etc/bind/ -S unlink -S unlinkat -S rename -S renameat -S renameat2 -F key=dns_file_delete
+
+## ============================================================
+## Privileged Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -F auid!=4294967295 -F key=dns_privileged_exec
+-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=4294967295 -F key=dns_privileged_exec
+
+-a always,exit -F arch=b32 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=dns_privilege_change
+-a always,exit -F arch=b64 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=dns_privilege_change
+
+-a always,exit -F arch=b32 -S setuid32 -S setgid32 -S setreuid32 -S setregid32 -S setresuid32 -S setresgid32 -F key=dns_privilege_change
+-a always,exit -F arch=b64 -S setfsuid -S setfsgid -S capset -F key=dns_privilege_change
+
+## ============================================================
+## Process and Module Operations
+## ============================================================
+
+## Process operations
+-a always,exit -F arch=b32 -S fork -S vfork -S clone -F key=dns_process_creation
+-a always,exit -F arch=b64 -S fork -S vfork -S clone -S clone3 -F key=dns_process_creation
+
+-a always,exit -F arch=b32 -S kill -S tkill -S tgkill -F key=dns_process_kill
+-a always,exit -F arch=b64 -S kill -S tkill -S tgkill -F key=dns_process_kill
+
+## Module operations
+-a always,exit -F arch=b32 -S init_module -S delete_module -S finit_module -F key=dns_modules
+-a always,exit -F arch=b64 -S init_module -S delete_module -S finit_module -F key=dns_modules
+
+-a always,exit -F arch=b32 -S create_module -S query_module -F key=dns_modules
+-a always,exit -F arch=b64 -S kexec_load -S kexec_file_load -F key=dns_modules
+
+## ============================================================
+## System Configuration
+## ============================================================
+
+## Time changes
+-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S stime -S clock_settime -F key=dns_time_change
+-a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F key=dns_time_change
+
+## Hostname changes
+-a always,exit -F arch=b32 -S sethostname -S setdomainname -F key=dns_system_info
+-a always,exit -F arch=b64 -S sethostname -S setdomainname -F key=dns_system_info
+
+## ============================================================
+## IPC Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S msgctl -S msgget -S msgrcv -S msgsnd -F key=dns_ipc_msg
+-a always,exit -F arch=b64 -S msgctl -S msgget -S msgrcv -S msgsnd -F key=dns_ipc_msg
+
+-a always,exit -F arch=b32 -S semctl -S semget -S semop -S semtimedop -F key=dns_ipc_sem
+-a always,exit -F arch=b64 -S semctl -S semget -S semop -S semtimedop -F key=dns_ipc_sem
+
+-a always,exit -F arch=b32 -S shmctl -S shmget -S shmat -S shmdt -F key=dns_ipc_shm
+-a always,exit -F arch=b64 -S shmctl -S shmget -S shmat -S shmdt -F key=dns_ipc_shm
+
+## ============================================================
+## Mount Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S mount -S umount -S umount2 -F key=dns_mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F key=dns_mount
+
+## ============================================================
+## Memory Management
+## ============================================================
+
+-a always,exit -F arch=b32 -S mmap -S mmap2 -S munmap -S mprotect -S mremap -F key=dns_memory
+-a always,exit -F arch=b64 -S mmap -S munmap -S mprotect -S mremap -F key=dns_memory
+
+-a always,exit -F arch=b32 -S setrlimit -S getrlimit -F key=dns_resource_limits
+-a always,exit -F arch=b64 -S setrlimit -S getrlimit -S prlimit64 -F key=dns_resource_limits
+
 
 # -a always,exit -F socket=udp -F sport=443 -F key=quic_traffic
 
