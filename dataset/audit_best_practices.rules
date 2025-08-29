@@ -15729,8 +15729,8 @@ Symantec
 ## Privileged Operations
 ## ============================================================
 
--a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -F auid!=4294967295 -F key=dns_privileged_exec
--a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=4294967295 -F key=dns_privileged_exec
+-a always,exit -F arch=b32 -S execve -F euid=0 -F "auid>=500" -F "auid!=-1" -F key=dns_privileged_exec
+-a always,exit -F arch=b64 -S execve -F euid=0 -F "auid>=500" -F "auid!=-1" -F key=dns_privileged_exec
 
 -a always,exit -F arch=b32 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=dns_privilege_change
 -a always,exit -F arch=b64 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=dns_privilege_change
@@ -16140,8 +16140,8 @@ Symantec
 ## Privileged Operations
 ## ============================================================
 
--a always,exit -F arch=b32 -S execve -F euid=0 -F auid>=1000 -F auid!=4294967295 -F key=cups_privileged_exec
--a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=4294967295 -F key=cups_privileged_exec
+-a always,exit -F arch=b32 -S execve -F euid=0 -F "auid>=500" -F "auid!=-1" -F key=cups_privileged_exec
+-a always,exit -F arch=b64 -S execve -F euid=0 -F "auid>=500" -F "auid!=-1" -F key=cups_privileged_exec
 
 -a always,exit -F arch=b32 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=cups_privilege_change
 -a always,exit -F arch=b64 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=cups_privilege_change
@@ -16211,6 +16211,399 @@ Symantec
 
 # GlusterFS — Scalable network file system.
 
+## ============================================================
+## GlusterFS Configuration Files
+## ============================================================
+
+## Main GlusterFS configuration
+-a always,exit -F arch=b32 -F path=/etc/glusterfs/glusterd.vol -S open -S openat -S creat -F perm=war -F key=gluster_config
+-a always,exit -F arch=b64 -F path=/etc/glusterfs/glusterd.vol -S open -S openat -S creat -F perm=war -F key=gluster_config
+
+-a always,exit -F arch=b32 -F path=/etc/glusterfs/glusterfsd.vol -S open -S openat -S creat -F perm=war -F key=gluster_config
+-a always,exit -F arch=b64 -F path=/etc/glusterfs/glusterfsd.vol -S open -S openat -S creat -F perm=war -F key=gluster_config
+
+## Logger configuration
+-a always,exit -F arch=b32 -F path=/etc/glusterfs/logger.conf -S open -S openat -S creat -F perm=war -F key=gluster_logger
+-a always,exit -F arch=b64 -F path=/etc/glusterfs/logger.conf -S open -S openat -S creat -F perm=war -F key=gluster_logger
+
+## Group configuration for NFS-Ganesha
+-a always,exit -F arch=b32 -F path=/etc/glusterfs/group -S open -S openat -S creat -F perm=war -F key=gluster_group
+-a always,exit -F arch=b64 -F path=/etc/glusterfs/group -S open -S openat -S creat -F perm=war -F key=gluster_group
+
+## GlusterFS directories
+-a always,exit -F arch=b32 -F dir=/etc/glusterfs/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=gluster_config_dir
+-a always,exit -F arch=b64 -F dir=/etc/glusterfs/ -S open -S openat -S creat -S mkdir -S rmdir -F perm=wa -F key=gluster_config_dir
+
+## ============================================================
+## GlusterFS Volume Configuration
+## ============================================================
+
+## Volume info directory
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/vols/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_volumes
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/vols/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_volumes
+
+## Peer configuration
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/peers/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_peers
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/peers/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_peers
+
+## GlusterFS state directory
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_state
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_state
+
+## Glusterd info file
+-a always,exit -F arch=b32 -F path=/var/lib/glusterd/glusterd.info -S open -S openat -S creat -F perm=war -F key=gluster_info
+-a always,exit -F arch=b64 -F path=/var/lib/glusterd/glusterd.info -S open -S openat -S creat -F perm=war -F key=gluster_info
+
+## ============================================================
+## GlusterFS Server Binaries
+## ============================================================
+
+## Main GlusterFS daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/glusterd -S execve -F key=gluster_daemon
+-a always,exit -F arch=b64 -F path=/usr/sbin/glusterd -S execve -F key=gluster_daemon
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/glusterfsd -S execve -F key=gluster_daemon
+-a always,exit -F arch=b64 -F path=/usr/sbin/glusterfsd -S execve -F key=gluster_daemon
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/glusterfs -S execve -F key=gluster_daemon
+-a always,exit -F arch=b64 -F path=/usr/sbin/glusterfs -S execve -F key=gluster_daemon
+
+## GlusterFS event daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/glustereventsd -S execve -F key=gluster_events
+-a always,exit -F arch=b64 -F path=/usr/sbin/glustereventsd -S execve -F key=gluster_events
+
+## ============================================================
+## GlusterFS Management Commands
+## ============================================================
+
+## Gluster CLI command
+-a always,exit -F arch=b32 -F path=/usr/sbin/gluster -S execve -F key=gluster_cli
+-a always,exit -F arch=b64 -F path=/usr/sbin/gluster -S execve -F key=gluster_cli
+
+## Volume management commands
+-a always,exit -F arch=b32 -F path=/usr/sbin/gluster -S execve -F a1=volume -F key=gluster_volume_mgmt
+-a always,exit -F arch=b64 -F path=/usr/sbin/gluster -S execve -F a1=volume -F key=gluster_volume_mgmt
+
+## Peer management commands
+-a always,exit -F arch=b32 -F path=/usr/sbin/gluster -S execve -F a1=peer -F key=gluster_peer_mgmt
+-a always,exit -F arch=b64 -F path=/usr/sbin/gluster -S execve -F a1=peer -F key=gluster_peer_mgmt
+
+## Pool management commands
+-a always,exit -F arch=b32 -F path=/usr/sbin/gluster -S execve -F a1=pool -F key=gluster_pool_mgmt
+-a always,exit -F arch=b64 -F path=/usr/sbin/gluster -S execve -F a1=pool -F key=gluster_pool_mgmt
+
+## System commands
+-a always,exit -F arch=b32 -F path=/usr/sbin/gluster -S execve -F a1=system -F key=gluster_system_mgmt
+-a always,exit -F arch=b64 -F path=/usr/sbin/gluster -S execve -F a1=system -F key=gluster_system_mgmt
+
+## ============================================================
+## GlusterFS Mount Operations
+## ============================================================
+
+## Mount helper
+-a always,exit -F arch=b32 -F path=/sbin/mount.glusterfs -S execve -F key=gluster_mount
+-a always,exit -F arch=b64 -F path=/sbin/mount.glusterfs -S execve -F key=gluster_mount
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/mount.glusterfs -S execve -F key=gluster_mount
+-a always,exit -F arch=b64 -F path=/usr/sbin/mount.glusterfs -S execve -F key=gluster_mount
+
+## FUSE mount operations
+-a always,exit -F arch=b32 -F path=/usr/bin/fusermount -S execve -F key=gluster_fuse
+-a always,exit -F arch=b64 -F path=/usr/bin/fusermount -S execve -F key=gluster_fuse
+
+-a always,exit -F arch=b32 -F path=/usr/bin/fusermount3 -S execve -F key=gluster_fuse
+-a always,exit -F arch=b64 -F path=/usr/bin/fusermount3 -S execve -F key=gluster_fuse
+
+## ============================================================
+## Network Socket Monitoring
+## ============================================================
+
+## Monitor GlusterFS management port (24007)
+-a always,exit -F arch=b32 -S bind -F a0=24007 -F key=gluster_mgmt_bind
+-a always,exit -F arch=b64 -S bind -F a0=24007 -F key=gluster_mgmt_bind
+
+## Monitor GlusterFS brick ports (49152-49251 typically)
+-a always,exit -F arch=b32 -S bind -F a0>=49152 -F a0<=49251 -F key=gluster_brick_bind
+-a always,exit -F arch=b64 -S bind -F a0>=49152 -F a0<=49251 -F key=gluster_brick_bind
+
+## Monitor Gluster Daemon port (24008)
+-a always,exit -F arch=b32 -S bind -F a0=24008 -F key=gluster_daemon_bind
+-a always,exit -F arch=b64 -S bind -F a0=24008 -F key=gluster_daemon_bind
+
+## Monitor NFS port if Gluster NFS is enabled (38465-38467)
+-a always,exit -F arch=b32 -S bind -F a0=38465 -F key=gluster_nfs_bind
+-a always,exit -F arch=b64 -S bind -F a0=38465 -F key=gluster_nfs_bind
+
+-a always,exit -F arch=b32 -S bind -F a0=38466 -F key=gluster_nfs_bind
+-a always,exit -F arch=b64 -S bind -F a0=38466 -F key=gluster_nfs_bind
+
+-a always,exit -F arch=b32 -S bind -F a0=38467 -F key=gluster_nfs_bind
+-a always,exit -F arch=b64 -S bind -F a0=38467 -F key=gluster_nfs_bind
+
+## Monitor socket operations
+-a always,exit -F arch=b32 -S socket -S connect -S sendmsg -S recvmsg -S bind -S listen -S accept -F key=gluster_network
+-a always,exit -F arch=b64 -S socket -S connect -S sendmsg -S recvmsg -S bind -S listen -S accept -S accept4 -F key=gluster_network
+
+-a always,exit -F arch=b32 -S socketpair -S sendto -S recvfrom -S shutdown -S getsockname -S getpeername -F key=gluster_network
+-a always,exit -F arch=b64 -S socketpair -S sendto -S recvfrom -S shutdown -S getsockname -S getpeername -F key=gluster_network
+
+## ============================================================
+## GlusterFS Brick Directories
+## ============================================================
+
+## Common brick mount points (adjust paths as needed)
+-a always,exit -F arch=b32 -F dir=/data/glusterfs/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_bricks
+-a always,exit -F arch=b64 -F dir=/data/glusterfs/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_bricks
+
+-a always,exit -F arch=b32 -F dir=/bricks/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_bricks
+-a always,exit -F arch=b64 -F dir=/bricks/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_bricks
+
+-a always,exit -F arch=b32 -F dir=/gluster/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_bricks
+-a always,exit -F arch=b64 -F dir=/gluster/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_bricks
+
+## Brick metadata
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/bitd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_bitrot
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/bitd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_bitrot
+
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/scrub/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_scrub
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/scrub/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_scrub
+
+## ============================================================
+## GlusterFS Geo-replication
+## ============================================================
+
+## Geo-replication configuration
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/geo-replication/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_georep
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/geo-replication/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_georep
+
+## Geo-replication commands
+-a always,exit -F arch=b32 -F path=/usr/libexec/glusterfs/gsyncd -S execve -F key=gluster_gsyncd
+-a always,exit -F arch=b64 -F path=/usr/libexec/glusterfs/gsyncd -S execve -F key=gluster_gsyncd
+
+-a always,exit -F arch=b32 -F path=/usr/libexec/glusterfs/python/syncdaemon/gsyncd.py -S execve -F key=gluster_gsyncd
+-a always,exit -F arch=b64 -F path=/usr/libexec/glusterfs/python/syncdaemon/gsyncd.py -S execve -F key=gluster_gsyncd
+
+## ============================================================
+## GlusterFS Quota and Limits
+## ============================================================
+
+## Quota configuration
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/quotad/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_quota
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/quotad/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_quota
+
+## Quota daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/glusterfs -F a1=quotad -S execve -F key=gluster_quotad
+-a always,exit -F arch=b64 -F path=/usr/sbin/glusterfs -F a1=quotad -S execve -F key=gluster_quotad
+
+## ============================================================
+## GlusterFS Snapshot Management
+## ============================================================
+
+## Snapshot directory
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/snaps/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_snapshots
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/snaps/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_snapshots
+
+## Snapshot daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/glusterfsd -F a1=snapd -S execve -F key=gluster_snapd
+-a always,exit -F arch=b64 -F path=/usr/sbin/glusterfsd -F a1=snapd -S execve -F key=gluster_snapd
+
+## ============================================================
+## GlusterFS Healing and Self-heal
+## ============================================================
+
+## Self-heal daemon
+-a always,exit -F arch=b32 -F path=/usr/sbin/glusterfs -F a1=glustershd -S execve -F key=gluster_shd
+-a always,exit -F arch=b64 -F path=/usr/sbin/glusterfs -F a1=glustershd -S execve -F key=gluster_shd
+
+## Healing info
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/glustershd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_healing
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/glustershd/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_healing
+
+## ============================================================
+## GlusterFS Hooks
+## ============================================================
+
+## Hook scripts directory
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/hooks/ -S open -S openat -S creat -S execve -F perm=wax -F key=gluster_hooks
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/hooks/ -S open -S openat -S creat -S execve -F perm=wax -F key=gluster_hooks
+
+## ============================================================
+## GlusterFS SSL/TLS Configuration
+## ============================================================
+
+## SSL certificates and keys
+-a always,exit -F arch=b32 -F dir=/etc/ssl/glusterfs/ -S open -S openat -S creat -S unlink -F perm=war -F key=gluster_ssl
+-a always,exit -F arch=b64 -F dir=/etc/ssl/glusterfs/ -S open -S openat -S creat -S unlink -F perm=war -F key=gluster_ssl
+
+-a always,exit -F arch=b32 -F path=/var/lib/glusterd/secure-access -S open -S openat -S creat -F perm=war -F key=gluster_secure
+-a always,exit -F arch=b64 -F path=/var/lib/glusterd/secure-access -S open -S openat -S creat -F perm=war -F key=gluster_secure
+
+## ============================================================
+## Service Management
+## ============================================================
+
+## SystemD service management
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=glusterd -F key=gluster_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=glusterd -F key=gluster_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=glusterfsd -F key=gluster_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=glusterfsd -F key=gluster_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=glusterfs-server -F key=gluster_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=glusterfs-server -F key=gluster_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F a1=glustereventsd -F key=gluster_service_mgmt
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F a1=glustereventsd -F key=gluster_service_mgmt
+
+## Legacy service management
+-a always,exit -F arch=b32 -F path=/sbin/service -S execve -F key=service_mgmt
+-a always,exit -F arch=b64 -F path=/sbin/service -S execve -F key=service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/glusterd -S execve -F key=gluster_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/glusterd -S execve -F key=gluster_service_mgmt
+
+-a always,exit -F arch=b32 -F path=/etc/init.d/glusterfsd -S execve -F key=gluster_service_mgmt
+-a always,exit -F arch=b64 -F path=/etc/init.d/glusterfsd -S execve -F key=gluster_service_mgmt
+
+## ============================================================
+## Logging and PID Files
+## ============================================================
+
+## PID files
+-a always,exit -F arch=b32 -F path=/var/run/glusterd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=gluster_runtime
+-a always,exit -F arch=b64 -F path=/var/run/glusterd.pid -S open -S openat -S write -S truncate -F perm=wa -F key=gluster_runtime
+
+-a always,exit -F arch=b32 -F path=/var/run/gluster/ -S open -S openat -S write -S truncate -F perm=wa -F key=gluster_runtime
+-a always,exit -F arch=b64 -F path=/var/run/gluster/ -S open -S openat -S write -S truncate -F perm=wa -F key=gluster_runtime
+
+## Log files and directories
+-a always,exit -F arch=b32 -F dir=/var/log/glusterfs/ -S open -S openat -S write -S truncate -F perm=wa -F key=gluster_logs
+-a always,exit -F arch=b64 -F dir=/var/log/glusterfs/ -S open -S openat -S write -S truncate -F perm=wa -F key=gluster_logs
+
+-a always,exit -F arch=b32 -F path=/var/log/glusterfs/glusterd.log -S open -S openat -S write -S truncate -F perm=wa -F key=gluster_logs
+-a always,exit -F arch=b64 -F path=/var/log/glusterfs/glusterd.log -S open -S openat -S write -S truncate -F perm=wa -F key=gluster_logs
+
+## CLI logs
+-a always,exit -F arch=b32 -F path=/var/log/glusterfs/cli.log -S open -S openat -S write -S truncate -F perm=wa -F key=gluster_cli_logs
+-a always,exit -F arch=b64 -F path=/var/log/glusterfs/cli.log -S open -S openat -S write -S truncate -F perm=wa -F key=gluster_cli_logs
+
+## ============================================================
+## GlusterFS NFS-Ganesha Integration
+## ============================================================
+
+## NFS-Ganesha configuration
+-a always,exit -F arch=b32 -F dir=/var/lib/glusterd/nfs-ganesha/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_ganesha
+-a always,exit -F arch=b64 -F dir=/var/lib/glusterd/nfs-ganesha/ -S open -S openat -S creat -S unlink -F perm=wa -F key=gluster_ganesha
+
+-a always,exit -F arch=b32 -F path=/etc/ganesha/ganesha.conf -S open -S openat -S creat -F perm=war -F key=gluster_ganesha_conf
+-a always,exit -F arch=b64 -F path=/etc/ganesha/ganesha.conf -S open -S openat -S creat -F perm=war -F key=gluster_ganesha_conf
+
+## ============================================================
+## Security Policy Files
+## ============================================================
+
+-a always,exit -F arch=b32 -F path=/etc/selinux/targeted/contexts/files/file_contexts.local -S open -S openat -S creat -F perm=war -F key=gluster_selinux
+-a always,exit -F arch=b64 -F path=/etc/selinux/targeted/contexts/files/file_contexts.local -S open -S openat -S creat -F perm=war -F key=gluster_selinux
+
+## ============================================================
+## File Operations on GlusterFS Directories
+## ============================================================
+
+## Monitor file attribute changes
+-a always,exit -F arch=b32 -F dir=/etc/glusterfs/ -S chmod -S fchmod -S fchmodat -F key=gluster_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/glusterfs/ -S chmod -S fchmod -S fchmodat -F key=gluster_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/glusterfs/ -S chown -S fchown -S lchown -S fchownat -F key=gluster_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/glusterfs/ -S chown -S fchown -S lchown -S fchownat -F key=gluster_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/glusterfs/ -S chown32 -S fchown32 -S lchown32 -F key=gluster_file_attr
+
+-a always,exit -F arch=b32 -F dir=/etc/glusterfs/ -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F key=gluster_file_attr
+-a always,exit -F arch=b64 -F dir=/etc/glusterfs/ -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F key=gluster_file_attr
+
+## Monitor file operations
+-a always,exit -F arch=b32 -F dir=/etc/glusterfs/ -S open -S openat -S creat -S truncate -S ftruncate -F perm=wa -F key=gluster_file_ops
+-a always,exit -F arch=b64 -F dir=/etc/glusterfs/ -S open -S openat -S creat -S truncate -S ftruncate -F perm=wa -F key=gluster_file_ops
+
+-a always,exit -F arch=b32 -F dir=/etc/glusterfs/ -S write -S writev -S pwrite -S pwritev -F key=gluster_file_write
+-a always,exit -F arch=b64 -F dir=/etc/glusterfs/ -S write -S writev -S pwrite -S pwritev -S pwritev2 -F key=gluster_file_write
+
+## Monitor file deletions
+-a always,exit -F arch=b32 -F dir=/etc/glusterfs/ -S unlink -S unlinkat -S rename -S renameat -F key=gluster_file_delete
+-a always,exit -F arch=b64 -F dir=/etc/glusterfs/ -S unlink -S unlinkat -S rename -S renameat -S renameat2 -F key=gluster_file_delete
+
+## ============================================================
+## Privileged Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S execve -F euid=0 -F "auid>=500" -F "auid!=-1" -F key=gluster_privileged_exec
+-a always,exit -F arch=b64 -S execve -F euid=0 -F "auid>=500" -F "auid!=-1" -F key=gluster_privileged_exec
+
+-a always,exit -F arch=b32 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=gluster_privilege_change
+-a always,exit -F arch=b64 -S setuid -S setgid -S setreuid -S setregid -S setresuid -S setresgid -F key=gluster_privilege_change
+
+-a always,exit -F arch=b32 -S setuid32 -S setgid32 -S setreuid32 -S setregid32 -S setresuid32 -S setresgid32 -F key=gluster_privilege_change
+-a always,exit -F arch=b64 -S setfsuid -S setfsgid -S capset -F key=gluster_privilege_change
+
+## ============================================================
+## Process and Module Operations
+## ============================================================
+
+## Process operations
+-a always,exit -F arch=b32 -S fork -S vfork -S clone -F key=gluster_process_creation
+-a always,exit -F arch=b64 -S fork -S vfork -S clone -S clone3 -F key=gluster_process_creation
+
+-a always,exit -F arch=b32 -S kill -S tkill -S tgkill -F key=gluster_process_kill
+-a always,exit -F arch=b64 -S kill -S tkill -S tgkill -F key=gluster_process_kill
+
+## Module operations
+-a always,exit -F arch=b32 -S init_module -S delete_module -S finit_module -F key=gluster_modules
+-a always,exit -F arch=b64 -S init_module -S delete_module -S finit_module -F key=gluster_modules
+
+-a always,exit -F arch=b32 -S create_module -S query_module -F key=gluster_modules
+-a always,exit -F arch=b64 -S kexec_load -S kexec_file_load -F key=gluster_modules
+
+## ============================================================
+## System Configuration
+## ============================================================
+
+## Time changes
+-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S stime -S clock_settime -F key=gluster_time_change
+-a always,exit -F arch=b64 -S adjtimex -S settimeofday -S clock_settime -F key=gluster_time_change
+
+## Hostname changes
+-a always,exit -F arch=b32 -S sethostname -S setdomainname -F key=gluster_system_info
+-a always,exit -F arch=b64 -S sethostname -S setdomainname -F key=gluster_system_info
+
+## ============================================================
+## IPC Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S msgctl -S msgget -S msgrcv -S msgsnd -F key=gluster_ipc_msg
+-a always,exit -F arch=b64 -S msgctl -S msgget -S msgrcv -S msgsnd -F key=gluster_ipc_msg
+
+-a always,exit -F arch=b32 -S semctl -S semget -S semop -S semtimedop -F key=gluster_ipc_sem
+-a always,exit -F arch=b64 -S semctl -S semget -S semop -S semtimedop -F key=gluster_ipc_sem
+
+-a always,exit -F arch=b32 -S shmctl -S shmget -S shmat -S shmdt -F key=gluster_ipc_shm
+-a always,exit -F arch=b64 -S shmctl -S shmget -S shmat -S shmdt -F key=gluster_ipc_shm
+
+## ============================================================
+## Mount Operations
+## ============================================================
+
+-a always,exit -F arch=b32 -S mount -S umount -S umount2 -F key=gluster_mount
+-a always,exit -F arch=b64 -S mount -S umount2 -F key=gluster_mount
+
+## ============================================================
+## Memory Management
+## ============================================================
+
+-a always,exit -F arch=b32 -S mmap -S mmap2 -S munmap -S mprotect -S mremap -F key=gluster_memory
+-a always,exit -F arch=b64 -S mmap -S munmap -S mprotect -S mremap -F key=gluster_memory
+
+-a always,exit -F arch=b32 -S setrlimit -S getrlimit -F key=gluster_resource_limits
+-a always,exit -F arch=b64 -S setrlimit -S getrlimit -S prlimit64 -F key=gluster_resource_limits
 
 # unclear
 # -a always,exit -F socket=udp -F sport=443 -F key=quic_traffic
