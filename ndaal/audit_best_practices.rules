@@ -5006,8 +5006,11 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b64 -S getrandom -F key=openssl_getrandom
 
 ## Monitor OpenSSL random seed files
--a always,exit -F arch=b32 -F path=/.rnd -F perm=rw -S open,openat -F key=openssl_rnd_seed
--a always,exit -F arch=b64 -F path=/.rnd -F perm=rw -S open,openat -F key=openssl_rnd_seed
+-a always,exit -F arch=b32 -F path=/home/vagrant/.rnd -F perm=rw -S open,openat -F key=openssl_rnd_seed
+-a always,exit -F arch=b64 -F path=/home/vagrant/.rnd -F perm=rw -S open,openat -F key=openssl_rnd_seed
+
+-a always,exit -F arch=b32 -F path=/root/.rnd -F perm=rw -S open,openat -F key=openssl_rnd_seed
+-a always,exit -F arch=b64 -F path=/root/.rnd -F perm=rw -S open,openat -F key=openssl_rnd_seed
 
 -a always,exit -F arch=b32 -F dir=/home/ -F path=.rnd -F perm=rw -S open,openat -F key=openssl_user_rnd_seed
 -a always,exit -F arch=b64 -F dir=/home/ -F path=.rnd -F perm=rw -S open,openat -F key=openssl_user_rnd_seed
