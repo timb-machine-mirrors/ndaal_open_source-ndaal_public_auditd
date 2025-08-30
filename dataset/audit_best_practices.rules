@@ -3107,6 +3107,13 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/groups -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/groups -F perm=x -F key=T1087_Account_Discovery
 
+## users
+-a always,exit -F arch=b32 -F path=/bin/users -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/bin/users -F perm=x -F key=T1087_Account_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/users -F perm=x -F key=T1087_Account_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/users -F perm=x -F key=T1087_Account_Discovery
+
 -a always,exit -F arch=b32 -F path=/usr/bin/users -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/users -F perm=x -F key=T1087_Account_Discovery
 
@@ -3119,6 +3126,7 @@ a always,exit -F arch=b32 -S setxattr -F "auid=0" -F key=T1548.001_Abuse_Elevati
 -a always,exit -F arch=b32 -F path=/usr/local/sbin/users -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/local/sbin/users -F perm=x -F key=T1087_Account_Discovery
 
+## ldapsearch
 -a always,exit -F arch=b32 -F path=/usr/bin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
 -a always,exit -F arch=b64 -F path=/usr/bin/ldapsearch -F perm=x -F key=T1087_Account_Discovery
 
@@ -17190,6 +17198,160 @@ Symantec
 # unclear
 # -a always,exit -F socket=udp -F sport=443 -F key=quic_traffic
 
+# Basic BPF Syscall Monitoring
+
+## Monitor all bpf() syscalls (syscall number 321 on x86_64)
+-a always,exit -F arch=b64 -S bpf -F key=ebpf_syscall
+-a always,exit -F arch=b32 -S bpf -F key=ebpf_syscall
+
+## Monitor specific BPF commands (using a0 for cmd argument)
+## BPF_PROG_LOAD = 5
+-a always,exit -F arch=b64 -S bpf -F a0=5 -F key=ebpf_prog_load
+
+## BPF_MAP_CREATE = 0
+-a always,exit -F arch=b64 -S bpf -F a0=0 -F key=ebpf_map_create
+
+## BPF_OBJ_PIN = 6 (pin objects to BPF filesystem)
+-a always,exit -F arch=b64 -S bpf -F a0=6 -F key=ebpf_obj_pin
+
+## BPF_OBJ_GET = 7 (get pinned objects)
+-a always,exit -F arch=b64 -S bpf -F a0=7 -F key=ebpf_obj_get
+
+## BPF_PROG_ATTACH = 8 (attach programs)
+-a always,exit -F arch=b64 -S bpf -F a0=8 -F key=ebpf_prog_attach
+
+## BPF_PROG_DETACH = 9
+-a always,exit -F arch=b64 -S bpf -F a0=9 -F key=ebpf_prog_detach
+
+# BPF Filesystem Monitoring Using Syscalls
+# Monitor open operations on BPF filesystem
+-a always,exit -F arch=b32 -S open,openat -F dir=/sys/fs/bpf/ -F key=bpffs_open
+-a always,exit -F arch=b64 -S open,openat -F dir=/sys/fs/bpf/ -F key=bpffs_open
+
+# Monitor file creation in BPF filesystem
+-a always,exit -F arch=b64 -S openat,open -F dir=/sys/fs/bpf/ -F perm=w -F key=bpffs_create
+
+-a always,exit -F arch=b64 -S creat -F dir=/sys/fs/bpf/ -F key=bpffs_create
+
+# Monitor read operations on BPF filesystem
+-a always,exit -F arch=b64 -S read,pread64,readv,preadv -F dir=/sys/fs/bpf/ -F key=bpffs_read
+
+# Monitor write operations on BPF filesystem
+-a always,exit -F arch=b64 -S write,pwrite64,writev,pwritev -F dir=/sys/fs/bpf/ -F key=bpffs_write
+
+# Monitor directory operations on BPF filesystem
+-a always,exit -F arch=b64 -S mkdir,mkdirat -F dir=/sys/fs/bpf/ -F key=bpffs_mkdir
+-a always,exit -F arch=b64 -S rmdir -F dir=/sys/fs/bpf/ -F key=bpffs_rmdir
+-a always,exit -F arch=b64 -S unlink,unlinkat -F dir=/sys/fs/bpf/ -F key=bpffs_unlink
+
+# Monitor attribute changes on BPF filesystem
+-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F dir=/sys/fs/bpf/ -F key=bpffs_chmod
+-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F dir=/sys/fs/bpf/ -F key=bpffs_chown
+
+# Monitor mount operations for BPF filesystem
+-a always,exit -F arch=b64 -S mount -F a1=/sys/fs/bpf -F key=bpffs_mount
+-a always,exit -F arch=b64 -S umount2 -F dir=/sys/fs/bpf/ -F key=bpffs_umount
+
+# XDP-Specific Monitoring
+## Monitor XDP program loads (BPF_PROG_TYPE_XDP = 6)
+## This requires checking both command and prog_type
+-a always,exit -F arch=b64 -S bpf -F a0=5 -F key=xdp_prog_load
+
+## Monitor network interface operations that might involve XDP
+-a always,exit -F arch=b64 -S setsockopt -F a2=49 -F key=xdp_setsockopt
+
+# Failed eBPF Operations
+## Monitor failed BPF syscalls
+-a always,exit -F arch=b64 -S bpf -F exit=-EPERM -F key=ebpf_denied_perm
+
+-a always,exit -F arch=b64 -S bpf -F exit=-EACCES -F key=ebpf_denied_access
+
+-a always,exit -F arch=b64 -S bpf -F exit=-EINVAL -F key=ebpf_invalid
+
+-a always,exit -F arch=b64 -S bpf -F exit=-E2BIG -F key=ebpf_too_big
+
+-a always,exit -F arch=b64 -S bpf -F exit=-ENOMEM -F key=ebpf_no_memory
+
+-a always,exit -F arch=b64 -S bpf -F exit=-ENOSPC -F key=ebpf_no_space
+
+# Advanced eBPF Monitoring
+## Monitor BPF program test runs (BPF_PROG_TEST_RUN = 10)
+-a always,exit -F arch=b64 -S bpf -F a0=10 -F key=ebpf_test_run
+
+## Monitor BPF program queries (BPF_PROG_QUERY = 16)
+-a always,exit -F arch=b64 -S bpf -F a0=16 -F key=ebpf_prog_query
+
+## Monitor BPF BTF operations (BPF_BTF_LOAD = 18)
+-a always,exit -F arch=b64 -S bpf -F a0=18 -F key=ebpf_btf_load
+
+## Monitor BPF iterator operations (BPF_LINK_CREATE = 28)
+-a always,exit -F arch=b64 -S bpf -F a0=28 -F key=ebpf_link_create
+
+# Privilege Escalation Detection
+## Monitor potential privilege escalation via eBPF
+-a always,exit -F arch=b64 -S bpf -F uid!=0 -F euid=0 -F key=ebpf_priv_escalation
+-a always,exit -F arch=b64 -S bpf -F auid!=0 -F uid=0 -F key=ebpf_sudo_usage
+
+## Monitor capability changes that affect eBPF
+-a always,exit -F arch=b64 -S capset -F key=capability_change_ebpf
+
+# Network-Related eBPF/XDP
+## Monitor TC (Traffic Control) BPF operations
+-a always,exit -F arch=b64 -S bpf -F a0=8 -F key=tc_bpf_attach
+
+## Monitor socket-related BPF operations
+-a always,exit -F arch=b64 -S bpf -F a0=8 -F key=socket_bpf_attach
+
+## Monitor cgroup BPF operations
+-a always,exit -F arch=b64 -S bpf -F a0=8 -F key=cgroup_bpf_attach
+
+# Advanced eBPF Operations
+## BPF_PROG_TEST_RUN = 10
+-a always,exit -F arch=b64 -S bpf -F a0=10 -F key=ebpf_test_run
+
+## BPF_PROG_GET_NEXT_ID = 11
+-a always,exit -F arch=b64 -S bpf -F a0=11 -F key=ebpf_get_next_id
+
+## BPF_MAP_GET_NEXT_ID = 12
+-a always,exit -F arch=b64 -S bpf -F a0=12 -F key=ebpf_map_next_id
+
+## BPF_PROG_GET_FD_BY_ID = 13
+-a always,exit -F arch=b64 -S bpf -F a0=13 -F key=ebpf_prog_get_fd
+
+## BPF_MAP_GET_FD_BY_ID = 14
+-a always,exit -F arch=b64 -S bpf -F a0=14 -F key=ebpf_map_get_fd
+
+## BPF_OBJ_GET_INFO_BY_FD = 15
+-a always,exit -F arch=b64 -S bpf -F a0=15 -F key=ebpf_get_info
+
+## BPF_PROG_QUERY = 16
+-a always,exit -F arch=b64 -S bpf -F a0=16 -F key=ebpf_prog_query
+
+## BPF_BTF_LOAD = 18
+-a always,exit -F arch=b64 -S bpf -F a0=18 -F key=ebpf_btf_load
+
+## BPF_MAP_FREEZE = 22
+-a always,exit -F arch=b64 -S bpf -F a0=22 -F key=ebpf_map_freeze
+
+## BPF_LINK_CREATE = 28
+-a always,exit -F arch=b64 -S bpf -F a0=28 -F key=ebpf_link_create
+
+## BPF_LINK_UPDATE = 29
+-a always,exit -F arch=b64 -S bpf -F a0=29 -F key=ebpf_link_update
+
+# Process and Memory Operations
+## Monitor process operations that load eBPF
+-a always,exit -F arch=b64 -S execve -F exe=/usr/bin/bpftool -F key=bpftool_exec
+-a always,exit -F arch=b64 -S execve -F exe=/usr/sbin/tc -F key=tc_exec
+-a always,exit -F arch=b64 -S execve -F exe=/usr/sbin/ip -F key=ip_exec
+
+## Monitor memory operations for eBPF
+-a always,exit -F arch=b64 -S mmap,mmap2 -F perm=x -F key=ebpf_mmap_exec
+-a always,exit -F arch=b64 -S mprotect -F a2&0x4 -F key=ebpf_mprotect_exec
+
+## Monitor perf event operations (often used with eBPF)
+-a always,exit -F arch=b64 -S perf_event_open -F key=perf_event_ebpf
+
 # ====================================================================================
 # Auditd Ruleset to Detect TTPs of the North Korean LKM Rootkit
 # Based on threat intelligence from Phrack Magazine, Issue #72
@@ -17302,7 +17464,6 @@ Symantec
 
 -a always,exit -F arch=b32 -F dir=/home/ -F path,regex=/\.bash_history$ -S open,openat,truncate,ftruncate -F perm=wa -F key=nk_rootkit_antiforensics
 -a always,exit -F arch=b64 -F dir=/home/ -F path,regex=/\.bash_history$ -S open,openat,truncate,ftruncate -F perm=wa -F key=nk_rootkit_antiforensics
-
 
 # ------------------------------------------------------------------------------
 # High-Fidelity Indicators of Compromise (IOCs)
@@ -17985,6 +18146,47 @@ for conveniant to look for busybox
 ## Io_uring rules do not take an arch field. It is implicit in the specification of the filter. The following example rule watches for file opens through the io_uring subsystem:
 
 -a always,io_uring -S openat,openat2 -F key=access
+
+# Monitor all io_uring system calls
+# io_uring_setup (syscall number 425 on x86_64)
+-a always,exit -F arch=b32 -S io_uring_setup -F key=io_uring_ops
+-a always,exit -F arch=b64 -S io_uring_setup -F key=io_uring_ops
+
+# io_uring_enter (syscall number 426 on x86_64)
+-a always,exit -F arch=b32 -S io_uring_register -F key=io_uring_ops
+-a always,exit -F arch=b64 -S io_uring_enter -F key=io_uring_ops
+
+# io_uring_register (syscall number 427 on x86_64)
+-a always,exit -F arch=b32 -S io_uring_register -F key=io_uring_ops
+-a always,exit -F arch=b64 -S io_uring_register -F key=io_uring_ops
+
+# Monitor io_uring with more context
+# Track setup with ring parameters
+-a always,exit -F arch=b32 -S io_uring_setup -F "a0>=0" -F key=io_uring_setup_details
+-a always,exit -F arch=b64 -S io_uring_setup -F "a0>=0" -F key=io_uring_setup_details
+
+# Monitor high-frequency operations (be careful with performance impact)
+-a always,exit -F arch=b32 -S io_uring_enter -F "a1>=100" -F key=io_uring_high_ops
+-a always,exit -F arch=b64 -S io_uring_enter -F "a1>=100" -F key=io_uring_high_ops
+
+# Monitor specific io_uring_register operations
+# IORING_REGISTER_BUFFERS = 0
+-a always,exit -F arch=b32 -S io_uring_register -F "a1=0" -F key=io_uring_register_buffers
+-a always,exit -F arch=b64 -S io_uring_register -F "a1=0" -F key=io_uring_register_buffers
+
+# IORING_REGISTER_FILES = 2
+-a always,exit -F arch=b32 -S io_uring_register -F "a1=2" -F key=io_uring_register_files
+-a always,exit -F arch=b64 -S io_uring_register -F "a1=2" -F key=io_uring_register_files
+
+# Monitor potential privilege escalation attempts
+-a always,exit -F arch=b32 -S io_uring_setup -F "uid!=0" -F euid=0 -F key=io_uring_priv_escalation
+-a always,exit -F arch=b64 -S io_uring_setup -F "uid!=0" -F euid=0 -F key=io_uring_priv_escalation
+
+-a always,exit -F arch=b32 -S io_uring_enter -F "uid!=0" -F euid=0 -F key=io_uring_priv_escalation
+-a always,exit -F arch=b64 -S io_uring_enter -F "uid!=0" -F euid=0 -F key=io_uring_priv_escalation
+
+-a always,exit -F arch=b32 -S io_uring_register -F "uid!=0" -F euid=0 -F key=io_uring_priv_escalation
+-a always,exit -F arch=b64 -S io_uring_register -F "uid!=0" -F euid=0 -F key=io_uring_priv_escalation
 
 ## Critical elements access failures
 
