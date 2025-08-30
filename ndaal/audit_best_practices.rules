@@ -15106,8 +15106,11 @@ Symantec
 # -a always,exit -F arch=b32 -F "uid>=524288" -F "uid<=1879048191" -S all -F key=uid_range_524288_1879048191_activity
 # -a always,exit -F arch=b64 -F "uid>=524288" -F "uid<=1879048191" -S all -F key=uid_range_524288_1879048191_activity
 
--a always,exit -F arch=b32 -S mount -F "uid>=524288" -F "uid<=525288" -F key=container_mount_attempt
--a always,exit -F arch=b64 -S mount -F "uid>=524288" -F "uid<=525288" -F key=container_mount_attempt
+-a always,exit -F arch=b32 -F "uid>=524288" -F "uid<=525288" -S mount -F key=container_mount_attempt
+-a always,exit -F arch=b64 -F "uid>=524288" -F "uid<=525288" -S mount -F key=container_mount_attempt
+
+-a always,exit -F arch=b32 -F "uid>=524288" -F "uid<=525288" -S init_module -S finit_module -F key=container_mount_attempt
+-a always,exit -F arch=b64 -F "uid>=524288" -F "uid<=525288" -S init_module -S finit_module -F key=container_mount_attempt
 
 ## Istio
 ### https://istio.io/latest/docs/reference/config/analysis/ist0144/
