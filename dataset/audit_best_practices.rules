@@ -15006,13 +15006,25 @@ Symantec
 ## Monitor nobody loading kernel modules (very suspicious)
 -a always,exit -F arch=b32 -F euid=98 -S init_module -S finit_module -F key=user_nobody_activity
 -a always,exit -F arch=b64 -F euid=98 -S init_module -S finit_module -F key=user_nobody_activity
-
+ 
 -a always,exit -F arch=b32 -F euid=65534 -S init_module -S finit_module -F key=user_nobody_activity
 -a always,exit -F arch=b64 -F euid=65534 -S init_module -S finit_module -F key=user_nobody_activity
 
--a always,exit -F arch=b32 -F euid=65534 -S all -F key=uid65535_activity
--a always,exit -F arch=b64 -F euid=65534 -S all -F key=uid65535_activity
+### euid=65535
+-a always,exit -F arch=b32 -F euid=65535 -S all -F key=uid_65535_activity
+-a always,exit -F arch=b64 -F euid=65535 -S all -F key=uid_65535_activity
 
+-a always,exit -F arch=b32 -F euid=65535 -S socket -F a1=3 -F key=uid_65535_activity
+-a always,exit -F arch=b64 -F euid=65535 -S socket -F a1=3 -F key=uid_65535_activity
+
+-a always,exit -F arch=b32 -F euid=65535 -S setuid -S setgid -S setreuid -S setregid -F key=uid_65535_activity
+-a always,exit -F arch=b64 -F euid=65535 -S setuid -S setgid -S setreuid -S setregid -F key=uid_65535_activity
+
+-a always,exit -F arch=b32 -F euid=65535 -S socket -F a1=3 -F key=uid_65535_activity
+-a always,exit -F arch=b64 -F euid=65535 -S socket -F a1=3 -F key=uid_65535_activity
+
+-a always,exit -F arch=b32 -F euid=65535 -S init_module -S finit_module -F key=uid_65535_activity
+-a always,exit -F arch=b64 -F euid=65535 -S init_module -S finit_module -F key=uid_65535_activity
 
 ## UID unused
 ### https://systemd.io/UIDS-GIDS/
@@ -15037,7 +15049,13 @@ Symantec
 -a always,exit -F arch=b32 -F "uid>=65520" -F "uid<=65533" -S execve -F key=uid_range_65520_65533_activity
 -a always,exit -F arch=b64 -F "uid>=65520" -F "uid<=65533" -S execve -F key=uid_range_65520_65533_activity
 
+-a always,exit -F arch=b32 -F "uid>=65520" -F "uid<=65533" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_65520_65533_activity
+-a always,exit -F arch=b64 -F "uid>=65520" -F "uid<=65533" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_65520_65533_activity
+
 ### For very large ranges, monitor only critical operations
+-a always,exit -F arch=b32 -F "uid>=65520" -F "uid<=65533" -S execve -S socket -F key=uid_range_65520_65533_activity
+-a always,exit -F arch=b64 -F "uid>=65520" -F "uid<=65533" -S execve -S socket -F key=uid_range_65520_65533_activity
+
 -a always,exit -F arch=b32 -F "uid>=1879048192" -F "uid<=2147483647" -S execve -S socket -F key=uid_range_1879048192_2147483647_activity
 -a always,exit -F arch=b64 -F "uid>=1879048192" -F "uid<=2147483647" -S execve -S socket -F key=uid_range_1879048192_2147483647_activity
 
@@ -15046,29 +15064,47 @@ Symantec
 -a always,exit -F arch=b32 -S setuid -F "a0>=499" -F "a0<=999" -F key=uid_range_499_999_activity
 -a always,exit -F arch=b64 -S setuid -F "a0>=499" -F "a0<=999" -F key=uid_range_499_999_activity
 
+-a always,exit -F arch=b32 -F "uid>=499" -F "uid<=999" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_499_999_activity
+-a always,exit -F arch=b64 -F "uid>=499" -F "uid<=999" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_499_999_activity
+
 -a always,exit -F arch=b32 -S setuid -F "a0>=1000" -F "a0<=65533" -F key=uid_range_1000_65533_activity
 -a always,exit -F arch=b64 -S setuid -F "a0>=1000" -F "a0<=65533" -F key=uid_range_1000_65533_activity
 
--a always,exit -F arch=b32 -S setuid -F "a0>=65536" -F "a0<=4294967294 " -F key=uid_range_65536_4294967294_activity
--a always,exit -F arch=b64 -S setuid -F "a0>=65536" -F "a0<=4294967294 " -F key=uid_range_65536_4294967294_activity
+-a always,exit -F arch=b32 -F "uid>=1000" -F "uid<=65533" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_1000_65533_activity
+-a always,exit -F arch=b64 -F "uid>=1000" -F "uid<=65533" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_1000_65533_activity
+
+-a always,exit -F arch=b32 -S setuid -F "a0>=65536" -F "a0<=4294967294" -F key=uid_range_65536_4294967294_activity
+-a always,exit -F arch=b64 -S setuid -F "a0>=65536" -F "a0<=4294967294" -F key=uid_range_65536_4294967294_activity
+
+-a always,exit -F arch=b32 -F "uid>=65536" -F "uid<=4294967294" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_65536_4294967294_activity
+-a always,exit -F arch=b64 -F "uid>=65536" -F "uid<=4294967294" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_65536_4294967294_activity
 
 ## UIDs for home directories managed by systemd-homed.service(8)
 -a always,exit -F arch=b32 -S setuid -F "a0>=60001" -F "a0<=60513" -F key=uid_range_60001_60513_activity
 -a always,exit -F arch=b64 -S setuid -F "a0>=60001" -F "a0<=60513" -F key=uid_range_60001_60513_activity
 
+-a always,exit -F arch=b32 -F "uid>=60001" -F "uid<=60513" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_60001_60513_activity
+-a always,exit -F arch=b64 -F "uid>=60001" -F "uid<=60513" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_60001_60513_activity
+
 ## UIDs for dynamic users are allocated from this range (see the DynamicUser= documentation in systemd.exec(5))
 -a always,exit -F arch=b32 -S setuid -F "a0>=61184" -F "a0<=65519" -F key=uid_range_61184_65519_activity
 -a always,exit -F arch=b64 -S setuid -F "a0>=61184" -F "a0<=65519" -F key=uid_range_61184_65519_activity
+
+-a always,exit -F arch=b32 -F "uid>=61184" -F "uid<=65519" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_61184_65519_activity
+-a always,exit -F arch=b64 -F "uid>=61184" -F "uid<=65519" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_61184_65519_activity
 
 ## UID System users
 ### https://systemd.io/UIDS-GIDS/
 -a always,exit -F arch=b32 -S setuid -F "a0>=1" -F "a0<=498" -F key=uid_range_1_498_activity
 -a always,exit -F arch=b64 -S setuid -F "a0>=1" -F "a0<=498" -F key=uid_range_1_498_activity
 
+-a always,exit -F arch=b32 -F "uid>=1" -F "uid<=498" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_1_498_activity
+-a always,exit -F arch=b64 -F "uid>=1" -F "uid<=498" -S setuid -S setgid -S setreuid -S setregid -F key=uid_range_1_498_activity
+
 ## UID Container UID ranges
 ### https://systemd.io/UIDS-GIDS/
-# -a always,exit -F arch=b32 -F "uid>=524288" -F "uuid<=1879048191" -S all -F key=uid_range_524288_1879048191_activity
-# -a always,exit -F arch=b64 -F "uid>=524288" -F "uuid<=1879048191" -S all -F key=uid_range_524288_1879048191_activity
+# -a always,exit -F arch=b32 -F "uid>=524288" -F "uid<=1879048191" -S all -F key=uid_range_524288_1879048191_activity
+# -a always,exit -F arch=b64 -F "uid>=524288" -F "uid<=1879048191" -S all -F key=uid_range_524288_1879048191_activity
 
 -a always,exit -F arch=b32 -S mount -F "uid>=524288" -F "uid<=525288" -F key=container_mount_attempt
 -a always,exit -F arch=b64 -S mount -F "uid>=524288" -F "uid<=525288" -F key=container_mount_attempt
