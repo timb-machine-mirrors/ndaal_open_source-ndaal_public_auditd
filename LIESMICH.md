@@ -22,7 +22,7 @@ Auditd ist ein leistungsfähiges Linux-Auditing-System, das umfassende System-Ü
 
 ## Best Practices für Audit-Regeln
 
-Unsere umfassenden Audit-Regeln (`/ndaal/audit_best_practices.rules`) sind darauf ausgelegt, verschiedene Sicherheitsstandards und Best Practices zu erfüllen, darunter:
+Unsere umfassenden Audit-Regeln (`/ndaal/audit_best_practices.rules`oder `/dataset/audit_best_practices.rules`) sind darauf ausgelegt, verschiedene Sicherheitsstandards und Best Practices zu erfüllen, darunter:
 
 - PCI DSS Compliance-Anforderungen
 - NISPOM Compliance-Richtlinien

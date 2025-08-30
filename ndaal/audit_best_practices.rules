@@ -2046,6 +2046,50 @@
 -a always,exit -F arch=b32 -F path=/usr/sbin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/usr/sbin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ip -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+### ifconfig
+-a always,exit -F arch=b32 -F path=/bin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/bin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/ifconfig -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+### nmcli
+-a always,exit -F arch=b32 -F path=/bin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/bin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/sbin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/sbin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/bin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/bin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/sbin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/sbin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/bin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/bin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
+-a always,exit -F arch=b32 -F path=/usr/local/sbin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+-a always,exit -F arch=b64 -F path=/usr/local/sbin/nmcli -F perm=x -F key=T1016_System_Network_Configuration_Discovery
+
 ### traceroute
 -a always,exit -F arch=b32 -F path=/bin/traceroute -F perm=x -F key=T1016_System_Network_Configuration_Discovery
 -a always,exit -F arch=b64 -F path=/bin/traceroute -F perm=x -F key=T1016_System_Network_Configuration_Discovery
