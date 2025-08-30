@@ -17289,7 +17289,7 @@ Symantec
 
 # Privilege Escalation Detection
 ## Monitor potential privilege escalation via eBPF
--a always,exit -F arch=b64 -S bpf -F uid!=0 -F euid=0 -F key=ebpf_priv_escalation
+-a always,exit -F arch=b64 -S bpf -F "uid!=0" -F euid=0 -F key=ebpf_priv_escalation
 -a always,exit -F arch=b64 -S bpf -F auid!=0 -F uid=0 -F key=ebpf_sudo_usage
 
 ## Monitor capability changes that affect eBPF
@@ -17351,6 +17351,204 @@ Symantec
 
 ## Monitor perf event operations (often used with eBPF)
 -a always,exit -F arch=b64 -S perf_event_open -F key=perf_event_ebpf
+
+# Audit Rules for Udev Rules Monitoring (MITRE ATT&CK T1546.017)
+# Monitor /etc/udev/rules.d/
+## File creation and modification
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S open,openat,openat2 -F perm=wa -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S open,openat,openat2 -F perm=wa -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## File writes
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S write,pwrite64,writev,pwritev,pwritev2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S write,pwrite64,writev,pwritev,pwritev2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## File deletion
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S unlink,unlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S unlink,unlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## File renaming/moving
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S rename,renameat,renameat2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S rename,renameat,renameat2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## Permission and ownership changes
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S chmod,fchmod,fchmodat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S chmod,fchmod,fchmodat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S chown,fchown,lchown,fchownat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S chown,fchown,lchown,fchownat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## Symbolic link creation
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S symlink,symlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S symlink,symlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## Hard link creation
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S link,linkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S link,linkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## Directory operations
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S mkdir,mkdirat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S mkdir,mkdirat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S rmdir -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S rmdir -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## Monitor /run/udev/rules.d/
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S open,openat,openat2 -F perm=wa -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S open,openat,openat2 -F perm=wa -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S write,pwrite64,writev,pwritev,pwritev2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S write,pwrite64,writev,pwritev,pwritev2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S unlink,unlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S unlink,unlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S rename,renameat,renameat2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S rename,renameat,renameat2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S chmod,fchmod,fchmodat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S chmod,fchmod,fchmodat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S chown,fchown,lchown,fchownat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S chown,fchown,lchown,fchownat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S symlink,symlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S symlink,symlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S link,linkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S link,linkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S mkdir,mkdirat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S mkdir,mkdirat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S rmdir -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S rmdir -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## Monitor /usr/lib/udev/rules.d/
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S open,openat,openat2 -F perm=wa -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S open,openat,openat2 -F perm=wa -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S write,pwrite64,writev,pwritev,pwritev2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S write,pwrite64,writev,pwritev,pwritev2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S unlink,unlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S unlink,unlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S rename,renameat,renameat2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S rename,renameat,renameat2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S chmod,fchmod,fchmodat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S chmod,fchmod,fchmodat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S chown,fchown,lchown,fchownat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S chown,fchown,lchown,fchownat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S symlink,symlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S symlink,symlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S link,linkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S link,linkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S mkdir,mkdirat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S mkdir,mkdirat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S rmdir -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S rmdir -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## Monitor /usr/local/lib/udev/rules.d/
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S open,openat,openat2 -F perm=wa -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S open,openat,openat2 -F perm=wa -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S write,pwrite64,writev,pwritev,pwritev2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S write,pwrite64,writev,pwritev,pwritev2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S unlink,unlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S unlink,unlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S rename,renameat,renameat2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S rename,renameat,renameat2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S chmod,fchmod,fchmodat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S chmod,fchmod,fchmodat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S chown,fchown,lchown,fchownat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S chown,fchown,lchown,fchownat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S symlink,symlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S symlink,symlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S link,linkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S link,linkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S mkdir,mkdirat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S mkdir,mkdirat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S rmdir -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S rmdir -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## Monitor /lib/udev/rules.d/
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S open,openat,openat2 -F perm=wa -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S open,openat,openat2 -F perm=wa -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S write,pwrite64,writev,pwritev,pwritev2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S write,pwrite64,writev,pwritev,pwritev2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S unlink,unlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S unlink,unlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S rename,renameat,renameat2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S rename,renameat,renameat2 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S chmod,fchmod,fchmodat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S chmod,fchmod,fchmodat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S chown,fchown,lchown,fchownat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S chown,fchown,lchown,fchownat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S symlink,symlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S symlink,symlinkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S link,linkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S link,linkat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S mkdir,mkdirat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S mkdir,mkdirat -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S rmdir -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S rmdir -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## Monitor Udev Control Commands
+### Monitor udevadm execution
+-a always,exit -F arch=b32 -F path=/usr/bin/udevadm -S execve -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F path=/usr/bin/udevadm -S execve -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F path=/sbin/udevadm -S execve -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F path=/sbin/udevadm -S execve -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+### Monitor systemctl udev commands
+-a always,exit -F arch=b32 -F path=/usr/bin/systemctl -S execve -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F path=/usr/bin/systemctl -S execve -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F path=/bin/systemctl -S execve -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F path=/bin/systemctl -S execve -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+## Enhanced Rules with User Tracking
+### Track non-root users modifying udev rules (suspicious activity)
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/run/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/run/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/lib/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/lib/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/usr/local/lib/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/usr/local/lib/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+-a always,exit -F arch=b32 -F dir=/lib/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/lib/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+
+### Track privilege escalation attempts
+-a always,exit -F arch=b32 -F dir=/etc/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F euid=0 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
+-a always,exit -F arch=b64 -F dir=/etc/udev/rules.d/ -S open,openat -F perm=wa -F "uid!=0" -F euid=0 -F key=T1546.017_Event_Triggered_Execution_Udev_Rules
 
 # ====================================================================================
 # Auditd Ruleset to Detect TTPs of the North Korean LKM Rootkit
@@ -17784,8 +17982,8 @@ for conveniant to look for busybox
 # ============================================================================
 
 # 1. Catch any non-root raw socket creation (medium priority alert)
--a always,exit -F arch=b32 -S socket -F a1=3 -F uid!=0 -F success=1 -F key=non_root_raw
--a always,exit -F arch=b64 -S socket -F a1=3 -F uid!=0 -F success=1 -F key=non_root_raw
+-a always,exit -F arch=b32 -S socket -F a1=3 -F "uid!=0" -F success=1 -F key=non_root_raw
+-a always,exit -F arch=b64 -S socket -F a1=3 -F "uid!=0" -F success=1 -F key=non_root_raw
 
 # 2. High-priority monitoring for service accounts that should NEVER use raw sockets
 -a always,exit -F arch=b32 -S socket -F a1=3 -F uid=33 -F key=CRITICAL_webserver_raw
@@ -17795,8 +17993,8 @@ for conveniant to look for busybox
 -a always,exit -F arch=b64 -S socket -F a1=3 -F uid=27 -F key=CRITICAL_database_raw
 
 # 3. Monitor packet socket creation by any non-root user (possible sniffer)
--a always,exit -F arch=b32 -S socket -F a0=17 -F uid!=0 -F key=ALERT_packet_sniffer
--a always,exit -F arch=b64 -S socket -F a0=17 -F uid!=0 -F key=ALERT_packet_sniffer
+-a always,exit -F arch=b32 -S socket -F a0=17 -F "uid!=0" -F key=ALERT_packet_sniffer
+-a always,exit -F arch=b64 -S socket -F a0=17 -F "uid!=0" -F key=ALERT_packet_sniffer
 
 # 4. Detect unusual tunneling protocols by regular users
 -a always,exit -F arch=b32 -S socket -F uid>=500 -F a0=2 -F a1=3 -F a2=47 -F key=user_gre_tunnel
